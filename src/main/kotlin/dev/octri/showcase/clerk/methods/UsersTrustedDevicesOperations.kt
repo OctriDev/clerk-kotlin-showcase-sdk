@@ -17,25 +17,27 @@ internal object UsersListUserTrustedDevicesOperation {
      * Returns the active trusted devices enrolled by the user.
      *
      * @param userId The ID of the user whose trusted devices are returned
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun listUserTrustedDevices(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TrustedDeviceList {
         return listUserTrustedDevicesWithRawResponse(clientConfig, userId, options).data
     }
 
-    /** [listUserTrustedDevices], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listUserTrustedDevices], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun listUserTrustedDevicesWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TrustedDeviceList> {
         return SdkClient.request<TrustedDeviceList>(
             SdkClient.RequestSpec(
@@ -44,11 +46,12 @@ internal object UsersListUserTrustedDevicesOperation {
                 config = clientConfig,
                 operationId = "listUserTrustedDevices",
                 options = options,
-                errors = mapOf(
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "500" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "500" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
@@ -60,8 +63,7 @@ internal object UsersRevokeUserTrustedDeviceOperation {
      *
      * @param userId The ID of the user that owns the trusted device
      * @param trustedDeviceId The ID of the trusted device to revoke
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -69,20 +71,27 @@ internal object UsersRevokeUserTrustedDeviceOperation {
         clientConfig: ClientConfig,
         userId: String,
         trustedDeviceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TrustedDevice {
-        return revokeUserTrustedDeviceWithRawResponse(clientConfig, userId, trustedDeviceId, options).data
+        return revokeUserTrustedDeviceWithRawResponse(
+                clientConfig,
+                userId,
+                trustedDeviceId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [revokeUserTrustedDevice], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [revokeUserTrustedDevice], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun revokeUserTrustedDeviceWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
         trustedDeviceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TrustedDevice> {
         return SdkClient.request<TrustedDevice>(
             SdkClient.RequestSpec(
@@ -92,11 +101,12 @@ internal object UsersRevokeUserTrustedDeviceOperation {
                 config = clientConfig,
                 operationId = "revokeUserTrustedDevice",
                 options = options,
-                errors = mapOf(
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "500" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "500" to ClerkErrors::class.java,
+                    ),
             )
         )
     }

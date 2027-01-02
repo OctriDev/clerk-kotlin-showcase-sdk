@@ -16,13 +16,11 @@ import dev.octri.showcase.clerk.models.ClerkErrors
 object ActorTokens {
 
     /**
-     * The actor payload. It needs to include a sub property which should contain the ID of the actor. This whole
-     * payload will be also included in the JWT session token.
+     * The actor payload. It needs to include a sub property which should contain the ID of the
+     * actor. This whole payload will be also included in the JWT session token.
      */
     data class CreateActorTokenActor(
-        /**
-         * The ID of the actor.
-         */
+        /** The ID of the actor. */
         val sub: String
     ) : SdkResource() {
         @field:JsonAnySetter
@@ -31,18 +29,18 @@ object ActorTokens {
     }
 
     /**
-     * Create an actor token that can be used to impersonate the given user. The `actor` parameter needs to include at
-     * least a "sub" key whose value is the ID of the actor (impersonating) user.
+     * Create an actor token that can be used to impersonate the given user. The `actor` parameter
+     * needs to include at least a "sub" key whose value is the ID of the actor (impersonating)
+     * user.
      *
      * @param userId The ID of the user being impersonated.
-     * @param actor The actor payload. It needs to include a sub property which
-     *   should contain the ID of the actor. This whole payload will be also included
-     *   in the JWT session token.
-     * @param expiresInSeconds Optional parameter to specify the life duration of the
-     *   actor token in seconds. By default, the duration is 1 hour.
-     * @param sessionMaxDurationInSeconds The maximum duration that the session which
-     *   will be created by the generated actor token should last. By default, the
-     *   duration of a session created via an actor token, lasts 30 minutes.
+     * @param actor The actor payload. It needs to include a sub property which should contain the
+     *   ID of the actor. This whole payload will be also included in the JWT session token.
+     * @param expiresInSeconds Optional parameter to specify the life duration of the actor token in
+     *   seconds. By default, the duration is 1 hour.
+     * @param sessionMaxDurationInSeconds The maximum duration that the session which will be
+     *   created by the generated actor token should last. By default, the duration of a session
+     *   created via an actor token, lasts 30 minutes.
      */
     suspend fun createActorToken(
         clientConfig: ClientConfig,
@@ -50,50 +48,61 @@ object ActorTokens {
         actor: CreateActorTokenActor,
         expiresInSeconds: Long? = null,
         sessionMaxDurationInSeconds: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActorToken {
         return createActorTokenWithRawResponse(
-            clientConfig,
-            userId,
-            actor,
-            expiresInSeconds,
-            sessionMaxDurationInSeconds,
-            options
-        ).data
+                clientConfig,
+                userId,
+                actor,
+                expiresInSeconds,
+                sessionMaxDurationInSeconds,
+                options,
+            )
+            .data
     }
 
-    /** [createActorToken], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createActorToken], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun createActorTokenWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
         actor: CreateActorTokenActor,
         expiresInSeconds: Long? = null,
         sessionMaxDurationInSeconds: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActorToken> {
         return SdkClient.request<ActorToken>(
             SdkClient.RequestSpec(
                 "POST",
                 "/actor_tokens",
                 config = clientConfig,
-                body = SdkClient.bodyMap("user_id" to userId, "actor" to actor, "expires_in_seconds" to
-                        SdkClient.omitIfNull(expiresInSeconds), "session_max_duration_in_seconds" to
-                        SdkClient.omitIfNull(sessionMaxDurationInSeconds)),
+                body =
+                    SdkClient.bodyMap(
+                        "user_id" to userId,
+                        "actor" to actor,
+                        "expires_in_seconds" to SdkClient.omitIfNull(expiresInSeconds),
+                        "session_max_duration_in_seconds" to
+                            SdkClient.omitIfNull(sessionMaxDurationInSeconds),
+                    ),
                 operationId = "createActorToken",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "402" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "402" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Revokes a pending actor token, changing its status to revoked. Use `actor_token_id` to identify the token; the
-     * response includes its resulting status and associated actor and user details.
+     * Revokes a pending actor token, changing its status to revoked. Use `actor_token_id` to
+     * identify the token; the response includes its resulting status and associated actor and user
+     * details.
      *
      * Revokes a pending actor token.
      *
@@ -102,16 +111,19 @@ object ActorTokens {
     suspend fun revokeActorToken(
         clientConfig: ClientConfig,
         actorTokenId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActorToken {
         return revokeActorTokenWithRawResponse(clientConfig, actorTokenId, options).data
     }
 
-    /** [revokeActorToken], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [revokeActorToken], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun revokeActorTokenWithRawResponse(
         clientConfig: ClientConfig,
         actorTokenId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActorToken> {
         return SdkClient.request<ActorToken>(
             SdkClient.RequestSpec(
@@ -121,9 +133,8 @@ object ActorTokens {
                 config = clientConfig,
                 operationId = "revokeActorToken",
                 options = options,
-                errors = mapOf("400" to ClerkErrors::class.java, "404" to ClerkErrors::class.java)
+                errors = mapOf("400" to ClerkErrors::class.java, "404" to ClerkErrors::class.java),
             )
         )
     }
-
 }

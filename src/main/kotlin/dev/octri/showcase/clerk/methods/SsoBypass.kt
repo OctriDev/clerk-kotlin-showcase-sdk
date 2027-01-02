@@ -15,65 +15,72 @@ import dev.octri.showcase.clerk.models.SSOBypassAllowlistUsers
 object SsoBypass {
 
     /**
-     * Returns the users who may verify an email code instead of reaching their identity provider when enterprise SSO is
-     * unreachable.
+     * Returns the users who may verify an email code instead of reaching their identity provider
+     * when enterprise SSO is unreachable.
      *
-     * @param enterpriseConnectionId Restrict the list to the users this enterprise
-     *   connection serves.
+     * @param enterpriseConnectionId Restrict the list to the users this enterprise connection
+     *   serves.
      */
     suspend fun listSsoBypassAllowlistUsers(
         clientConfig: ClientConfig,
         enterpriseConnectionId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SSOBypassAllowlistUsers {
-        return listSsoBypassAllowlistUsersWithRawResponse(clientConfig, enterpriseConnectionId, options).data
+        return listSsoBypassAllowlistUsersWithRawResponse(
+                clientConfig,
+                enterpriseConnectionId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listSsoBypassAllowlistUsers], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [listSsoBypassAllowlistUsers], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listSsoBypassAllowlistUsersWithRawResponse(
         clientConfig: ClientConfig,
         enterpriseConnectionId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SSOBypassAllowlistUsers> {
         return SdkClient.request<SSOBypassAllowlistUsers>(
             SdkClient.RequestSpec(
                 "GET",
                 "/sso_bypass_allowlist_users",
                 config = clientConfig,
-                query = mapOf("enterprise_connection_id" to
-                        SdkClient.queryValue(enterpriseConnectionId)),
+                query =
+                    mapOf(
+                        "enterprise_connection_id" to SdkClient.queryValue(enterpriseConnectionId)
+                    ),
                 operationId = "listSsoBypassAllowlistUsers",
                 options = options,
-                errors = mapOf("403" to ClerkErrors::class.java, "404" to ClerkErrors::class.java)
+                errors = mapOf("403" to ClerkErrors::class.java, "404" to ClerkErrors::class.java),
             )
         )
     }
 
     /**
-     * Puts a user on the allowlist. The request is rejected unless the user holds a verified email address on a domain
-     * one of the instance's enterprise connections serves.
+     * Puts a user on the allowlist. The request is rejected unless the user holds a verified email
+     * address on a domain one of the instance's enterprise connections serves.
      *
      * @param userId The ID of the user to allowlist.
      */
     suspend fun createSsoBypassAllowlistUser(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SSOBypassAllowlistUser {
         return createSsoBypassAllowlistUserWithRawResponse(clientConfig, userId, options).data
     }
 
     /**
-     * [createSsoBypassAllowlistUser], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [createSsoBypassAllowlistUser], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun createSsoBypassAllowlistUserWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SSOBypassAllowlistUser> {
         return SdkClient.request<SSOBypassAllowlistUser>(
             SdkClient.RequestSpec(
@@ -83,12 +90,13 @@ object SsoBypass {
                 body = SdkClient.bodyMap("user_id" to userId),
                 operationId = "createSsoBypassAllowlistUser",
                 options = options,
-                errors = mapOf(
-                    "402" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "402" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
@@ -101,19 +109,19 @@ object SsoBypass {
     suspend fun deleteSsoBypassAllowlistUser(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedObject {
         return deleteSsoBypassAllowlistUserWithRawResponse(clientConfig, userId, options).data
     }
 
     /**
-     * [deleteSsoBypassAllowlistUser], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [deleteSsoBypassAllowlistUser], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun deleteSsoBypassAllowlistUserWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedObject> {
         return SdkClient.request<DeletedObject>(
             SdkClient.RequestSpec(
@@ -123,9 +131,8 @@ object SsoBypass {
                 config = clientConfig,
                 operationId = "deleteSsoBypassAllowlistUser",
                 options = options,
-                errors = mapOf("403" to ClerkErrors::class.java, "404" to ClerkErrors::class.java)
+                errors = mapOf("403" to ClerkErrors::class.java, "404" to ClerkErrors::class.java),
             )
         )
     }
-
 }

@@ -14,11 +14,12 @@ import kotlinx.coroutines.flow.Flow
 
 class OrganizationInvitationsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * This request returns the list of organization invitations for the instance. Results can be paginated using the
-     * optional `limit` and `offset` query parameters. You can filter them by providing the 'status' query parameter,
-     * that accepts multiple values. You can change the order by providing the 'order' query parameter, that accepts
-     * multiple values. You can filter by the invited user email address providing the `query` query parameter. The
-     * organization invitations are ordered…
+     * This request returns the list of organization invitations for the instance. Results can be
+     * paginated using the optional `limit` and `offset` query parameters. You can filter them by
+     * providing the 'status' query parameter, that accepts multiple values. You can change the
+     * order by providing the 'order' query parameter, that accepts multiple values. You can filter
+     * by the invited user email address providing the `query` query parameter. The organization
+     * invitations are ordered…
      */
     suspend fun listInstance(
         orderBy: String? = null,
@@ -26,25 +27,27 @@ class OrganizationInvitationsNamespace(private val clientConfig: ClientConfig) {
         query: String? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationInvitationsWithPublicOrganizationData {
-        return dev.octri.showcase.clerk.methods.OrganizationInvitationsMethods.listInstanceOrganizationInvitations(
-            clientConfig,
-            orderBy,
-            status,
-            query,
-            limit,
-            offset,
-            options
-        )
+        return dev.octri.showcase.clerk.methods.OrganizationInvitationsMethods
+            .listInstanceOrganizationInvitations(
+                clientConfig,
+                orderBy,
+                status,
+                query,
+                limit,
+                offset,
+                options,
+            )
     }
 
     /**
-     * This request returns the list of organization invitations for the instance. Results can be paginated using the
-     * optional `limit` and `offset` query parameters. You can filter them by providing the 'status' query parameter,
-     * that accepts multiple values. You can change the order by providing the 'order' query parameter, that accepts
-     * multiple values. You can filter by the invited user email address providing the `query` query parameter. The
-     * organization invitations are ordered…
+     * This request returns the list of organization invitations for the instance. Results can be
+     * paginated using the optional `limit` and `offset` query parameters. You can filter them by
+     * providing the 'status' query parameter, that accepts multiple values. You can change the
+     * order by providing the 'order' query parameter, that accepts multiple values. You can filter
+     * by the invited user email address providing the `query` query parameter. The organization
+     * invitations are ordered…
      */
     fun listInstancePaginated(
         orderBy: String? = null,
@@ -52,25 +55,27 @@ class OrganizationInvitationsNamespace(private val clientConfig: ClientConfig) {
         query: String? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrganizationInvitationWithPublicOrganizationData> {
-        return dev.octri.showcase.clerk.methods.OrganizationInvitationsMethods.listInstanceOrganizationInvitationsPaginated(
-            clientConfig,
-            orderBy,
-            status,
-            query,
-            limit,
-            offset,
-            options
-        )
+        return dev.octri.showcase.clerk.methods.OrganizationInvitationsMethods
+            .listInstanceOrganizationInvitationsPaginated(
+                clientConfig,
+                orderBy,
+                status,
+                query,
+                limit,
+                offset,
+                options,
+            )
     }
 
     /**
-     * This request returns the list of organization invitations for the instance. Results can be paginated using the
-     * optional `limit` and `offset` query parameters. You can filter them by providing the 'status' query parameter,
-     * that accepts multiple values. You can change the order by providing the 'order' query parameter, that accepts
-     * multiple values. You can filter by the invited user email address providing the `query` query parameter. The
-     * organization invitations are ordered…
+     * This request returns the list of organization invitations for the instance. Results can be
+     * paginated using the optional `limit` and `offset` query parameters. You can filter them by
+     * providing the 'status' query parameter, that accepts multiple values. You can change the
+     * order by providing the 'order' query parameter, that accepts multiple values. You can filter
+     * by the invited user email address providing the `query` query parameter. The organization
+     * invitations are ordered…
      */
     fun listInstancePages(
         orderBy: String? = null,
@@ -78,25 +83,32 @@ class OrganizationInvitationsNamespace(private val clientConfig: ClientConfig) {
         query: String? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<OrganizationInvitationsWithPublicOrganizationData, OrganizationInvitationWithPublicOrganizationData>> {
-        return dev.octri.showcase.clerk.methods.OrganizationInvitationsMethods.listInstanceOrganizationInvitationsPages(
-            clientConfig,
-            orderBy,
-            status,
-            query,
-            limit,
-            offset,
-            options
-        )
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            OrganizationInvitationsWithPublicOrganizationData,
+            OrganizationInvitationWithPublicOrganizationData,
+        >
+    > {
+        return dev.octri.showcase.clerk.methods.OrganizationInvitationsMethods
+            .listInstanceOrganizationInvitationsPages(
+                clientConfig,
+                orderBy,
+                status,
+                query,
+                limit,
+                offset,
+                options,
+            )
     }
 
     /**
-     * Creates a new organization invitation and sends an email to the provided `email_address` with a link to accept
-     * the invitation and join the organization. You can specify the `role` for the invited organization member. New
-     * organization invitations get a "pending" status until they are revoked by an organization administrator or
-     * accepted by the invitee. The request body supports passing an optional `redirect_url` parameter. When the invited
-     * user clicks the link to accept the…
+     * Creates a new organization invitation and sends an email to the provided `email_address` with
+     * a link to accept the invitation and join the organization. You can specify the `role` for the
+     * invited organization member. New organization invitations get a "pending" status until they
+     * are revoked by an organization administrator or accepted by the invitee. The request body
+     * supports passing an optional `redirect_url` parameter. When the invited user clicks the link
+     * to accept the…
      */
     suspend fun create(
         organizationId: String,
@@ -108,29 +120,30 @@ class OrganizationInvitationsNamespace(private val clientConfig: ClientConfig) {
         redirectUrl: String? = null,
         expiresInDays: Long? = null,
         notify: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationInvitation {
-        return dev.octri.showcase.clerk.methods.OrganizationInvitationsMethods.createOrganizationInvitation(
-            clientConfig,
-            organizationId,
-            emailAddress,
-            role,
-            inviterUserId,
-            publicMetadata,
-            privateMetadata,
-            redirectUrl,
-            expiresInDays,
-            notify,
-            options
-        )
+        return dev.octri.showcase.clerk.methods.OrganizationInvitationsMethods
+            .createOrganizationInvitation(
+                clientConfig,
+                organizationId,
+                emailAddress,
+                role,
+                inviterUserId,
+                publicMetadata,
+                privateMetadata,
+                redirectUrl,
+                expiresInDays,
+                notify,
+                options,
+            )
     }
 
     /**
-     * This request returns the list of organization invitations. Results can be paginated using the optional `limit`
-     * and `offset` query parameters. You can filter them by providing the 'status' query parameter, that accepts
-     * multiple values. The organization invitations are ordered by descending creation date. Most recent invitations
-     * will be returned first. Any invitations created as a result of an Organization Domain are not included in the
-     * results.
+     * This request returns the list of organization invitations. Results can be paginated using the
+     * optional `limit` and `offset` query parameters. You can filter them by providing the 'status'
+     * query parameter, that accepts multiple values. The organization invitations are ordered by
+     * descending creation date. Most recent invitations will be returned first. Any invitations
+     * created as a result of an Organization Domain are not included in the results.
      */
     suspend fun list(
         organizationId: String,
@@ -139,26 +152,27 @@ class OrganizationInvitationsNamespace(private val clientConfig: ClientConfig) {
         orderBy: String? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationInvitations {
-        return dev.octri.showcase.clerk.methods.OrganizationInvitationsMethods.listOrganizationInvitations(
-            clientConfig,
-            organizationId,
-            status,
-            emailAddress,
-            orderBy,
-            limit,
-            offset,
-            options
-        )
+        return dev.octri.showcase.clerk.methods.OrganizationInvitationsMethods
+            .listOrganizationInvitations(
+                clientConfig,
+                organizationId,
+                status,
+                emailAddress,
+                orderBy,
+                limit,
+                offset,
+                options,
+            )
     }
 
     /**
-     * This request returns the list of organization invitations. Results can be paginated using the optional `limit`
-     * and `offset` query parameters. You can filter them by providing the 'status' query parameter, that accepts
-     * multiple values. The organization invitations are ordered by descending creation date. Most recent invitations
-     * will be returned first. Any invitations created as a result of an Organization Domain are not included in the
-     * results.
+     * This request returns the list of organization invitations. Results can be paginated using the
+     * optional `limit` and `offset` query parameters. You can filter them by providing the 'status'
+     * query parameter, that accepts multiple values. The organization invitations are ordered by
+     * descending creation date. Most recent invitations will be returned first. Any invitations
+     * created as a result of an Organization Domain are not included in the results.
      */
     fun listPaginated(
         organizationId: String,
@@ -167,26 +181,27 @@ class OrganizationInvitationsNamespace(private val clientConfig: ClientConfig) {
         orderBy: String? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrganizationInvitation> {
-        return dev.octri.showcase.clerk.methods.OrganizationInvitationsMethods.listOrganizationInvitationsPaginated(
-            clientConfig,
-            organizationId,
-            status,
-            emailAddress,
-            orderBy,
-            limit,
-            offset,
-            options
-        )
+        return dev.octri.showcase.clerk.methods.OrganizationInvitationsMethods
+            .listOrganizationInvitationsPaginated(
+                clientConfig,
+                organizationId,
+                status,
+                emailAddress,
+                orderBy,
+                limit,
+                offset,
+                options,
+            )
     }
 
     /**
-     * This request returns the list of organization invitations. Results can be paginated using the optional `limit`
-     * and `offset` query parameters. You can filter them by providing the 'status' query parameter, that accepts
-     * multiple values. The organization invitations are ordered by descending creation date. Most recent invitations
-     * will be returned first. Any invitations created as a result of an Organization Domain are not included in the
-     * results.
+     * This request returns the list of organization invitations. Results can be paginated using the
+     * optional `limit` and `offset` query parameters. You can filter them by providing the 'status'
+     * query parameter, that accepts multiple values. The organization invitations are ordered by
+     * descending creation date. Most recent invitations will be returned first. Any invitations
+     * created as a result of an Organization Domain are not included in the results.
      */
     fun listPages(
         organizationId: String,
@@ -195,53 +210,60 @@ class OrganizationInvitationsNamespace(private val clientConfig: ClientConfig) {
         orderBy: String? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<OrganizationInvitations, OrganizationInvitation>> {
-        return dev.octri.showcase.clerk.methods.OrganizationInvitationsMethods.listOrganizationInvitationsPages(
-            clientConfig,
-            organizationId,
-            status,
-            emailAddress,
-            orderBy,
-            limit,
-            offset,
-            options
-        )
+        return dev.octri.showcase.clerk.methods.OrganizationInvitationsMethods
+            .listOrganizationInvitationsPages(
+                clientConfig,
+                organizationId,
+                status,
+                emailAddress,
+                orderBy,
+                limit,
+                offset,
+                options,
+            )
     }
 
     /**
-     * Creates and sends organization invitations in bulk for a specified organization. Provide 1–10 invitation objects,
-     * each with `email_address` and `role`; you can set a different role and inviter for each invitation. Invitations
-     * remain pending until accepted or revoked, and `notify` controls whether an invitation email is sent.
+     * Creates and sends organization invitations in bulk for a specified organization. Provide 1–10
+     * invitation objects, each with `email_address` and `role`; you can set a different role and
+     * inviter for each invitation. Invitations remain pending until accepted or revoked, and
+     * `notify` controls whether an invitation email is sent.
      *
-     * Creates new organization invitations in bulk and sends out emails to the provided email addresses with a link to
-     * accept the invitation and join the organization. This endpoint is limited to a maximum of 10 invitations per API
-     * call. If you need to send more invitations, please make multiple requests. You can specify a different `role` for
-     * each invited organization member. New organization invitations get a "pending" status until they are revoked by
-     * an organization…
+     * Creates new organization invitations in bulk and sends out emails to the provided email
+     * addresses with a link to accept the invitation and join the organization. This endpoint is
+     * limited to a maximum of 10 invitations per API call. If you need to send more invitations,
+     * please make multiple requests. You can specify a different `role` for each invited
+     * organization member. New organization invitations get a "pending" status until they are
+     * revoked by an organization…
      */
     suspend fun createBulk(
         organizationId: String,
-        body: List<dev.octri.showcase.clerk.methods.OrganizationInvitationsMethods.CreateOrganizationInvitationBulkItem>,
-        options: RequestOptions? = null
+        body:
+            List<
+                dev.octri.showcase.clerk.methods.OrganizationInvitationsMethods.CreateOrganizationInvitationBulkItem
+            >,
+        options: RequestOptions? = null,
     ): OrganizationInvitations {
-        return dev.octri.showcase.clerk.methods.OrganizationInvitationsMethods.createOrganizationInvitationBulk(
-            clientConfig,
-            organizationId,
-            body,
-            options
-        )
+        return dev.octri.showcase.clerk.methods.OrganizationInvitationsMethods
+            .createOrganizationInvitationBulk(
+                clientConfig,
+                organizationId,
+                body,
+                options,
+            )
     }
 
     /**
-     * This request returns the list of organization invitations with "pending" status. These are the organization
-     * invitations that can still be used to join the organization, but have not been accepted by the invited user yet.
-     * Results can be paginated using the optional `limit` and `offset` query parameters. The organization invitations
-     * are ordered by descending creation date. Most recent invitations will be returned first. Any invitations created
-     * as a result of an Organization…
+     * This request returns the list of organization invitations with "pending" status. These are
+     * the organization invitations that can still be used to join the organization, but have not
+     * been accepted by the invited user yet. Results can be paginated using the optional `limit`
+     * and `offset` query parameters. The organization invitations are ordered by descending
+     * creation date. Most recent invitations will be returned first. Any invitations created as a
+     * result of an Organization…
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -249,26 +271,27 @@ class OrganizationInvitationsNamespace(private val clientConfig: ClientConfig) {
         organizationId: String,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationInvitations {
-        return dev.octri.showcase.clerk.methods.OrganizationInvitationsMethods.listPendingOrganizationInvitations(
-            clientConfig,
-            organizationId,
-            limit,
-            offset,
-            options
-        )
+        return dev.octri.showcase.clerk.methods.OrganizationInvitationsMethods
+            .listPendingOrganizationInvitations(
+                clientConfig,
+                organizationId,
+                limit,
+                offset,
+                options,
+            )
     }
 
     /**
-     * This request returns the list of organization invitations with "pending" status. These are the organization
-     * invitations that can still be used to join the organization, but have not been accepted by the invited user yet.
-     * Results can be paginated using the optional `limit` and `offset` query parameters. The organization invitations
-     * are ordered by descending creation date. Most recent invitations will be returned first. Any invitations created
-     * as a result of an Organization…
+     * This request returns the list of organization invitations with "pending" status. These are
+     * the organization invitations that can still be used to join the organization, but have not
+     * been accepted by the invited user yet. Results can be paginated using the optional `limit`
+     * and `offset` query parameters. The organization invitations are ordered by descending
+     * creation date. Most recent invitations will be returned first. Any invitations created as a
+     * result of an Organization…
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -276,26 +299,27 @@ class OrganizationInvitationsNamespace(private val clientConfig: ClientConfig) {
         organizationId: String,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrganizationInvitation> {
-        return dev.octri.showcase.clerk.methods.OrganizationInvitationsMethods.listPendingOrganizationInvitationsPaginated(
-            clientConfig,
-            organizationId,
-            limit,
-            offset,
-            options
-        )
+        return dev.octri.showcase.clerk.methods.OrganizationInvitationsMethods
+            .listPendingOrganizationInvitationsPaginated(
+                clientConfig,
+                organizationId,
+                limit,
+                offset,
+                options,
+            )
     }
 
     /**
-     * This request returns the list of organization invitations with "pending" status. These are the organization
-     * invitations that can still be used to join the organization, but have not been accepted by the invited user yet.
-     * Results can be paginated using the optional `limit` and `offset` query parameters. The organization invitations
-     * are ordered by descending creation date. Most recent invitations will be returned first. Any invitations created
-     * as a result of an Organization…
+     * This request returns the list of organization invitations with "pending" status. These are
+     * the organization invitations that can still be used to join the organization, but have not
+     * been accepted by the invited user yet. Results can be paginated using the optional `limit`
+     * and `offset` query parameters. The organization invitations are ordered by descending
+     * creation date. Most recent invitations will be returned first. Any invitations created as a
+     * result of an Organization…
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -303,67 +327,74 @@ class OrganizationInvitationsNamespace(private val clientConfig: ClientConfig) {
         organizationId: String,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<OrganizationInvitations, OrganizationInvitation>> {
-        return dev.octri.showcase.clerk.methods.OrganizationInvitationsMethods.listPendingOrganizationInvitationsPages(
-            clientConfig,
-            organizationId,
-            limit,
-            offset,
-            options
-        )
+        return dev.octri.showcase.clerk.methods.OrganizationInvitationsMethods
+            .listPendingOrganizationInvitationsPages(
+                clientConfig,
+                organizationId,
+                limit,
+                offset,
+                options,
+            )
     }
 
-    /**
-     * Use this request to get an existing organization invitation by ID.
-     */
+    /** Use this request to get an existing organization invitation by ID. */
     suspend fun get(
         organizationId: String,
         invitationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationInvitation {
-        return dev.octri.showcase.clerk.methods.OrganizationInvitationsMethods.getOrganizationInvitation(
-            clientConfig,
-            organizationId,
-            invitationId,
-            options
-        )
+        return dev.octri.showcase.clerk.methods.OrganizationInvitationsMethods
+            .getOrganizationInvitation(
+                clientConfig,
+                organizationId,
+                invitationId,
+                options,
+            )
     }
 
     /**
-     * Use this request to revoke a previously issued organization invitation. Revoking an organization invitation makes
-     * it invalid; the invited user will no longer be able to join the organization with the revoked invitation. Only
-     * organization invitations with "pending" status can be revoked. The request accepts the `requesting_user_id`
-     * parameter to specify the user which revokes the invitation. Only users with "admin" role can revoke invitations.
+     * Use this request to revoke a previously issued organization invitation. Revoking an
+     * organization invitation makes it invalid; the invited user will no longer be able to join the
+     * organization with the revoked invitation. Only organization invitations with "pending" status
+     * can be revoked. The request accepts the `requesting_user_id` parameter to specify the user
+     * which revokes the invitation. Only users with "admin" role can revoke invitations.
      */
     suspend fun revoke(
         organizationId: String,
         invitationId: String,
         requestingUserId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationInvitation {
-        return dev.octri.showcase.clerk.methods.OrganizationInvitationsMethods.revokeOrganizationInvitation(
-            clientConfig,
-            organizationId,
-            invitationId,
-            requestingUserId,
-            options
-        )
+        return dev.octri.showcase.clerk.methods.OrganizationInvitationsMethods
+            .revokeOrganizationInvitation(
+                clientConfig,
+                organizationId,
+                invitationId,
+                requestingUserId,
+                options,
+            )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
     /**
-     * The operations of [OrganizationInvitationsNamespace], returning the [SdkResponse] envelope around each result.
+     * The operations of [OrganizationInvitationsNamespace], returning the [SdkResponse] envelope
+     * around each result.
      */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * This request returns the list of organization invitations for the instance. Results can be paginated using
-         * the optional `limit` and `offset` query parameters. You can filter them by providing the 'status' query
-         * parameter, that accepts multiple values. You can change the order by providing the 'order' query parameter,
-         * that accepts multiple values. You can filter by the invited user email address providing the `query` query
-         * parameter. The organization invitations are ordered…
+         * This request returns the list of organization invitations for the instance. Results can
+         * be paginated using the optional `limit` and `offset` query parameters. You can filter
+         * them by providing the 'status' query parameter, that accepts multiple values. You can
+         * change the order by providing the 'order' query parameter, that accepts multiple values.
+         * You can filter by the invited user email address providing the `query` query parameter.
+         * The organization invitations are ordered…
          */
         suspend fun listInstance(
             orderBy: String? = null,
@@ -371,25 +402,27 @@ class OrganizationInvitationsNamespace(private val clientConfig: ClientConfig) {
             query: String? = null,
             limit: Long? = null,
             offset: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OrganizationInvitationsWithPublicOrganizationData> {
-            return dev.octri.showcase.clerk.methods.OrganizationInvitationsMethods.listInstanceOrganizationInvitationsWithRawResponse(
-                clientConfig,
-                orderBy,
-                status,
-                query,
-                limit,
-                offset,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.OrganizationInvitationsMethods
+                .listInstanceOrganizationInvitationsWithRawResponse(
+                    clientConfig,
+                    orderBy,
+                    status,
+                    query,
+                    limit,
+                    offset,
+                    options,
+                )
         }
 
         /**
-         * Creates a new organization invitation and sends an email to the provided `email_address` with a link to
-         * accept the invitation and join the organization. You can specify the `role` for the invited organization
-         * member. New organization invitations get a "pending" status until they are revoked by an organization
-         * administrator or accepted by the invitee. The request body supports passing an optional `redirect_url`
-         * parameter. When the invited user clicks the link to accept the…
+         * Creates a new organization invitation and sends an email to the provided `email_address`
+         * with a link to accept the invitation and join the organization. You can specify the
+         * `role` for the invited organization member. New organization invitations get a "pending"
+         * status until they are revoked by an organization administrator or accepted by the
+         * invitee. The request body supports passing an optional `redirect_url` parameter. When the
+         * invited user clicks the link to accept the…
          */
         suspend fun create(
             organizationId: String,
@@ -401,29 +434,31 @@ class OrganizationInvitationsNamespace(private val clientConfig: ClientConfig) {
             redirectUrl: String? = null,
             expiresInDays: Long? = null,
             notify: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OrganizationInvitation> {
-            return dev.octri.showcase.clerk.methods.OrganizationInvitationsMethods.createOrganizationInvitationWithRawResponse(
-                clientConfig,
-                organizationId,
-                emailAddress,
-                role,
-                inviterUserId,
-                publicMetadata,
-                privateMetadata,
-                redirectUrl,
-                expiresInDays,
-                notify,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.OrganizationInvitationsMethods
+                .createOrganizationInvitationWithRawResponse(
+                    clientConfig,
+                    organizationId,
+                    emailAddress,
+                    role,
+                    inviterUserId,
+                    publicMetadata,
+                    privateMetadata,
+                    redirectUrl,
+                    expiresInDays,
+                    notify,
+                    options,
+                )
         }
 
         /**
-         * This request returns the list of organization invitations. Results can be paginated using the optional
-         * `limit` and `offset` query parameters. You can filter them by providing the 'status' query parameter, that
-         * accepts multiple values. The organization invitations are ordered by descending creation date. Most recent
-         * invitations will be returned first. Any invitations created as a result of an Organization Domain are not
-         * included in the results.
+         * This request returns the list of organization invitations. Results can be paginated using
+         * the optional `limit` and `offset` query parameters. You can filter them by providing the
+         * 'status' query parameter, that accepts multiple values. The organization invitations are
+         * ordered by descending creation date. Most recent invitations will be returned first. Any
+         * invitations created as a result of an Organization Domain are not included in the
+         * results.
          */
         suspend fun list(
             organizationId: String,
@@ -432,54 +467,60 @@ class OrganizationInvitationsNamespace(private val clientConfig: ClientConfig) {
             orderBy: String? = null,
             limit: Long? = null,
             offset: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OrganizationInvitations> {
-            return dev.octri.showcase.clerk.methods.OrganizationInvitationsMethods.listOrganizationInvitationsWithRawResponse(
-                clientConfig,
-                organizationId,
-                status,
-                emailAddress,
-                orderBy,
-                limit,
-                offset,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.OrganizationInvitationsMethods
+                .listOrganizationInvitationsWithRawResponse(
+                    clientConfig,
+                    organizationId,
+                    status,
+                    emailAddress,
+                    orderBy,
+                    limit,
+                    offset,
+                    options,
+                )
         }
 
         /**
-         * Creates and sends organization invitations in bulk for a specified organization. Provide 1–10 invitation
-         * objects, each with `email_address` and `role`; you can set a different role and inviter for each invitation.
-         * Invitations remain pending until accepted or revoked, and `notify` controls whether an invitation email is
-         * sent.
+         * Creates and sends organization invitations in bulk for a specified organization. Provide
+         * 1–10 invitation objects, each with `email_address` and `role`; you can set a different
+         * role and inviter for each invitation. Invitations remain pending until accepted or
+         * revoked, and `notify` controls whether an invitation email is sent.
          *
-         * Creates new organization invitations in bulk and sends out emails to the provided email addresses with a link
-         * to accept the invitation and join the organization. This endpoint is limited to a maximum of 10 invitations
-         * per API call. If you need to send more invitations, please make multiple requests. You can specify a
-         * different `role` for each invited organization member. New organization invitations get a "pending" status
-         * until they are revoked by an organization…
+         * Creates new organization invitations in bulk and sends out emails to the provided email
+         * addresses with a link to accept the invitation and join the organization. This endpoint
+         * is limited to a maximum of 10 invitations per API call. If you need to send more
+         * invitations, please make multiple requests. You can specify a different `role` for each
+         * invited organization member. New organization invitations get a "pending" status until
+         * they are revoked by an organization…
          */
         suspend fun createBulk(
             organizationId: String,
-            body: List<dev.octri.showcase.clerk.methods.OrganizationInvitationsMethods.CreateOrganizationInvitationBulkItem>,
-            options: RequestOptions? = null
+            body:
+                List<
+                    dev.octri.showcase.clerk.methods.OrganizationInvitationsMethods.CreateOrganizationInvitationBulkItem
+                >,
+            options: RequestOptions? = null,
         ): SdkResponse<OrganizationInvitations> {
-            return dev.octri.showcase.clerk.methods.OrganizationInvitationsMethods.createOrganizationInvitationBulkWithRawResponse(
-                clientConfig,
-                organizationId,
-                body,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.OrganizationInvitationsMethods
+                .createOrganizationInvitationBulkWithRawResponse(
+                    clientConfig,
+                    organizationId,
+                    body,
+                    options,
+                )
         }
 
         /**
-         * This request returns the list of organization invitations with "pending" status. These are the organization
-         * invitations that can still be used to join the organization, but have not been accepted by the invited user
-         * yet. Results can be paginated using the optional `limit` and `offset` query parameters. The organization
-         * invitations are ordered by descending creation date. Most recent invitations will be returned first. Any
+         * This request returns the list of organization invitations with "pending" status. These
+         * are the organization invitations that can still be used to join the organization, but
+         * have not been accepted by the invited user yet. Results can be paginated using the
+         * optional `limit` and `offset` query parameters. The organization invitations are ordered
+         * by descending creation date. Most recent invitations will be returned first. Any
          * invitations created as a result of an Organization…
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
@@ -487,54 +528,55 @@ class OrganizationInvitationsNamespace(private val clientConfig: ClientConfig) {
             organizationId: String,
             limit: Long? = null,
             offset: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OrganizationInvitations> {
-            return dev.octri.showcase.clerk.methods.OrganizationInvitationsMethods.listPendingOrganizationInvitationsWithRawResponse(
-                clientConfig,
-                organizationId,
-                limit,
-                offset,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.OrganizationInvitationsMethods
+                .listPendingOrganizationInvitationsWithRawResponse(
+                    clientConfig,
+                    organizationId,
+                    limit,
+                    offset,
+                    options,
+                )
         }
 
-        /**
-         * Use this request to get an existing organization invitation by ID.
-         */
+        /** Use this request to get an existing organization invitation by ID. */
         suspend fun get(
             organizationId: String,
             invitationId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OrganizationInvitation> {
-            return dev.octri.showcase.clerk.methods.OrganizationInvitationsMethods.getOrganizationInvitationWithRawResponse(
-                clientConfig,
-                organizationId,
-                invitationId,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.OrganizationInvitationsMethods
+                .getOrganizationInvitationWithRawResponse(
+                    clientConfig,
+                    organizationId,
+                    invitationId,
+                    options,
+                )
         }
 
         /**
-         * Use this request to revoke a previously issued organization invitation. Revoking an organization invitation
-         * makes it invalid; the invited user will no longer be able to join the organization with the revoked
-         * invitation. Only organization invitations with "pending" status can be revoked. The request accepts the
-         * `requesting_user_id` parameter to specify the user which revokes the invitation. Only users with "admin" role
-         * can revoke invitations.
+         * Use this request to revoke a previously issued organization invitation. Revoking an
+         * organization invitation makes it invalid; the invited user will no longer be able to join
+         * the organization with the revoked invitation. Only organization invitations with
+         * "pending" status can be revoked. The request accepts the `requesting_user_id` parameter
+         * to specify the user which revokes the invitation. Only users with "admin" role can revoke
+         * invitations.
          */
         suspend fun revoke(
             organizationId: String,
             invitationId: String,
             requestingUserId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OrganizationInvitation> {
-            return dev.octri.showcase.clerk.methods.OrganizationInvitationsMethods.revokeOrganizationInvitationWithRawResponse(
-                clientConfig,
-                organizationId,
-                invitationId,
-                requestingUserId,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.OrganizationInvitationsMethods
+                .revokeOrganizationInvitationWithRawResponse(
+                    clientConfig,
+                    organizationId,
+                    invitationId,
+                    requestingUserId,
+                    options,
+                )
         }
-
     }
 }

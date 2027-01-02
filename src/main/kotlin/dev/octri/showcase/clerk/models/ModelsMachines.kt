@@ -10,41 +10,28 @@ import dev.octri.showcase.clerk.SdkResource
 
 data class Machine(
     @JsonProperty("object") val `object`: MachineWithoutScopedMachinesObjectEnum,
-    /**
-     * Unique identifier for the machine.
-     */
+    /** Unique identifier for the machine. */
     val id: String,
-    /**
-     * The name of the machine.
-     */
+    /** The name of the machine. */
     val name: String,
-    /**
-     * The ID of the instance this machine belongs to.
-     */
+    /** The ID of the instance this machine belongs to. */
     @JsonProperty("instance_id") val instanceId: String,
-    /**
-     * Unix timestamp of creation.
-     */
+    /** Unix timestamp of creation. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Unix timestamp of last update.
-     */
+    /** Unix timestamp of last update. */
     @JsonProperty("updated_at") val updatedAt: Long,
-    /**
-     * Array of machines this machine has access to.
-     */
+    /** Array of machines this machine has access to. */
     @JsonProperty("scoped_machines") val scopedMachines: List<MachineWithoutScopedMachines>,
-    /**
-     * The default time-to-live (TTL) in seconds for tokens created by this machine.
-     */
-    @JsonProperty("default_token_ttl") val defaultTokenTtl: Long? = null
+    /** The default time-to-live (TTL) in seconds for tokens created by this machine. */
+    @JsonProperty("default_token_ttl") val defaultTokenTtl: Long? = null,
 ) : SdkResource()
 
-class MachineWithoutScopedMachinesObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is MachineWithoutScopedMachinesObjectEnum && value == other.value
+class MachineWithoutScopedMachinesObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is MachineWithoutScopedMachinesObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -52,69 +39,47 @@ class MachineWithoutScopedMachinesObjectEnum private constructor(
         @JvmField val MACHINE = MachineWithoutScopedMachinesObjectEnum("machine")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MachineWithoutScopedMachinesObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = MachineWithoutScopedMachinesObjectEnum(value)
     }
 }
 
 data class MachineCreated(
     @JsonProperty("object") val `object`: MachineWithoutScopedMachinesObjectEnum,
-    /**
-     * Unique identifier for the machine.
-     */
+    /** Unique identifier for the machine. */
     val id: String,
-    /**
-     * The name of the machine.
-     */
+    /** The name of the machine. */
     val name: String,
-    /**
-     * The ID of the instance this machine belongs to.
-     */
+    /** The ID of the instance this machine belongs to. */
     @JsonProperty("instance_id") val instanceId: String,
-    /**
-     * Unix timestamp of creation.
-     */
+    /** Unix timestamp of creation. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Unix timestamp of last update.
-     */
+    /** Unix timestamp of last update. */
     @JsonProperty("updated_at") val updatedAt: Long,
-    /**
-     * Array of machines this machine has access to.
-     */
+    /** Array of machines this machine has access to. */
     @JsonProperty("scoped_machines") val scopedMachines: List<MachineWithoutScopedMachines>,
-    /**
-     * The secret key for the machine, only returned upon creation.
-     */
+    /** The secret key for the machine, only returned upon creation. */
     @JsonProperty("secret_key") val secretKey: String,
-    /**
-     * The default time-to-live (TTL) in seconds for tokens created by this machine.
-     */
-    @JsonProperty("default_token_ttl") val defaultTokenTtl: Long? = null
+    /** The default time-to-live (TTL) in seconds for tokens created by this machine. */
+    @JsonProperty("default_token_ttl") val defaultTokenTtl: Long? = null,
 ) : SdkResource()
 
 data class MachineDeleted(
-    /**
-     * String representing the object's type.
-     */
+    /** String representing the object's type. */
     @JsonProperty("object") val `object`: MachineDeletedObjectEnum,
-    /**
-     * The ID of the deleted machine
-     */
+    /** The ID of the deleted machine */
     val id: String,
-    /**
-     * Whether the machine was successfully deleted
-     */
-    val deleted: Boolean
+    /** Whether the machine was successfully deleted */
+    val deleted: Boolean,
 ) : SdkResource()
 
-/**
- * String representing the object's type.
- */
-class MachineDeletedObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is MachineDeletedObjectEnum && value == other.value
+/** String representing the object's type. */
+class MachineDeletedObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is MachineDeletedObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -122,39 +87,33 @@ class MachineDeletedObjectEnum private constructor(
         @JvmField val MACHINE = MachineDeletedObjectEnum("machine")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MachineDeletedObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = MachineDeletedObjectEnum(value)
     }
 }
 
 data class MachineList(
     val data: List<Machine>,
-    /**
-     * Total number of machines
-     */
-    @JsonProperty("total_count") val totalCount: Long
+    /** Total number of machines */
+    @JsonProperty("total_count") val totalCount: Long,
 ) : SdkResource()
 
 data class MachineScope(
     @JsonProperty("object") val `object`: MachineScopeObjectEnum,
-    /**
-     * The ID of the machine that has access to the target machine.
-     */
+    /** The ID of the machine that has access to the target machine. */
     @JsonProperty("from_machine_id") val fromMachineId: String,
-    /**
-     * The ID of the machine that is being accessed.
-     */
+    /** The ID of the machine that is being accessed. */
     @JsonProperty("to_machine_id") val toMachineId: String,
-    /**
-     * Unix timestamp of creation.
-     */
-    @JsonProperty("created_at") val createdAt: Long
+    /** Unix timestamp of creation. */
+    @JsonProperty("created_at") val createdAt: Long,
 ) : SdkResource()
 
-class MachineScopeObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is MachineScopeObjectEnum && value == other.value
+class MachineScopeObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is MachineScopeObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -162,37 +121,29 @@ class MachineScopeObjectEnum private constructor(
         @JvmField val MACHINE_SCOPE = MachineScopeObjectEnum("machine_scope")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MachineScopeObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = MachineScopeObjectEnum(value)
     }
 }
 
 data class MachineScopeDeleted(
-    /**
-     * String representing the object's type.
-     */
+    /** String representing the object's type. */
     @JsonProperty("object") val `object`: MachineScopeDeletedObjectEnum,
-    /**
-     * The ID of the machine that had access to the target machine
-     */
+    /** The ID of the machine that had access to the target machine */
     @JsonProperty("from_machine_id") val fromMachineId: String,
-    /**
-     * The ID of the machine that was being accessed
-     */
+    /** The ID of the machine that was being accessed */
     @JsonProperty("to_machine_id") val toMachineId: String,
-    /**
-     * Whether the machine scope was successfully deleted
-     */
-    val deleted: Boolean
+    /** Whether the machine scope was successfully deleted */
+    val deleted: Boolean,
 ) : SdkResource()
 
-/**
- * String representing the object's type.
- */
-class MachineScopeDeletedObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is MachineScopeDeletedObjectEnum && value == other.value
+/** String representing the object's type. */
+class MachineScopeDeletedObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is MachineScopeDeletedObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -200,29 +151,25 @@ class MachineScopeDeletedObjectEnum private constructor(
         @JvmField val MACHINE_SCOPE = MachineScopeDeletedObjectEnum("machine_scope")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MachineScopeDeletedObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = MachineScopeDeletedObjectEnum(value)
     }
 }
 
 data class MachineSecretKey(
-    /**
-     * String representing the object's type.
-     */
+    /** String representing the object's type. */
     @JsonProperty("object") val `object`: MachineSecretKeyObjectEnum,
-    /**
-     * The secret key for the machine.
-     */
-    val secret: String
+    /** The secret key for the machine. */
+    val secret: String,
 ) : SdkResource()
 
-/**
- * String representing the object's type.
- */
-class MachineSecretKeyObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is MachineSecretKeyObjectEnum && value == other.value
+/** String representing the object's type. */
+class MachineSecretKeyObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is MachineSecretKeyObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -230,34 +177,23 @@ class MachineSecretKeyObjectEnum private constructor(
         @JvmField val MACHINE_SECRET_KEY = MachineSecretKeyObjectEnum("machine_secret_key")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MachineSecretKeyObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = MachineSecretKeyObjectEnum(value)
     }
 }
 
 data class MachineWithoutScopedMachines(
     @JsonProperty("object") val `object`: MachineWithoutScopedMachinesObjectEnum,
-    /**
-     * Unique identifier for the machine.
-     */
+    /** Unique identifier for the machine. */
     val id: String,
-    /**
-     * The name of the machine.
-     */
+    /** The name of the machine. */
     val name: String,
-    /**
-     * The ID of the instance this machine belongs to.
-     */
+    /** The ID of the instance this machine belongs to. */
     @JsonProperty("instance_id") val instanceId: String,
-    /**
-     * Unix timestamp of creation.
-     */
+    /** Unix timestamp of creation. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Unix timestamp of last update.
-     */
+    /** Unix timestamp of last update. */
     @JsonProperty("updated_at") val updatedAt: Long,
-    /**
-     * The default time-to-live (TTL) in seconds for tokens created by this machine.
-     */
-    @JsonProperty("default_token_ttl") val defaultTokenTtl: Long? = null
+    /** The default time-to-live (TTL) in seconds for tokens created by this machine. */
+    @JsonProperty("default_token_ttl") val defaultTokenTtl: Long? = null,
 ) : SdkResource()

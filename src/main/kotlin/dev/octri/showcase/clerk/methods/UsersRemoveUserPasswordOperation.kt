@@ -12,48 +12,61 @@ import dev.octri.showcase.clerk.models.User
 
 internal object UsersRemoveUserPasswordOperation {
     /**
-     * Removes the password credential from the given user. This is a privileged operation and does not require the
-     * user's current password. Password removal is allowed even when the user has no other sign-in method configured.
-     * If the user does not have a password, the user is returned unchanged and no password-deletion or user-update
-     * event is emitted. By default, existing sessions remain active. Set `sign_out_of_other_sessions` to `true` to
-     * revoke sessions active when the request…
+     * Removes the password credential from the given user. This is a privileged operation and does
+     * not require the user's current password. Password removal is allowed even when the user has
+     * no other sign-in method configured. If the user does not have a password, the user is
+     * returned unchanged and no password-deletion or user-update event is emitted. By default,
+     * existing sessions remain active. Set `sign_out_of_other_sessions` to `true` to revoke
+     * sessions active when the request…
      *
      * @param userId The ID of the user whose password to remove
-     * @param signOutOfOtherSessions Set to `true` to revoke all of the user's active
-     *   sessions after removing the password.
+     * @param signOutOfOtherSessions Set to `true` to revoke all of the user's active sessions after
+     *   removing the password.
      */
     suspend fun removeUserPassword(
         clientConfig: ClientConfig,
         userId: String,
         signOutOfOtherSessions: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): User {
-        return removeUserPasswordWithRawResponse(clientConfig, userId, signOutOfOtherSessions, options).data
+        return removeUserPasswordWithRawResponse(
+                clientConfig,
+                userId,
+                signOutOfOtherSessions,
+                options,
+            )
+            .data
     }
 
-    /** [removeUserPassword], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [removeUserPassword], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun removeUserPasswordWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
         signOutOfOtherSessions: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<User> {
         return SdkClient.request<User>(
             SdkClient.RequestSpec(
                 "POST",
                 "/users/${SdkClient.encodePathSegment(userId, name = "user_id")}/remove_password",
                 config = clientConfig,
-                body = SdkClient.bodyMap("sign_out_of_other_sessions" to
-                        SdkClient.omitIfNull(signOutOfOtherSessions)),
+                body =
+                    SdkClient.bodyMap(
+                        "sign_out_of_other_sessions" to SdkClient.omitIfNull(signOutOfOtherSessions)
+                    ),
                 operationId = "removeUserPassword",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "500" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "500" to ClerkErrors::class.java,
+                    ),
             )
         )
     }

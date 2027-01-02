@@ -13,23 +13,20 @@ data class SignInToken(
     val id: String,
     val status: SignInTokenStatusEnum,
     @JsonProperty("user_id") val userId: String,
-    /**
-     * Unix timestamp of creation.
-     */
+    /** Unix timestamp of creation. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Unix timestamp of last update.
-     */
+    /** Unix timestamp of last update. */
     @JsonProperty("updated_at") val updatedAt: Long,
     val token: String? = null,
-    val url: String? = null
+    val url: String? = null,
 ) : SdkResource()
 
-class SignInTokenObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SignInTokenObjectEnum && value == other.value
+class SignInTokenObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SignInTokenObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -37,15 +34,17 @@ class SignInTokenObjectEnum private constructor(
         @JvmField val SIGN_IN_TOKEN = SignInTokenObjectEnum("sign_in_token")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SignInTokenObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SignInTokenObjectEnum(value)
     }
 }
 
-class SignInTokenStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SignInTokenStatusEnum && value == other.value
+class SignInTokenStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SignInTokenStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -55,6 +54,7 @@ class SignInTokenStatusEnum private constructor(
         @JvmField val REVOKED = SignInTokenStatusEnum("revoked")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SignInTokenStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SignInTokenStatusEnum(value)
     }
 }

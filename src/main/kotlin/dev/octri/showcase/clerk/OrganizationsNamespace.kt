@@ -16,9 +16,9 @@ import kotlinx.coroutines.flow.Flow
 
 class OrganizationsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * This request returns the list of organizations for an instance. Results can be paginated using the optional
-     * `limit` and `offset` query parameters. The organizations are ordered by descending creation date. Most recent
-     * organizations will be returned first.
+     * This request returns the list of organizations for an instance. Results can be paginated
+     * using the optional `limit` and `offset` query parameters. The organizations are ordered by
+     * descending creation date. Most recent organizations will be returned first.
      */
     suspend fun list(
         includeMembersCount: Boolean? = null,
@@ -29,7 +29,7 @@ class OrganizationsNamespace(private val clientConfig: ClientConfig) {
         orderBy: String? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Organizations {
         return dev.octri.showcase.clerk.methods.OrganizationsMethods.listOrganizations(
             clientConfig,
@@ -41,14 +41,14 @@ class OrganizationsNamespace(private val clientConfig: ClientConfig) {
             orderBy,
             limit,
             offset,
-            options
+            options,
         )
     }
 
     /**
-     * This request returns the list of organizations for an instance. Results can be paginated using the optional
-     * `limit` and `offset` query parameters. The organizations are ordered by descending creation date. Most recent
-     * organizations will be returned first.
+     * This request returns the list of organizations for an instance. Results can be paginated
+     * using the optional `limit` and `offset` query parameters. The organizations are ordered by
+     * descending creation date. Most recent organizations will be returned first.
      */
     fun listPaginated(
         includeMembersCount: Boolean? = null,
@@ -59,7 +59,7 @@ class OrganizationsNamespace(private val clientConfig: ClientConfig) {
         orderBy: String? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Organization> {
         return dev.octri.showcase.clerk.methods.OrganizationsMethods.listOrganizationsPaginated(
             clientConfig,
@@ -71,14 +71,14 @@ class OrganizationsNamespace(private val clientConfig: ClientConfig) {
             orderBy,
             limit,
             offset,
-            options
+            options,
         )
     }
 
     /**
-     * This request returns the list of organizations for an instance. Results can be paginated using the optional
-     * `limit` and `offset` query parameters. The organizations are ordered by descending creation date. Most recent
-     * organizations will be returned first.
+     * This request returns the list of organizations for an instance. Results can be paginated
+     * using the optional `limit` and `offset` query parameters. The organizations are ordered by
+     * descending creation date. Most recent organizations will be returned first.
      */
     fun listPages(
         includeMembersCount: Boolean? = null,
@@ -89,7 +89,7 @@ class OrganizationsNamespace(private val clientConfig: ClientConfig) {
         orderBy: String? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<Organizations, Organization>> {
         return dev.octri.showcase.clerk.methods.OrganizationsMethods.listOrganizationsPages(
             clientConfig,
@@ -101,16 +101,17 @@ class OrganizationsNamespace(private val clientConfig: ClientConfig) {
             orderBy,
             limit,
             offset,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a new organization with the given name for an instance. You can specify an optional slug for the new
-     * organization. If provided, the organization slug can contain only lowercase alphanumeric characters (letters and
-     * digits) and the dash "-". Organization slugs must be unique for the instance. You can provide additional metadata
-     * for the organization and set any custom attribute you want. Organizations support private and public metadata.
-     * Private metadata can only be…
+     * Creates a new organization with the given name for an instance. You can specify an optional
+     * slug for the new organization. If provided, the organization slug can contain only lowercase
+     * alphanumeric characters (letters and digits) and the dash "-". Organization slugs must be
+     * unique for the instance. You can provide additional metadata for the organization and set any
+     * custom attribute you want. Organizations support private and public metadata. Private
+     * metadata can only be…
      */
     suspend fun create(
         name: String,
@@ -121,7 +122,7 @@ class OrganizationsNamespace(private val clientConfig: ClientConfig) {
         maxAllowedMemberships: Long? = null,
         createdAt: String? = null,
         roleSetKey: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Organization {
         return dev.octri.showcase.clerk.methods.OrganizationsMethods.createOrganization(
             clientConfig,
@@ -133,32 +134,34 @@ class OrganizationsNamespace(private val clientConfig: ClientConfig) {
             maxAllowedMemberships,
             createdAt,
             roleSetKey,
-            options
+            options,
         )
     }
 
     /**
-     * Fetches the organization whose ID or slug matches the provided `id_or_slug` URL query parameter.
+     * Fetches the organization whose ID or slug matches the provided `id_or_slug` URL query
+     * parameter.
      */
     suspend fun get(
         organizationId: String,
         includeMembersCount: Boolean? = null,
         includeMissingMemberWithElevatedPermissions: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Organization {
         return dev.octri.showcase.clerk.methods.OrganizationsMethods.getOrganization(
             clientConfig,
             organizationId,
             includeMembersCount,
             includeMissingMemberWithElevatedPermissions,
-            options
+            options,
         )
     }
 
     /**
-     * Updates an existing organization. As of API version 2026-05-12, this endpoint no longer accepts `public_metadata`
-     * or `private_metadata`. Use `PATCH /v1/organizations/{organization_id}/metadata` to merge updates into existing
-     * metadata, or `PUT /v1/organizations/{organization_id}/metadata` to replace a metadata field entirely.
+     * Updates an existing organization. As of API version 2026-05-12, this endpoint no longer
+     * accepts `public_metadata` or `private_metadata`. Use `PATCH
+     * /v1/organizations/{organization_id}/metadata` to merge updates into existing metadata, or
+     * `PUT /v1/organizations/{organization_id}/metadata` to replace a metadata field entirely.
      */
     suspend fun update(
         organizationId: String,
@@ -171,7 +174,7 @@ class OrganizationsNamespace(private val clientConfig: ClientConfig) {
         createdAt: String? = null,
         roleSetKey: String? = null,
         reassignmentMappings: ReassignmentMappings? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Organization {
         return dev.octri.showcase.clerk.methods.OrganizationsMethods.updateOrganization(
             clientConfig,
@@ -185,92 +188,96 @@ class OrganizationsNamespace(private val clientConfig: ClientConfig) {
             createdAt,
             roleSetKey,
             reassignmentMappings,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes the given organization. Please note that deleting an organization will also delete all memberships and
-     * invitations. This is not reversible. After the organization is deleted, any user's active sessions that contain
-     * the deleted organization will be cleared.
+     * Deletes the given organization. Please note that deleting an organization will also delete
+     * all memberships and invitations. This is not reversible. After the organization is deleted,
+     * any user's active sessions that contain the deleted organization will be cleared.
      */
     suspend fun delete(organizationId: String, options: RequestOptions? = null): DeletedObject {
         return dev.octri.showcase.clerk.methods.OrganizationsMethods.deleteOrganization(
             clientConfig,
             organizationId,
-            options
+            options,
         )
     }
 
     /**
-     * Update organization metadata attributes by merging existing values with the provided parameters. Metadata values
-     * will be updated via a deep merge. Deep meaning that any nested JSON objects will be merged as well. You can
-     * remove metadata keys at any level by setting their value to `null`.
+     * Update organization metadata attributes by merging existing values with the provided
+     * parameters. Metadata values will be updated via a deep merge. Deep meaning that any nested
+     * JSON objects will be merged as well. You can remove metadata keys at any level by setting
+     * their value to `null`.
      */
     suspend fun mergeMetadata(
         organizationId: String,
         publicMetadata: Map<String, Any>? = null,
         privateMetadata: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Organization {
         return dev.octri.showcase.clerk.methods.OrganizationsMethods.mergeOrganizationMetadata(
             clientConfig,
             organizationId,
             publicMetadata,
             privateMetadata,
-            options
+            options,
         )
     }
 
     /**
      * Replace an organization's metadata attributes with the provided values. Unlike `PATCH
-     * /v1/organizations/{organization_id}/metadata` (merge semantics), this endpoint replaces the supplied metadata
-     * fields entirely — the prior contents of each supplied field are discarded. Fields omitted from the request body
-     * are left unchanged. Prefer the `PATCH` endpoint for partial updates. Use `PUT` only when you explicitly intend to
-     * overwrite a metadata field wholesale.
+     * /v1/organizations/{organization_id}/metadata` (merge semantics), this endpoint replaces the
+     * supplied metadata fields entirely — the prior contents of each supplied field are discarded.
+     * Fields omitted from the request body are left unchanged. Prefer the `PATCH` endpoint for
+     * partial updates. Use `PUT` only when you explicitly intend to overwrite a metadata field
+     * wholesale.
      */
     suspend fun replaceMetadata(
         organizationId: String,
         publicMetadata: Map<String, Any>? = null,
         privateMetadata: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Organization {
         return dev.octri.showcase.clerk.methods.OrganizationsMethods.replaceOrganizationMetadata(
             clientConfig,
             organizationId,
             publicMetadata,
             privateMetadata,
-            options
+            options,
         )
     }
 
     /**
-     * Uploads an image file as the logo for an organization. Send the request as `multipart/form-data`; files must be
-     * no larger than 10 MB and use a supported image content type. A 200 response returns the organization with its
-     * logo URL.
+     * Uploads an image file as the logo for an organization. Send the request as
+     * `multipart/form-data`; files must be no larger than 10 MB and use a supported image content
+     * type. A 200 response returns the organization with its logo URL.
      *
-     * Set or replace an organization's logo, by uploading an image file. This endpoint uses the `multipart/form-data`
-     * request content type and accepts a file of image type. The file size cannot exceed 10MB. Only the following file
-     * content types are supported: `image/jpeg`, `image/png`, `image/gif`, `image/webp`.
+     * Set or replace an organization's logo, by uploading an image file. This endpoint uses the
+     * `multipart/form-data` request content type and accepts a file of image type. The file size
+     * cannot exceed 10MB. Only the following file content types are supported: `image/jpeg`,
+     * `image/png`, `image/gif`, `image/webp`.
      */
     suspend fun uploadLogo(
         organizationId: String,
         file: SdkClient.UploadFile,
         uploaderUserId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationWithLogo {
         return dev.octri.showcase.clerk.methods.OrganizationsMethods.uploadOrganizationLogo(
             clientConfig,
             organizationId,
             file,
             uploaderUserId,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes the logo associated with an organization. Use `organization_id` to identify the organization whose logo
-     * you want to remove. A 200 response returns the organization with its updated logo-related fields.
+     * Deletes the logo associated with an organization. Use `organization_id` to identify the
+     * organization whose logo you want to remove. A 200 response returns the organization with its
+     * updated logo-related fields.
      *
      * Delete the organization's logo.
      */
@@ -278,41 +285,47 @@ class OrganizationsNamespace(private val clientConfig: ClientConfig) {
         return dev.octri.showcase.clerk.methods.OrganizationsMethods.deleteOrganizationLogo(
             clientConfig,
             organizationId,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves the billing subscription for the specified organization. This includes subscription details, active
-     * plans, billing information, and payment status. The subscription contains subscription items which represent the
-     * individual plans the organization is subscribed to.
+     * Retrieves the billing subscription for the specified organization. This includes subscription
+     * details, active plans, billing information, and payment status. The subscription contains
+     * subscription items which represent the individual plans the organization is subscribed to.
      */
-    suspend fun getBillingSubscription(organizationId: String, options: RequestOptions? = null): CommerceSubscription {
-        return dev.octri.showcase.clerk.methods.OrganizationsMethods.getOrganizationBillingSubscription(
-            clientConfig,
-            organizationId,
-            options
-        )
+    suspend fun getBillingSubscription(
+        organizationId: String,
+        options: RequestOptions? = null,
+    ): CommerceSubscription {
+        return dev.octri.showcase.clerk.methods.OrganizationsMethods
+            .getOrganizationBillingSubscription(
+                clientConfig,
+                organizationId,
+                options,
+            )
     }
 
     /**
-     * Retrieves the current credit balance for the specified organization. Credits can be applied during checkout to
-     * reduce the charge or automatically applied to upcoming recurring charges.
+     * Retrieves the current credit balance for the specified organization. Credits can be applied
+     * during checkout to reduce the charge or automatically applied to upcoming recurring charges.
      */
     suspend fun getBillingCreditBalance(
         organizationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CommerceCreditBalanceResponse {
-        return dev.octri.showcase.clerk.methods.OrganizationsMethods.getOrganizationBillingCreditBalance(
-            clientConfig,
-            organizationId,
-            options
-        )
+        return dev.octri.showcase.clerk.methods.OrganizationsMethods
+            .getOrganizationBillingCreditBalance(
+                clientConfig,
+                organizationId,
+                options,
+            )
     }
 
     /**
-     * Increases or decreases the credit balance for the specified organization. Each adjustment is recorded as a ledger
-     * entry. The idempotency_key parameter ensures that duplicate requests are safely handled.
+     * Increases or decreases the credit balance for the specified organization. Each adjustment is
+     * recorded as a ledger entry. The idempotency_key parameter ensures that duplicate requests are
+     * safely handled.
      */
     suspend fun adjustBillingCreditBalance(
         organizationId: String,
@@ -321,29 +334,36 @@ class OrganizationsNamespace(private val clientConfig: ClientConfig) {
         idempotencyKey: String,
         currency: String? = null,
         note: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CommerceCreditLedgerResponse {
-        return dev.octri.showcase.clerk.methods.OrganizationsMethods.adjustOrganizationBillingCreditBalance(
-            clientConfig,
-            organizationId,
-            amount,
-            action,
-            idempotencyKey,
-            currency,
-            note,
-            options
-        )
+        return dev.octri.showcase.clerk.methods.OrganizationsMethods
+            .adjustOrganizationBillingCreditBalance(
+                clientConfig,
+                organizationId,
+                amount,
+                action,
+                idempotencyKey,
+                currency,
+                note,
+                options,
+            )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [OrganizationsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [OrganizationsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * This request returns the list of organizations for an instance. Results can be paginated using the optional
-         * `limit` and `offset` query parameters. The organizations are ordered by descending creation date. Most recent
-         * organizations will be returned first.
+         * This request returns the list of organizations for an instance. Results can be paginated
+         * using the optional `limit` and `offset` query parameters. The organizations are ordered
+         * by descending creation date. Most recent organizations will be returned first.
          */
         suspend fun list(
             includeMembersCount: Boolean? = null,
@@ -354,28 +374,30 @@ class OrganizationsNamespace(private val clientConfig: ClientConfig) {
             orderBy: String? = null,
             limit: Long? = null,
             offset: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Organizations> {
-            return dev.octri.showcase.clerk.methods.OrganizationsMethods.listOrganizationsWithRawResponse(
-                clientConfig,
-                includeMembersCount,
-                includeMissingMemberWithElevatedPermissions,
-                query,
-                userId,
-                organizationId,
-                orderBy,
-                limit,
-                offset,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.OrganizationsMethods
+                .listOrganizationsWithRawResponse(
+                    clientConfig,
+                    includeMembersCount,
+                    includeMissingMemberWithElevatedPermissions,
+                    query,
+                    userId,
+                    organizationId,
+                    orderBy,
+                    limit,
+                    offset,
+                    options,
+                )
         }
 
         /**
-         * Creates a new organization with the given name for an instance. You can specify an optional slug for the new
-         * organization. If provided, the organization slug can contain only lowercase alphanumeric characters (letters
-         * and digits) and the dash "-". Organization slugs must be unique for the instance. You can provide additional
-         * metadata for the organization and set any custom attribute you want. Organizations support private and public
-         * metadata. Private metadata can only be…
+         * Creates a new organization with the given name for an instance. You can specify an
+         * optional slug for the new organization. If provided, the organization slug can contain
+         * only lowercase alphanumeric characters (letters and digits) and the dash "-".
+         * Organization slugs must be unique for the instance. You can provide additional metadata
+         * for the organization and set any custom attribute you want. Organizations support private
+         * and public metadata. Private metadata can only be…
          */
         suspend fun create(
             name: String,
@@ -386,45 +408,48 @@ class OrganizationsNamespace(private val clientConfig: ClientConfig) {
             maxAllowedMemberships: Long? = null,
             createdAt: String? = null,
             roleSetKey: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Organization> {
-            return dev.octri.showcase.clerk.methods.OrganizationsMethods.createOrganizationWithRawResponse(
-                clientConfig,
-                name,
-                createdBy,
-                privateMetadata,
-                publicMetadata,
-                slug,
-                maxAllowedMemberships,
-                createdAt,
-                roleSetKey,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.OrganizationsMethods
+                .createOrganizationWithRawResponse(
+                    clientConfig,
+                    name,
+                    createdBy,
+                    privateMetadata,
+                    publicMetadata,
+                    slug,
+                    maxAllowedMemberships,
+                    createdAt,
+                    roleSetKey,
+                    options,
+                )
         }
 
         /**
-         * Fetches the organization whose ID or slug matches the provided `id_or_slug` URL query parameter.
+         * Fetches the organization whose ID or slug matches the provided `id_or_slug` URL query
+         * parameter.
          */
         suspend fun get(
             organizationId: String,
             includeMembersCount: Boolean? = null,
             includeMissingMemberWithElevatedPermissions: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Organization> {
-            return dev.octri.showcase.clerk.methods.OrganizationsMethods.getOrganizationWithRawResponse(
-                clientConfig,
-                organizationId,
-                includeMembersCount,
-                includeMissingMemberWithElevatedPermissions,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.OrganizationsMethods
+                .getOrganizationWithRawResponse(
+                    clientConfig,
+                    organizationId,
+                    includeMembersCount,
+                    includeMissingMemberWithElevatedPermissions,
+                    options,
+                )
         }
 
         /**
-         * Updates an existing organization. As of API version 2026-05-12, this endpoint no longer accepts
-         * `public_metadata` or `private_metadata`. Use `PATCH /v1/organizations/{organization_id}/metadata` to merge
-         * updates into existing metadata, or `PUT /v1/organizations/{organization_id}/metadata` to replace a metadata
-         * field entirely.
+         * Updates an existing organization. As of API version 2026-05-12, this endpoint no longer
+         * accepts `public_metadata` or `private_metadata`. Use `PATCH
+         * /v1/organizations/{organization_id}/metadata` to merge updates into existing metadata, or
+         * `PUT /v1/organizations/{organization_id}/metadata` to replace a metadata field entirely.
          */
         suspend fun update(
             organizationId: String,
@@ -437,152 +462,173 @@ class OrganizationsNamespace(private val clientConfig: ClientConfig) {
             createdAt: String? = null,
             roleSetKey: String? = null,
             reassignmentMappings: ReassignmentMappings? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Organization> {
-            return dev.octri.showcase.clerk.methods.OrganizationsMethods.updateOrganizationWithRawResponse(
-                clientConfig,
-                organizationId,
-                name,
-                slug,
-                maxAllowedMemberships,
-                adminDeleteEnabled,
-                selfServeSsoEnabled,
-                selfServeDirectorySyncEnabled,
-                createdAt,
-                roleSetKey,
-                reassignmentMappings,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.OrganizationsMethods
+                .updateOrganizationWithRawResponse(
+                    clientConfig,
+                    organizationId,
+                    name,
+                    slug,
+                    maxAllowedMemberships,
+                    adminDeleteEnabled,
+                    selfServeSsoEnabled,
+                    selfServeDirectorySyncEnabled,
+                    createdAt,
+                    roleSetKey,
+                    reassignmentMappings,
+                    options,
+                )
         }
 
         /**
-         * Deletes the given organization. Please note that deleting an organization will also delete all memberships
-         * and invitations. This is not reversible. After the organization is deleted, any user's active sessions that
-         * contain the deleted organization will be cleared.
+         * Deletes the given organization. Please note that deleting an organization will also
+         * delete all memberships and invitations. This is not reversible. After the organization is
+         * deleted, any user's active sessions that contain the deleted organization will be
+         * cleared.
          */
-        suspend fun delete(organizationId: String, options: RequestOptions? = null): SdkResponse<DeletedObject> {
-            return dev.octri.showcase.clerk.methods.OrganizationsMethods.deleteOrganizationWithRawResponse(
-                clientConfig,
-                organizationId,
-                options
-            )
+        suspend fun delete(
+            organizationId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<DeletedObject> {
+            return dev.octri.showcase.clerk.methods.OrganizationsMethods
+                .deleteOrganizationWithRawResponse(
+                    clientConfig,
+                    organizationId,
+                    options,
+                )
         }
 
         /**
-         * Update organization metadata attributes by merging existing values with the provided parameters. Metadata
-         * values will be updated via a deep merge. Deep meaning that any nested JSON objects will be merged as well.
-         * You can remove metadata keys at any level by setting their value to `null`.
+         * Update organization metadata attributes by merging existing values with the provided
+         * parameters. Metadata values will be updated via a deep merge. Deep meaning that any
+         * nested JSON objects will be merged as well. You can remove metadata keys at any level by
+         * setting their value to `null`.
          */
         suspend fun mergeMetadata(
             organizationId: String,
             publicMetadata: Map<String, Any>? = null,
             privateMetadata: Map<String, Any>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Organization> {
-            return dev.octri.showcase.clerk.methods.OrganizationsMethods.mergeOrganizationMetadataWithRawResponse(
-                clientConfig,
-                organizationId,
-                publicMetadata,
-                privateMetadata,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.OrganizationsMethods
+                .mergeOrganizationMetadataWithRawResponse(
+                    clientConfig,
+                    organizationId,
+                    publicMetadata,
+                    privateMetadata,
+                    options,
+                )
         }
 
         /**
          * Replace an organization's metadata attributes with the provided values. Unlike `PATCH
-         * /v1/organizations/{organization_id}/metadata` (merge semantics), this endpoint replaces the supplied metadata
-         * fields entirely — the prior contents of each supplied field are discarded. Fields omitted from the request
-         * body are left unchanged. Prefer the `PATCH` endpoint for partial updates. Use `PUT` only when you explicitly
-         * intend to overwrite a metadata field wholesale.
+         * /v1/organizations/{organization_id}/metadata` (merge semantics), this endpoint replaces
+         * the supplied metadata fields entirely — the prior contents of each supplied field are
+         * discarded. Fields omitted from the request body are left unchanged. Prefer the `PATCH`
+         * endpoint for partial updates. Use `PUT` only when you explicitly intend to overwrite a
+         * metadata field wholesale.
          */
         suspend fun replaceMetadata(
             organizationId: String,
             publicMetadata: Map<String, Any>? = null,
             privateMetadata: Map<String, Any>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Organization> {
-            return dev.octri.showcase.clerk.methods.OrganizationsMethods.replaceOrganizationMetadataWithRawResponse(
-                clientConfig,
-                organizationId,
-                publicMetadata,
-                privateMetadata,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.OrganizationsMethods
+                .replaceOrganizationMetadataWithRawResponse(
+                    clientConfig,
+                    organizationId,
+                    publicMetadata,
+                    privateMetadata,
+                    options,
+                )
         }
 
         /**
-         * Uploads an image file as the logo for an organization. Send the request as `multipart/form-data`; files must
-         * be no larger than 10 MB and use a supported image content type. A 200 response returns the organization with
-         * its logo URL.
+         * Uploads an image file as the logo for an organization. Send the request as
+         * `multipart/form-data`; files must be no larger than 10 MB and use a supported image
+         * content type. A 200 response returns the organization with its logo URL.
          *
          * Set or replace an organization's logo, by uploading an image file. This endpoint uses the
-         * `multipart/form-data` request content type and accepts a file of image type. The file size cannot exceed
-         * 10MB. Only the following file content types are supported: `image/jpeg`, `image/png`, `image/gif`,
-         * `image/webp`.
+         * `multipart/form-data` request content type and accepts a file of image type. The file
+         * size cannot exceed 10MB. Only the following file content types are supported:
+         * `image/jpeg`, `image/png`, `image/gif`, `image/webp`.
          */
         suspend fun uploadLogo(
             organizationId: String,
             file: SdkClient.UploadFile,
             uploaderUserId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OrganizationWithLogo> {
-            return dev.octri.showcase.clerk.methods.OrganizationsMethods.uploadOrganizationLogoWithRawResponse(
-                clientConfig,
-                organizationId,
-                file,
-                uploaderUserId,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.OrganizationsMethods
+                .uploadOrganizationLogoWithRawResponse(
+                    clientConfig,
+                    organizationId,
+                    file,
+                    uploaderUserId,
+                    options,
+                )
         }
 
         /**
-         * Deletes the logo associated with an organization. Use `organization_id` to identify the organization whose
-         * logo you want to remove. A 200 response returns the organization with its updated logo-related fields.
+         * Deletes the logo associated with an organization. Use `organization_id` to identify the
+         * organization whose logo you want to remove. A 200 response returns the organization with
+         * its updated logo-related fields.
          *
          * Delete the organization's logo.
          */
-        suspend fun deleteLogo(organizationId: String, options: RequestOptions? = null): SdkResponse<Organization> {
-            return dev.octri.showcase.clerk.methods.OrganizationsMethods.deleteOrganizationLogoWithRawResponse(
-                clientConfig,
-                organizationId,
-                options
-            )
+        suspend fun deleteLogo(
+            organizationId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<Organization> {
+            return dev.octri.showcase.clerk.methods.OrganizationsMethods
+                .deleteOrganizationLogoWithRawResponse(
+                    clientConfig,
+                    organizationId,
+                    options,
+                )
         }
 
         /**
-         * Retrieves the billing subscription for the specified organization. This includes subscription details, active
-         * plans, billing information, and payment status. The subscription contains subscription items which represent
-         * the individual plans the organization is subscribed to.
+         * Retrieves the billing subscription for the specified organization. This includes
+         * subscription details, active plans, billing information, and payment status. The
+         * subscription contains subscription items which represent the individual plans the
+         * organization is subscribed to.
          */
         suspend fun getBillingSubscription(
             organizationId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CommerceSubscription> {
-            return dev.octri.showcase.clerk.methods.OrganizationsMethods.getOrganizationBillingSubscriptionWithRawResponse(
-                clientConfig,
-                organizationId,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.OrganizationsMethods
+                .getOrganizationBillingSubscriptionWithRawResponse(
+                    clientConfig,
+                    organizationId,
+                    options,
+                )
         }
 
         /**
-         * Retrieves the current credit balance for the specified organization. Credits can be applied during checkout
-         * to reduce the charge or automatically applied to upcoming recurring charges.
+         * Retrieves the current credit balance for the specified organization. Credits can be
+         * applied during checkout to reduce the charge or automatically applied to upcoming
+         * recurring charges.
          */
         suspend fun getBillingCreditBalance(
             organizationId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CommerceCreditBalanceResponse> {
-            return dev.octri.showcase.clerk.methods.OrganizationsMethods.getOrganizationBillingCreditBalanceWithRawResponse(
-                clientConfig,
-                organizationId,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.OrganizationsMethods
+                .getOrganizationBillingCreditBalanceWithRawResponse(
+                    clientConfig,
+                    organizationId,
+                    options,
+                )
         }
 
         /**
-         * Increases or decreases the credit balance for the specified organization. Each adjustment is recorded as a
-         * ledger entry. The idempotency_key parameter ensures that duplicate requests are safely handled.
+         * Increases or decreases the credit balance for the specified organization. Each adjustment
+         * is recorded as a ledger entry. The idempotency_key parameter ensures that duplicate
+         * requests are safely handled.
          */
         suspend fun adjustBillingCreditBalance(
             organizationId: String,
@@ -591,19 +637,19 @@ class OrganizationsNamespace(private val clientConfig: ClientConfig) {
             idempotencyKey: String,
             currency: String? = null,
             note: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CommerceCreditLedgerResponse> {
-            return dev.octri.showcase.clerk.methods.OrganizationsMethods.adjustOrganizationBillingCreditBalanceWithRawResponse(
-                clientConfig,
-                organizationId,
-                amount,
-                action,
-                idempotencyKey,
-                currency,
-                note,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.OrganizationsMethods
+                .adjustOrganizationBillingCreditBalanceWithRawResponse(
+                    clientConfig,
+                    organizationId,
+                    amount,
+                    action,
+                    idempotencyKey,
+                    currency,
+                    note,
+                    options,
+                )
         }
-
     }
 }

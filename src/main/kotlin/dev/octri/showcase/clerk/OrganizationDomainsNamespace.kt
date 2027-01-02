@@ -12,14 +12,15 @@ import kotlinx.coroutines.flow.Flow
 
 class OrganizationDomainsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Creates a new organization domain. By default the domain is verified, but can be optionally set to unverified.
+     * Creates a new organization domain. By default the domain is verified, but can be optionally
+     * set to unverified.
      */
     suspend fun create(
         organizationId: String,
         name: String? = null,
         enrollmentMode: String? = null,
         verified: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationDomain {
         return dev.octri.showcase.clerk.methods.OrganizationDomainsMethods.createOrganizationDomain(
             clientConfig,
@@ -27,14 +28,14 @@ class OrganizationDomainsNamespace(private val clientConfig: ClientConfig) {
             name,
             enrollmentMode,
             verified,
-            options
+            options,
         )
     }
 
     /**
-     * Lists domains associated with an organization. Filter the results by verification status or enrollment mode, and
-     * use `limit` and `offset` to control the result window. The response includes the matching domains and their total
-     * count.
+     * Lists domains associated with an organization. Filter the results by verification status or
+     * enrollment mode, and use `limit` and `offset` to control the result window. The response
+     * includes the matching domains and their total count.
      *
      * Get a list of all domains of an organization.
      */
@@ -44,7 +45,7 @@ class OrganizationDomainsNamespace(private val clientConfig: ClientConfig) {
         enrollmentMode: String? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationDomains {
         return dev.octri.showcase.clerk.methods.OrganizationDomainsMethods.listOrganizationDomains(
             clientConfig,
@@ -53,14 +54,14 @@ class OrganizationDomainsNamespace(private val clientConfig: ClientConfig) {
             enrollmentMode,
             limit,
             offset,
-            options
+            options,
         )
     }
 
     /**
-     * Lists domains associated with an organization. Filter the results by verification status or enrollment mode, and
-     * use `limit` and `offset` to control the result window. The response includes the matching domains and their total
-     * count.
+     * Lists domains associated with an organization. Filter the results by verification status or
+     * enrollment mode, and use `limit` and `offset` to control the result window. The response
+     * includes the matching domains and their total count.
      *
      * Get a list of all domains of an organization.
      */
@@ -70,23 +71,24 @@ class OrganizationDomainsNamespace(private val clientConfig: ClientConfig) {
         enrollmentMode: String? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrganizationDomain> {
-        return dev.octri.showcase.clerk.methods.OrganizationDomainsMethods.listOrganizationDomainsPaginated(
-            clientConfig,
-            organizationId,
-            verified,
-            enrollmentMode,
-            limit,
-            offset,
-            options
-        )
+        return dev.octri.showcase.clerk.methods.OrganizationDomainsMethods
+            .listOrganizationDomainsPaginated(
+                clientConfig,
+                organizationId,
+                verified,
+                enrollmentMode,
+                limit,
+                offset,
+                options,
+            )
     }
 
     /**
-     * Lists domains associated with an organization. Filter the results by verification status or enrollment mode, and
-     * use `limit` and `offset` to control the result window. The response includes the matching domains and their total
-     * count.
+     * Lists domains associated with an organization. Filter the results by verification status or
+     * enrollment mode, and use `limit` and `offset` to control the result window. The response
+     * includes the matching domains and their total count.
      *
      * Get a list of all domains of an organization.
      */
@@ -96,28 +98,27 @@ class OrganizationDomainsNamespace(private val clientConfig: ClientConfig) {
         enrollmentMode: String? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<OrganizationDomains, OrganizationDomain>> {
-        return dev.octri.showcase.clerk.methods.OrganizationDomainsMethods.listOrganizationDomainsPages(
-            clientConfig,
-            organizationId,
-            verified,
-            enrollmentMode,
-            limit,
-            offset,
-            options
-        )
+        return dev.octri.showcase.clerk.methods.OrganizationDomainsMethods
+            .listOrganizationDomainsPages(
+                clientConfig,
+                organizationId,
+                verified,
+                enrollmentMode,
+                limit,
+                offset,
+                options,
+            )
     }
 
-    /**
-     * Updates the properties of an existing organization domain.
-     */
+    /** Updates the properties of an existing organization domain. */
     suspend fun update(
         organizationId: String,
         domainId: String,
         enrollmentMode: String? = null,
         verified: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationDomain {
         return dev.octri.showcase.clerk.methods.OrganizationDomainsMethods.updateOrganizationDomain(
             clientConfig,
@@ -125,49 +126,57 @@ class OrganizationDomainsNamespace(private val clientConfig: ClientConfig) {
             domainId,
             enrollmentMode,
             verified,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a domain from an organization. Use the `organization_id` and `domain_id` path parameters to identify the
-     * organization and domain to remove. A successful response indicates that the domain was deleted.
+     * Deletes a domain from an organization. Use the `organization_id` and `domain_id` path
+     * parameters to identify the organization and domain to remove. A successful response indicates
+     * that the domain was deleted.
      *
      * Removes the given domain from the organization.
      */
-    suspend fun delete(organizationId: String, domainId: String, options: RequestOptions? = null): DeletedObject {
+    suspend fun delete(
+        organizationId: String,
+        domainId: String,
+        options: RequestOptions? = null,
+    ): DeletedObject {
         return dev.octri.showcase.clerk.methods.OrganizationDomainsMethods.deleteOrganizationDomain(
             clientConfig,
             organizationId,
             domainId,
-            options
+            options,
         )
     }
 
     /**
-     * Flips the organization domain's ownership state to verified via the manual override path, bypassing the
-     * self-serve TXT DNS challenge. The domain row records strategy=`manual_override` and an
-     * `organization_domain.ownership_verified` audit event is emitted with the same strategy. Idempotent: re-calling on
-     * an already-verified domain returns the current ownership state without re-emitting the audit event.
+     * Flips the organization domain's ownership state to verified via the manual override path,
+     * bypassing the self-serve TXT DNS challenge. The domain row records strategy=`manual_override`
+     * and an `organization_domain.ownership_verified` audit event is emitted with the same
+     * strategy. Idempotent: re-calling on an already-verified domain returns the current ownership
+     * state without re-emitting the audit event.
      */
     suspend fun verifyOwnership(
         organizationId: String,
         domainId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationDomain {
-        return dev.octri.showcase.clerk.methods.OrganizationDomainsMethods.verifyOrganizationDomainOwnership(
-            clientConfig,
-            organizationId,
-            domainId,
-            options
-        )
+        return dev.octri.showcase.clerk.methods.OrganizationDomainsMethods
+            .verifyOrganizationDomainOwnership(
+                clientConfig,
+                organizationId,
+                domainId,
+                options,
+            )
     }
 
     /**
-     * Retrieves a list of all organization domains within the current instance. This endpoint can be used to list all
-     * domains across all organizations or filter domains by organization, verification status, enrollment mode, or
-     * search query. The response includes pagination information and details about each domain including its
-     * verification status, enrollment mode, and associated counts.
+     * Retrieves a list of all organization domains within the current instance. This endpoint can
+     * be used to list all domains across all organizations or filter domains by organization,
+     * verification status, enrollment mode, or search query. The response includes pagination
+     * information and details about each domain including its verification status, enrollment mode,
+     * and associated counts.
      */
     suspend fun listAll(
         organizationId: String? = null,
@@ -178,27 +187,29 @@ class OrganizationDomainsNamespace(private val clientConfig: ClientConfig) {
         orderBy: String? = null,
         offset: Long? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationDomains {
-        return dev.octri.showcase.clerk.methods.OrganizationDomainsMethods.listAllOrganizationDomains(
-            clientConfig,
-            organizationId,
-            verified,
-            enrollmentMode,
-            query,
-            domains,
-            orderBy,
-            offset,
-            limit,
-            options
-        )
+        return dev.octri.showcase.clerk.methods.OrganizationDomainsMethods
+            .listAllOrganizationDomains(
+                clientConfig,
+                organizationId,
+                verified,
+                enrollmentMode,
+                query,
+                domains,
+                orderBy,
+                offset,
+                limit,
+                options,
+            )
     }
 
     /**
-     * Retrieves a list of all organization domains within the current instance. This endpoint can be used to list all
-     * domains across all organizations or filter domains by organization, verification status, enrollment mode, or
-     * search query. The response includes pagination information and details about each domain including its
-     * verification status, enrollment mode, and associated counts.
+     * Retrieves a list of all organization domains within the current instance. This endpoint can
+     * be used to list all domains across all organizations or filter domains by organization,
+     * verification status, enrollment mode, or search query. The response includes pagination
+     * information and details about each domain including its verification status, enrollment mode,
+     * and associated counts.
      */
     fun listAllPaginated(
         organizationId: String? = null,
@@ -209,27 +220,29 @@ class OrganizationDomainsNamespace(private val clientConfig: ClientConfig) {
         orderBy: String? = null,
         offset: Long? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrganizationDomain> {
-        return dev.octri.showcase.clerk.methods.OrganizationDomainsMethods.listAllOrganizationDomainsPaginated(
-            clientConfig,
-            organizationId,
-            verified,
-            enrollmentMode,
-            query,
-            domains,
-            orderBy,
-            offset,
-            limit,
-            options
-        )
+        return dev.octri.showcase.clerk.methods.OrganizationDomainsMethods
+            .listAllOrganizationDomainsPaginated(
+                clientConfig,
+                organizationId,
+                verified,
+                enrollmentMode,
+                query,
+                domains,
+                orderBy,
+                offset,
+                limit,
+                options,
+            )
     }
 
     /**
-     * Retrieves a list of all organization domains within the current instance. This endpoint can be used to list all
-     * domains across all organizations or filter domains by organization, verification status, enrollment mode, or
-     * search query. The response includes pagination information and details about each domain including its
-     * verification status, enrollment mode, and associated counts.
+     * Retrieves a list of all organization domains within the current instance. This endpoint can
+     * be used to list all domains across all organizations or filter domains by organization,
+     * verification status, enrollment mode, or search query. The response includes pagination
+     * information and details about each domain including its verification status, enrollment mode,
+     * and associated counts.
      */
     fun listAllPages(
         organizationId: String? = null,
@@ -240,52 +253,60 @@ class OrganizationDomainsNamespace(private val clientConfig: ClientConfig) {
         orderBy: String? = null,
         offset: Long? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<OrganizationDomains, OrganizationDomain>> {
-        return dev.octri.showcase.clerk.methods.OrganizationDomainsMethods.listAllOrganizationDomainsPages(
-            clientConfig,
-            organizationId,
-            verified,
-            enrollmentMode,
-            query,
-            domains,
-            orderBy,
-            offset,
-            limit,
-            options
-        )
+        return dev.octri.showcase.clerk.methods.OrganizationDomainsMethods
+            .listAllOrganizationDomainsPages(
+                clientConfig,
+                organizationId,
+                verified,
+                enrollmentMode,
+                query,
+                domains,
+                orderBy,
+                offset,
+                limit,
+                options,
+            )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [OrganizationDomainsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [OrganizationDomainsNamespace], returning the [SdkResponse] envelope around
+     * each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates a new organization domain. By default the domain is verified, but can be optionally set to
-         * unverified.
+         * Creates a new organization domain. By default the domain is verified, but can be
+         * optionally set to unverified.
          */
         suspend fun create(
             organizationId: String,
             name: String? = null,
             enrollmentMode: String? = null,
             verified: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OrganizationDomain> {
-            return dev.octri.showcase.clerk.methods.OrganizationDomainsMethods.createOrganizationDomainWithRawResponse(
-                clientConfig,
-                organizationId,
-                name,
-                enrollmentMode,
-                verified,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.OrganizationDomainsMethods
+                .createOrganizationDomainWithRawResponse(
+                    clientConfig,
+                    organizationId,
+                    name,
+                    enrollmentMode,
+                    verified,
+                    options,
+                )
         }
 
         /**
-         * Lists domains associated with an organization. Filter the results by verification status or enrollment mode,
-         * and use `limit` and `offset` to control the result window. The response includes the matching domains and
-         * their total count.
+         * Lists domains associated with an organization. Filter the results by verification status
+         * or enrollment mode, and use `limit` and `offset` to control the result window. The
+         * response includes the matching domains and their total count.
          *
          * Get a list of all domains of an organization.
          */
@@ -295,83 +316,87 @@ class OrganizationDomainsNamespace(private val clientConfig: ClientConfig) {
             enrollmentMode: String? = null,
             limit: Long? = null,
             offset: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OrganizationDomains> {
-            return dev.octri.showcase.clerk.methods.OrganizationDomainsMethods.listOrganizationDomainsWithRawResponse(
-                clientConfig,
-                organizationId,
-                verified,
-                enrollmentMode,
-                limit,
-                offset,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.OrganizationDomainsMethods
+                .listOrganizationDomainsWithRawResponse(
+                    clientConfig,
+                    organizationId,
+                    verified,
+                    enrollmentMode,
+                    limit,
+                    offset,
+                    options,
+                )
         }
 
-        /**
-         * Updates the properties of an existing organization domain.
-         */
+        /** Updates the properties of an existing organization domain. */
         suspend fun update(
             organizationId: String,
             domainId: String,
             enrollmentMode: String? = null,
             verified: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OrganizationDomain> {
-            return dev.octri.showcase.clerk.methods.OrganizationDomainsMethods.updateOrganizationDomainWithRawResponse(
-                clientConfig,
-                organizationId,
-                domainId,
-                enrollmentMode,
-                verified,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.OrganizationDomainsMethods
+                .updateOrganizationDomainWithRawResponse(
+                    clientConfig,
+                    organizationId,
+                    domainId,
+                    enrollmentMode,
+                    verified,
+                    options,
+                )
         }
 
         /**
-         * Deletes a domain from an organization. Use the `organization_id` and `domain_id` path parameters to identify
-         * the organization and domain to remove. A successful response indicates that the domain was deleted.
+         * Deletes a domain from an organization. Use the `organization_id` and `domain_id` path
+         * parameters to identify the organization and domain to remove. A successful response
+         * indicates that the domain was deleted.
          *
          * Removes the given domain from the organization.
          */
         suspend fun delete(
             organizationId: String,
             domainId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DeletedObject> {
-            return dev.octri.showcase.clerk.methods.OrganizationDomainsMethods.deleteOrganizationDomainWithRawResponse(
-                clientConfig,
-                organizationId,
-                domainId,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.OrganizationDomainsMethods
+                .deleteOrganizationDomainWithRawResponse(
+                    clientConfig,
+                    organizationId,
+                    domainId,
+                    options,
+                )
         }
 
         /**
-         * Flips the organization domain's ownership state to verified via the manual override path, bypassing the
-         * self-serve TXT DNS challenge. The domain row records strategy=`manual_override` and an
-         * `organization_domain.ownership_verified` audit event is emitted with the same strategy. Idempotent:
-         * re-calling on an already-verified domain returns the current ownership state without re-emitting the audit
-         * event.
+         * Flips the organization domain's ownership state to verified via the manual override path,
+         * bypassing the self-serve TXT DNS challenge. The domain row records
+         * strategy=`manual_override` and an `organization_domain.ownership_verified` audit event is
+         * emitted with the same strategy. Idempotent: re-calling on an already-verified domain
+         * returns the current ownership state without re-emitting the audit event.
          */
         suspend fun verifyOwnership(
             organizationId: String,
             domainId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OrganizationDomain> {
-            return dev.octri.showcase.clerk.methods.OrganizationDomainsMethods.verifyOrganizationDomainOwnershipWithRawResponse(
-                clientConfig,
-                organizationId,
-                domainId,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.OrganizationDomainsMethods
+                .verifyOrganizationDomainOwnershipWithRawResponse(
+                    clientConfig,
+                    organizationId,
+                    domainId,
+                    options,
+                )
         }
 
         /**
-         * Retrieves a list of all organization domains within the current instance. This endpoint can be used to list
-         * all domains across all organizations or filter domains by organization, verification status, enrollment mode,
-         * or search query. The response includes pagination information and details about each domain including its
-         * verification status, enrollment mode, and associated counts.
+         * Retrieves a list of all organization domains within the current instance. This endpoint
+         * can be used to list all domains across all organizations or filter domains by
+         * organization, verification status, enrollment mode, or search query. The response
+         * includes pagination information and details about each domain including its verification
+         * status, enrollment mode, and associated counts.
          */
         suspend fun listAll(
             organizationId: String? = null,
@@ -382,21 +407,21 @@ class OrganizationDomainsNamespace(private val clientConfig: ClientConfig) {
             orderBy: String? = null,
             offset: Long? = null,
             limit: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OrganizationDomains> {
-            return dev.octri.showcase.clerk.methods.OrganizationDomainsMethods.listAllOrganizationDomainsWithRawResponse(
-                clientConfig,
-                organizationId,
-                verified,
-                enrollmentMode,
-                query,
-                domains,
-                orderBy,
-                offset,
-                limit,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.OrganizationDomainsMethods
+                .listAllOrganizationDomainsWithRawResponse(
+                    clientConfig,
+                    organizationId,
+                    verified,
+                    enrollmentMode,
+                    query,
+                    domains,
+                    orderBy,
+                    offset,
+                    limit,
+                    options,
+                )
         }
-
     }
 }

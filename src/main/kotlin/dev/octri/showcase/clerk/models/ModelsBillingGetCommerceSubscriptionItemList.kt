@@ -7,12 +7,8 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.clerk.SdkResource
 
 data class PaginatedCommerceSubscriptionItemResponse(
-    /**
-     * Array of subscription items.
-     */
+    /** Array of subscription items. */
     val data: List<CommerceSubscriptionItem>,
-    /**
-     * Total number of subscription items.
-     */
-    @JsonProperty("total_count") val totalCount: Long
+    /** Total number of subscription items. */
+    @JsonProperty("total_count") val totalCount: Long,
 ) : SdkResource()

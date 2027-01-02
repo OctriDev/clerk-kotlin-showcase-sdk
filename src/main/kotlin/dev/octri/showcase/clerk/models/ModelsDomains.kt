@@ -12,9 +12,10 @@ data class CNameTarget(
     val host: String,
     val value: String,
     /**
-     * Denotes whether this CNAME target is required to be set in order for the domain to be considered deployed.
+     * Denotes whether this CNAME target is required to be set in order for the domain to be
+     * considered deployed.
      */
-    val required: Boolean
+    val required: Boolean,
 ) : SdkResource()
 
 data class DNSTarget(
@@ -22,17 +23,20 @@ data class DNSTarget(
     val value: String,
     @JsonProperty("record_type") val recordType: DNSTargetRecordTypeEnum,
     /**
-     * Denotes whether this DNS target is required to be set in order for the domain to be considered deployed.
+     * Denotes whether this DNS target is required to be set in order for the domain to be
+     * considered deployed.
      */
     val required: Boolean,
-    @JsonProperty("automation_disposition") val automationDisposition: DNSTargetAutomationDispositionEnum? = null
+    @JsonProperty("automation_disposition")
+    val automationDisposition: DNSTargetAutomationDispositionEnum? = null,
 ) : SdkResource()
 
-class DNSTargetRecordTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DNSTargetRecordTypeEnum && value == other.value
+class DNSTargetRecordTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DNSTargetRecordTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -41,25 +45,30 @@ class DNSTargetRecordTypeEnum private constructor(
         @JvmField val TXT = DNSTargetRecordTypeEnum("TXT")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DNSTargetRecordTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DNSTargetRecordTypeEnum(value)
     }
 }
 
-class DNSTargetAutomationDispositionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DNSTargetAutomationDispositionEnum && value == other.value
+class DNSTargetAutomationDispositionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DNSTargetAutomationDispositionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val ALREADY_SATISFIED = DNSTargetAutomationDispositionEnum("already_satisfied")
         @JvmField val SAFE_TO_CREATE = DNSTargetAutomationDispositionEnum("safe_to_create")
-        @JvmField val MANUAL_RESOLUTION_REQUIRED = DNSTargetAutomationDispositionEnum("manual_resolution_required")
+        @JvmField
+        val MANUAL_RESOLUTION_REQUIRED =
+            DNSTargetAutomationDispositionEnum("manual_resolution_required")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DNSTargetAutomationDispositionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DNSTargetAutomationDispositionEnum(value)
     }
 }
 
@@ -70,26 +79,23 @@ data class Domain(
     @JsonProperty("is_satellite") val isSatellite: Boolean,
     @JsonProperty("frontend_api_url") val frontendApiUrl: String,
     @JsonProperty("development_origin") val developmentOrigin: String,
-    /**
-     * Null for satellite domains.
-     */
+    /** Null for satellite domains. */
     @JsonProperty("accounts_portal_url") val accountsPortalUrl: String? = null,
     @JsonProperty("proxy_url") val proxyUrl: String? = null,
-    /**
-     * Legacy CNAME-only DNS targets. Prefer `dns_targets` when present.
-     */
+    /** Legacy CNAME-only DNS targets. Prefer `dns_targets` when present. */
     @JsonProperty("cname_targets") val cnameTargets: List<CNameTarget>? = null,
     /**
-     * The complete typed DNS contract. Consumers should use this field instead of merging it with `cname_targets`.
+     * The complete typed DNS contract. Consumers should use this field instead of merging it with
+     * `cname_targets`.
      */
-    @JsonProperty("dns_targets") val dnsTargets: List<DNSTarget>? = null
+    @JsonProperty("dns_targets") val dnsTargets: List<DNSTarget>? = null,
 ) : SdkResource()
 
-class DomainObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DomainObjectEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is DomainObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -97,14 +103,13 @@ class DomainObjectEnum private constructor(
         @JvmField val DOMAIN = DomainObjectEnum("domain")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DomainObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DomainObjectEnum(value)
     }
 }
 
 data class Domains(
     val data: List<Domain>,
-    /**
-     * Total number of domains
-     */
-    @JsonProperty("total_count") val totalCount: Long
+    /** Total number of domains */
+    @JsonProperty("total_count") val totalCount: Long,
 ) : SdkResource()

@@ -9,9 +9,10 @@ import kotlinx.coroutines.flow.Flow
 
 class OrganizationMembershipsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Adds a user as a member to the given organization. Only users in the same instance as the organization can be
-     * added as members. This organization will be the user's \[active organization\] (clerk.com) the next time they
-     * create a session, presuming they don't explicitly set a different organization as active before then.
+     * Adds a user as a member to the given organization. Only users in the same instance as the
+     * organization can be added as members. This organization will be the user's \[active
+     * organization\] (clerk.com) the next time they create a session, presuming they don't
+     * explicitly set a different organization as active before then.
      */
     suspend fun create(
         organizationId: String,
@@ -19,22 +20,21 @@ class OrganizationMembershipsNamespace(private val clientConfig: ClientConfig) {
         role: String,
         publicMetadata: Map<String, Any>? = null,
         privateMetadata: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationMembership {
-        return dev.octri.showcase.clerk.methods.OrganizationMembershipsMethods.createOrganizationMembership(
-            clientConfig,
-            organizationId,
-            userId,
-            role,
-            publicMetadata,
-            privateMetadata,
-            options
-        )
+        return dev.octri.showcase.clerk.methods.OrganizationMembershipsMethods
+            .createOrganizationMembership(
+                clientConfig,
+                organizationId,
+                userId,
+                role,
+                publicMetadata,
+                privateMetadata,
+                options,
+            )
     }
 
-    /**
-     * Retrieves all user memberships for the given organization
-     */
+    /** Retrieves all user memberships for the given organization */
     suspend fun list(
         organizationId: String,
         orderBy: String? = null,
@@ -55,300 +55,10 @@ class OrganizationMembershipsNamespace(private val clientConfig: ClientConfig) {
         createdAtAfter: Long? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationMemberships {
-        return dev.octri.showcase.clerk.methods.OrganizationMembershipsMethods.listOrganizationMemberships(
-            clientConfig,
-            organizationId,
-            orderBy,
-            userId,
-            emailAddress,
-            phoneNumber,
-            username,
-            web3Wallet,
-            role,
-            query,
-            emailAddressQuery,
-            phoneNumberQuery,
-            usernameQuery,
-            nameQuery,
-            lastActiveAtBefore,
-            lastActiveAtAfter,
-            createdAtBefore,
-            createdAtAfter,
-            limit,
-            offset,
-            options
-        )
-    }
-
-    /**
-     * Retrieves all user memberships for the given organization
-     */
-    fun listPaginated(
-        organizationId: String,
-        orderBy: String? = null,
-        userId: List<String>? = null,
-        emailAddress: List<String>? = null,
-        phoneNumber: List<String>? = null,
-        username: List<String>? = null,
-        web3Wallet: List<String>? = null,
-        role: List<String>? = null,
-        query: String? = null,
-        emailAddressQuery: String? = null,
-        phoneNumberQuery: String? = null,
-        usernameQuery: String? = null,
-        nameQuery: String? = null,
-        lastActiveAtBefore: Long? = null,
-        lastActiveAtAfter: Long? = null,
-        createdAtBefore: Long? = null,
-        createdAtAfter: Long? = null,
-        limit: Long? = null,
-        offset: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<OrganizationMembership> {
-        return dev.octri.showcase.clerk.methods.OrganizationMembershipsMethods.listOrganizationMembershipsPaginated(
-            clientConfig,
-            organizationId,
-            orderBy,
-            userId,
-            emailAddress,
-            phoneNumber,
-            username,
-            web3Wallet,
-            role,
-            query,
-            emailAddressQuery,
-            phoneNumberQuery,
-            usernameQuery,
-            nameQuery,
-            lastActiveAtBefore,
-            lastActiveAtAfter,
-            createdAtBefore,
-            createdAtAfter,
-            limit,
-            offset,
-            options
-        )
-    }
-
-    /**
-     * Retrieves all user memberships for the given organization
-     */
-    fun listPages(
-        organizationId: String,
-        orderBy: String? = null,
-        userId: List<String>? = null,
-        emailAddress: List<String>? = null,
-        phoneNumber: List<String>? = null,
-        username: List<String>? = null,
-        web3Wallet: List<String>? = null,
-        role: List<String>? = null,
-        query: String? = null,
-        emailAddressQuery: String? = null,
-        phoneNumberQuery: String? = null,
-        usernameQuery: String? = null,
-        nameQuery: String? = null,
-        lastActiveAtBefore: Long? = null,
-        lastActiveAtAfter: Long? = null,
-        createdAtBefore: Long? = null,
-        createdAtAfter: Long? = null,
-        limit: Long? = null,
-        offset: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<OrganizationMemberships, OrganizationMembership>> {
-        return dev.octri.showcase.clerk.methods.OrganizationMembershipsMethods.listOrganizationMembershipsPages(
-            clientConfig,
-            organizationId,
-            orderBy,
-            userId,
-            emailAddress,
-            phoneNumber,
-            username,
-            web3Wallet,
-            role,
-            query,
-            emailAddressQuery,
-            phoneNumberQuery,
-            usernameQuery,
-            nameQuery,
-            lastActiveAtBefore,
-            lastActiveAtAfter,
-            createdAtBefore,
-            createdAtAfter,
-            limit,
-            offset,
-            options
-        )
-    }
-
-    /**
-     * Updates the properties of an existing organization membership
-     */
-    suspend fun update(
-        organizationId: String,
-        userId: String,
-        role: String,
-        options: RequestOptions? = null
-    ): OrganizationMembership {
-        return dev.octri.showcase.clerk.methods.OrganizationMembershipsMethods.updateOrganizationMembership(
-            clientConfig,
-            organizationId,
-            userId,
-            role,
-            options
-        )
-    }
-
-    /**
-     * Removes the given membership from the organization
-     */
-    suspend fun delete(
-        organizationId: String,
-        userId: String,
-        options: RequestOptions? = null
-    ): OrganizationMembership {
-        return dev.octri.showcase.clerk.methods.OrganizationMembershipsMethods.deleteOrganizationMembership(
-            clientConfig,
-            organizationId,
-            userId,
-            options
-        )
-    }
-
-    /**
-     * Update an organization membership's metadata attributes by merging existing values with the provided parameters.
-     * Metadata values will be updated via a deep merge. Deep means that any nested JSON objects will be merged as well.
-     * You can remove metadata keys at any level by setting their value to `null`.
-     */
-    suspend fun updateMetadata(
-        organizationId: String,
-        userId: String,
-        publicMetadata: Map<String, Any>? = null,
-        privateMetadata: Map<String, Any>? = null,
-        options: RequestOptions? = null
-    ): OrganizationMembership {
-        return dev.octri.showcase.clerk.methods.OrganizationMembershipsMethods.updateOrganizationMembershipMetadata(
-            clientConfig,
-            organizationId,
-            userId,
-            publicMetadata,
-            privateMetadata,
-            options
-        )
-    }
-
-    /**
-     * Retrieves all organization user memberships for the given instance.
-     */
-    suspend fun listAll(
-        orderBy: String? = null,
-        limit: Long? = null,
-        offset: Long? = null,
-        options: RequestOptions? = null
-    ): OrganizationMemberships {
-        return dev.octri.showcase.clerk.methods.OrganizationMembershipsMethods.listOrganizationMembershipsAll(
-            clientConfig,
-            orderBy,
-            limit,
-            offset,
-            options
-        )
-    }
-
-    /**
-     * Retrieves all organization user memberships for the given instance.
-     */
-    fun listAllPaginated(
-        orderBy: String? = null,
-        limit: Long? = null,
-        offset: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<OrganizationMembership> {
-        return dev.octri.showcase.clerk.methods.OrganizationMembershipsMethods.listOrganizationMembershipsAllPaginated(
-            clientConfig,
-            orderBy,
-            limit,
-            offset,
-            options
-        )
-    }
-
-    /**
-     * Retrieves all organization user memberships for the given instance.
-     */
-    fun listAllPages(
-        orderBy: String? = null,
-        limit: Long? = null,
-        offset: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<OrganizationMemberships, OrganizationMembership>> {
-        return dev.octri.showcase.clerk.methods.OrganizationMembershipsMethods.listOrganizationMembershipsAllPages(
-            clientConfig,
-            orderBy,
-            limit,
-            offset,
-            options
-        )
-    }
-
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
-    fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
-
-    /**
-     * The operations of [OrganizationMembershipsNamespace], returning the [SdkResponse] envelope around each result.
-     */
-    class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
-        /**
-         * Adds a user as a member to the given organization. Only users in the same instance as the organization can be
-         * added as members. This organization will be the user's \[active organization\] (clerk.com) the next time they
-         * create a session, presuming they don't explicitly set a different organization as active before then.
-         */
-        suspend fun create(
-            organizationId: String,
-            userId: String,
-            role: String,
-            publicMetadata: Map<String, Any>? = null,
-            privateMetadata: Map<String, Any>? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<OrganizationMembership> {
-            return dev.octri.showcase.clerk.methods.OrganizationMembershipsMethods.createOrganizationMembershipWithRawResponse(
-                clientConfig,
-                organizationId,
-                userId,
-                role,
-                publicMetadata,
-                privateMetadata,
-                options
-            )
-        }
-
-        /**
-         * Retrieves all user memberships for the given organization
-         */
-        suspend fun list(
-            organizationId: String,
-            orderBy: String? = null,
-            userId: List<String>? = null,
-            emailAddress: List<String>? = null,
-            phoneNumber: List<String>? = null,
-            username: List<String>? = null,
-            web3Wallet: List<String>? = null,
-            role: List<String>? = null,
-            query: String? = null,
-            emailAddressQuery: String? = null,
-            phoneNumberQuery: String? = null,
-            usernameQuery: String? = null,
-            nameQuery: String? = null,
-            lastActiveAtBefore: Long? = null,
-            lastActiveAtAfter: Long? = null,
-            createdAtBefore: Long? = null,
-            createdAtAfter: Long? = null,
-            limit: Long? = null,
-            offset: Long? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<OrganizationMemberships> {
-            return dev.octri.showcase.clerk.methods.OrganizationMembershipsMethods.listOrganizationMembershipsWithRawResponse(
+        return dev.octri.showcase.clerk.methods.OrganizationMembershipsMethods
+            .listOrganizationMemberships(
                 clientConfig,
                 organizationId,
                 orderBy,
@@ -369,83 +79,372 @@ class OrganizationMembershipsNamespace(private val clientConfig: ClientConfig) {
                 createdAtAfter,
                 limit,
                 offset,
-                options
+                options,
             )
-        }
+    }
 
-        /**
-         * Updates the properties of an existing organization membership
-         */
-        suspend fun update(
-            organizationId: String,
-            userId: String,
-            role: String,
-            options: RequestOptions? = null
-        ): SdkResponse<OrganizationMembership> {
-            return dev.octri.showcase.clerk.methods.OrganizationMembershipsMethods.updateOrganizationMembershipWithRawResponse(
+    /** Retrieves all user memberships for the given organization */
+    fun listPaginated(
+        organizationId: String,
+        orderBy: String? = null,
+        userId: List<String>? = null,
+        emailAddress: List<String>? = null,
+        phoneNumber: List<String>? = null,
+        username: List<String>? = null,
+        web3Wallet: List<String>? = null,
+        role: List<String>? = null,
+        query: String? = null,
+        emailAddressQuery: String? = null,
+        phoneNumberQuery: String? = null,
+        usernameQuery: String? = null,
+        nameQuery: String? = null,
+        lastActiveAtBefore: Long? = null,
+        lastActiveAtAfter: Long? = null,
+        createdAtBefore: Long? = null,
+        createdAtAfter: Long? = null,
+        limit: Long? = null,
+        offset: Long? = null,
+        options: RequestOptions? = null,
+    ): Flow<OrganizationMembership> {
+        return dev.octri.showcase.clerk.methods.OrganizationMembershipsMethods
+            .listOrganizationMembershipsPaginated(
+                clientConfig,
+                organizationId,
+                orderBy,
+                userId,
+                emailAddress,
+                phoneNumber,
+                username,
+                web3Wallet,
+                role,
+                query,
+                emailAddressQuery,
+                phoneNumberQuery,
+                usernameQuery,
+                nameQuery,
+                lastActiveAtBefore,
+                lastActiveAtAfter,
+                createdAtBefore,
+                createdAtAfter,
+                limit,
+                offset,
+                options,
+            )
+    }
+
+    /** Retrieves all user memberships for the given organization */
+    fun listPages(
+        organizationId: String,
+        orderBy: String? = null,
+        userId: List<String>? = null,
+        emailAddress: List<String>? = null,
+        phoneNumber: List<String>? = null,
+        username: List<String>? = null,
+        web3Wallet: List<String>? = null,
+        role: List<String>? = null,
+        query: String? = null,
+        emailAddressQuery: String? = null,
+        phoneNumberQuery: String? = null,
+        usernameQuery: String? = null,
+        nameQuery: String? = null,
+        lastActiveAtBefore: Long? = null,
+        lastActiveAtAfter: Long? = null,
+        createdAtBefore: Long? = null,
+        createdAtAfter: Long? = null,
+        limit: Long? = null,
+        offset: Long? = null,
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<OrganizationMemberships, OrganizationMembership>> {
+        return dev.octri.showcase.clerk.methods.OrganizationMembershipsMethods
+            .listOrganizationMembershipsPages(
+                clientConfig,
+                organizationId,
+                orderBy,
+                userId,
+                emailAddress,
+                phoneNumber,
+                username,
+                web3Wallet,
+                role,
+                query,
+                emailAddressQuery,
+                phoneNumberQuery,
+                usernameQuery,
+                nameQuery,
+                lastActiveAtBefore,
+                lastActiveAtAfter,
+                createdAtBefore,
+                createdAtAfter,
+                limit,
+                offset,
+                options,
+            )
+    }
+
+    /** Updates the properties of an existing organization membership */
+    suspend fun update(
+        organizationId: String,
+        userId: String,
+        role: String,
+        options: RequestOptions? = null,
+    ): OrganizationMembership {
+        return dev.octri.showcase.clerk.methods.OrganizationMembershipsMethods
+            .updateOrganizationMembership(
                 clientConfig,
                 organizationId,
                 userId,
                 role,
-                options
+                options,
             )
-        }
+    }
 
-        /**
-         * Removes the given membership from the organization
-         */
-        suspend fun delete(
-            organizationId: String,
-            userId: String,
-            options: RequestOptions? = null
-        ): SdkResponse<OrganizationMembership> {
-            return dev.octri.showcase.clerk.methods.OrganizationMembershipsMethods.deleteOrganizationMembershipWithRawResponse(
+    /** Removes the given membership from the organization */
+    suspend fun delete(
+        organizationId: String,
+        userId: String,
+        options: RequestOptions? = null,
+    ): OrganizationMembership {
+        return dev.octri.showcase.clerk.methods.OrganizationMembershipsMethods
+            .deleteOrganizationMembership(
                 clientConfig,
                 organizationId,
                 userId,
-                options
+                options,
             )
+    }
+
+    /**
+     * Update an organization membership's metadata attributes by merging existing values with the
+     * provided parameters. Metadata values will be updated via a deep merge. Deep means that any
+     * nested JSON objects will be merged as well. You can remove metadata keys at any level by
+     * setting their value to `null`.
+     */
+    suspend fun updateMetadata(
+        organizationId: String,
+        userId: String,
+        publicMetadata: Map<String, Any>? = null,
+        privateMetadata: Map<String, Any>? = null,
+        options: RequestOptions? = null,
+    ): OrganizationMembership {
+        return dev.octri.showcase.clerk.methods.OrganizationMembershipsMethods
+            .updateOrganizationMembershipMetadata(
+                clientConfig,
+                organizationId,
+                userId,
+                publicMetadata,
+                privateMetadata,
+                options,
+            )
+    }
+
+    /** Retrieves all organization user memberships for the given instance. */
+    suspend fun listAll(
+        orderBy: String? = null,
+        limit: Long? = null,
+        offset: Long? = null,
+        options: RequestOptions? = null,
+    ): OrganizationMemberships {
+        return dev.octri.showcase.clerk.methods.OrganizationMembershipsMethods
+            .listOrganizationMembershipsAll(
+                clientConfig,
+                orderBy,
+                limit,
+                offset,
+                options,
+            )
+    }
+
+    /** Retrieves all organization user memberships for the given instance. */
+    fun listAllPaginated(
+        orderBy: String? = null,
+        limit: Long? = null,
+        offset: Long? = null,
+        options: RequestOptions? = null,
+    ): Flow<OrganizationMembership> {
+        return dev.octri.showcase.clerk.methods.OrganizationMembershipsMethods
+            .listOrganizationMembershipsAllPaginated(
+                clientConfig,
+                orderBy,
+                limit,
+                offset,
+                options,
+            )
+    }
+
+    /** Retrieves all organization user memberships for the given instance. */
+    fun listAllPages(
+        orderBy: String? = null,
+        limit: Long? = null,
+        offset: Long? = null,
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<OrganizationMemberships, OrganizationMembership>> {
+        return dev.octri.showcase.clerk.methods.OrganizationMembershipsMethods
+            .listOrganizationMembershipsAllPages(
+                clientConfig,
+                orderBy,
+                limit,
+                offset,
+                options,
+            )
+    }
+
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
+    fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
+
+    /**
+     * The operations of [OrganizationMembershipsNamespace], returning the [SdkResponse] envelope
+     * around each result.
+     */
+    class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
+        /**
+         * Adds a user as a member to the given organization. Only users in the same instance as the
+         * organization can be added as members. This organization will be the user's \[active
+         * organization\] (clerk.com) the next time they create a session, presuming they don't
+         * explicitly set a different organization as active before then.
+         */
+        suspend fun create(
+            organizationId: String,
+            userId: String,
+            role: String,
+            publicMetadata: Map<String, Any>? = null,
+            privateMetadata: Map<String, Any>? = null,
+            options: RequestOptions? = null,
+        ): SdkResponse<OrganizationMembership> {
+            return dev.octri.showcase.clerk.methods.OrganizationMembershipsMethods
+                .createOrganizationMembershipWithRawResponse(
+                    clientConfig,
+                    organizationId,
+                    userId,
+                    role,
+                    publicMetadata,
+                    privateMetadata,
+                    options,
+                )
+        }
+
+        /** Retrieves all user memberships for the given organization */
+        suspend fun list(
+            organizationId: String,
+            orderBy: String? = null,
+            userId: List<String>? = null,
+            emailAddress: List<String>? = null,
+            phoneNumber: List<String>? = null,
+            username: List<String>? = null,
+            web3Wallet: List<String>? = null,
+            role: List<String>? = null,
+            query: String? = null,
+            emailAddressQuery: String? = null,
+            phoneNumberQuery: String? = null,
+            usernameQuery: String? = null,
+            nameQuery: String? = null,
+            lastActiveAtBefore: Long? = null,
+            lastActiveAtAfter: Long? = null,
+            createdAtBefore: Long? = null,
+            createdAtAfter: Long? = null,
+            limit: Long? = null,
+            offset: Long? = null,
+            options: RequestOptions? = null,
+        ): SdkResponse<OrganizationMemberships> {
+            return dev.octri.showcase.clerk.methods.OrganizationMembershipsMethods
+                .listOrganizationMembershipsWithRawResponse(
+                    clientConfig,
+                    organizationId,
+                    orderBy,
+                    userId,
+                    emailAddress,
+                    phoneNumber,
+                    username,
+                    web3Wallet,
+                    role,
+                    query,
+                    emailAddressQuery,
+                    phoneNumberQuery,
+                    usernameQuery,
+                    nameQuery,
+                    lastActiveAtBefore,
+                    lastActiveAtAfter,
+                    createdAtBefore,
+                    createdAtAfter,
+                    limit,
+                    offset,
+                    options,
+                )
+        }
+
+        /** Updates the properties of an existing organization membership */
+        suspend fun update(
+            organizationId: String,
+            userId: String,
+            role: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<OrganizationMembership> {
+            return dev.octri.showcase.clerk.methods.OrganizationMembershipsMethods
+                .updateOrganizationMembershipWithRawResponse(
+                    clientConfig,
+                    organizationId,
+                    userId,
+                    role,
+                    options,
+                )
+        }
+
+        /** Removes the given membership from the organization */
+        suspend fun delete(
+            organizationId: String,
+            userId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<OrganizationMembership> {
+            return dev.octri.showcase.clerk.methods.OrganizationMembershipsMethods
+                .deleteOrganizationMembershipWithRawResponse(
+                    clientConfig,
+                    organizationId,
+                    userId,
+                    options,
+                )
         }
 
         /**
-         * Update an organization membership's metadata attributes by merging existing values with the provided
-         * parameters. Metadata values will be updated via a deep merge. Deep means that any nested JSON objects will be
-         * merged as well. You can remove metadata keys at any level by setting their value to `null`.
+         * Update an organization membership's metadata attributes by merging existing values with
+         * the provided parameters. Metadata values will be updated via a deep merge. Deep means
+         * that any nested JSON objects will be merged as well. You can remove metadata keys at any
+         * level by setting their value to `null`.
          */
         suspend fun updateMetadata(
             organizationId: String,
             userId: String,
             publicMetadata: Map<String, Any>? = null,
             privateMetadata: Map<String, Any>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OrganizationMembership> {
-            return dev.octri.showcase.clerk.methods.OrganizationMembershipsMethods.updateOrganizationMembershipMetadataWithRawResponse(
-                clientConfig,
-                organizationId,
-                userId,
-                publicMetadata,
-                privateMetadata,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.OrganizationMembershipsMethods
+                .updateOrganizationMembershipMetadataWithRawResponse(
+                    clientConfig,
+                    organizationId,
+                    userId,
+                    publicMetadata,
+                    privateMetadata,
+                    options,
+                )
         }
 
-        /**
-         * Retrieves all organization user memberships for the given instance.
-         */
+        /** Retrieves all organization user memberships for the given instance. */
         suspend fun listAll(
             orderBy: String? = null,
             limit: Long? = null,
             offset: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OrganizationMemberships> {
-            return dev.octri.showcase.clerk.methods.OrganizationMembershipsMethods.listOrganizationMembershipsAllWithRawResponse(
-                clientConfig,
-                orderBy,
-                limit,
-                offset,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.OrganizationMembershipsMethods
+                .listOrganizationMembershipsAllWithRawResponse(
+                    clientConfig,
+                    orderBy,
+                    limit,
+                    offset,
+                    options,
+                )
         }
-
     }
 }

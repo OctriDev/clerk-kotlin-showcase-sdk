@@ -6,12 +6,13 @@ package dev.octri.showcase.clerk.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class CreateUserEmailAddressIdentificationStatusItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateUserEmailAddressIdentificationStatusItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateUserEmailAddressIdentificationStatusItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -20,16 +21,18 @@ class CreateUserEmailAddressIdentificationStatusItemEnum private constructor(
         @JvmField val RESERVED = CreateUserEmailAddressIdentificationStatusItemEnum("reserved")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateUserEmailAddressIdentificationStatusItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateUserEmailAddressIdentificationStatusItemEnum(value)
     }
 }
 
-class CreateUserPhoneNumberIdentificationStatusItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateUserPhoneNumberIdentificationStatusItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateUserPhoneNumberIdentificationStatusItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -38,15 +41,17 @@ class CreateUserPhoneNumberIdentificationStatusItemEnum private constructor(
         @JvmField val RESERVED = CreateUserPhoneNumberIdentificationStatusItemEnum("reserved")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateUserPhoneNumberIdentificationStatusItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateUserPhoneNumberIdentificationStatusItemEnum(value)
     }
 }
 
-class VerifyTOTPResponseCodeTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VerifyTOTPResponseCodeTypeEnum && value == other.value
+class VerifyTOTPResponseCodeTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VerifyTOTPResponseCodeTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -55,6 +60,7 @@ class VerifyTOTPResponseCodeTypeEnum private constructor(
         @JvmField val BACKUP_CODE = VerifyTOTPResponseCodeTypeEnum("backup_code")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VerifyTOTPResponseCodeTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VerifyTOTPResponseCodeTypeEnum(value)
     }
 }

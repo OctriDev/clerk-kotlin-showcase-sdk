@@ -9,7 +9,7 @@ import dev.octri.showcase.clerk.SdkResource
 data class CreateAdminPortalLinkTokenBadRequestErrorErrorsItem(
     val message: String,
     @JsonProperty("long_message") val longMessage: String,
-    val code: String
+    val code: String,
 ) : SdkResource()
 
 data class CreateAdminPortalLinkTokenBadRequestError(
@@ -19,7 +19,7 @@ data class CreateAdminPortalLinkTokenBadRequestError(
 data class CreateAdminPortalLinkTokenConflictErrorErrorsItem(
     val message: String,
     @JsonProperty("long_message") val longMessage: String,
-    val code: String
+    val code: String,
 ) : SdkResource()
 
 data class CreateAdminPortalLinkTokenConflictError(
@@ -29,7 +29,7 @@ data class CreateAdminPortalLinkTokenConflictError(
 data class CreateAdminPortalLinkTokenPermissionDeniedErrorErrorsItem(
     val message: String,
     @JsonProperty("long_message") val longMessage: String,
-    val code: String
+    val code: String,
 ) : SdkResource()
 
 data class CreateAdminPortalLinkTokenPermissionDeniedError(
@@ -39,7 +39,7 @@ data class CreateAdminPortalLinkTokenPermissionDeniedError(
 data class CreateAdminPortalLinkTokenUnauthorizedErrorErrorsItem(
     val message: String,
     @JsonProperty("long_message") val longMessage: String,
-    val code: String
+    val code: String,
 ) : SdkResource()
 
 data class CreateAdminPortalLinkTokenUnauthorizedError(
@@ -49,7 +49,7 @@ data class CreateAdminPortalLinkTokenUnauthorizedError(
 data class RevokeAdminPortalLinkTokenBadRequestErrorErrorsItem(
     val message: String,
     @JsonProperty("long_message") val longMessage: String,
-    val code: String
+    val code: String,
 ) : SdkResource()
 
 data class RevokeAdminPortalLinkTokenBadRequestError(
@@ -59,7 +59,7 @@ data class RevokeAdminPortalLinkTokenBadRequestError(
 data class RevokeAdminPortalLinkTokenNotFoundErrorErrorsItem(
     val message: String,
     @JsonProperty("long_message") val longMessage: String,
-    val code: String
+    val code: String,
 ) : SdkResource()
 
 data class RevokeAdminPortalLinkTokenNotFoundError(
@@ -69,7 +69,7 @@ data class RevokeAdminPortalLinkTokenNotFoundError(
 data class RevokeAdminPortalLinkTokenPermissionDeniedErrorErrorsItem(
     val message: String,
     @JsonProperty("long_message") val longMessage: String,
-    val code: String
+    val code: String,
 ) : SdkResource()
 
 data class RevokeAdminPortalLinkTokenPermissionDeniedError(
@@ -79,7 +79,7 @@ data class RevokeAdminPortalLinkTokenPermissionDeniedError(
 data class RevokeAdminPortalLinkTokenUnauthorizedErrorErrorsItem(
     val message: String,
     @JsonProperty("long_message") val longMessage: String,
-    val code: String
+    val code: String,
 ) : SdkResource()
 
 data class RevokeAdminPortalLinkTokenUnauthorizedError(

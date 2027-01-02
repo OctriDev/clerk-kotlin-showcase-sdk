@@ -12,22 +12,29 @@ import dev.octri.showcase.clerk.models.User
 
 internal object UsersUnlockUserOperation {
     /**
-     * Removes the lock from a user account. Use `user_id` to identify the user whose lock you want to remove. A 200
-     * response returns the updated user object.
+     * Removes the lock from a user account. Use `user_id` to identify the user whose lock you want
+     * to remove. A 200 response returns the updated user object.
      *
      * Removes the lock from the given user.
      *
      * @param userId The ID of the user to unlock
      */
-    suspend fun unlockUser(clientConfig: ClientConfig, userId: String, options: RequestOptions? = null): User {
+    suspend fun unlockUser(
+        clientConfig: ClientConfig,
+        userId: String,
+        options: RequestOptions? = null,
+    ): User {
         return unlockUserWithRawResponse(clientConfig, userId, options).data
     }
 
-    /** [unlockUser], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [unlockUser], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun unlockUserWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<User> {
         return SdkClient.request<User>(
             SdkClient.RequestSpec(
@@ -36,7 +43,7 @@ internal object UsersUnlockUserOperation {
                 config = clientConfig,
                 operationId = "unlockUser",
                 options = options,
-                errors = mapOf("403" to ClerkErrors::class.java)
+                errors = mapOf("403" to ClerkErrors::class.java),
             )
         )
     }

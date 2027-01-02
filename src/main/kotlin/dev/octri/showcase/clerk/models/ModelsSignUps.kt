@@ -31,32 +31,24 @@ data class SignUp(
     @get:JsonInclude @JsonProperty("external_id") val externalId: String?,
     @get:JsonInclude @JsonProperty("created_session_id") val createdSessionId: String?,
     @get:JsonInclude @JsonProperty("created_user_id") val createdUserId: String?,
-    /**
-     * Unix timestamp at which the user abandoned the sign up attempt.
-     */
+    /** Unix timestamp at which the user abandoned the sign up attempt. */
     @JsonProperty("abandon_at") val abandonAt: Long,
-    /**
-     * Unix timestamp at which the user accepted the legal requirements.
-     */
+    /** Unix timestamp at which the user accepted the legal requirements. */
     @get:JsonInclude @JsonProperty("legal_accepted_at") val legalAcceptedAt: Long?,
     @JsonProperty("unsafe_metadata") val unsafeMetadata: Map<String, Any>? = null,
     @JsonProperty("public_metadata") val publicMetadata: Map<String, Any>? = null,
-    /**
-     * The IANA timezone associated with the sign-up attempt.
-     */
+    /** The IANA timezone associated with the sign-up attempt. */
     val timezone: String? = null,
-    /**
-     * The user locale preference for the sign-up specified as a BCP-47 language tag.
-     */
+    /** The user locale preference for the sign-up specified as a BCP-47 language tag. */
     val locale: String? = null,
-    @JsonProperty("external_account") val externalAccount: Map<String, Any>? = null
+    @JsonProperty("external_account") val externalAccount: Map<String, Any>? = null,
 ) : SdkResource()
 
-class SignUpObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class SignUpObjectEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is SignUpObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -64,15 +56,16 @@ class SignUpObjectEnum private constructor(
         @JvmField val SIGN_UP_ATTEMPT = SignUpObjectEnum("sign_up_attempt")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SignUpObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SignUpObjectEnum(value)
     }
 }
 
-class SignUpStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class SignUpStatusEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is SignUpStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -82,24 +75,26 @@ class SignUpStatusEnum private constructor(
         @JvmField val ABANDONED = SignUpStatusEnum("abandoned")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SignUpStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SignUpStatusEnum(value)
     }
 }
 
 data class SignUpVerification(
     @JsonProperty("next_action") val nextAction: SignUpVerificationNextActionEnum? = null,
-    @JsonProperty("supported_strategies") val supportedStrategies: List<String>? = null
+    @JsonProperty("supported_strategies") val supportedStrategies: List<String>? = null,
 ) : SdkResource() {
     @field:JsonAnySetter
     @get:JsonAnyGetter
     val additionalProperties: MutableMap<String, Any?> = linkedMapOf()
 }
 
-class SignUpVerificationNextActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SignUpVerificationNextActionEnum && value == other.value
+class SignUpVerificationNextActionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SignUpVerificationNextActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -109,7 +104,8 @@ class SignUpVerificationNextActionEnum private constructor(
         @JvmField val UNKNOWN = SignUpVerificationNextActionEnum("")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SignUpVerificationNextActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SignUpVerificationNextActionEnum(value)
     }
 }
 
@@ -117,5 +113,5 @@ data class SignUpVerifications(
     @get:JsonInclude @JsonProperty("email_address") val emailAddress: SignUpVerification?,
     @get:JsonInclude @JsonProperty("phone_number") val phoneNumber: SignUpVerification?,
     @get:JsonInclude @JsonProperty("web3_wallet") val web3Wallet: SignUpVerification?,
-    @get:JsonInclude @JsonProperty("external_account") val externalAccount: Map<String, Any>?
+    @get:JsonInclude @JsonProperty("external_account") val externalAccount: Map<String, Any>?,
 ) : SdkResource()

@@ -21,30 +21,33 @@ object RedirectUrls {
     /**
      * Lists all whitelisted redirect_urls for the instance
      *
-     * @param paginated Whether to paginate the results. If true, the results will be
-     *   paginated. If false, the results will not be paginated.
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
+     * @param paginated Whether to paginate the results. If true, the results will be paginated. If
+     *   false, the results will not be paginated.
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
      */
     suspend fun listRedirectUrls(
         clientConfig: ClientConfig,
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<RedirectURL> {
         return listRedirectUrlsWithRawResponse(clientConfig, paginated, limit, offset, options).data
     }
 
-    /** [listRedirectUrls], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listRedirectUrls], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun listRedirectUrlsWithRawResponse(
         clientConfig: ClientConfig,
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<RedirectURL>> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 500.0))
@@ -59,13 +62,14 @@ object RedirectUrls {
                 "GET",
                 "/redirect_urls",
                 config = clientConfig,
-                query = mapOf(
-                    "paginated" to SdkClient.queryValue(paginated),
-                    "limit" to SdkClient.queryValue(limit),
-                    "offset" to SdkClient.queryValue(offset)
-                ),
+                query =
+                    mapOf(
+                        "paginated" to SdkClient.queryValue(paginated),
+                        "limit" to SdkClient.queryValue(limit),
+                        "offset" to SdkClient.queryValue(offset),
+                    ),
                 operationId = "listRedirectUrls",
-                options = options
+                options = options,
             )
         )
     }
@@ -73,19 +77,19 @@ object RedirectUrls {
     /**
      * Lists all whitelisted redirect_urls for the instance
      *
-     * @param paginated Whether to paginate the results. If true, the results will be
-     *   paginated. If false, the results will not be paginated.
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
+     * @param paginated Whether to paginate the results. If true, the results will be paginated. If
+     *   false, the results will not be paginated.
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
      */
     fun listRedirectUrlsPaginated(
         clientConfig: ClientConfig,
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<RedirectURL> =
         sdkItems(listRedirectUrlsPages(clientConfig, paginated, limit, offset, options))
 
@@ -95,38 +99,43 @@ object RedirectUrls {
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<RedirectURL>, RedirectURL>> = sdkPages(offset) { position ->
-        val count = position ?: 0L
-        val found = listRedirectUrls(clientConfig, paginated, limit, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val isLast = limit != null && limit <= 500 && found.size < limit
-        val next: Long? = if (isLast) null else count + found.size
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<RedirectURL>, RedirectURL>> =
+        sdkPages(offset) { position ->
+            val count = position ?: 0L
+            val found = listRedirectUrls(clientConfig, paginated, limit, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val isLast = limit != null && limit <= 500 && found.size < limit
+            val next: Long? = if (isLast) null else count + found.size
+            Triple(found, found, next)
+        }
 
     /**
-     * Creates a redirect URL. When you provide a request body, include `url` as a full URL prefixed with `` or a URL
-     * using a custom scheme. The response includes the created redirect URL and its timestamps.
+     * Creates a redirect URL. When you provide a request body, include `url` as a full URL prefixed
+     * with `` or a URL using a custom scheme. The response includes the created redirect URL and
+     * its timestamps.
      *
      * Create a redirect URL
      *
-     * @param url The full URL value prefixed with `` or a custom scheme e.g.
-     *   `"my-app.com or `"my-app://oauth-callback"`
+     * @param url The full URL value prefixed with `` or a custom scheme e.g. `"my-app.com or
+     *   `"my-app://oauth-callback"`
      */
     suspend fun createRedirectUrl(
         clientConfig: ClientConfig,
         url: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RedirectURL {
         return createRedirectUrlWithRawResponse(clientConfig, url, options).data
     }
 
-    /** [createRedirectUrl], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createRedirectUrl], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun createRedirectUrlWithRawResponse(
         clientConfig: ClientConfig,
         url: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RedirectURL> {
         return SdkClient.request<RedirectURL>(
             SdkClient.RequestSpec(
@@ -136,7 +145,7 @@ object RedirectUrls {
                 body = SdkClient.bodyMap("url" to url),
                 operationId = "createRedirectUrl",
                 options = options,
-                errors = mapOf("400" to ClerkErrors::class.java, "422" to ClerkErrors::class.java)
+                errors = mapOf("400" to ClerkErrors::class.java, "422" to ClerkErrors::class.java),
             )
         )
     }
@@ -146,15 +155,22 @@ object RedirectUrls {
      *
      * @param id The ID of the redirect URL
      */
-    suspend fun getRedirectUrl(clientConfig: ClientConfig, id: String, options: RequestOptions? = null): RedirectURL {
+    suspend fun getRedirectUrl(
+        clientConfig: ClientConfig,
+        id: String,
+        options: RequestOptions? = null,
+    ): RedirectURL {
         return getRedirectUrlWithRawResponse(clientConfig, id, options).data
     }
 
-    /** [getRedirectUrl], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getRedirectUrl], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getRedirectUrlWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RedirectURL> {
         return SdkClient.request<RedirectURL>(
             SdkClient.RequestSpec(
@@ -163,7 +179,7 @@ object RedirectUrls {
                 config = clientConfig,
                 operationId = "getRedirectUrl",
                 options = options,
-                errors = mapOf("404" to ClerkErrors::class.java)
+                errors = mapOf("404" to ClerkErrors::class.java),
             )
         )
     }
@@ -176,16 +192,19 @@ object RedirectUrls {
     suspend fun deleteRedirectUrl(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedObject {
         return deleteRedirectUrlWithRawResponse(clientConfig, id, options).data
     }
 
-    /** [deleteRedirectUrl], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteRedirectUrl], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun deleteRedirectUrlWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedObject> {
         return SdkClient.request<DeletedObject>(
             SdkClient.RequestSpec(
@@ -194,9 +213,8 @@ object RedirectUrls {
                 config = clientConfig,
                 operationId = "deleteRedirectUrl",
                 options = options,
-                errors = mapOf("404" to ClerkErrors::class.java)
+                errors = mapOf("404" to ClerkErrors::class.java),
             )
         )
     }
-
 }

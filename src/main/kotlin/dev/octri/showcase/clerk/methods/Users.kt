@@ -36,34 +36,29 @@ import kotlin.Deprecated
 import kotlinx.coroutines.flow.Flow
 
 object Users {
-    data class VerifyPasswordResponse(
-        val verified: Boolean? = null
-    ) : SdkResource()
+    data class VerifyPasswordResponse(val verified: Boolean? = null) : SdkResource()
 
     data class VerifyTOTPResponse(
         val verified: Boolean? = null,
-        @JsonProperty("code_type") val codeType: VerifyTOTPResponseCodeTypeEnum? = null
+        @JsonProperty("code_type") val codeType: VerifyTOTPResponseCodeTypeEnum? = null,
     ) : SdkResource()
 
-    data class DisableMFAResponse(
-        @JsonProperty("user_id") val userId: String? = null
-    ) : SdkResource()
+    data class DisableMFAResponse(@JsonProperty("user_id") val userId: String? = null) :
+        SdkResource()
 
-    data class DeleteBackupCodeResponse(
-        @JsonProperty("user_id") val userId: String? = null
-    ) : SdkResource()
+    data class DeleteBackupCodeResponse(@JsonProperty("user_id") val userId: String? = null) :
+        SdkResource()
 
-    data class DeleteTOTPResponse(
-        @JsonProperty("user_id") val userId: String? = null
-    ) : SdkResource()
+    data class DeleteTOTPResponse(@JsonProperty("user_id") val userId: String? = null) :
+        SdkResource()
 
     /**
-     * Returns a list of all users.
-     * The users are returned sorted by creation date, with the newest users appearing first.
-     * To walk more than a few pages, paginate with `starting_after` rather than `offset`.
-     * A cursor page costs the same no matter how far into the list it sits, while a large `offset`
-     * has to walk and discard every row before it, so it gets progressively slower and eventually
-     * times out. Cursor pagination requires the `created_at` ordering, which is the default.
+     * Returns a list of all users. The users are returned sorted by creation date, with the newest
+     * users appearing first. To walk more than a few pages, paginate with `starting_after` rather
+     * than `offset`. A cursor page costs the same no matter how far into the list it sits, while a
+     * large `offset` has to walk and discard every row before it, so it gets progressively slower
+     * and eventually times out. Cursor pagination requires the `created_at` ordering, which is the
+     * default.
      */
     suspend fun listUsers(
         clientConfig: ClientConfig,
@@ -93,7 +88,7 @@ object Users {
         offset: Long? = null,
         startingAfter: String? = null,
         orderBy: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<User> =
         dev.octri.showcase.clerk.methods.UsersListUsersOperation.listUsers(
             clientConfig,
@@ -127,12 +122,12 @@ object Users {
         )
 
     /**
-     * Returns a list of all users.
-     * The users are returned sorted by creation date, with the newest users appearing first.
-     * To walk more than a few pages, paginate with `starting_after` rather than `offset`.
-     * A cursor page costs the same no matter how far into the list it sits, while a large `offset`
-     * has to walk and discard every row before it, so it gets progressively slower and eventually
-     * times out. Cursor pagination requires the `created_at` ordering, which is the default.
+     * Returns a list of all users. The users are returned sorted by creation date, with the newest
+     * users appearing first. To walk more than a few pages, paginate with `starting_after` rather
+     * than `offset`. A cursor page costs the same no matter how far into the list it sits, while a
+     * large `offset` has to walk and discard every row before it, so it gets progressively slower
+     * and eventually times out. Cursor pagination requires the `created_at` ordering, which is the
+     * default.
      */
     suspend fun listUsersWithRawResponse(
         clientConfig: ClientConfig,
@@ -162,7 +157,7 @@ object Users {
         offset: Long? = null,
         startingAfter: String? = null,
         orderBy: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<User>> =
         dev.octri.showcase.clerk.methods.UsersListUsersOperation.listUsersWithRawResponse(
             clientConfig,
@@ -196,12 +191,12 @@ object Users {
         )
 
     /**
-     * Iterates through all pages: Returns a list of all users.
-     * The users are returned sorted by creation date, with the newest users appearing first.
-     * To walk more than a few pages, paginate with `starting_after` rather than `offset`.
-     * A cursor page costs the same no matter how far into the list it sits, while a large `offset`
-     * has to walk and discard every row before it, so it gets progressively slower and eventually
-     * times out. Cursor pagination requires the `created_at` ordering, which is the default.
+     * Iterates through all pages: Returns a list of all users. The users are returned sorted by
+     * creation date, with the newest users appearing first. To walk more than a few pages, paginate
+     * with `starting_after` rather than `offset`. A cursor page costs the same no matter how far
+     * into the list it sits, while a large `offset` has to walk and discard every row before it, so
+     * it gets progressively slower and eventually times out. Cursor pagination requires the
+     * `created_at` ordering, which is the default.
      */
     fun listUsersPaginated(
         clientConfig: ClientConfig,
@@ -231,7 +226,7 @@ object Users {
         offset: Long? = null,
         startingAfter: String? = null,
         orderBy: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<User> =
         dev.octri.showcase.clerk.methods.UsersListUsersOperation.listUsersPaginated(
             clientConfig,
@@ -265,12 +260,12 @@ object Users {
         )
 
     /**
-     * Returns a list of all users.
-     * The users are returned sorted by creation date, with the newest users appearing first.
-     * To walk more than a few pages, paginate with `starting_after` rather than `offset`.
-     * A cursor page costs the same no matter how far into the list it sits, while a large `offset`
-     * has to walk and discard every row before it, so it gets progressively slower and eventually
-     * times out. Cursor pagination requires the `created_at` ordering, which is the default.
+     * Returns a list of all users. The users are returned sorted by creation date, with the newest
+     * users appearing first. To walk more than a few pages, paginate with `starting_after` rather
+     * than `offset`. A cursor page costs the same no matter how far into the list it sits, while a
+     * large `offset` has to walk and discard every row before it, so it gets progressively slower
+     * and eventually times out. Cursor pagination requires the `created_at` ordering, which is the
+     * default.
      */
     fun listUsersPages(
         clientConfig: ClientConfig,
@@ -300,7 +295,7 @@ object Users {
         offset: Long? = null,
         startingAfter: String? = null,
         orderBy: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<User>, User>> =
         dev.octri.showcase.clerk.methods.UsersListUsersOperation.listUsersPages(
             clientConfig,
@@ -334,14 +329,15 @@ object Users {
         )
 
     /**
-     * Creates a new user. Your user management settings determine how you should setup your user model.
-     * By default, any email address and phone number created using this method is marked as verified. Use the
-     * `email_address_identification_status` and `phone_number_identification_status` arrays to instead create some or
-     * all of them as reserved (unverified but usable for sign-in and locked so no other user can claim them).
-     * Note: If you are performing a migration, check out our guide on [zero downtime
-     * migrations](https://clerk.com/docs/deployments/migrate-overview).
-     * The following rate limit rules apply to this endpoint: 1000 requests per 10 seconds for production instances and
-     * 100 requests per 10 seconds for development instances
+     * Creates a new user. Your user management settings determine how you should setup your user
+     * model. By default, any email address and phone number created using this method is marked as
+     * verified. Use the `email_address_identification_status` and
+     * `phone_number_identification_status` arrays to instead create some or all of them as reserved
+     * (unverified but usable for sign-in and locked so no other user can claim them). Note: If you
+     * are performing a migration, check out our guide on
+     * [zero downtime migrations](https://clerk.com/docs/deployments/migrate-overview). The
+     * following rate limit rules apply to this endpoint: 1000 requests per 10 seconds for
+     * production instances and 100 requests per 10 seconds for development instances
      */
     suspend fun createUser(
         clientConfig: ClientConfig,
@@ -351,9 +347,12 @@ object Users {
         locale: String? = null,
         timezone: String? = null,
         emailAddress: List<String>? = null,
-        emailAddressIdentificationStatus: List<CreateUserEmailAddressIdentificationStatusItemEnum>? = null,
+        emailAddressIdentificationStatus:
+            List<CreateUserEmailAddressIdentificationStatusItemEnum>? =
+            null,
         phoneNumber: List<String>? = null,
-        phoneNumberIdentificationStatus: List<CreateUserPhoneNumberIdentificationStatusItemEnum>? = null,
+        phoneNumberIdentificationStatus: List<CreateUserPhoneNumberIdentificationStatusItemEnum>? =
+            null,
         web3Wallet: List<String>? = null,
         username: String? = null,
         password: String? = null,
@@ -377,7 +376,7 @@ object Users {
         bypassClientTrust: Boolean? = null,
         banned: Boolean? = null,
         locked: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): User =
         dev.octri.showcase.clerk.methods.UsersCreateUserOperation.createUser(
             clientConfig,
@@ -417,14 +416,15 @@ object Users {
         )
 
     /**
-     * Creates a new user. Your user management settings determine how you should setup your user model.
-     * By default, any email address and phone number created using this method is marked as verified. Use the
-     * `email_address_identification_status` and `phone_number_identification_status` arrays to instead create some or
-     * all of them as reserved (unverified but usable for sign-in and locked so no other user can claim them).
-     * Note: If you are performing a migration, check out our guide on [zero downtime
-     * migrations](https://clerk.com/docs/deployments/migrate-overview).
-     * The following rate limit rules apply to this endpoint: 1000 requests per 10 seconds for production instances and
-     * 100 requests per 10 seconds for development instances
+     * Creates a new user. Your user management settings determine how you should setup your user
+     * model. By default, any email address and phone number created using this method is marked as
+     * verified. Use the `email_address_identification_status` and
+     * `phone_number_identification_status` arrays to instead create some or all of them as reserved
+     * (unverified but usable for sign-in and locked so no other user can claim them). Note: If you
+     * are performing a migration, check out our guide on
+     * [zero downtime migrations](https://clerk.com/docs/deployments/migrate-overview). The
+     * following rate limit rules apply to this endpoint: 1000 requests per 10 seconds for
+     * production instances and 100 requests per 10 seconds for development instances
      */
     suspend fun createUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -434,9 +434,12 @@ object Users {
         locale: String? = null,
         timezone: String? = null,
         emailAddress: List<String>? = null,
-        emailAddressIdentificationStatus: List<CreateUserEmailAddressIdentificationStatusItemEnum>? = null,
+        emailAddressIdentificationStatus:
+            List<CreateUserEmailAddressIdentificationStatusItemEnum>? =
+            null,
         phoneNumber: List<String>? = null,
-        phoneNumberIdentificationStatus: List<CreateUserPhoneNumberIdentificationStatusItemEnum>? = null,
+        phoneNumberIdentificationStatus: List<CreateUserPhoneNumberIdentificationStatusItemEnum>? =
+            null,
         web3Wallet: List<String>? = null,
         username: String? = null,
         password: String? = null,
@@ -460,7 +463,7 @@ object Users {
         bypassClientTrust: Boolean? = null,
         banned: Boolean? = null,
         locked: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<User> =
         dev.octri.showcase.clerk.methods.UsersCreateUserOperation.createUserWithRawResponse(
             clientConfig,
@@ -499,9 +502,7 @@ object Users {
             options,
         )
 
-    /**
-     * Returns a total count of all users that match the given filtering criteria.
-     */
+    /** Returns a total count of all users that match the given filtering criteria. */
     suspend fun getUsersCount(
         clientConfig: ClientConfig,
         emailAddress: List<String>? = null,
@@ -526,7 +527,7 @@ object Users {
         lastSignInAtAfter: Long? = null,
         provider: String? = null,
         providerUserId: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TotalCount =
         dev.octri.showcase.clerk.methods.UsersGetUsersCountOperation.getUsersCount(
             clientConfig,
@@ -555,9 +556,7 @@ object Users {
             options,
         )
 
-    /**
-     * Returns a total count of all users that match the given filtering criteria.
-     */
+    /** Returns a total count of all users that match the given filtering criteria. */
     suspend fun getUsersCountWithRawResponse(
         clientConfig: ClientConfig,
         emailAddress: List<String>? = null,
@@ -582,7 +581,7 @@ object Users {
         lastSignInAtAfter: Long? = null,
         provider: String? = null,
         providerUserId: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TotalCount> =
         dev.octri.showcase.clerk.methods.UsersGetUsersCountOperation.getUsersCountWithRawResponse(
             clientConfig,
@@ -612,10 +611,14 @@ object Users {
         )
 
     /**
-     * Retrieves the details of a user by their identifier. Use `user_id` to select the user whose account details you
-     * need.
+     * Retrieves the details of a user by their identifier. Use `user_id` to select the user whose
+     * account details you need.
      */
-    suspend fun getUser(clientConfig: ClientConfig, userId: String, options: RequestOptions? = null): User =
+    suspend fun getUser(
+        clientConfig: ClientConfig,
+        userId: String,
+        options: RequestOptions? = null,
+    ): User =
         dev.octri.showcase.clerk.methods.UsersGetUserOperation.getUser(
             clientConfig,
             userId,
@@ -623,13 +626,13 @@ object Users {
         )
 
     /**
-     * Retrieves the details of a user by their identifier. Use `user_id` to select the user whose account details you
-     * need.
+     * Retrieves the details of a user by their identifier. Use `user_id` to select the user whose
+     * account details you need.
      */
     suspend fun getUserWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<User> =
         dev.octri.showcase.clerk.methods.UsersGetUserOperation.getUserWithRawResponse(
             clientConfig,
@@ -638,14 +641,13 @@ object Users {
         )
 
     /**
-     * Update a user's attributes.
-     * You can set the user's primary contact identifiers (email address and phone numbers) by updating the
-     * `primary_email_address_id` and `primary_phone_number_id` attributes respectively.
-     * Both IDs should correspond to verified identifications that belong to the user.
-     * You can remove a user's username by setting the username attribute to null or the blank string "".
-     * As of API version 2026-05-12, this endpoint no longer accepts `public_metadata`, `private_metadata`, or
-     * `unsafe_metadata`.
-     * Use `PATCH /v1/users/{user_id}/metadata` to merge updates into existing metadata, or `PUT
+     * Update a user's attributes. You can set the user's primary contact identifiers (email address
+     * and phone numbers) by updating the `primary_email_address_id` and `primary_phone_number_id`
+     * attributes respectively. Both IDs should correspond to verified identifications that belong
+     * to the user. You can remove a user's username by setting the username attribute to null or
+     * the blank string "". As of API version 2026-05-12, this endpoint no longer accepts
+     * `public_metadata`, `private_metadata`, or `unsafe_metadata`. Use `PATCH
+     * /v1/users/{user_id}/metadata` to merge updates into existing metadata, or `PUT
      * /v1/users/{user_id}/metadata` to replace a metadata field entirely.
      */
     suspend fun updateUser(
@@ -676,7 +678,7 @@ object Users {
         createOrganizationsLimit: Long? = null,
         createdAt: String? = null,
         bypassClientTrust: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): User =
         dev.octri.showcase.clerk.methods.UsersUpdateUserOperation.updateUser(
             clientConfig,
@@ -710,14 +712,13 @@ object Users {
         )
 
     /**
-     * Update a user's attributes.
-     * You can set the user's primary contact identifiers (email address and phone numbers) by updating the
-     * `primary_email_address_id` and `primary_phone_number_id` attributes respectively.
-     * Both IDs should correspond to verified identifications that belong to the user.
-     * You can remove a user's username by setting the username attribute to null or the blank string "".
-     * As of API version 2026-05-12, this endpoint no longer accepts `public_metadata`, `private_metadata`, or
-     * `unsafe_metadata`.
-     * Use `PATCH /v1/users/{user_id}/metadata` to merge updates into existing metadata, or `PUT
+     * Update a user's attributes. You can set the user's primary contact identifiers (email address
+     * and phone numbers) by updating the `primary_email_address_id` and `primary_phone_number_id`
+     * attributes respectively. Both IDs should correspond to verified identifications that belong
+     * to the user. You can remove a user's username by setting the username attribute to null or
+     * the blank string "". As of API version 2026-05-12, this endpoint no longer accepts
+     * `public_metadata`, `private_metadata`, or `unsafe_metadata`. Use `PATCH
+     * /v1/users/{user_id}/metadata` to merge updates into existing metadata, or `PUT
      * /v1/users/{user_id}/metadata` to replace a metadata field entirely.
      */
     suspend fun updateUserWithRawResponse(
@@ -748,7 +749,7 @@ object Users {
         createOrganizationsLimit: Long? = null,
         createdAt: String? = null,
         bypassClientTrust: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<User> =
         dev.octri.showcase.clerk.methods.UsersUpdateUserOperation.updateUserWithRawResponse(
             clientConfig,
@@ -782,10 +783,14 @@ object Users {
         )
 
     /**
-     * Deletes the specified user. Use `user_id` to identify the user to remove; the response confirms whether the
-     * deletion occurred.
+     * Deletes the specified user. Use `user_id` to identify the user to remove; the response
+     * confirms whether the deletion occurred.
      */
-    suspend fun deleteUser(clientConfig: ClientConfig, userId: String, options: RequestOptions? = null): DeletedObject =
+    suspend fun deleteUser(
+        clientConfig: ClientConfig,
+        userId: String,
+        options: RequestOptions? = null,
+    ): DeletedObject =
         dev.octri.showcase.clerk.methods.UsersDeleteUserOperation.deleteUser(
             clientConfig,
             userId,
@@ -793,13 +798,13 @@ object Users {
         )
 
     /**
-     * Deletes the specified user. Use `user_id` to identify the user to remove; the response confirms whether the
-     * deletion occurred.
+     * Deletes the specified user. Use `user_id` to identify the user to remove; the response
+     * confirms whether the deletion occurred.
      */
     suspend fun deleteUserWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedObject> =
         dev.octri.showcase.clerk.methods.UsersDeleteUserOperation.deleteUserWithRawResponse(
             clientConfig,
@@ -808,10 +813,14 @@ object Users {
         )
 
     /**
-     * Marks the given user as banned, which means that all their sessions are revoked and they are not allowed to sign
-     * in again.
+     * Marks the given user as banned, which means that all their sessions are revoked and they are
+     * not allowed to sign in again.
      */
-    suspend fun banUser(clientConfig: ClientConfig, userId: String, options: RequestOptions? = null): User =
+    suspend fun banUser(
+        clientConfig: ClientConfig,
+        userId: String,
+        options: RequestOptions? = null,
+    ): User =
         dev.octri.showcase.clerk.methods.UsersBanUserOperation.banUser(
             clientConfig,
             userId,
@@ -819,13 +828,13 @@ object Users {
         )
 
     /**
-     * Marks the given user as banned, which means that all their sessions are revoked and they are not allowed to sign
-     * in again.
+     * Marks the given user as banned, which means that all their sessions are revoked and they are
+     * not allowed to sign in again.
      */
     suspend fun banUserWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<User> =
         dev.octri.showcase.clerk.methods.UsersBanUserOperation.banUserWithRawResponse(
             clientConfig,
@@ -834,10 +843,14 @@ object Users {
         )
 
     /**
-     * Removes the ban mark from a user account. Use `user_id` to identify the user whose ban you want to remove. A 200
-     * response returns the updated user object.
+     * Removes the ban mark from a user account. Use `user_id` to identify the user whose ban you
+     * want to remove. A 200 response returns the updated user object.
      */
-    suspend fun unbanUser(clientConfig: ClientConfig, userId: String, options: RequestOptions? = null): User =
+    suspend fun unbanUser(
+        clientConfig: ClientConfig,
+        userId: String,
+        options: RequestOptions? = null,
+    ): User =
         dev.octri.showcase.clerk.methods.UsersUnbanUserOperation.unbanUser(
             clientConfig,
             userId,
@@ -845,13 +858,13 @@ object Users {
         )
 
     /**
-     * Removes the ban mark from a user account. Use `user_id` to identify the user whose ban you want to remove. A 200
-     * response returns the updated user object.
+     * Removes the ban mark from a user account. Use `user_id` to identify the user whose ban you
+     * want to remove. A 200 response returns the updated user object.
      */
     suspend fun unbanUserWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<User> =
         dev.octri.showcase.clerk.methods.UsersUnbanUserOperation.unbanUserWithRawResponse(
             clientConfig,
@@ -860,13 +873,13 @@ object Users {
         )
 
     /**
-     * Marks multiple users as banned, which means that all their sessions are revoked and they are not allowed to sign
-     * in again.
+     * Marks multiple users as banned, which means that all their sessions are revoked and they are
+     * not allowed to sign in again.
      */
     suspend fun banUsersBulk(
         clientConfig: ClientConfig,
         userIds: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<User> =
         dev.octri.showcase.clerk.methods.UsersBanUsersBulkOperation.banUsersBulk(
             clientConfig,
@@ -875,13 +888,13 @@ object Users {
         )
 
     /**
-     * Marks multiple users as banned, which means that all their sessions are revoked and they are not allowed to sign
-     * in again.
+     * Marks multiple users as banned, which means that all their sessions are revoked and they are
+     * not allowed to sign in again.
      */
     suspend fun banUsersBulkWithRawResponse(
         clientConfig: ClientConfig,
         userIds: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<User>> =
         dev.octri.showcase.clerk.methods.UsersBanUsersBulkOperation.banUsersBulkWithRawResponse(
             clientConfig,
@@ -890,13 +903,13 @@ object Users {
         )
 
     /**
-     * Removes the ban marks from multiple user accounts in one request. Supply `user_ids` with between 1 and 50 user
-     * IDs. A 200 response returns the updated user objects.
+     * Removes the ban marks from multiple user accounts in one request. Supply `user_ids` with
+     * between 1 and 50 user IDs. A 200 response returns the updated user objects.
      */
     suspend fun unbanUsersBulk(
         clientConfig: ClientConfig,
         userIds: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<User> =
         dev.octri.showcase.clerk.methods.UsersUnbanUsersBulkOperation.unbanUsersBulk(
             clientConfig,
@@ -905,13 +918,13 @@ object Users {
         )
 
     /**
-     * Removes the ban marks from multiple user accounts in one request. Supply `user_ids` with between 1 and 50 user
-     * IDs. A 200 response returns the updated user objects.
+     * Removes the ban marks from multiple user accounts in one request. Supply `user_ids` with
+     * between 1 and 50 user IDs. A 200 response returns the updated user objects.
      */
     suspend fun unbanUsersBulkWithRawResponse(
         clientConfig: ClientConfig,
         userIds: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<User>> =
         dev.octri.showcase.clerk.methods.UsersUnbanUsersBulkOperation.unbanUsersBulkWithRawResponse(
             clientConfig,
@@ -920,10 +933,14 @@ object Users {
         )
 
     /**
-     * Marks the given user as locked, which means they are not allowed to sign in again until the lock expires.
-     * Lock duration can be configured in the instance's restrictions settings.
+     * Marks the given user as locked, which means they are not allowed to sign in again until the
+     * lock expires. Lock duration can be configured in the instance's restrictions settings.
      */
-    suspend fun lockUser(clientConfig: ClientConfig, userId: String, options: RequestOptions? = null): User =
+    suspend fun lockUser(
+        clientConfig: ClientConfig,
+        userId: String,
+        options: RequestOptions? = null,
+    ): User =
         dev.octri.showcase.clerk.methods.UsersLockUserOperation.lockUser(
             clientConfig,
             userId,
@@ -931,13 +948,13 @@ object Users {
         )
 
     /**
-     * Marks the given user as locked, which means they are not allowed to sign in again until the lock expires.
-     * Lock duration can be configured in the instance's restrictions settings.
+     * Marks the given user as locked, which means they are not allowed to sign in again until the
+     * lock expires. Lock duration can be configured in the instance's restrictions settings.
      */
     suspend fun lockUserWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<User> =
         dev.octri.showcase.clerk.methods.UsersLockUserOperation.lockUserWithRawResponse(
             clientConfig,
@@ -946,10 +963,14 @@ object Users {
         )
 
     /**
-     * Removes the lock from a user account. Use `user_id` to identify the user whose lock you want to remove. A 200
-     * response returns the updated user object.
+     * Removes the lock from a user account. Use `user_id` to identify the user whose lock you want
+     * to remove. A 200 response returns the updated user object.
      */
-    suspend fun unlockUser(clientConfig: ClientConfig, userId: String, options: RequestOptions? = null): User =
+    suspend fun unlockUser(
+        clientConfig: ClientConfig,
+        userId: String,
+        options: RequestOptions? = null,
+    ): User =
         dev.octri.showcase.clerk.methods.UsersUnlockUserOperation.unlockUser(
             clientConfig,
             userId,
@@ -957,13 +978,13 @@ object Users {
         )
 
     /**
-     * Removes the lock from a user account. Use `user_id` to identify the user whose lock you want to remove. A 200
-     * response returns the updated user object.
+     * Removes the lock from a user account. Use `user_id` to identify the user whose lock you want
+     * to remove. A 200 response returns the updated user object.
      */
     suspend fun unlockUserWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<User> =
         dev.octri.showcase.clerk.methods.UsersUnlockUserOperation.unlockUserWithRawResponse(
             clientConfig,
@@ -972,14 +993,15 @@ object Users {
         )
 
     /**
-     * Sets or replaces a user's profile image. Send the image in the `file` field as multipart form data, and use
-     * `user_id` to identify the account to update. A 200 response returns the updated user object.
+     * Sets or replaces a user's profile image. Send the image in the `file` field as multipart form
+     * data, and use `user_id` to identify the account to update. A 200 response returns the updated
+     * user object.
      */
     suspend fun setUserProfileImage(
         clientConfig: ClientConfig,
         userId: String,
         file: SdkClient.UploadFile? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): User =
         dev.octri.showcase.clerk.methods.UsersSetUserProfileImageOperation.setUserProfileImage(
             clientConfig,
@@ -989,59 +1011,62 @@ object Users {
         )
 
     /**
-     * Sets or replaces a user's profile image. Send the image in the `file` field as multipart form data, and use
-     * `user_id` to identify the account to update. A 200 response returns the updated user object.
+     * Sets or replaces a user's profile image. Send the image in the `file` field as multipart form
+     * data, and use `user_id` to identify the account to update. A 200 response returns the updated
+     * user object.
      */
     suspend fun setUserProfileImageWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
         file: SdkClient.UploadFile? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<User> =
-        dev.octri.showcase.clerk.methods.UsersSetUserProfileImageOperation.setUserProfileImageWithRawResponse(
-            clientConfig,
-            userId,
-            file,
-            options,
-        )
+        dev.octri.showcase.clerk.methods.UsersSetUserProfileImageOperation
+            .setUserProfileImageWithRawResponse(
+                clientConfig,
+                userId,
+                file,
+                options,
+            )
 
     /**
-     * Deletes the profile image associated with a user account. Use `user_id` to identify the account whose image you
-     * want to remove. A 200 response returns the updated user object.
+     * Deletes the profile image associated with a user account. Use `user_id` to identify the
+     * account whose image you want to remove. A 200 response returns the updated user object.
      */
     suspend fun deleteUserProfileImage(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): User =
-        dev.octri.showcase.clerk.methods.UsersDeleteUserProfileImageOperation.deleteUserProfileImage(
-            clientConfig,
-            userId,
-            options,
-        )
+        dev.octri.showcase.clerk.methods.UsersDeleteUserProfileImageOperation
+            .deleteUserProfileImage(
+                clientConfig,
+                userId,
+                options,
+            )
 
     /**
-     * Deletes the profile image associated with a user account. Use `user_id` to identify the account whose image you
-     * want to remove. A 200 response returns the updated user object.
+     * Deletes the profile image associated with a user account. Use `user_id` to identify the
+     * account whose image you want to remove. A 200 response returns the updated user object.
      */
     suspend fun deleteUserProfileImageWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<User> =
-        dev.octri.showcase.clerk.methods.UsersDeleteUserProfileImageOperation.deleteUserProfileImageWithRawResponse(
-            clientConfig,
-            userId,
-            options,
-        )
+        dev.octri.showcase.clerk.methods.UsersDeleteUserProfileImageOperation
+            .deleteUserProfileImageWithRawResponse(
+                clientConfig,
+                userId,
+                options,
+            )
 
     /**
      * Update a user's metadata attributes by merging existing values with the provided parameters.
-     * This endpoint behaves differently than the *Update a user* endpoint.
-     * Metadata values will not be replaced entirely.
-     * Instead, a deep merge will be performed.
-     * Deep means that any nested JSON objects will be merged as well.
-     * You can remove metadata keys at any level by setting their value to `null`.
+     * This endpoint behaves differently than the *Update a user* endpoint. Metadata values will not
+     * be replaced entirely. Instead, a deep merge will be performed. Deep means that any nested
+     * JSON objects will be merged as well. You can remove metadata keys at any level by setting
+     * their value to `null`.
      */
     suspend fun updateUserMetadata(
         clientConfig: ClientConfig,
@@ -1049,7 +1074,7 @@ object Users {
         publicMetadata: Map<String, Any>? = null,
         privateMetadata: Map<String, Any>? = null,
         unsafeMetadata: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): User =
         dev.octri.showcase.clerk.methods.UsersUpdateUserMetadataOperation.updateUserMetadata(
             clientConfig,
@@ -1062,11 +1087,10 @@ object Users {
 
     /**
      * Update a user's metadata attributes by merging existing values with the provided parameters.
-     * This endpoint behaves differently than the *Update a user* endpoint.
-     * Metadata values will not be replaced entirely.
-     * Instead, a deep merge will be performed.
-     * Deep means that any nested JSON objects will be merged as well.
-     * You can remove metadata keys at any level by setting their value to `null`.
+     * This endpoint behaves differently than the *Update a user* endpoint. Metadata values will not
+     * be replaced entirely. Instead, a deep merge will be performed. Deep means that any nested
+     * JSON objects will be merged as well. You can remove metadata keys at any level by setting
+     * their value to `null`.
      */
     suspend fun updateUserMetadataWithRawResponse(
         clientConfig: ClientConfig,
@@ -1074,25 +1098,24 @@ object Users {
         publicMetadata: Map<String, Any>? = null,
         privateMetadata: Map<String, Any>? = null,
         unsafeMetadata: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<User> =
-        dev.octri.showcase.clerk.methods.UsersUpdateUserMetadataOperation.updateUserMetadataWithRawResponse(
-            clientConfig,
-            userId,
-            publicMetadata,
-            privateMetadata,
-            unsafeMetadata,
-            options,
-        )
+        dev.octri.showcase.clerk.methods.UsersUpdateUserMetadataOperation
+            .updateUserMetadataWithRawResponse(
+                clientConfig,
+                userId,
+                publicMetadata,
+                privateMetadata,
+                unsafeMetadata,
+                options,
+            )
 
     /**
-     * Replace a user's metadata attributes with the provided values.
-     * Unlike `PATCH /v1/users/{user_id}/metadata` (merge semantics), this endpoint
-     * replaces the supplied metadata fields entirely — the prior contents of each
-     * supplied field are discarded. Fields omitted from the request body are
-     * left unchanged.
-     * Prefer the `PATCH` endpoint for partial updates. Use `PUT` only when you
-     * explicitly intend to overwrite a metadata field wholesale.
+     * Replace a user's metadata attributes with the provided values. Unlike `PATCH
+     * /v1/users/{user_id}/metadata` (merge semantics), this endpoint replaces the supplied metadata
+     * fields entirely — the prior contents of each supplied field are discarded. Fields omitted
+     * from the request body are left unchanged. Prefer the `PATCH` endpoint for partial updates.
+     * Use `PUT` only when you explicitly intend to overwrite a metadata field wholesale.
      */
     suspend fun replaceUserMetadata(
         clientConfig: ClientConfig,
@@ -1100,7 +1123,7 @@ object Users {
         publicMetadata: Map<String, Any>? = null,
         privateMetadata: Map<String, Any>? = null,
         unsafeMetadata: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): User =
         dev.octri.showcase.clerk.methods.UsersReplaceUserMetadataOperation.replaceUserMetadata(
             clientConfig,
@@ -1112,13 +1135,11 @@ object Users {
         )
 
     /**
-     * Replace a user's metadata attributes with the provided values.
-     * Unlike `PATCH /v1/users/{user_id}/metadata` (merge semantics), this endpoint
-     * replaces the supplied metadata fields entirely — the prior contents of each
-     * supplied field are discarded. Fields omitted from the request body are
-     * left unchanged.
-     * Prefer the `PATCH` endpoint for partial updates. Use `PUT` only when you
-     * explicitly intend to overwrite a metadata field wholesale.
+     * Replace a user's metadata attributes with the provided values. Unlike `PATCH
+     * /v1/users/{user_id}/metadata` (merge semantics), this endpoint replaces the supplied metadata
+     * fields entirely — the prior contents of each supplied field are discarded. Fields omitted
+     * from the request body are left unchanged. Prefer the `PATCH` endpoint for partial updates.
+     * Use `PUT` only when you explicitly intend to overwrite a metadata field wholesale.
      */
     suspend fun replaceUserMetadataWithRawResponse(
         clientConfig: ClientConfig,
@@ -1126,85 +1147,88 @@ object Users {
         publicMetadata: Map<String, Any>? = null,
         privateMetadata: Map<String, Any>? = null,
         unsafeMetadata: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<User> =
-        dev.octri.showcase.clerk.methods.UsersReplaceUserMetadataOperation.replaceUserMetadataWithRawResponse(
-            clientConfig,
-            userId,
-            publicMetadata,
-            privateMetadata,
-            unsafeMetadata,
-            options,
-        )
+        dev.octri.showcase.clerk.methods.UsersReplaceUserMetadataOperation
+            .replaceUserMetadataWithRawResponse(
+                clientConfig,
+                userId,
+                publicMetadata,
+                privateMetadata,
+                unsafeMetadata,
+                options,
+            )
 
     /**
-     * Retrieves the billing subscription for the specified user.
-     * This includes subscription details, active plans, billing information, and payment status.
-     * The subscription contains subscription items which represent the individual plans the user is subscribed to.
+     * Retrieves the billing subscription for the specified user. This includes subscription
+     * details, active plans, billing information, and payment status. The subscription contains
+     * subscription items which represent the individual plans the user is subscribed to.
      */
     suspend fun getUserBillingSubscription(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CommerceSubscription =
-        dev.octri.showcase.clerk.methods.UsersGetUserBillingSubscriptionOperation.getUserBillingSubscription(
-            clientConfig,
-            userId,
-            options,
-        )
+        dev.octri.showcase.clerk.methods.UsersGetUserBillingSubscriptionOperation
+            .getUserBillingSubscription(
+                clientConfig,
+                userId,
+                options,
+            )
 
     /**
-     * Retrieves the billing subscription for the specified user.
-     * This includes subscription details, active plans, billing information, and payment status.
-     * The subscription contains subscription items which represent the individual plans the user is subscribed to.
+     * Retrieves the billing subscription for the specified user. This includes subscription
+     * details, active plans, billing information, and payment status. The subscription contains
+     * subscription items which represent the individual plans the user is subscribed to.
      */
     suspend fun getUserBillingSubscriptionWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CommerceSubscription> =
-        dev.octri.showcase.clerk.methods.UsersGetUserBillingSubscriptionOperation.getUserBillingSubscriptionWithRawResponse(
-            clientConfig,
-            userId,
-            options,
-        )
+        dev.octri.showcase.clerk.methods.UsersGetUserBillingSubscriptionOperation
+            .getUserBillingSubscriptionWithRawResponse(
+                clientConfig,
+                userId,
+                options,
+            )
 
     /**
-     * Retrieves the current credit balance for the specified user.
-     * Credits can be applied during checkout to reduce the charge or automatically applied to upcoming recurring
-     * charges
+     * Retrieves the current credit balance for the specified user. Credits can be applied during
+     * checkout to reduce the charge or automatically applied to upcoming recurring charges
      */
     suspend fun getUserBillingCreditBalance(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CommerceCreditBalanceResponse =
-        dev.octri.showcase.clerk.methods.UsersGetUserBillingCreditBalanceOperation.getUserBillingCreditBalance(
-            clientConfig,
-            userId,
-            options,
-        )
+        dev.octri.showcase.clerk.methods.UsersGetUserBillingCreditBalanceOperation
+            .getUserBillingCreditBalance(
+                clientConfig,
+                userId,
+                options,
+            )
 
     /**
-     * Retrieves the current credit balance for the specified user.
-     * Credits can be applied during checkout to reduce the charge or automatically applied to upcoming recurring
-     * charges
+     * Retrieves the current credit balance for the specified user. Credits can be applied during
+     * checkout to reduce the charge or automatically applied to upcoming recurring charges
      */
     suspend fun getUserBillingCreditBalanceWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CommerceCreditBalanceResponse> =
-        dev.octri.showcase.clerk.methods.UsersGetUserBillingCreditBalanceOperation.getUserBillingCreditBalanceWithRawResponse(
-            clientConfig,
-            userId,
-            options,
-        )
+        dev.octri.showcase.clerk.methods.UsersGetUserBillingCreditBalanceOperation
+            .getUserBillingCreditBalanceWithRawResponse(
+                clientConfig,
+                userId,
+                options,
+            )
 
     /**
-     * Increases or decreases the credit balance for the specified user.
-     * Each adjustment is recorded as a ledger entry. The idempotency_key parameter
-     * ensures that duplicate requests are safely handled.
+     * Increases or decreases the credit balance for the specified user. Each adjustment is recorded
+     * as a ledger entry. The idempotency_key parameter ensures that duplicate requests are safely
+     * handled.
      */
     suspend fun adjustUserBillingCreditBalance(
         clientConfig: ClientConfig,
@@ -1214,23 +1238,24 @@ object Users {
         idempotencyKey: String,
         currency: String? = null,
         note: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CommerceCreditLedgerResponse =
-        dev.octri.showcase.clerk.methods.UsersAdjustUserBillingCreditBalanceOperation.adjustUserBillingCreditBalance(
-            clientConfig,
-            userId,
-            amount,
-            action,
-            idempotencyKey,
-            currency,
-            note,
-            options,
-        )
+        dev.octri.showcase.clerk.methods.UsersAdjustUserBillingCreditBalanceOperation
+            .adjustUserBillingCreditBalance(
+                clientConfig,
+                userId,
+                amount,
+                action,
+                idempotencyKey,
+                currency,
+                note,
+                options,
+            )
 
     /**
-     * Increases or decreases the credit balance for the specified user.
-     * Each adjustment is recorded as a ledger entry. The idempotency_key parameter
-     * ensures that duplicate requests are safely handled.
+     * Increases or decreases the credit balance for the specified user. Each adjustment is recorded
+     * as a ledger entry. The idempotency_key parameter ensures that duplicate requests are safely
+     * handled.
      */
     suspend fun adjustUserBillingCreditBalanceWithRawResponse(
         clientConfig: ClientConfig,
@@ -1240,24 +1265,25 @@ object Users {
         idempotencyKey: String,
         currency: String? = null,
         note: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CommerceCreditLedgerResponse> =
-        dev.octri.showcase.clerk.methods.UsersAdjustUserBillingCreditBalanceOperation.adjustUserBillingCreditBalanceWithRawResponse(
-            clientConfig,
-            userId,
-            amount,
-            action,
-            idempotencyKey,
-            currency,
-            note,
-            options,
-        )
+        dev.octri.showcase.clerk.methods.UsersAdjustUserBillingCreditBalanceOperation
+            .adjustUserBillingCreditBalanceWithRawResponse(
+                clientConfig,
+                userId,
+                amount,
+                action,
+                idempotencyKey,
+                currency,
+                note,
+                options,
+            )
 
     /**
-     * Fetch the corresponding OAuth access token for a user that has previously authenticated with a particular OAuth
-     * provider.
-     * For OAuth 2.0, if the access token has expired and we have a corresponding refresh token, the access token will
-     * be refreshed transparently the new one will be returned.
+     * Fetch the corresponding OAuth access token for a user that has previously authenticated with
+     * a particular OAuth provider. For OAuth 2.0, if the access token has expired and we have a
+     * corresponding refresh token, the access token will be refreshed transparently the new one
+     * will be returned.
      */
     suspend fun getOAuthAccessToken(
         clientConfig: ClientConfig,
@@ -1266,7 +1292,7 @@ object Users {
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OAuthAccessToken =
         dev.octri.showcase.clerk.methods.UsersGetOAuthAccessTokenOperation.getOAuthAccessToken(
             clientConfig,
@@ -1279,10 +1305,10 @@ object Users {
         )
 
     /**
-     * Fetch the corresponding OAuth access token for a user that has previously authenticated with a particular OAuth
-     * provider.
-     * For OAuth 2.0, if the access token has expired and we have a corresponding refresh token, the access token will
-     * be refreshed transparently the new one will be returned.
+     * Fetch the corresponding OAuth access token for a user that has previously authenticated with
+     * a particular OAuth provider. For OAuth 2.0, if the access token has expired and we have a
+     * corresponding refresh token, the access token will be refreshed transparently the new one
+     * will be returned.
      */
     suspend fun getOAuthAccessTokenWithRawResponse(
         clientConfig: ClientConfig,
@@ -1291,23 +1317,24 @@ object Users {
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OAuthAccessToken> =
-        dev.octri.showcase.clerk.methods.UsersGetOAuthAccessTokenOperation.getOAuthAccessTokenWithRawResponse(
-            clientConfig,
-            userId,
-            provider,
-            paginated,
-            limit,
-            offset,
-            options,
-        )
+        dev.octri.showcase.clerk.methods.UsersGetOAuthAccessTokenOperation
+            .getOAuthAccessTokenWithRawResponse(
+                clientConfig,
+                userId,
+                provider,
+                paginated,
+                limit,
+                offset,
+                options,
+            )
 
     /**
-     * Iterates through all pages: Fetch the corresponding OAuth access token for a user that has previously
-     * authenticated with a particular OAuth provider.
-     * For OAuth 2.0, if the access token has expired and we have a corresponding refresh token, the access token will
-     * be refreshed transparently the new one will be returned.
+     * Iterates through all pages: Fetch the corresponding OAuth access token for a user that has
+     * previously authenticated with a particular OAuth provider. For OAuth 2.0, if the access token
+     * has expired and we have a corresponding refresh token, the access token will be refreshed
+     * transparently the new one will be returned.
      */
     fun getOAuthAccessTokenPaginated(
         clientConfig: ClientConfig,
@@ -1316,23 +1343,24 @@ object Users {
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OAuthAccessTokenItem> =
-        dev.octri.showcase.clerk.methods.UsersGetOAuthAccessTokenOperation.getOAuthAccessTokenPaginated(
-            clientConfig,
-            userId,
-            provider,
-            paginated,
-            limit,
-            offset,
-            options,
-        )
+        dev.octri.showcase.clerk.methods.UsersGetOAuthAccessTokenOperation
+            .getOAuthAccessTokenPaginated(
+                clientConfig,
+                userId,
+                provider,
+                paginated,
+                limit,
+                offset,
+                options,
+            )
 
     /**
-     * Fetch the corresponding OAuth access token for a user that has previously authenticated with a particular OAuth
-     * provider.
-     * For OAuth 2.0, if the access token has expired and we have a corresponding refresh token, the access token will
-     * be refreshed transparently the new one will be returned.
+     * Fetch the corresponding OAuth access token for a user that has previously authenticated with
+     * a particular OAuth provider. For OAuth 2.0, if the access token has expired and we have a
+     * corresponding refresh token, the access token will be refreshed transparently the new one
+     * will be returned.
      */
     fun getOAuthAccessTokenPages(
         clientConfig: ClientConfig,
@@ -1341,7 +1369,7 @@ object Users {
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<OAuthAccessToken, OAuthAccessTokenItem>> =
         dev.octri.showcase.clerk.methods.UsersGetOAuthAccessTokenOperation.getOAuthAccessTokenPages(
             clientConfig,
@@ -1353,41 +1381,39 @@ object Users {
             options,
         )
 
-    /**
-     * Retrieve a paginated list of the user's organization memberships
-     */
+    /** Retrieve a paginated list of the user's organization memberships */
     suspend fun usersGetOrganizationMemberships(
         clientConfig: ClientConfig,
         userId: String,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationMemberships =
-        dev.octri.showcase.clerk.methods.UsersGetOrganizationMembershipsOperation.usersGetOrganizationMemberships(
-            clientConfig,
-            userId,
-            limit,
-            offset,
-            options,
-        )
+        dev.octri.showcase.clerk.methods.UsersGetOrganizationMembershipsOperation
+            .usersGetOrganizationMemberships(
+                clientConfig,
+                userId,
+                limit,
+                offset,
+                options,
+            )
 
-    /**
-     * Retrieve a paginated list of the user's organization memberships
-     */
+    /** Retrieve a paginated list of the user's organization memberships */
     suspend fun usersGetOrganizationMembershipsWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationMemberships> =
-        dev.octri.showcase.clerk.methods.UsersGetOrganizationMembershipsOperation.usersGetOrganizationMembershipsWithRawResponse(
-            clientConfig,
-            userId,
-            limit,
-            offset,
-            options,
-        )
+        dev.octri.showcase.clerk.methods.UsersGetOrganizationMembershipsOperation
+            .usersGetOrganizationMembershipsWithRawResponse(
+                clientConfig,
+                userId,
+                limit,
+                offset,
+                options,
+            )
 
     /**
      * Iterates through all pages: Retrieve a paginated list of the user's organization memberships
@@ -1397,73 +1423,71 @@ object Users {
         userId: String,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrganizationMembership> =
-        dev.octri.showcase.clerk.methods.UsersGetOrganizationMembershipsOperation.usersGetOrganizationMembershipsPaginated(
-            clientConfig,
-            userId,
-            limit,
-            offset,
-            options,
-        )
+        dev.octri.showcase.clerk.methods.UsersGetOrganizationMembershipsOperation
+            .usersGetOrganizationMembershipsPaginated(
+                clientConfig,
+                userId,
+                limit,
+                offset,
+                options,
+            )
 
-    /**
-     * Retrieve a paginated list of the user's organization memberships
-     */
+    /** Retrieve a paginated list of the user's organization memberships */
     fun usersGetOrganizationMembershipsPages(
         clientConfig: ClientConfig,
         userId: String,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<OrganizationMemberships, OrganizationMembership>> =
-        dev.octri.showcase.clerk.methods.UsersGetOrganizationMembershipsOperation.usersGetOrganizationMembershipsPages(
-            clientConfig,
-            userId,
-            limit,
-            offset,
-            options,
-        )
+        dev.octri.showcase.clerk.methods.UsersGetOrganizationMembershipsOperation
+            .usersGetOrganizationMembershipsPages(
+                clientConfig,
+                userId,
+                limit,
+                offset,
+                options,
+            )
 
-    /**
-     * Retrieve a paginated list of the user's organization invitations
-     */
+    /** Retrieve a paginated list of the user's organization invitations */
     suspend fun usersGetOrganizationInvitations(
         clientConfig: ClientConfig,
         userId: String,
         limit: Long? = null,
         offset: Long? = null,
         status: UsersGetOrganizationInvitationsStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationInvitationsWithPublicOrganizationData =
-        dev.octri.showcase.clerk.methods.UsersGetOrganizationInvitationsOperation.usersGetOrganizationInvitations(
-            clientConfig,
-            userId,
-            limit,
-            offset,
-            status,
-            options,
-        )
+        dev.octri.showcase.clerk.methods.UsersGetOrganizationInvitationsOperation
+            .usersGetOrganizationInvitations(
+                clientConfig,
+                userId,
+                limit,
+                offset,
+                status,
+                options,
+            )
 
-    /**
-     * Retrieve a paginated list of the user's organization invitations
-     */
+    /** Retrieve a paginated list of the user's organization invitations */
     suspend fun usersGetOrganizationInvitationsWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
         limit: Long? = null,
         offset: Long? = null,
         status: UsersGetOrganizationInvitationsStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationInvitationsWithPublicOrganizationData> =
-        dev.octri.showcase.clerk.methods.UsersGetOrganizationInvitationsOperation.usersGetOrganizationInvitationsWithRawResponse(
-            clientConfig,
-            userId,
-            limit,
-            offset,
-            status,
-            options,
-        )
+        dev.octri.showcase.clerk.methods.UsersGetOrganizationInvitationsOperation
+            .usersGetOrganizationInvitationsWithRawResponse(
+                clientConfig,
+                userId,
+                limit,
+                offset,
+                status,
+                options,
+            )
 
     /**
      * Iterates through all pages: Retrieve a paginated list of the user's organization invitations
@@ -1474,49 +1498,55 @@ object Users {
         limit: Long? = null,
         offset: Long? = null,
         status: UsersGetOrganizationInvitationsStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrganizationInvitationWithPublicOrganizationData> =
-        dev.octri.showcase.clerk.methods.UsersGetOrganizationInvitationsOperation.usersGetOrganizationInvitationsPaginated(
-            clientConfig,
-            userId,
-            limit,
-            offset,
-            status,
-            options,
-        )
+        dev.octri.showcase.clerk.methods.UsersGetOrganizationInvitationsOperation
+            .usersGetOrganizationInvitationsPaginated(
+                clientConfig,
+                userId,
+                limit,
+                offset,
+                status,
+                options,
+            )
 
-    /**
-     * Retrieve a paginated list of the user's organization invitations
-     */
+    /** Retrieve a paginated list of the user's organization invitations */
     fun usersGetOrganizationInvitationsPages(
         clientConfig: ClientConfig,
         userId: String,
         limit: Long? = null,
         offset: Long? = null,
         status: UsersGetOrganizationInvitationsStatus? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<OrganizationInvitationsWithPublicOrganizationData, OrganizationInvitationWithPublicOrganizationData>> =
-        dev.octri.showcase.clerk.methods.UsersGetOrganizationInvitationsOperation.usersGetOrganizationInvitationsPages(
-            clientConfig,
-            userId,
-            limit,
-            offset,
-            status,
-            options,
-        )
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            OrganizationInvitationsWithPublicOrganizationData,
+            OrganizationInvitationWithPublicOrganizationData,
+        >
+    > =
+        dev.octri.showcase.clerk.methods.UsersGetOrganizationInvitationsOperation
+            .usersGetOrganizationInvitationsPages(
+                clientConfig,
+                userId,
+                limit,
+                offset,
+                status,
+                options,
+            )
 
     /**
-     * Removes the password credential from the given user. This is a privileged operation and does not require the
-     * user's current password. Password removal is allowed even when the user has no other sign-in method configured.
-     * If the user does not have a password, the user is returned unchanged and no password-deletion or user-update
-     * event is emitted. By default, existing sessions remain active. Set `sign_out_of_other_sessions` to `true` to
-     * revoke sessions active when the request is processed.
+     * Removes the password credential from the given user. This is a privileged operation and does
+     * not require the user's current password. Password removal is allowed even when the user has
+     * no other sign-in method configured. If the user does not have a password, the user is
+     * returned unchanged and no password-deletion or user-update event is emitted. By default,
+     * existing sessions remain active. Set `sign_out_of_other_sessions` to `true` to revoke
+     * sessions active when the request is processed.
      */
     suspend fun removeUserPassword(
         clientConfig: ClientConfig,
         userId: String,
         signOutOfOtherSessions: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): User =
         dev.octri.showcase.clerk.methods.UsersRemoveUserPasswordOperation.removeUserPassword(
             clientConfig,
@@ -1526,34 +1556,36 @@ object Users {
         )
 
     /**
-     * Removes the password credential from the given user. This is a privileged operation and does not require the
-     * user's current password. Password removal is allowed even when the user has no other sign-in method configured.
-     * If the user does not have a password, the user is returned unchanged and no password-deletion or user-update
-     * event is emitted. By default, existing sessions remain active. Set `sign_out_of_other_sessions` to `true` to
-     * revoke sessions active when the request is processed.
+     * Removes the password credential from the given user. This is a privileged operation and does
+     * not require the user's current password. Password removal is allowed even when the user has
+     * no other sign-in method configured. If the user does not have a password, the user is
+     * returned unchanged and no password-deletion or user-update event is emitted. By default,
+     * existing sessions remain active. Set `sign_out_of_other_sessions` to `true` to revoke
+     * sessions active when the request is processed.
      */
     suspend fun removeUserPasswordWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
         signOutOfOtherSessions: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<User> =
-        dev.octri.showcase.clerk.methods.UsersRemoveUserPasswordOperation.removeUserPasswordWithRawResponse(
-            clientConfig,
-            userId,
-            signOutOfOtherSessions,
-            options,
-        )
+        dev.octri.showcase.clerk.methods.UsersRemoveUserPasswordOperation
+            .removeUserPasswordWithRawResponse(
+                clientConfig,
+                userId,
+                signOutOfOtherSessions,
+                options,
+            )
 
     /**
-     * Check that the user's password matches the supplied input.
-     * Useful for custom auth flows and re-verification.
+     * Check that the user's password matches the supplied input. Useful for custom auth flows and
+     * re-verification.
      */
     suspend fun verifyPassword(
         clientConfig: ClientConfig,
         userId: String,
         password: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VerifyPasswordResponse =
         dev.octri.showcase.clerk.methods.UsersVerifyPasswordOperation.verifyPassword(
             clientConfig,
@@ -1563,14 +1595,14 @@ object Users {
         )
 
     /**
-     * Check that the user's password matches the supplied input.
-     * Useful for custom auth flows and re-verification.
+     * Check that the user's password matches the supplied input. Useful for custom auth flows and
+     * re-verification.
      */
     suspend fun verifyPasswordWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
         password: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VerifyPasswordResponse> =
         dev.octri.showcase.clerk.methods.UsersVerifyPasswordOperation.verifyPasswordWithRawResponse(
             clientConfig,
@@ -1580,16 +1612,15 @@ object Users {
         )
 
     /**
-     * Verify that the provided TOTP or backup code is valid for the user.
-     * Verifying a backup code will result it in being consumed (i.e. it will
-     * become invalid).
-     * Useful for custom auth flows and re-verification.
+     * Verify that the provided TOTP or backup code is valid for the user. Verifying a backup code
+     * will result it in being consumed (i.e. it will become invalid). Useful for custom auth flows
+     * and re-verification.
      */
     suspend fun verifyTotp(
         clientConfig: ClientConfig,
         userId: String,
         code: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VerifyTOTPResponse =
         dev.octri.showcase.clerk.methods.UsersVerifyTOTPOperation.verifyTotp(
             clientConfig,
@@ -1599,16 +1630,15 @@ object Users {
         )
 
     /**
-     * Verify that the provided TOTP or backup code is valid for the user.
-     * Verifying a backup code will result it in being consumed (i.e. it will
-     * become invalid).
-     * Useful for custom auth flows and re-verification.
+     * Verify that the provided TOTP or backup code is valid for the user. Verifying a backup code
+     * will result it in being consumed (i.e. it will become invalid). Useful for custom auth flows
+     * and re-verification.
      */
     suspend fun verifyTotpWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
         code: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VerifyTOTPResponse> =
         dev.octri.showcase.clerk.methods.UsersVerifyTOTPOperation.verifyTotpWithRawResponse(
             clientConfig,
@@ -1618,12 +1648,13 @@ object Users {
         )
 
     /**
-     * Disable all of a user's MFA methods (e.g. OTP sent via SMS, TOTP on their authenticator app) at once.
+     * Disable all of a user's MFA methods (e.g. OTP sent via SMS, TOTP on their authenticator app)
+     * at once.
      */
     suspend fun disableMfa(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DisableMFAResponse =
         dev.octri.showcase.clerk.methods.UsersDisableMFAOperation.disableMfa(
             clientConfig,
@@ -1632,12 +1663,13 @@ object Users {
         )
 
     /**
-     * Disable all of a user's MFA methods (e.g. OTP sent via SMS, TOTP on their authenticator app) at once.
+     * Disable all of a user's MFA methods (e.g. OTP sent via SMS, TOTP on their authenticator app)
+     * at once.
      */
     suspend fun disableMfaWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DisableMFAResponse> =
         dev.octri.showcase.clerk.methods.UsersDisableMFAOperation.disableMfaWithRawResponse(
             clientConfig,
@@ -1646,13 +1678,13 @@ object Users {
         )
 
     /**
-     * Deletes all backup codes for a user, disabling them for future use. Supply `user_id` to identify the user whose
-     * backup codes you want to disable.
+     * Deletes all backup codes for a user, disabling them for future use. Supply `user_id` to
+     * identify the user whose backup codes you want to disable.
      */
     suspend fun deleteBackupCode(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeleteBackupCodeResponse =
         dev.octri.showcase.clerk.methods.UsersDeleteBackupCodeOperation.deleteBackupCode(
             clientConfig,
@@ -1661,29 +1693,30 @@ object Users {
         )
 
     /**
-     * Deletes all backup codes for a user, disabling them for future use. Supply `user_id` to identify the user whose
-     * backup codes you want to disable.
+     * Deletes all backup codes for a user, disabling them for future use. Supply `user_id` to
+     * identify the user whose backup codes you want to disable.
      */
     suspend fun deleteBackupCodeWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeleteBackupCodeResponse> =
-        dev.octri.showcase.clerk.methods.UsersDeleteBackupCodeOperation.deleteBackupCodeWithRawResponse(
-            clientConfig,
-            userId,
-            options,
-        )
+        dev.octri.showcase.clerk.methods.UsersDeleteBackupCodeOperation
+            .deleteBackupCodeWithRawResponse(
+                clientConfig,
+                userId,
+                options,
+            )
 
     /**
-     * Delete the passkey identification for a given user. The user is notified through email or SMS unless the passkey
-     * registration was never completed.
+     * Delete the passkey identification for a given user. The user is notified through email or SMS
+     * unless the passkey registration was never completed.
      */
     suspend fun deleteUserPasskey(
         clientConfig: ClientConfig,
         userId: String,
         passkeyIdentificationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedObject =
         dev.octri.showcase.clerk.methods.UsersDeleteUserPasskeyOperation.deleteUserPasskey(
             clientConfig,
@@ -1693,65 +1726,65 @@ object Users {
         )
 
     /**
-     * Delete the passkey identification for a given user. The user is notified through email or SMS unless the passkey
-     * registration was never completed.
+     * Delete the passkey identification for a given user. The user is notified through email or SMS
+     * unless the passkey registration was never completed.
      */
     suspend fun deleteUserPasskeyWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
         passkeyIdentificationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedObject> =
-        dev.octri.showcase.clerk.methods.UsersDeleteUserPasskeyOperation.deleteUserPasskeyWithRawResponse(
-            clientConfig,
-            userId,
-            passkeyIdentificationId,
-            options,
-        )
+        dev.octri.showcase.clerk.methods.UsersDeleteUserPasskeyOperation
+            .deleteUserPasskeyWithRawResponse(
+                clientConfig,
+                userId,
+                passkeyIdentificationId,
+                options,
+            )
 
     /**
      * Returns the active trusted devices enrolled by the user.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun listUserTrustedDevices(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TrustedDeviceList =
-        dev.octri.showcase.clerk.methods.UsersListUserTrustedDevicesOperation.listUserTrustedDevices(
-            clientConfig,
-            userId,
-            options,
-        )
+        dev.octri.showcase.clerk.methods.UsersListUserTrustedDevicesOperation
+            .listUserTrustedDevices(
+                clientConfig,
+                userId,
+                options,
+            )
 
     /**
      * Returns the active trusted devices enrolled by the user.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun listUserTrustedDevicesWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TrustedDeviceList> =
-        dev.octri.showcase.clerk.methods.UsersListUserTrustedDevicesOperation.listUserTrustedDevicesWithRawResponse(
-            clientConfig,
-            userId,
-            options,
-        )
+        dev.octri.showcase.clerk.methods.UsersListUserTrustedDevicesOperation
+            .listUserTrustedDevicesWithRawResponse(
+                clientConfig,
+                userId,
+                options,
+            )
 
     /**
      * Revokes an active trusted device enrolled by the user.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1759,20 +1792,20 @@ object Users {
         clientConfig: ClientConfig,
         userId: String,
         trustedDeviceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TrustedDevice =
-        dev.octri.showcase.clerk.methods.UsersRevokeUserTrustedDeviceOperation.revokeUserTrustedDevice(
-            clientConfig,
-            userId,
-            trustedDeviceId,
-            options,
-        )
+        dev.octri.showcase.clerk.methods.UsersRevokeUserTrustedDeviceOperation
+            .revokeUserTrustedDevice(
+                clientConfig,
+                userId,
+                trustedDeviceId,
+                options,
+            )
 
     /**
      * Revokes an active trusted device enrolled by the user.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -1780,83 +1813,78 @@ object Users {
         clientConfig: ClientConfig,
         userId: String,
         trustedDeviceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TrustedDevice> =
-        dev.octri.showcase.clerk.methods.UsersRevokeUserTrustedDeviceOperation.revokeUserTrustedDeviceWithRawResponse(
-            clientConfig,
-            userId,
-            trustedDeviceId,
-            options,
-        )
+        dev.octri.showcase.clerk.methods.UsersRevokeUserTrustedDeviceOperation
+            .revokeUserTrustedDeviceWithRawResponse(
+                clientConfig,
+                userId,
+                trustedDeviceId,
+                options,
+            )
 
-    /**
-     * Returns the active biometric credentials enrolled by the user.
-     */
+    /** Returns the active biometric credentials enrolled by the user. */
     suspend fun listUserBiometricCredentials(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BiometricCredentialList =
-        dev.octri.showcase.clerk.methods.UsersListUserBiometricCredentialsOperation.listUserBiometricCredentials(
-            clientConfig,
-            userId,
-            options,
-        )
+        dev.octri.showcase.clerk.methods.UsersListUserBiometricCredentialsOperation
+            .listUserBiometricCredentials(
+                clientConfig,
+                userId,
+                options,
+            )
 
-    /**
-     * Returns the active biometric credentials enrolled by the user.
-     */
+    /** Returns the active biometric credentials enrolled by the user. */
     suspend fun listUserBiometricCredentialsWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BiometricCredentialList> =
-        dev.octri.showcase.clerk.methods.UsersListUserBiometricCredentialsOperation.listUserBiometricCredentialsWithRawResponse(
-            clientConfig,
-            userId,
-            options,
-        )
+        dev.octri.showcase.clerk.methods.UsersListUserBiometricCredentialsOperation
+            .listUserBiometricCredentialsWithRawResponse(
+                clientConfig,
+                userId,
+                options,
+            )
 
-    /**
-     * Revokes an active biometric credential enrolled by the user.
-     */
+    /** Revokes an active biometric credential enrolled by the user. */
     suspend fun revokeUserBiometricCredential(
         clientConfig: ClientConfig,
         userId: String,
         biometricCredentialId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BiometricCredential =
-        dev.octri.showcase.clerk.methods.UsersRevokeUserBiometricCredentialOperation.revokeUserBiometricCredential(
-            clientConfig,
-            userId,
-            biometricCredentialId,
-            options,
-        )
+        dev.octri.showcase.clerk.methods.UsersRevokeUserBiometricCredentialOperation
+            .revokeUserBiometricCredential(
+                clientConfig,
+                userId,
+                biometricCredentialId,
+                options,
+            )
 
-    /**
-     * Revokes an active biometric credential enrolled by the user.
-     */
+    /** Revokes an active biometric credential enrolled by the user. */
     suspend fun revokeUserBiometricCredentialWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
         biometricCredentialId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BiometricCredential> =
-        dev.octri.showcase.clerk.methods.UsersRevokeUserBiometricCredentialOperation.revokeUserBiometricCredentialWithRawResponse(
-            clientConfig,
-            userId,
-            biometricCredentialId,
-            options,
-        )
+        dev.octri.showcase.clerk.methods.UsersRevokeUserBiometricCredentialOperation
+            .revokeUserBiometricCredentialWithRawResponse(
+                clientConfig,
+                userId,
+                biometricCredentialId,
+                options,
+            )
 
-    /**
-     * Delete the web3 wallet identification for a given user.
-     */
+    /** Delete the web3 wallet identification for a given user. */
     suspend fun deleteUsersWeb3Wallet(
         clientConfig: ClientConfig,
         userId: String,
         web3WalletIdentificationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedObject =
         dev.octri.showcase.clerk.methods.UsersDeleteUsersWeb3WalletOperation.deleteUsersWeb3Wallet(
             clientConfig,
@@ -1865,30 +1893,29 @@ object Users {
             options,
         )
 
-    /**
-     * Delete the web3 wallet identification for a given user.
-     */
+    /** Delete the web3 wallet identification for a given user. */
     suspend fun deleteUsersWeb3WalletWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
         web3WalletIdentificationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedObject> =
-        dev.octri.showcase.clerk.methods.UsersDeleteUsersWeb3WalletOperation.deleteUsersWeb3WalletWithRawResponse(
-            clientConfig,
-            userId,
-            web3WalletIdentificationId,
-            options,
-        )
+        dev.octri.showcase.clerk.methods.UsersDeleteUsersWeb3WalletOperation
+            .deleteUsersWeb3WalletWithRawResponse(
+                clientConfig,
+                userId,
+                web3WalletIdentificationId,
+                options,
+            )
 
     /**
-     * Deletes all TOTP credentials associated with a user. Supply the `user_id` of the user whose TOTPs you want to
-     * delete; the operation removes all of that user's TOTPs.
+     * Deletes all TOTP credentials associated with a user. Supply the `user_id` of the user whose
+     * TOTPs you want to delete; the operation removes all of that user's TOTPs.
      */
     suspend fun deleteTotp(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeleteTOTPResponse =
         dev.octri.showcase.clerk.methods.UsersDeleteTOTPOperation.deleteTotp(
             clientConfig,
@@ -1897,13 +1924,13 @@ object Users {
         )
 
     /**
-     * Deletes all TOTP credentials associated with a user. Supply the `user_id` of the user whose TOTPs you want to
-     * delete; the operation removes all of that user's TOTPs.
+     * Deletes all TOTP credentials associated with a user. Supply the `user_id` of the user whose
+     * TOTPs you want to delete; the operation removes all of that user's TOTPs.
      */
     suspend fun deleteTotpWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeleteTOTPResponse> =
         dev.octri.showcase.clerk.methods.UsersDeleteTOTPOperation.deleteTotpWithRawResponse(
             clientConfig,
@@ -1912,14 +1939,14 @@ object Users {
         )
 
     /**
-     * Deletes an external account associated with a user. Supply the `user_id` and `external_account_id` for the
-     * account you want to remove.
+     * Deletes an external account associated with a user. Supply the `user_id` and
+     * `external_account_id` for the account you want to remove.
      */
     suspend fun deleteExternalAccount(
         clientConfig: ClientConfig,
         userId: String,
         externalAccountId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedObject =
         dev.octri.showcase.clerk.methods.UsersDeleteExternalAccountOperation.deleteExternalAccount(
             clientConfig,
@@ -1929,91 +1956,96 @@ object Users {
         )
 
     /**
-     * Deletes an external account associated with a user. Supply the `user_id` and `external_account_id` for the
-     * account you want to remove.
+     * Deletes an external account associated with a user. Supply the `user_id` and
+     * `external_account_id` for the account you want to remove.
      */
     suspend fun deleteExternalAccountWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
         externalAccountId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedObject> =
-        dev.octri.showcase.clerk.methods.UsersDeleteExternalAccountOperation.deleteExternalAccountWithRawResponse(
-            clientConfig,
-            userId,
-            externalAccountId,
-            options,
-        )
+        dev.octri.showcase.clerk.methods.UsersDeleteExternalAccountOperation
+            .deleteExternalAccountWithRawResponse(
+                clientConfig,
+                userId,
+                externalAccountId,
+                options,
+            )
 
     /**
-     * Marks a user's password as compromised so the user is prompted to reset it at their next sign-in. Supply the
-     * `user_id` of the user whose password you want to flag. You can optionally set `revoke_all_sessions` to revoke the
-     * user's sessions as part of the operation.
+     * Marks a user's password as compromised so the user is prompted to reset it at their next
+     * sign-in. Supply the `user_id` of the user whose password you want to flag. You can optionally
+     * set `revoke_all_sessions` to revoke the user's sessions as part of the operation.
      */
     suspend fun setUserPasswordCompromised(
         clientConfig: ClientConfig,
         userId: String,
         revokeAllSessions: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): User =
-        dev.octri.showcase.clerk.methods.UsersSetUserPasswordCompromisedOperation.setUserPasswordCompromised(
-            clientConfig,
-            userId,
-            revokeAllSessions,
-            options,
-        )
+        dev.octri.showcase.clerk.methods.UsersSetUserPasswordCompromisedOperation
+            .setUserPasswordCompromised(
+                clientConfig,
+                userId,
+                revokeAllSessions,
+                options,
+            )
 
     /**
-     * Marks a user's password as compromised so the user is prompted to reset it at their next sign-in. Supply the
-     * `user_id` of the user whose password you want to flag. You can optionally set `revoke_all_sessions` to revoke the
-     * user's sessions as part of the operation.
+     * Marks a user's password as compromised so the user is prompted to reset it at their next
+     * sign-in. Supply the `user_id` of the user whose password you want to flag. You can optionally
+     * set `revoke_all_sessions` to revoke the user's sessions as part of the operation.
      */
     suspend fun setUserPasswordCompromisedWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
         revokeAllSessions: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<User> =
-        dev.octri.showcase.clerk.methods.UsersSetUserPasswordCompromisedOperation.setUserPasswordCompromisedWithRawResponse(
-            clientConfig,
-            userId,
-            revokeAllSessions,
-            options,
-        )
+        dev.octri.showcase.clerk.methods.UsersSetUserPasswordCompromisedOperation
+            .setUserPasswordCompromisedWithRawResponse(
+                clientConfig,
+                userId,
+                revokeAllSessions,
+                options,
+            )
 
     /**
-     * Sets the given user's password as no longer compromised. The user will no longer be prompted to reset their
-     * password on their next sign-in.
-     * If the user is in reserved-email password quarantine, the quarantine is preserved and the returned user will
-     * still have `requires_password_reset` set to `true`. Reserved-email password quarantine can only be cleared by
-     * completing a password reset or changing/removing the password.
+     * Sets the given user's password as no longer compromised. The user will no longer be prompted
+     * to reset their password on their next sign-in. If the user is in reserved-email password
+     * quarantine, the quarantine is preserved and the returned user will still have
+     * `requires_password_reset` set to `true`. Reserved-email password quarantine can only be
+     * cleared by completing a password reset or changing/removing the password.
      */
     suspend fun unsetUserPasswordCompromised(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): User =
-        dev.octri.showcase.clerk.methods.UsersUnsetUserPasswordCompromisedOperation.unsetUserPasswordCompromised(
-            clientConfig,
-            userId,
-            options,
-        )
+        dev.octri.showcase.clerk.methods.UsersUnsetUserPasswordCompromisedOperation
+            .unsetUserPasswordCompromised(
+                clientConfig,
+                userId,
+                options,
+            )
 
     /**
-     * Sets the given user's password as no longer compromised. The user will no longer be prompted to reset their
-     * password on their next sign-in.
-     * If the user is in reserved-email password quarantine, the quarantine is preserved and the returned user will
-     * still have `requires_password_reset` set to `true`. Reserved-email password quarantine can only be cleared by
-     * completing a password reset or changing/removing the password.
+     * Sets the given user's password as no longer compromised. The user will no longer be prompted
+     * to reset their password on their next sign-in. If the user is in reserved-email password
+     * quarantine, the quarantine is preserved and the returned user will still have
+     * `requires_password_reset` set to `true`. Reserved-email password quarantine can only be
+     * cleared by completing a password reset or changing/removing the password.
      */
     suspend fun unsetUserPasswordCompromisedWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<User> =
-        dev.octri.showcase.clerk.methods.UsersUnsetUserPasswordCompromisedOperation.unsetUserPasswordCompromisedWithRawResponse(
-            clientConfig,
-            userId,
-            options,
-        )
+        dev.octri.showcase.clerk.methods.UsersUnsetUserPasswordCompromisedOperation
+            .unsetUserPasswordCompromisedWithRawResponse(
+                clientConfig,
+                userId,
+                options,
+            )
 }

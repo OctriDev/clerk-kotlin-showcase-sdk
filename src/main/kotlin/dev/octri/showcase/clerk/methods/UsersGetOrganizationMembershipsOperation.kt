@@ -20,33 +20,39 @@ internal object UsersGetOrganizationMembershipsOperation {
     /**
      * Retrieve a paginated list of the user's organization memberships
      *
-     * @param userId The ID of the user whose organization memberships we want to
-     *   retrieve
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
+     * @param userId The ID of the user whose organization memberships we want to retrieve
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
      */
     suspend fun usersGetOrganizationMemberships(
         clientConfig: ClientConfig,
         userId: String,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationMemberships {
-        return usersGetOrganizationMembershipsWithRawResponse(clientConfig, userId, limit, offset, options).data
+        return usersGetOrganizationMembershipsWithRawResponse(
+                clientConfig,
+                userId,
+                limit,
+                offset,
+                options,
+            )
+            .data
     }
 
     /**
-     * [usersGetOrganizationMemberships], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [usersGetOrganizationMemberships], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun usersGetOrganizationMembershipsWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationMemberships> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 500.0))
@@ -62,10 +68,14 @@ internal object UsersGetOrganizationMembershipsOperation {
                 "/users/${SdkClient.encodePathSegment(userId, name = "user_id")}" +
                     "/organization_memberships",
                 config = clientConfig,
-                query = mapOf("limit" to SdkClient.queryValue(limit), "offset" to SdkClient.queryValue(offset)),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "offset" to SdkClient.queryValue(offset),
+                    ),
                 operationId = "usersGetOrganizationMemberships",
                 options = options,
-                errors = mapOf("403" to ClerkErrors::class.java)
+                errors = mapOf("403" to ClerkErrors::class.java),
             )
         )
     }
@@ -73,19 +83,18 @@ internal object UsersGetOrganizationMembershipsOperation {
     /**
      * Retrieve a paginated list of the user's organization memberships
      *
-     * @param userId The ID of the user whose organization memberships we want to
-     *   retrieve
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
+     * @param userId The ID of the user whose organization memberships we want to retrieve
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
      */
     fun usersGetOrganizationMembershipsPaginated(
         clientConfig: ClientConfig,
         userId: String,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrganizationMembership> =
         sdkItems(usersGetOrganizationMembershipsPages(clientConfig, userId, limit, offset, options))
 
@@ -95,13 +104,15 @@ internal object UsersGetOrganizationMembershipsOperation {
         userId: String,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<OrganizationMemberships, OrganizationMembership>> = sdkPages(offset) { position ->
-        val count = position ?: 0L
-        val answer = usersGetOrganizationMemberships(clientConfig, userId, limit, count, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + found.size).takeIf { it < answer.totalCount }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<OrganizationMemberships, OrganizationMembership>> =
+        sdkPages(offset) { position ->
+            val count = position ?: 0L
+            val answer =
+                usersGetOrganizationMemberships(clientConfig, userId, limit, count, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + found.size).takeIf { it < answer.totalCount }
+            Triple(answer, found, next)
+        }
 }

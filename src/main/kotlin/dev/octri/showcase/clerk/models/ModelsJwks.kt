@@ -16,11 +16,10 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.clerk.SdkResource
 
-data class JWKS(
-    val keys: List<JWKSKeysItem>? = null
-) : SdkResource()
+data class JWKS(val keys: List<JWKSKeysItem>? = null) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class JWKSEcdsaPrivateKey(
     val kid: String,
     val alg: String,
@@ -33,14 +32,15 @@ data class JWKSEcdsaPrivateKey(
     val x5c: List<String>? = null,
     val x5t: String? = null,
     @JsonProperty("x5t#S256") val x5tS256: String? = null,
-    val x5u: String? = null
+    val x5u: String? = null,
 ) : SdkResource(), JWKSKeysItem
 
-class JWKSEcdsaPrivateKeyKtyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is JWKSEcdsaPrivateKeyKtyEnum && value == other.value
+class JWKSEcdsaPrivateKeyKtyEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is JWKSEcdsaPrivateKeyKtyEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -48,11 +48,13 @@ class JWKSEcdsaPrivateKeyKtyEnum private constructor(
         @JvmField val EC = JWKSEcdsaPrivateKeyKtyEnum("EC")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = JWKSEcdsaPrivateKeyKtyEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = JWKSEcdsaPrivateKeyKtyEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class JWKSEcdsaPublicKey(
     val kid: String,
     val alg: String,
@@ -64,14 +66,15 @@ data class JWKSEcdsaPublicKey(
     val x5c: List<String>? = null,
     val x5t: String? = null,
     @JsonProperty("x5t#S256") val x5tS256: String? = null,
-    val x5u: String? = null
+    val x5u: String? = null,
 ) : SdkResource(), JWKSKeysItem
 
-class JWKSEcdsaPublicKeyKtyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is JWKSEcdsaPublicKeyKtyEnum && value == other.value
+class JWKSEcdsaPublicKeyKtyEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is JWKSEcdsaPublicKeyKtyEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -79,11 +82,13 @@ class JWKSEcdsaPublicKeyKtyEnum private constructor(
         @JvmField val EC = JWKSEcdsaPublicKeyKtyEnum("EC")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = JWKSEcdsaPublicKeyKtyEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = JWKSEcdsaPublicKeyKtyEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class JWKSEd25519PrivateKey(
     val kid: String,
     val alg: String,
@@ -95,14 +100,15 @@ data class JWKSEd25519PrivateKey(
     val x5c: List<String>? = null,
     val x5t: String? = null,
     @JsonProperty("x5t#S256") val x5tS256: String? = null,
-    val x5u: String? = null
+    val x5u: String? = null,
 ) : SdkResource(), JWKSKeysItem
 
-class JWKSEd25519PrivateKeyKtyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is JWKSEd25519PrivateKeyKtyEnum && value == other.value
+class JWKSEd25519PrivateKeyKtyEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is JWKSEd25519PrivateKeyKtyEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -110,15 +116,17 @@ class JWKSEd25519PrivateKeyKtyEnum private constructor(
         @JvmField val OKP = JWKSEd25519PrivateKeyKtyEnum("OKP")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = JWKSEd25519PrivateKeyKtyEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = JWKSEd25519PrivateKeyKtyEnum(value)
     }
 }
 
-class JWKSEd25519PrivateKeyCrvEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is JWKSEd25519PrivateKeyCrvEnum && value == other.value
+class JWKSEd25519PrivateKeyCrvEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is JWKSEd25519PrivateKeyCrvEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -126,11 +134,13 @@ class JWKSEd25519PrivateKeyCrvEnum private constructor(
         @JvmField val ED25519 = JWKSEd25519PrivateKeyCrvEnum("Ed25519")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = JWKSEd25519PrivateKeyCrvEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = JWKSEd25519PrivateKeyCrvEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class JWKSEd25519PublicKey(
     val kid: String,
     val alg: String,
@@ -141,14 +151,15 @@ data class JWKSEd25519PublicKey(
     val x5c: List<String>? = null,
     val x5t: String? = null,
     @JsonProperty("x5t#S256") val x5tS256: String? = null,
-    val x5u: String? = null
+    val x5u: String? = null,
 ) : SdkResource(), JWKSKeysItem
 
-class JWKSEd25519PublicKeyKtyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is JWKSEd25519PublicKeyKtyEnum && value == other.value
+class JWKSEd25519PublicKeyKtyEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is JWKSEd25519PublicKeyKtyEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -156,15 +167,17 @@ class JWKSEd25519PublicKeyKtyEnum private constructor(
         @JvmField val OKP = JWKSEd25519PublicKeyKtyEnum("OKP")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = JWKSEd25519PublicKeyKtyEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = JWKSEd25519PublicKeyKtyEnum(value)
     }
 }
 
-class JWKSEd25519PublicKeyCrvEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is JWKSEd25519PublicKeyCrvEnum && value == other.value
+class JWKSEd25519PublicKeyCrvEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is JWKSEd25519PublicKeyCrvEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -172,7 +185,8 @@ class JWKSEd25519PublicKeyCrvEnum private constructor(
         @JvmField val ED25519 = JWKSEd25519PublicKeyCrvEnum("Ed25519")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = JWKSEd25519PublicKeyCrvEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = JWKSEd25519PublicKeyCrvEnum(value)
     }
 }
 
@@ -186,35 +200,47 @@ sealed interface JWKSKeysItem {
         ): JWKSKeysItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = JWKSKeysItemOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }?.second
-            val objectTypes: List<Class<out JWKSKeysItem>> = listOf(
-                JWKSEd25519PublicKey::class.java,
-                JWKSEcdsaPublicKey::class.java,
-                JWKSRsaPublicKey::class.java,
-                JWKSEd25519PrivateKey::class.java,
-                JWKSEcdsaPrivateKey::class.java,
-                JWKSRsaPrivateKey::class.java,
-                JWKSSymmetricKey::class.java
-            )
-            dev.octri.showcase.clerk.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                JWKSKeysItemOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }?.second
+            val objectTypes: List<Class<out JWKSKeysItem>> =
+                listOf(
+                    JWKSEd25519PublicKey::class.java,
+                    JWKSEcdsaPublicKey::class.java,
+                    JWKSRsaPublicKey::class.java,
+                    JWKSEd25519PrivateKey::class.java,
+                    JWKSEcdsaPrivateKey::class.java,
+                    JWKSRsaPrivateKey::class.java,
+                    JWKSSymmetricKey::class.java,
+                )
+            dev.octri.showcase.clerk
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser, JWKSKeysItem::class.java, "no JWKSKeysItem branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        JWKSKeysItem::class.java,
+                        "no JWKSKeysItem branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val JWKSKeysItemOwnedTypes: List<Pair<List<String>, Class<out JWKSKeysItem>>> = listOf(
-    listOf("p", "q", "dp", "dq", "qi") to JWKSRsaPrivateKey::class.java,
-    listOf("k") to JWKSSymmetricKey::class.java,
-)
+internal val JWKSKeysItemOwnedTypes: List<Pair<List<String>, Class<out JWKSKeysItem>>> =
+    listOf(
+        listOf("p", "q", "dp", "dq", "qi") to JWKSRsaPrivateKey::class.java,
+        listOf("k") to JWKSSymmetricKey::class.java,
+    )
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class JWKSRsaPrivateKey(
     val kid: String,
     val alg: String,
@@ -231,14 +257,15 @@ data class JWKSRsaPrivateKey(
     val x5c: List<String>? = null,
     val x5t: String? = null,
     @JsonProperty("x5t#S256") val x5tS256: String? = null,
-    val x5u: String? = null
+    val x5u: String? = null,
 ) : SdkResource(), JWKSKeysItem
 
-class JWKSRsaPrivateKeyKtyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is JWKSRsaPrivateKeyKtyEnum && value == other.value
+class JWKSRsaPrivateKeyKtyEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is JWKSRsaPrivateKeyKtyEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -246,11 +273,13 @@ class JWKSRsaPrivateKeyKtyEnum private constructor(
         @JvmField val RSA = JWKSRsaPrivateKeyKtyEnum("RSA")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = JWKSRsaPrivateKeyKtyEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = JWKSRsaPrivateKeyKtyEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class JWKSRsaPublicKey(
     val kid: String,
     val alg: String,
@@ -261,14 +290,15 @@ data class JWKSRsaPublicKey(
     val x5c: List<String>? = null,
     val x5t: String? = null,
     @JsonProperty("x5t#S256") val x5tS256: String? = null,
-    val x5u: String? = null
+    val x5u: String? = null,
 ) : SdkResource(), JWKSKeysItem
 
-class JWKSRsaPublicKeyKtyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is JWKSRsaPublicKeyKtyEnum && value == other.value
+class JWKSRsaPublicKeyKtyEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is JWKSRsaPublicKeyKtyEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -276,11 +306,13 @@ class JWKSRsaPublicKeyKtyEnum private constructor(
         @JvmField val RSA = JWKSRsaPublicKeyKtyEnum("RSA")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = JWKSRsaPublicKeyKtyEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = JWKSRsaPublicKeyKtyEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class JWKSSymmetricKey(
     val kid: String,
     val alg: String,
@@ -290,14 +322,15 @@ data class JWKSSymmetricKey(
     val x5c: List<String>? = null,
     val x5t: String? = null,
     @JsonProperty("x5t#S256") val x5tS256: String? = null,
-    val x5u: String? = null
+    val x5u: String? = null,
 ) : SdkResource(), JWKSKeysItem
 
-class JWKSSymmetricKeyKtyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is JWKSSymmetricKeyKtyEnum && value == other.value
+class JWKSSymmetricKeyKtyEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is JWKSSymmetricKeyKtyEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -305,6 +338,7 @@ class JWKSSymmetricKeyKtyEnum private constructor(
         @JvmField val OCT = JWKSSymmetricKeyKtyEnum("oct")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = JWKSSymmetricKeyKtyEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = JWKSSymmetricKeyKtyEnum(value)
     }
 }

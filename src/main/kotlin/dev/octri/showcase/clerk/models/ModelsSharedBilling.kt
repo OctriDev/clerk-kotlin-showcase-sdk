@@ -8,31 +8,19 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.clerk.SdkResource
 
 data class BillingDiscountsResponse(
-    /**
-     * Proration details from passed subscription time
-     */
+    /** Proration details from passed subscription time */
     @get:JsonInclude val proration: BillingProrationDiscountDetail?,
-    /**
-     * Total discounts applied
-     */
-    val total: CommerceMoneyResponse
+    /** Total discounts applied */
+    val total: CommerceMoneyResponse,
 ) : SdkResource()
 
 data class BillingProrationDiscountDetail(
-    /**
-     * Credit amount with formatting
-     */
+    /** Credit amount with formatting */
     val amount: CommerceMoneyResponse,
-    /**
-     * Number of days that have passed in the billing cycle
-     */
+    /** Number of days that have passed in the billing cycle */
     @JsonProperty("cycle_days_passed") val cycleDaysPassed: Long,
-    /**
-     * Total number of days in the billing cycle
-     */
+    /** Total number of days in the billing cycle */
     @JsonProperty("cycle_days_total") val cycleDaysTotal: Long,
-    /**
-     * Percentage of the billing cycle that has passed
-     */
-    @JsonProperty("cycle_passed_percent") val cyclePassedPercent: Double
+    /** Percentage of the billing cycle that has passed */
+    @JsonProperty("cycle_passed_percent") val cyclePassedPercent: Double,
 ) : SdkResource()

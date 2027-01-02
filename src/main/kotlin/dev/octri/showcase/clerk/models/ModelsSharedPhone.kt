@@ -15,36 +15,29 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.clerk.SdkResource
 
 data class PhoneNumber(
-    /**
-     * String representing the object's type. Objects of the same type share the same value.
-     */
+    /** String representing the object's type. Objects of the same type share the same value. */
     @JsonProperty("object") val `object`: PhoneNumberObjectEnum,
     @JsonProperty("phone_number") val phoneNumber: String,
     val reserved: Boolean,
     @get:JsonInclude val verification: PhoneNumberVerification?,
     @JsonProperty("linked_to") val linkedTo: List<IdentificationLink>,
-    /**
-     * Unix timestamp of creation
-     */
+    /** Unix timestamp of creation */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Unix timestamp of creation
-     */
+    /** Unix timestamp of creation */
     @JsonProperty("updated_at") val updatedAt: Long,
     val id: String? = null,
     @JsonProperty("reserved_for_second_factor") val reservedForSecondFactor: Boolean? = null,
     @JsonProperty("default_second_factor") val defaultSecondFactor: Boolean? = null,
-    @JsonProperty("backup_codes") val backupCodes: List<String>? = null
+    @JsonProperty("backup_codes") val backupCodes: List<String>? = null,
 ) : SdkResource()
 
-/**
- * String representing the object's type. Objects of the same type share the same value.
- */
-class PhoneNumberObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PhoneNumberObjectEnum && value == other.value
+/** String representing the object's type. Objects of the same type share the same value. */
+class PhoneNumberObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PhoneNumberObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -52,7 +45,8 @@ class PhoneNumberObjectEnum private constructor(
         @JvmField val PHONE_NUMBER = PhoneNumberObjectEnum("phone_number")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PhoneNumberObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PhoneNumberObjectEnum(value)
     }
 }
 
@@ -60,19 +54,23 @@ class PhoneNumberObjectEnum private constructor(
     use = JsonTypeInfo.Id.NAME,
     property = "object",
     visible = true,
-    defaultImpl = PhoneNumberVerification.Unknown::class
+    defaultImpl = PhoneNumberVerification.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = VerificationOtp::class, name = "verification_otp"),
-    JsonSubTypes.Type(value = VerificationAdmin::class, name = "verification_admin")
+    JsonSubTypes.Type(value = VerificationAdmin::class, name = "verification_admin"),
 )
 sealed interface PhoneNumberVerification {
-    /** A [PhoneNumberVerification] whose `object` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : PhoneNumberVerification {
+    /**
+     * A [PhoneNumberVerification] whose `object` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : PhoneNumberVerification {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("object").asText()
+        val tag: String
+            get() = raw.path("object").asText()
     }
 }

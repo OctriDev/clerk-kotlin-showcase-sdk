@@ -8,8 +8,6 @@ import dev.octri.showcase.clerk.SdkResource
 
 data class TrustedDeviceList(
     val data: List<TrustedDevice>,
-    /**
-     * Total number of trusted devices
-     */
-    @JsonProperty("total_count") val totalCount: Long
+    /** Total number of trusted devices */
+    @JsonProperty("total_count") val totalCount: Long,
 ) : SdkResource()

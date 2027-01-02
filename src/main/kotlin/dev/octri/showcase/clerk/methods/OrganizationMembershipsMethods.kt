@@ -19,20 +19,20 @@ import kotlinx.coroutines.flow.Flow
 object OrganizationMembershipsMethods {
 
     /**
-     * Adds a user as a member to the given organization. Only users in the same instance as the organization can be
-     * added as members. This organization will be the user's \[active organization\] (clerk.com) the next time they
-     * create a session, presuming they don't explicitly set a different organization as active before then.
+     * Adds a user as a member to the given organization. Only users in the same instance as the
+     * organization can be added as members. This organization will be the user's \[active
+     * organization\] (clerk.com) the next time they create a session, presuming they don't
+     * explicitly set a different organization as active before then.
      *
-     * @param organizationId The ID of the organization where the new membership will
-     *   be created
-     * @param userId The ID of the user that will be added as a member in the
-     *   organization. The user needs to exist in the same instance as the organization
-     *   and must not be a member of the given organization already.
+     * @param organizationId The ID of the organization where the new membership will be created
+     * @param userId The ID of the user that will be added as a member in the organization. The user
+     *   needs to exist in the same instance as the organization and must not be a member of the
+     *   given organization already.
      * @param role The role that the new member will have in the organization.
-     * @param publicMetadata Metadata saved on the organization membership, that is
-     *   visible to both your frontend and backend.
-     * @param privateMetadata Metadata saved on the organization membership that is
-     *   only visible to your backend.
+     * @param publicMetadata Metadata saved on the organization membership, that is visible to both
+     *   your frontend and backend.
+     * @param privateMetadata Metadata saved on the organization membership that is only visible to
+     *   your backend.
      */
     suspend fun createOrganizationMembership(
         clientConfig: ClientConfig,
@@ -41,22 +41,23 @@ object OrganizationMembershipsMethods {
         role: String,
         publicMetadata: Map<String, Any>? = null,
         privateMetadata: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationMembership {
         return createOrganizationMembershipWithRawResponse(
-            clientConfig,
-            organizationId,
-            userId,
-            role,
-            publicMetadata,
-            privateMetadata,
-            options
-        ).data
+                clientConfig,
+                organizationId,
+                userId,
+                role,
+                publicMetadata,
+                privateMetadata,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createOrganizationMembership], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [createOrganizationMembership], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun createOrganizationMembershipWithRawResponse(
         clientConfig: ClientConfig,
@@ -65,7 +66,7 @@ object OrganizationMembershipsMethods {
         role: String,
         publicMetadata: Map<String, Any>? = null,
         privateMetadata: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationMembership> {
         return SdkClient.request<OrganizationMembership>(
             SdkClient.RequestSpec(
@@ -74,20 +75,22 @@ object OrganizationMembershipsMethods {
                     "/${SdkClient.encodePathSegment(organizationId, name = "organization_id")}" +
                     "/memberships",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "user_id" to userId,
-                    "role" to role,
-                    "public_metadata" to SdkClient.omitIfNull(publicMetadata),
-                    "private_metadata" to SdkClient.omitIfNull(privateMetadata)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "user_id" to userId,
+                        "role" to role,
+                        "public_metadata" to SdkClient.omitIfNull(publicMetadata),
+                        "private_metadata" to SdkClient.omitIfNull(privateMetadata),
+                    ),
                 operationId = "createOrganizationMembership",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
@@ -96,57 +99,54 @@ object OrganizationMembershipsMethods {
      * Retrieves all user memberships for the given organization
      *
      * @param organizationId The organization ID.
-     * @param orderBy Sorts organizations memberships by phone_number, email_address,
-     *   created_at, first_name, last_name or username. By prepending one of those
-     *   values with + or -, we can choose to sort in ascending (ASC) or descending
-     *   (DESC) order."
-     * @param userId Returns users with the user IDs specified. For each user ID, the
-     *   `+` and `-` can be prepended to the ID, which denote whether the respective
-     *   user ID should be included or excluded from the result set. Accepts up to 100
-     *   user IDs. Any user IDs not found are ignored.
-     * @param emailAddress Returns users with the specified email addresses. Accepts
-     *   up to 100 email addresses. Any email addresses not found are ignored.
-     * @param phoneNumber Returns users with the specified phone numbers. Accepts up
-     *   to 100 phone numbers. Any phone numbers not found are ignored.
-     * @param username Returns users with the specified usernames. Accepts up to 100
-     *   usernames. Any usernames not found are ignored.
-     * @param web3Wallet Returns users with the specified web3 wallet addresses.
-     *   Accepts up to 100 web3 wallet addresses. Any web3 wallet addresses not found
-     *   are ignored.
-     * @param role Returns users with the specified roles. Accepts up to 100 roles.
-     *   Any roles not found are ignored.
-     * @param query Returns users that match the given query. For possible matches,
-     *   we check the email addresses, phone numbers, usernames, web3 wallets, user
-     *   IDs, first and last names. The query value doesn't need to match the exact
-     *   value you are looking for, it is capable of partial matches as well.
-     * @param emailAddressQuery Returns users with emails that match the given query,
-     *   via case-insensitive partial match. For example, `email_address_query=ello`
-     *   will match a user with the email `HELLO@example.com`.
-     * @param phoneNumberQuery Returns users with phone numbers that match the given
-     *   query, via case-insensitive partial match. For example,
-     *   `phone_number_query=555` will match a user with the phone number
-     *   `+1555xxxxxxx`.
-     * @param usernameQuery Returns users with usernames that match the given query,
-     *   via case-insensitive partial match. For example, `username_query=CoolUser`
-     *   will match a user with the username `SomeCoolUser`.
-     * @param nameQuery Returns users with names that match the given query, via
-     *   case-insensitive partial match.
-     * @param lastActiveAtBefore Returns users whose last session activity was before
-     *   the given date (with millisecond precision). Example: use 1700690400000 to
-     *   retrieve users whose last session activity was before 2023-11-23.
-     * @param lastActiveAtAfter Returns users whose last session activity was after
-     *   the given date (with millisecond precision). Example: use 1700690400000 to
-     *   retrieve users whose last session activity was after 2023-11-23.
-     * @param createdAtBefore Returns users who have been created before the given
-     *   date (with millisecond precision). Example: use 1730160000000 to retrieve
-     *   users who have been created before 2024-10-29.
-     * @param createdAtAfter Returns users who have been created after the given date
-     *   (with millisecond precision). Example: use 1730160000000 to retrieve users who
-     *   have been created after 2024-10-29.
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
+     * @param orderBy Sorts organizations memberships by phone_number, email_address, created_at,
+     *   first_name, last_name or username. By prepending one of those values with + or -, we can
+     *   choose to sort in ascending (ASC) or descending (DESC) order."
+     * @param userId Returns users with the user IDs specified. For each user ID, the `+` and `-`
+     *   can be prepended to the ID, which denote whether the respective user ID should be included
+     *   or excluded from the result set. Accepts up to 100 user IDs. Any user IDs not found are
+     *   ignored.
+     * @param emailAddress Returns users with the specified email addresses. Accepts up to 100 email
+     *   addresses. Any email addresses not found are ignored.
+     * @param phoneNumber Returns users with the specified phone numbers. Accepts up to 100 phone
+     *   numbers. Any phone numbers not found are ignored.
+     * @param username Returns users with the specified usernames. Accepts up to 100 usernames. Any
+     *   usernames not found are ignored.
+     * @param web3Wallet Returns users with the specified web3 wallet addresses. Accepts up to 100
+     *   web3 wallet addresses. Any web3 wallet addresses not found are ignored.
+     * @param role Returns users with the specified roles. Accepts up to 100 roles. Any roles not
+     *   found are ignored.
+     * @param query Returns users that match the given query. For possible matches, we check the
+     *   email addresses, phone numbers, usernames, web3 wallets, user IDs, first and last names.
+     *   The query value doesn't need to match the exact value you are looking for, it is capable of
+     *   partial matches as well.
+     * @param emailAddressQuery Returns users with emails that match the given query, via
+     *   case-insensitive partial match. For example, `email_address_query=ello` will match a user
+     *   with the email `HELLO@example.com`.
+     * @param phoneNumberQuery Returns users with phone numbers that match the given query, via
+     *   case-insensitive partial match. For example, `phone_number_query=555` will match a user
+     *   with the phone number `+1555xxxxxxx`.
+     * @param usernameQuery Returns users with usernames that match the given query, via
+     *   case-insensitive partial match. For example, `username_query=CoolUser` will match a user
+     *   with the username `SomeCoolUser`.
+     * @param nameQuery Returns users with names that match the given query, via case-insensitive
+     *   partial match.
+     * @param lastActiveAtBefore Returns users whose last session activity was before the given date
+     *   (with millisecond precision). Example: use 1700690400000 to retrieve users whose last
+     *   session activity was before 2023-11-23.
+     * @param lastActiveAtAfter Returns users whose last session activity was after the given date
+     *   (with millisecond precision). Example: use 1700690400000 to retrieve users whose last
+     *   session activity was after 2023-11-23.
+     * @param createdAtBefore Returns users who have been created before the given date (with
+     *   millisecond precision). Example: use 1730160000000 to retrieve users who have been created
+     *   before 2024-10-29.
+     * @param createdAtAfter Returns users who have been created after the given date (with
+     *   millisecond precision). Example: use 1730160000000 to retrieve users who have been created
+     *   after 2024-10-29.
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
      */
     suspend fun listOrganizationMemberships(
         clientConfig: ClientConfig,
@@ -169,36 +169,37 @@ object OrganizationMembershipsMethods {
         createdAtAfter: Long? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationMemberships {
         return listOrganizationMembershipsWithRawResponse(
-            clientConfig,
-            organizationId,
-            orderBy,
-            userId,
-            emailAddress,
-            phoneNumber,
-            username,
-            web3Wallet,
-            role,
-            query,
-            emailAddressQuery,
-            phoneNumberQuery,
-            usernameQuery,
-            nameQuery,
-            lastActiveAtBefore,
-            lastActiveAtAfter,
-            createdAtBefore,
-            createdAtAfter,
-            limit,
-            offset,
-            options
-        ).data
+                clientConfig,
+                organizationId,
+                orderBy,
+                userId,
+                emailAddress,
+                phoneNumber,
+                username,
+                web3Wallet,
+                role,
+                query,
+                emailAddressQuery,
+                phoneNumberQuery,
+                usernameQuery,
+                nameQuery,
+                lastActiveAtBefore,
+                lastActiveAtAfter,
+                createdAtBefore,
+                createdAtAfter,
+                limit,
+                offset,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listOrganizationMemberships], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [listOrganizationMemberships], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listOrganizationMembershipsWithRawResponse(
         clientConfig: ClientConfig,
@@ -221,7 +222,7 @@ object OrganizationMembershipsMethods {
         createdAtAfter: Long? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationMemberships> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 500.0))
@@ -238,30 +239,30 @@ object OrganizationMembershipsMethods {
                     "/${SdkClient.encodePathSegment(organizationId, name = "organization_id")}" +
                     "/memberships",
                 config = clientConfig,
-                query = mapOf(
-                    "order_by" to SdkClient.queryValue(orderBy),
-                    "user_id" to SdkClient.queryValue(userId),
-                    "email_address" to SdkClient.queryValue(emailAddress),
-                    "phone_number" to SdkClient.queryValue(phoneNumber),
-                    "username" to SdkClient.queryValue(username),
-                    "web3_wallet" to SdkClient.queryValue(web3Wallet),
-                    "role" to SdkClient.queryValue(role),
-                    "query" to SdkClient.queryValue(query),
-                    "email_address_query" to
-                            SdkClient.queryValue(emailAddressQuery), "phone_number_query" to
-                            SdkClient.queryValue(phoneNumberQuery),
-                            "username_query" to SdkClient.queryValue(usernameQuery),
-                            "name_query" to SdkClient.queryValue(nameQuery),
-                            "last_active_at_before" to
-                            SdkClient.queryValue(lastActiveAtBefore), "last_active_at_after" to
-                            SdkClient.queryValue(lastActiveAtAfter),
-                            "created_at_before" to SdkClient.queryValue(createdAtBefore),
-                            "created_at_after" to SdkClient.queryValue(createdAtAfter),
-                            "limit" to SdkClient.queryValue(limit),
-                            "offset" to SdkClient.queryValue(offset)),
+                query =
+                    mapOf(
+                        "order_by" to SdkClient.queryValue(orderBy),
+                        "user_id" to SdkClient.queryValue(userId),
+                        "email_address" to SdkClient.queryValue(emailAddress),
+                        "phone_number" to SdkClient.queryValue(phoneNumber),
+                        "username" to SdkClient.queryValue(username),
+                        "web3_wallet" to SdkClient.queryValue(web3Wallet),
+                        "role" to SdkClient.queryValue(role),
+                        "query" to SdkClient.queryValue(query),
+                        "email_address_query" to SdkClient.queryValue(emailAddressQuery),
+                        "phone_number_query" to SdkClient.queryValue(phoneNumberQuery),
+                        "username_query" to SdkClient.queryValue(usernameQuery),
+                        "name_query" to SdkClient.queryValue(nameQuery),
+                        "last_active_at_before" to SdkClient.queryValue(lastActiveAtBefore),
+                        "last_active_at_after" to SdkClient.queryValue(lastActiveAtAfter),
+                        "created_at_before" to SdkClient.queryValue(createdAtBefore),
+                        "created_at_after" to SdkClient.queryValue(createdAtAfter),
+                        "limit" to SdkClient.queryValue(limit),
+                        "offset" to SdkClient.queryValue(offset),
+                    ),
                 operationId = "listOrganizationMemberships",
                 options = options,
-                errors = mapOf("401" to ClerkErrors::class.java, "422" to ClerkErrors::class.java)
+                errors = mapOf("401" to ClerkErrors::class.java, "422" to ClerkErrors::class.java),
             )
         )
     }
@@ -270,57 +271,54 @@ object OrganizationMembershipsMethods {
      * Retrieves all user memberships for the given organization
      *
      * @param organizationId The organization ID.
-     * @param orderBy Sorts organizations memberships by phone_number, email_address,
-     *   created_at, first_name, last_name or username. By prepending one of those
-     *   values with + or -, we can choose to sort in ascending (ASC) or descending
-     *   (DESC) order."
-     * @param userId Returns users with the user IDs specified. For each user ID, the
-     *   `+` and `-` can be prepended to the ID, which denote whether the respective
-     *   user ID should be included or excluded from the result set. Accepts up to 100
-     *   user IDs. Any user IDs not found are ignored.
-     * @param emailAddress Returns users with the specified email addresses. Accepts
-     *   up to 100 email addresses. Any email addresses not found are ignored.
-     * @param phoneNumber Returns users with the specified phone numbers. Accepts up
-     *   to 100 phone numbers. Any phone numbers not found are ignored.
-     * @param username Returns users with the specified usernames. Accepts up to 100
-     *   usernames. Any usernames not found are ignored.
-     * @param web3Wallet Returns users with the specified web3 wallet addresses.
-     *   Accepts up to 100 web3 wallet addresses. Any web3 wallet addresses not found
-     *   are ignored.
-     * @param role Returns users with the specified roles. Accepts up to 100 roles.
-     *   Any roles not found are ignored.
-     * @param query Returns users that match the given query. For possible matches,
-     *   we check the email addresses, phone numbers, usernames, web3 wallets, user
-     *   IDs, first and last names. The query value doesn't need to match the exact
-     *   value you are looking for, it is capable of partial matches as well.
-     * @param emailAddressQuery Returns users with emails that match the given query,
-     *   via case-insensitive partial match. For example, `email_address_query=ello`
-     *   will match a user with the email `HELLO@example.com`.
-     * @param phoneNumberQuery Returns users with phone numbers that match the given
-     *   query, via case-insensitive partial match. For example,
-     *   `phone_number_query=555` will match a user with the phone number
-     *   `+1555xxxxxxx`.
-     * @param usernameQuery Returns users with usernames that match the given query,
-     *   via case-insensitive partial match. For example, `username_query=CoolUser`
-     *   will match a user with the username `SomeCoolUser`.
-     * @param nameQuery Returns users with names that match the given query, via
-     *   case-insensitive partial match.
-     * @param lastActiveAtBefore Returns users whose last session activity was before
-     *   the given date (with millisecond precision). Example: use 1700690400000 to
-     *   retrieve users whose last session activity was before 2023-11-23.
-     * @param lastActiveAtAfter Returns users whose last session activity was after
-     *   the given date (with millisecond precision). Example: use 1700690400000 to
-     *   retrieve users whose last session activity was after 2023-11-23.
-     * @param createdAtBefore Returns users who have been created before the given
-     *   date (with millisecond precision). Example: use 1730160000000 to retrieve
-     *   users who have been created before 2024-10-29.
-     * @param createdAtAfter Returns users who have been created after the given date
-     *   (with millisecond precision). Example: use 1730160000000 to retrieve users who
-     *   have been created after 2024-10-29.
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
+     * @param orderBy Sorts organizations memberships by phone_number, email_address, created_at,
+     *   first_name, last_name or username. By prepending one of those values with + or -, we can
+     *   choose to sort in ascending (ASC) or descending (DESC) order."
+     * @param userId Returns users with the user IDs specified. For each user ID, the `+` and `-`
+     *   can be prepended to the ID, which denote whether the respective user ID should be included
+     *   or excluded from the result set. Accepts up to 100 user IDs. Any user IDs not found are
+     *   ignored.
+     * @param emailAddress Returns users with the specified email addresses. Accepts up to 100 email
+     *   addresses. Any email addresses not found are ignored.
+     * @param phoneNumber Returns users with the specified phone numbers. Accepts up to 100 phone
+     *   numbers. Any phone numbers not found are ignored.
+     * @param username Returns users with the specified usernames. Accepts up to 100 usernames. Any
+     *   usernames not found are ignored.
+     * @param web3Wallet Returns users with the specified web3 wallet addresses. Accepts up to 100
+     *   web3 wallet addresses. Any web3 wallet addresses not found are ignored.
+     * @param role Returns users with the specified roles. Accepts up to 100 roles. Any roles not
+     *   found are ignored.
+     * @param query Returns users that match the given query. For possible matches, we check the
+     *   email addresses, phone numbers, usernames, web3 wallets, user IDs, first and last names.
+     *   The query value doesn't need to match the exact value you are looking for, it is capable of
+     *   partial matches as well.
+     * @param emailAddressQuery Returns users with emails that match the given query, via
+     *   case-insensitive partial match. For example, `email_address_query=ello` will match a user
+     *   with the email `HELLO@example.com`.
+     * @param phoneNumberQuery Returns users with phone numbers that match the given query, via
+     *   case-insensitive partial match. For example, `phone_number_query=555` will match a user
+     *   with the phone number `+1555xxxxxxx`.
+     * @param usernameQuery Returns users with usernames that match the given query, via
+     *   case-insensitive partial match. For example, `username_query=CoolUser` will match a user
+     *   with the username `SomeCoolUser`.
+     * @param nameQuery Returns users with names that match the given query, via case-insensitive
+     *   partial match.
+     * @param lastActiveAtBefore Returns users whose last session activity was before the given date
+     *   (with millisecond precision). Example: use 1700690400000 to retrieve users whose last
+     *   session activity was before 2023-11-23.
+     * @param lastActiveAtAfter Returns users whose last session activity was after the given date
+     *   (with millisecond precision). Example: use 1700690400000 to retrieve users whose last
+     *   session activity was after 2023-11-23.
+     * @param createdAtBefore Returns users who have been created before the given date (with
+     *   millisecond precision). Example: use 1730160000000 to retrieve users who have been created
+     *   before 2024-10-29.
+     * @param createdAtAfter Returns users who have been created after the given date (with
+     *   millisecond precision). Example: use 1730160000000 to retrieve users who have been created
+     *   after 2024-10-29.
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
      */
     fun listOrganizationMembershipsPaginated(
         clientConfig: ClientConfig,
@@ -343,7 +341,7 @@ object OrganizationMembershipsMethods {
         createdAtAfter: Long? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrganizationMembership> =
         sdkItems(
             listOrganizationMembershipsPages(
@@ -367,7 +365,7 @@ object OrganizationMembershipsMethods {
                 createdAtAfter,
                 limit,
                 offset,
-                options
+                options,
             )
         )
 
@@ -393,43 +391,44 @@ object OrganizationMembershipsMethods {
         createdAtAfter: Long? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<OrganizationMemberships, OrganizationMembership>> = sdkPages(offset) { position ->
-        val count = position ?: 0L
-        val answer = listOrganizationMemberships(
-            clientConfig,
-            organizationId,
-            orderBy,
-            userId,
-            emailAddress,
-            phoneNumber,
-            username,
-            web3Wallet,
-            role,
-            query,
-            emailAddressQuery,
-            phoneNumberQuery,
-            usernameQuery,
-            nameQuery,
-            lastActiveAtBefore,
-            lastActiveAtAfter,
-            createdAtBefore,
-            createdAtAfter,
-            limit,
-            count,
-            options
-        )
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + found.size).takeIf { it < answer.totalCount }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<OrganizationMemberships, OrganizationMembership>> =
+        sdkPages(offset) { position ->
+            val count = position ?: 0L
+            val answer =
+                listOrganizationMemberships(
+                    clientConfig,
+                    organizationId,
+                    orderBy,
+                    userId,
+                    emailAddress,
+                    phoneNumber,
+                    username,
+                    web3Wallet,
+                    role,
+                    query,
+                    emailAddressQuery,
+                    phoneNumberQuery,
+                    usernameQuery,
+                    nameQuery,
+                    lastActiveAtBefore,
+                    lastActiveAtAfter,
+                    createdAtBefore,
+                    createdAtAfter,
+                    limit,
+                    count,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + found.size).takeIf { it < answer.totalCount }
+            Triple(answer, found, next)
+        }
 
     /**
      * Updates the properties of an existing organization membership
      *
-     * @param organizationId The ID of the organization to which this membership
-     *   belongs
+     * @param organizationId The ID of the organization to which this membership belongs
      * @param userId The ID of the user to which this membership belongs
      * @param role The new role of the given membership.
      */
@@ -438,21 +437,28 @@ object OrganizationMembershipsMethods {
         organizationId: String,
         userId: String,
         role: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationMembership {
-        return updateOrganizationMembershipWithRawResponse(clientConfig, organizationId, userId, role, options).data
+        return updateOrganizationMembershipWithRawResponse(
+                clientConfig,
+                organizationId,
+                userId,
+                role,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateOrganizationMembership], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [updateOrganizationMembership], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun updateOrganizationMembershipWithRawResponse(
         clientConfig: ClientConfig,
         organizationId: String,
         userId: String,
         role: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationMembership> {
         return SdkClient.request<OrganizationMembership>(
             SdkClient.RequestSpec(
@@ -464,7 +470,7 @@ object OrganizationMembershipsMethods {
                 body = SdkClient.bodyMap("role" to role),
                 operationId = "updateOrganizationMembership",
                 options = options,
-                errors = mapOf("404" to ClerkErrors::class.java, "422" to ClerkErrors::class.java)
+                errors = mapOf("404" to ClerkErrors::class.java, "422" to ClerkErrors::class.java),
             )
         )
     }
@@ -472,28 +478,33 @@ object OrganizationMembershipsMethods {
     /**
      * Removes the given membership from the organization
      *
-     * @param organizationId The ID of the organization to which this membership
-     *   belongs
+     * @param organizationId The ID of the organization to which this membership belongs
      * @param userId The ID of the user to which this membership belongs
      */
     suspend fun deleteOrganizationMembership(
         clientConfig: ClientConfig,
         organizationId: String,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationMembership {
-        return deleteOrganizationMembershipWithRawResponse(clientConfig, organizationId, userId, options).data
+        return deleteOrganizationMembershipWithRawResponse(
+                clientConfig,
+                organizationId,
+                userId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [deleteOrganizationMembership], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [deleteOrganizationMembership], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun deleteOrganizationMembershipWithRawResponse(
         clientConfig: ClientConfig,
         organizationId: String,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationMembership> {
         return SdkClient.request<OrganizationMembership>(
             SdkClient.RequestSpec(
@@ -504,29 +515,28 @@ object OrganizationMembershipsMethods {
                 config = clientConfig,
                 operationId = "deleteOrganizationMembership",
                 options = options,
-                errors = mapOf(
-                    "401" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Update an organization membership's metadata attributes by merging existing values with the provided parameters.
-     * Metadata values will be updated via a deep merge. Deep means that any nested JSON objects will be merged as well.
-     * You can remove metadata keys at any level by setting their value to `null`.
+     * Update an organization membership's metadata attributes by merging existing values with the
+     * provided parameters. Metadata values will be updated via a deep merge. Deep means that any
+     * nested JSON objects will be merged as well. You can remove metadata keys at any level by
+     * setting their value to `null`.
      *
-     * @param organizationId The ID of the organization to which this membership
-     *   belongs
+     * @param organizationId The ID of the organization to which this membership belongs
      * @param userId The ID of the user to which this membership belongs
-     * @param publicMetadata Metadata saved on the organization membership, that is
-     *   visible to both your frontend and backend. The new object will be merged with
-     *   the existing value.
-     * @param privateMetadata Metadata saved on the organization membership that is
-     *   only visible to your backend. The new object will be merged with the existing
-     *   value.
+     * @param publicMetadata Metadata saved on the organization membership, that is visible to both
+     *   your frontend and backend. The new object will be merged with the existing value.
+     * @param privateMetadata Metadata saved on the organization membership that is only visible to
+     *   your backend. The new object will be merged with the existing value.
      */
     suspend fun updateOrganizationMembershipMetadata(
         clientConfig: ClientConfig,
@@ -534,21 +544,22 @@ object OrganizationMembershipsMethods {
         userId: String,
         publicMetadata: Map<String, Any>? = null,
         privateMetadata: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationMembership {
         return updateOrganizationMembershipMetadataWithRawResponse(
-            clientConfig,
-            organizationId,
-            userId,
-            publicMetadata,
-            privateMetadata,
-            options
-        ).data
+                clientConfig,
+                organizationId,
+                userId,
+                publicMetadata,
+                privateMetadata,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateOrganizationMembershipMetadata], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [updateOrganizationMembershipMetadata], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun updateOrganizationMembershipMetadataWithRawResponse(
         clientConfig: ClientConfig,
@@ -556,7 +567,7 @@ object OrganizationMembershipsMethods {
         userId: String,
         publicMetadata: Map<String, Any>? = null,
         privateMetadata: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationMembership> {
         return SdkClient.request<OrganizationMembership>(
             SdkClient.RequestSpec(
@@ -565,17 +576,19 @@ object OrganizationMembershipsMethods {
                     "/${SdkClient.encodePathSegment(organizationId, name = "organization_id")}" +
                     "/memberships/${SdkClient.encodePathSegment(userId, name = "user_id")}/metadata",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "public_metadata" to SdkClient.omitIfNull(publicMetadata),
-                    "private_metadata" to SdkClient.omitIfNull(privateMetadata)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "public_metadata" to SdkClient.omitIfNull(publicMetadata),
+                        "private_metadata" to SdkClient.omitIfNull(privateMetadata),
+                    ),
                 operationId = "updateOrganizationMembershipMetadata",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
@@ -583,35 +596,41 @@ object OrganizationMembershipsMethods {
     /**
      * Retrieves all organization user memberships for the given instance.
      *
-     * @param orderBy Sorts organizations memberships by phone_number, email_address,
-     *   created_at, first_name, last_name or username. By prepending one of those
-     *   values with + or -, we can choose to sort in ascending (ASC) or descending
-     *   (DESC) order.
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
+     * @param orderBy Sorts organizations memberships by phone_number, email_address, created_at,
+     *   first_name, last_name or username. By prepending one of those values with + or -, we can
+     *   choose to sort in ascending (ASC) or descending (DESC) order.
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
      */
     suspend fun listOrganizationMembershipsAll(
         clientConfig: ClientConfig,
         orderBy: String? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationMemberships {
-        return listOrganizationMembershipsAllWithRawResponse(clientConfig, orderBy, limit, offset, options).data
+        return listOrganizationMembershipsAllWithRawResponse(
+                clientConfig,
+                orderBy,
+                limit,
+                offset,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listOrganizationMembershipsAll], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [listOrganizationMembershipsAll], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listOrganizationMembershipsAllWithRawResponse(
         clientConfig: ClientConfig,
         orderBy: String? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationMemberships> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 500.0))
@@ -626,19 +645,21 @@ object OrganizationMembershipsMethods {
                 "GET",
                 "/organization_memberships",
                 config = clientConfig,
-                query = mapOf(
-                    "order_by" to SdkClient.queryValue(orderBy),
-                    "limit" to SdkClient.queryValue(limit),
-                    "offset" to SdkClient.queryValue(offset)
-                ),
+                query =
+                    mapOf(
+                        "order_by" to SdkClient.queryValue(orderBy),
+                        "limit" to SdkClient.queryValue(limit),
+                        "offset" to SdkClient.queryValue(offset),
+                    ),
                 operationId = "listOrganizationMembershipsAll",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java,
-                    "500" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                        "500" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
@@ -646,21 +667,20 @@ object OrganizationMembershipsMethods {
     /**
      * Retrieves all organization user memberships for the given instance.
      *
-     * @param orderBy Sorts organizations memberships by phone_number, email_address,
-     *   created_at, first_name, last_name or username. By prepending one of those
-     *   values with + or -, we can choose to sort in ascending (ASC) or descending
-     *   (DESC) order.
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
+     * @param orderBy Sorts organizations memberships by phone_number, email_address, created_at,
+     *   first_name, last_name or username. By prepending one of those values with + or -, we can
+     *   choose to sort in ascending (ASC) or descending (DESC) order.
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
      */
     fun listOrganizationMembershipsAllPaginated(
         clientConfig: ClientConfig,
         orderBy: String? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrganizationMembership> =
         sdkItems(listOrganizationMembershipsAllPages(clientConfig, orderBy, limit, offset, options))
 
@@ -670,14 +690,15 @@ object OrganizationMembershipsMethods {
         orderBy: String? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<OrganizationMemberships, OrganizationMembership>> = sdkPages(offset) { position ->
-        val count = position ?: 0L
-        val answer = listOrganizationMembershipsAll(clientConfig, orderBy, limit, count, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + found.size).takeIf { it < answer.totalCount }
-        Triple(answer, found, next)
-    }
-
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<OrganizationMemberships, OrganizationMembership>> =
+        sdkPages(offset) { position ->
+            val count = position ?: 0L
+            val answer =
+                listOrganizationMembershipsAll(clientConfig, orderBy, limit, count, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + found.size).takeIf { it < answer.totalCount }
+            Triple(answer, found, next)
+        }
 }

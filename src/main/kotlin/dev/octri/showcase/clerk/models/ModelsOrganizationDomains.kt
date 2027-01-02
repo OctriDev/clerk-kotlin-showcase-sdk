@@ -9,82 +9,68 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.clerk.SdkResource
 
-/**
- * An organization domain
- */
+/** An organization domain */
 data class OrganizationDomain(
     /**
      * String representing the object's type. Objects of the same type share the same value. Always
      * `organization_domain`
      */
     @JsonProperty("object") val `object`: OrganizationDomainObjectEnum,
-    /**
-     * Unique identifier for the organization domain
-     */
+    /** Unique identifier for the organization domain */
     val id: String,
-    /**
-     * Unique identifier for the organization
-     */
+    /** Unique identifier for the organization */
     @JsonProperty("organization_id") val organizationId: String,
-    /**
-     * Name of the organization domain
-     */
+    /** Name of the organization domain */
     val name: String,
-    /**
-     * Mode of enrollment for the domain
-     */
+    /** Mode of enrollment for the domain */
     @JsonProperty("enrollment_mode") val enrollmentMode: OrganizationDomainEnrollmentModeEnum,
+    /** Affiliation email address for the domain, if available. */
+    @get:JsonInclude
+    @JsonProperty("affiliation_email_address")
+    val affiliationEmailAddress: String?,
     /**
-     * Affiliation email address for the domain, if available.
-     */
-    @get:JsonInclude @JsonProperty("affiliation_email_address") val affiliationEmailAddress: String?,
-    /**
-     * Verification details for the user-facing affiliation between the domain and the organization (e.g.
-     * affiliation_email_code).
+     * Verification details for the user-facing affiliation between the domain and the organization
+     * (e.g. affiliation_email_code).
      */
     @get:JsonInclude
-    @JsonProperty("affiliation_verification") val affiliationVerification: OrganizationDomainVerification?,
+    @JsonProperty("affiliation_verification")
+    val affiliationVerification: OrganizationDomainVerification?,
     /**
-     * Verification details for the underlying DNS domain ownership proof (TXT challenge or dashboard override). Null
-     * until ownership has been attempted.
+     * Verification details for the underlying DNS domain ownership proof (TXT challenge or
+     * dashboard override). Null until ownership has been attempted.
      */
-    @get:JsonInclude @JsonProperty("ownership_verification") val ownershipVerification: OrganizationDomainVerification?,
+    @get:JsonInclude
+    @JsonProperty("ownership_verification")
+    val ownershipVerification: OrganizationDomainVerification?,
     /**
-     * Deprecated alias for `affiliation_verification`. Kept for backward compatibility on the current API version; will
-     * be removed in the next API version. Prefer `affiliation_verification`.
+     * Deprecated alias for `affiliation_verification`. Kept for backward compatibility on the
+     * current API version; will be removed in the next API version. Prefer
+     * `affiliation_verification`.
      */
     @get:JsonInclude val verification: OrganizationDomainVerification?,
-    /**
-     * Total number of pending invitations associated with this domain
-     */
+    /** Total number of pending invitations associated with this domain */
     @JsonProperty("total_pending_invitations") val totalPendingInvitations: Int,
-    /**
-     * Total number of pending suggestions associated with this domain
-     */
+    /** Total number of pending suggestions associated with this domain */
     @JsonProperty("total_pending_suggestions") val totalPendingSuggestions: Int,
-    /**
-     * Unix timestamp when the domain was created
-     */
+    /** Unix timestamp when the domain was created */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Unix timestamp of the last update to the domain
-     */
+    /** Unix timestamp of the last update to the domain */
     @JsonProperty("updated_at") val updatedAt: Long,
-    /**
-     * Public organization data associated with this domain
-     */
+    /** Public organization data associated with this domain */
     @JsonProperty("public_organization_data")
-    val publicOrganizationData: OrganizationInvitationPublicOrganizationData? = null
+    val publicOrganizationData: OrganizationInvitationPublicOrganizationData? = null,
 ) : SdkResource()
 
 /**
- * String representing the object's type. Objects of the same type share the same value. Always `organization_domain`
+ * String representing the object's type. Objects of the same type share the same value. Always
+ * `organization_domain`
  */
-class OrganizationDomainObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is OrganizationDomainObjectEnum && value == other.value
+class OrganizationDomainObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is OrganizationDomainObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -92,63 +78,54 @@ class OrganizationDomainObjectEnum private constructor(
         @JvmField val ORGANIZATION_DOMAIN = OrganizationDomainObjectEnum("organization_domain")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OrganizationDomainObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = OrganizationDomainObjectEnum(value)
     }
 }
 
-/**
- * Mode of enrollment for the domain
- */
-class OrganizationDomainEnrollmentModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is OrganizationDomainEnrollmentModeEnum && value == other.value
+/** Mode of enrollment for the domain */
+class OrganizationDomainEnrollmentModeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is OrganizationDomainEnrollmentModeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val MANUAL_INVITATION = OrganizationDomainEnrollmentModeEnum("manual_invitation")
-        @JvmField val AUTOMATIC_INVITATION = OrganizationDomainEnrollmentModeEnum("automatic_invitation")
-        @JvmField val AUTOMATIC_SUGGESTION = OrganizationDomainEnrollmentModeEnum("automatic_suggestion")
+        @JvmField
+        val AUTOMATIC_INVITATION = OrganizationDomainEnrollmentModeEnum("automatic_invitation")
+        @JvmField
+        val AUTOMATIC_SUGGESTION = OrganizationDomainEnrollmentModeEnum("automatic_suggestion")
         @JvmField val ENTERPRISE_SSO = OrganizationDomainEnrollmentModeEnum("enterprise_sso")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OrganizationDomainEnrollmentModeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = OrganizationDomainEnrollmentModeEnum(value)
     }
 }
 
 data class OrganizationDomains(
     val data: List<OrganizationDomain>,
-    /**
-     * Total number of organization domains
-     */
-    @JsonProperty("total_count") val totalCount: Long
+    /** Total number of organization domains */
+    @JsonProperty("total_count") val totalCount: Long,
 ) : SdkResource()
 
-/**
- * The verification object from an organization domain
- */
+/** The verification object from an organization domain */
 data class OrganizationDomainVerification(
-    /**
-     * Status of the verification. It can be `unverified`, `verified`, `failed`, or `expired`.
-     */
+    /** Status of the verification. It can be `unverified`, `verified`, `failed`, or `expired`. */
     val status: String,
-    /**
-     * Name of the strategy used to verify the domain
-     */
+    /** Name of the strategy used to verify the domain */
     val strategy: String,
-    /**
-     * How many attempts have been made to verify the domain
-     */
+    /** How many attempts have been made to verify the domain */
     @get:JsonInclude val attempts: Long?,
-    /**
-     * Unix timestamp of when the verification will expire
-     */
+    /** Unix timestamp of when the verification will expire */
     @get:JsonInclude @JsonProperty("expire_at") val expireAt: Long?,
     /**
-     * Unix timestamp of when ownership was verified. Only populated on `ownership_verification`; null on
-     * `affiliation_verification`.
+     * Unix timestamp of when ownership was verified. Only populated on `ownership_verification`;
+     * null on `affiliation_verification`.
      */
-    @get:JsonInclude @JsonProperty("verified_at") val verifiedAt: Long?
+    @get:JsonInclude @JsonProperty("verified_at") val verifiedAt: Long?,
 ) : SdkResource()

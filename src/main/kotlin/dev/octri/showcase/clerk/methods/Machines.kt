@@ -24,21 +24,20 @@ import kotlinx.coroutines.flow.Flow
 object Machines {
 
     /**
-     * This request returns the list of machines for an instance. The machines are ordered by descending creation date
-     * (i.e. most recent machines will be returned first)
+     * This request returns the list of machines for an instance. The machines are ordered by
+     * descending creation date (i.e. most recent machines will be returned first)
      *
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
-     * @param query Returns machines with ID or name that match the given query. Uses
-     *   exact match for machine ID and partial match for name.
-     * @param orderBy Allows to return machines in a particular order. You can order
-     *   the returned machines by their `name` or `created_at`. To specify the
-     *   direction, use the `+` or `-` symbols prepended to the property to order by.
-     *   For example, to return machines in descending order by `created_at`, use
-     *   `-created_at`. If you don't use `+` or `-`, then `+` is implied. Defaults to
-     *   `-created_at`.
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
+     * @param query Returns machines with ID or name that match the given query. Uses exact match
+     *   for machine ID and partial match for name.
+     * @param orderBy Allows to return machines in a particular order. You can order the returned
+     *   machines by their `name` or `created_at`. To specify the direction, use the `+` or `-`
+     *   symbols prepended to the property to order by. For example, to return machines in
+     *   descending order by `created_at`, use `-created_at`. If you don't use `+` or `-`, then `+`
+     *   is implied. Defaults to `-created_at`.
      */
     suspend fun listMachines(
         clientConfig: ClientConfig,
@@ -46,19 +45,23 @@ object Machines {
         offset: Long? = null,
         query: String? = null,
         orderBy: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MachineList {
-        return listMachinesWithRawResponse(clientConfig, limit, offset, query, orderBy, options).data
+        return listMachinesWithRawResponse(clientConfig, limit, offset, query, orderBy, options)
+            .data
     }
 
-    /** [listMachines], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listMachines], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listMachinesWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
         offset: Long? = null,
         query: String? = null,
         orderBy: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MachineList> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 500.0))
@@ -73,40 +76,41 @@ object Machines {
                 "GET",
                 "/machines",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "offset" to SdkClient.queryValue(offset),
-                    "query" to SdkClient.queryValue(query),
-                    "order_by" to SdkClient.queryValue(orderBy)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "offset" to SdkClient.queryValue(offset),
+                        "query" to SdkClient.queryValue(query),
+                        "order_by" to SdkClient.queryValue(orderBy),
+                    ),
                 operationId = "listMachines",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * This request returns the list of machines for an instance. The machines are ordered by descending creation date
-     * (i.e. most recent machines will be returned first)
+     * This request returns the list of machines for an instance. The machines are ordered by
+     * descending creation date (i.e. most recent machines will be returned first)
      *
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
-     * @param query Returns machines with ID or name that match the given query. Uses
-     *   exact match for machine ID and partial match for name.
-     * @param orderBy Allows to return machines in a particular order. You can order
-     *   the returned machines by their `name` or `created_at`. To specify the
-     *   direction, use the `+` or `-` symbols prepended to the property to order by.
-     *   For example, to return machines in descending order by `created_at`, use
-     *   `-created_at`. If you don't use `+` or `-`, then `+` is implied. Defaults to
-     *   `-created_at`.
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
+     * @param query Returns machines with ID or name that match the given query. Uses exact match
+     *   for machine ID and partial match for name.
+     * @param orderBy Allows to return machines in a particular order. You can order the returned
+     *   machines by their `name` or `created_at`. To specify the direction, use the `+` or `-`
+     *   symbols prepended to the property to order by. For example, to return machines in
+     *   descending order by `created_at`, use `-created_at`. If you don't use `+` or `-`, then `+`
+     *   is implied. Defaults to `-created_at`.
      */
     fun listMachinesPaginated(
         clientConfig: ClientConfig,
@@ -114,7 +118,7 @@ object Machines {
         offset: Long? = null,
         query: String? = null,
         orderBy: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Machine> =
         sdkItems(listMachinesPages(clientConfig, limit, offset, query, orderBy, options))
 
@@ -125,57 +129,72 @@ object Machines {
         offset: Long? = null,
         query: String? = null,
         orderBy: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<MachineList, Machine>> = sdkPages(offset) { position ->
-        val count = position ?: 0L
-        val answer = listMachines(clientConfig, limit, count, query, orderBy, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + found.size).takeIf { it < answer.totalCount }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<MachineList, Machine>> =
+        sdkPages(offset) { position ->
+            val count = position ?: 0L
+            val answer = listMachines(clientConfig, limit, count, query, orderBy, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + found.size).takeIf { it < answer.totalCount }
+            Triple(answer, found, next)
+        }
 
     /**
-     * Creates a new machine. Provide a `name` and optionally configure its machine scopes and default token TTL. The
-     * response includes the machine's secret key, so store it securely.
+     * Creates a new machine. Provide a `name` and optionally configure its machine scopes and
+     * default token TTL. The response includes the machine's secret key, so store it securely.
      *
      * Creates a new machine.
      *
      * @param name The name of the machine
-     * @param scopedMachines Array of machine IDs that this machine will have access
-     *   to. Maximum of 150 scopes per machine.
-     * @param defaultTokenTtl The default time-to-live (TTL) in seconds for tokens
-     *   created by this machine. Must be at least 1 second.
+     * @param scopedMachines Array of machine IDs that this machine will have access to. Maximum of
+     *   150 scopes per machine.
+     * @param defaultTokenTtl The default time-to-live (TTL) in seconds for tokens created by this
+     *   machine. Must be at least 1 second.
      */
     suspend fun createMachine(
         clientConfig: ClientConfig,
         name: String,
         scopedMachines: List<String>? = null,
         defaultTokenTtl: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MachineCreated {
-        return createMachineWithRawResponse(clientConfig, name, scopedMachines, defaultTokenTtl, options).data
+        return createMachineWithRawResponse(
+                clientConfig,
+                name,
+                scopedMachines,
+                defaultTokenTtl,
+                options,
+            )
+            .data
     }
 
-    /** [createMachine], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createMachine], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun createMachineWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
         scopedMachines: List<String>? = null,
         defaultTokenTtl: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MachineCreated> {
         Validation.validateLength("name", name, Validation.LengthOpts(min = 1, max = 255))
 
         if (scopedMachines != null) {
-            Validation.validateItems("scoped_machines", scopedMachines, Validation.LengthOpts(max = 150))
+            Validation.validateItems(
+                "scoped_machines",
+                scopedMachines,
+                Validation.LengthOpts(max = 150),
+            )
         }
 
         if (defaultTokenTtl != null) {
             Validation.validateRange(
                 "default_token_ttl",
                 defaultTokenTtl,
-                Validation.RangeOpts(min = 1.0, max = 315360000.0)
+                Validation.RangeOpts(min = 1.0, max = 315360000.0),
             )
         }
 
@@ -184,40 +203,49 @@ object Machines {
                 "POST",
                 "/machines",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "scoped_machines" to SdkClient.omitIfNull(scopedMachines),
-                    "default_token_ttl" to SdkClient.omitIfNull(defaultTokenTtl)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "scoped_machines" to SdkClient.omitIfNull(scopedMachines),
+                        "default_token_ttl" to SdkClient.omitIfNull(defaultTokenTtl),
+                    ),
                 operationId = "createMachine",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Retrieves the details of a machine. Use its `machine_id` to identify the machine whose configuration and scopes
-     * you need to inspect.
+     * Retrieves the details of a machine. Use its `machine_id` to identify the machine whose
+     * configuration and scopes you need to inspect.
      *
      * Returns the details of a machine.
      *
      * @param machineId The ID of the machine to retrieve
      */
-    suspend fun getMachine(clientConfig: ClientConfig, machineId: String, options: RequestOptions? = null): Machine {
+    suspend fun getMachine(
+        clientConfig: ClientConfig,
+        machineId: String,
+        options: RequestOptions? = null,
+    ): Machine {
         return getMachineWithRawResponse(clientConfig, machineId, options).data
     }
 
-    /** [getMachine], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getMachine], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getMachineWithRawResponse(
         clientConfig: ClientConfig,
         machineId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Machine> {
         return SdkClient.request<Machine>(
             SdkClient.RequestSpec(
@@ -226,13 +254,14 @@ object Machines {
                 config = clientConfig,
                 operationId = "getMachine",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
@@ -242,26 +271,30 @@ object Machines {
      *
      * @param machineId The ID of the machine to update
      * @param name The name of the machine
-     * @param defaultTokenTtl The default time-to-live (TTL) in seconds for tokens
-     *   created by this machine. Must be at least 1 second.
+     * @param defaultTokenTtl The default time-to-live (TTL) in seconds for tokens created by this
+     *   machine. Must be at least 1 second.
      */
     suspend fun updateMachine(
         clientConfig: ClientConfig,
         machineId: String,
         name: String? = null,
         defaultTokenTtl: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Machine {
-        return updateMachineWithRawResponse(clientConfig, machineId, name, defaultTokenTtl, options).data
+        return updateMachineWithRawResponse(clientConfig, machineId, name, defaultTokenTtl, options)
+            .data
     }
 
-    /** [updateMachine], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateMachine], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun updateMachineWithRawResponse(
         clientConfig: ClientConfig,
         machineId: String,
         name: String? = null,
         defaultTokenTtl: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Machine> {
         if (name != null) {
             Validation.validateLength("name", name, Validation.LengthOpts(min = 1, max = 255))
@@ -271,7 +304,7 @@ object Machines {
             Validation.validateRange(
                 "default_token_ttl",
                 defaultTokenTtl,
-                Validation.RangeOpts(min = 1.0, max = 315360000.0)
+                Validation.RangeOpts(min = 1.0, max = 315360000.0),
             )
         }
 
@@ -280,26 +313,28 @@ object Machines {
                 "PATCH",
                 "/machines/${SdkClient.encodePathSegment(machineId, name = "machine_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "default_token_ttl" to SdkClient.omitIfNull(defaultTokenTtl)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "default_token_ttl" to SdkClient.omitIfNull(defaultTokenTtl),
+                    ),
                 operationId = "updateMachine",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Deletes a machine. Use its `machine_id` to identify the machine you want to remove. The response confirms
-     * deletion with the machine ID and a `deleted` value.
+     * Deletes a machine. Use its `machine_id` to identify the machine you want to remove. The
+     * response confirms deletion with the machine ID and a `deleted` value.
      *
      * Deletes a machine.
      *
@@ -308,16 +343,19 @@ object Machines {
     suspend fun deleteMachine(
         clientConfig: ClientConfig,
         machineId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MachineDeleted {
         return deleteMachineWithRawResponse(clientConfig, machineId, options).data
     }
 
-    /** [deleteMachine], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteMachine], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun deleteMachineWithRawResponse(
         clientConfig: ClientConfig,
         machineId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MachineDeleted> {
         return SdkClient.request<MachineDeleted>(
             SdkClient.RequestSpec(
@@ -326,19 +364,21 @@ object Machines {
                 config = clientConfig,
                 operationId = "deleteMachine",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Retrieves the secret key for a machine. Use the `machine_id` to identify which machine's key you need.
+     * Retrieves the secret key for a machine. Use the `machine_id` to identify which machine's key
+     * you need.
      *
      * Returns the secret key for a machine.
      *
@@ -347,16 +387,19 @@ object Machines {
     suspend fun getMachineSecretKey(
         clientConfig: ClientConfig,
         machineId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MachineSecretKey {
         return getMachineSecretKeyWithRawResponse(clientConfig, machineId, options).data
     }
 
-    /** [getMachineSecretKey], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getMachineSecretKey], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun getMachineSecretKeyWithRawResponse(
         clientConfig: ClientConfig,
         machineId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MachineSecretKey> {
         return SdkClient.request<MachineSecretKey>(
             SdkClient.RequestSpec(
@@ -366,44 +409,58 @@ object Machines {
                 config = clientConfig,
                 operationId = "getMachineSecretKey",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Rotates the machine's secret key. When the secret key is rotated, make sure to update it in your
-     * machine/application. The previous secret key will remain valid for the duration specified by the
-     * previous_token_ttl parameter.
+     * Rotates the machine's secret key. When the secret key is rotated, make sure to update it in
+     * your machine/application. The previous secret key will remain valid for the duration
+     * specified by the previous_token_ttl parameter.
      *
      * @param machineId The ID of the machine to rotate the secret key for
-     * @param previousTokenTtl The time in seconds that the previous secret key will
-     *   remain valid after rotation. This ensures a graceful transition period for
-     *   updating applications with the new secret key. Set to 0 to immediately expire
-     *   the previous key. Maximum value is 8 hours (28800 seconds).
+     * @param previousTokenTtl The time in seconds that the previous secret key will remain valid
+     *   after rotation. This ensures a graceful transition period for updating applications with
+     *   the new secret key. Set to 0 to immediately expire the previous key. Maximum value is 8
+     *   hours (28800 seconds).
      */
     suspend fun rotateMachineSecretKey(
         clientConfig: ClientConfig,
         machineId: String,
         previousTokenTtl: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MachineSecretKey {
-        return rotateMachineSecretKeyWithRawResponse(clientConfig, machineId, previousTokenTtl, options).data
+        return rotateMachineSecretKeyWithRawResponse(
+                clientConfig,
+                machineId,
+                previousTokenTtl,
+                options,
+            )
+            .data
     }
 
-    /** [rotateMachineSecretKey], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [rotateMachineSecretKey], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun rotateMachineSecretKeyWithRawResponse(
         clientConfig: ClientConfig,
         machineId: String,
         previousTokenTtl: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MachineSecretKey> {
-        Validation.validateRange("previous_token_ttl", previousTokenTtl, Validation.RangeOpts(min = 0.0, max = 28800.0))
+        Validation.validateRange(
+            "previous_token_ttl",
+            previousTokenTtl,
+            Validation.RangeOpts(min = 0.0, max = 28800.0),
+        )
 
         return SdkClient.request<MachineSecretKey>(
             SdkClient.RequestSpec(
@@ -414,41 +471,43 @@ object Machines {
                 body = SdkClient.bodyMap("previous_token_ttl" to previousTokenTtl),
                 operationId = "rotateMachineSecretKey",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Creates a new machine scope, allowing the specified machine to access another machine. Maximum of 150 scopes per
-     * machine.
+     * Creates a new machine scope, allowing the specified machine to access another machine.
+     * Maximum of 150 scopes per machine.
      *
-     * @param machineId The ID of the machine that will have access to another
-     *   machine
-     * @param toMachineId The ID of the machine that will be scoped to the current
-     *   machine
+     * @param machineId The ID of the machine that will have access to another machine
+     * @param toMachineId The ID of the machine that will be scoped to the current machine
      */
     suspend fun createMachineScope(
         clientConfig: ClientConfig,
         machineId: String,
         toMachineId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MachineScope {
         return createMachineScopeWithRawResponse(clientConfig, machineId, toMachineId, options).data
     }
 
-    /** [createMachineScope], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createMachineScope], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun createMachineScopeWithRawResponse(
         clientConfig: ClientConfig,
         machineId: String,
         toMachineId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MachineScope> {
         return SdkClient.request<MachineScope>(
             SdkClient.RequestSpec(
@@ -458,14 +517,15 @@ object Machines {
                 body = SdkClient.bodyMap("to_machine_id" to toMachineId),
                 operationId = "createMachineScope",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "409" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "409" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
@@ -480,17 +540,21 @@ object Machines {
         clientConfig: ClientConfig,
         machineId: String,
         otherMachineId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MachineScopeDeleted {
-        return deleteMachineScopeWithRawResponse(clientConfig, machineId, otherMachineId, options).data
+        return deleteMachineScopeWithRawResponse(clientConfig, machineId, otherMachineId, options)
+            .data
     }
 
-    /** [deleteMachineScope], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteMachineScope], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun deleteMachineScopeWithRawResponse(
         clientConfig: ClientConfig,
         machineId: String,
         otherMachineId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MachineScopeDeleted> {
         return SdkClient.request<MachineScopeDeleted>(
             SdkClient.RequestSpec(
@@ -500,15 +564,15 @@ object Machines {
                 config = clientConfig,
                 operationId = "deleteMachineScope",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
-
 }

@@ -11,7 +11,8 @@ import dev.octri.showcase.clerk.models.ClerkErrors
 
 internal object UsersVerifyPasswordOperation {
     /**
-     * Check that the user's password matches the supplied input. Useful for custom auth flows and re-verification.
+     * Check that the user's password matches the supplied input. Useful for custom auth flows and
+     * re-verification.
      *
      * @param userId The ID of the user for whom to verify the password
      * @param password The user password to verify
@@ -20,17 +21,20 @@ internal object UsersVerifyPasswordOperation {
         clientConfig: ClientConfig,
         userId: String,
         password: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Users.VerifyPasswordResponse {
         return verifyPasswordWithRawResponse(clientConfig, userId, password, options).data
     }
 
-    /** [verifyPassword], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [verifyPassword], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun verifyPasswordWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
         password: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Users.VerifyPasswordResponse> {
         return SdkClient.request<Users.VerifyPasswordResponse>(
             SdkClient.RequestSpec(
@@ -40,7 +44,7 @@ internal object UsersVerifyPasswordOperation {
                 body = SdkClient.bodyMap("password" to password),
                 operationId = "verifyPassword",
                 options = options,
-                errors = mapOf("500" to ClerkErrors::class.java)
+                errors = mapOf("500" to ClerkErrors::class.java),
             )
         )
     }

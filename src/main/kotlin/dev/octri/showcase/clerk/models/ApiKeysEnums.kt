@@ -6,11 +6,12 @@ package dev.octri.showcase.clerk.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class ListApiKeysResponseDataItemObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ListApiKeysResponseDataItemObjectEnum && value == other.value
+class ListApiKeysResponseDataItemObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ListApiKeysResponseDataItemObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -18,15 +19,17 @@ class ListApiKeysResponseDataItemObjectEnum private constructor(
         @JvmField val API_KEY = ListApiKeysResponseDataItemObjectEnum("api_key")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListApiKeysResponseDataItemObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListApiKeysResponseDataItemObjectEnum(value)
     }
 }
 
-class CreateApiKeyResponseObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateApiKeyResponseObjectEnum && value == other.value
+class CreateApiKeyResponseObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateApiKeyResponseObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -34,15 +37,17 @@ class CreateApiKeyResponseObjectEnum private constructor(
         @JvmField val API_KEY = CreateApiKeyResponseObjectEnum("api_key")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateApiKeyResponseObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateApiKeyResponseObjectEnum(value)
     }
 }
 
-class DeleteApiKeyResponseObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DeleteApiKeyResponseObjectEnum && value == other.value
+class DeleteApiKeyResponseObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DeleteApiKeyResponseObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -50,15 +55,17 @@ class DeleteApiKeyResponseObjectEnum private constructor(
         @JvmField val API_KEY = DeleteApiKeyResponseObjectEnum("api_key")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DeleteApiKeyResponseObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DeleteApiKeyResponseObjectEnum(value)
     }
 }
 
-class GetApiKeyResponseObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetApiKeyResponseObjectEnum && value == other.value
+class GetApiKeyResponseObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetApiKeyResponseObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -66,15 +73,17 @@ class GetApiKeyResponseObjectEnum private constructor(
         @JvmField val API_KEY = GetApiKeyResponseObjectEnum("api_key")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetApiKeyResponseObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetApiKeyResponseObjectEnum(value)
     }
 }
 
-class UpdateApiKeyResponseObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateApiKeyResponseObjectEnum && value == other.value
+class UpdateApiKeyResponseObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateApiKeyResponseObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -82,15 +91,17 @@ class UpdateApiKeyResponseObjectEnum private constructor(
         @JvmField val API_KEY = UpdateApiKeyResponseObjectEnum("api_key")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateApiKeyResponseObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateApiKeyResponseObjectEnum(value)
     }
 }
 
-class RevokeApiKeyResponseObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is RevokeApiKeyResponseObjectEnum && value == other.value
+class RevokeApiKeyResponseObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is RevokeApiKeyResponseObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -98,15 +109,17 @@ class RevokeApiKeyResponseObjectEnum private constructor(
         @JvmField val API_KEY = RevokeApiKeyResponseObjectEnum("api_key")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RevokeApiKeyResponseObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RevokeApiKeyResponseObjectEnum(value)
     }
 }
 
-class VerifyApiKeyResponseObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VerifyApiKeyResponseObjectEnum && value == other.value
+class VerifyApiKeyResponseObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VerifyApiKeyResponseObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -114,6 +127,7 @@ class VerifyApiKeyResponseObjectEnum private constructor(
         @JvmField val API_KEY = VerifyApiKeyResponseObjectEnum("api_key")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VerifyApiKeyResponseObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VerifyApiKeyResponseObjectEnum(value)
     }
 }

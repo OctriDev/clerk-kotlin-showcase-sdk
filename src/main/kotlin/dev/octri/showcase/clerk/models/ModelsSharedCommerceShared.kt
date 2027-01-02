@@ -11,149 +11,94 @@ import dev.octri.showcase.clerk.SdkResource
 import java.time.OffsetDateTime
 
 data class CommerceCreditBalanceResponse(
-    /**
-     * String representing the object's type. Always "commerce_credit_balance".
-     */
+    /** String representing the object's type. Always "commerce_credit_balance". */
     @JsonProperty("object") val `object`: String,
-    /**
-     * The current credit balance. Null when the payer has never had credits.
-     */
-    @get:JsonInclude val balance: CommerceMoneyResponse?
+    /** The current credit balance. Null when the payer has never had credits. */
+    @get:JsonInclude val balance: CommerceMoneyResponse?,
 ) : SdkResource()
 
 data class CommerceCreditLedgerResponse(
-    /**
-     * String representing the object's type. Always "commerce_credit_ledger".
-     */
+    /** String representing the object's type. Always "commerce_credit_ledger". */
     @JsonProperty("object") val `object`: String,
-    /**
-     * Unique identifier for the ledger entry.
-     */
+    /** Unique identifier for the ledger entry. */
     val id: String,
-    /**
-     * The ID of the payer whose balance was adjusted.
-     */
+    /** The ID of the payer whose balance was adjusted. */
     @JsonProperty("payer_id") val payerId: String,
-    /**
-     * The credit amount with formatting. Positive for increases, negative for decreases.
-     */
+    /** The credit amount with formatting. Positive for increases, negative for decreases. */
     val amount: CommerceMoneyResponse,
-    /**
-     * The type of source that originated the adjustment (e.g. "grant").
-     */
+    /** The type of source that originated the adjustment (e.g. "grant"). */
     @JsonProperty("source_type") val sourceType: String,
-    /**
-     * The ID of the source that originated the adjustment.
-     */
+    /** The ID of the source that originated the adjustment. */
     @JsonProperty("source_id") val sourceId: String,
-    /**
-     * Timestamp when the ledger entry was created.
-     */
+    /** Timestamp when the ledger entry was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * An optional note attached to the ledger entry.
-     */
-    val note: String? = null
+    /** An optional note attached to the ledger entry. */
+    val note: String? = null,
 ) : SdkResource()
 
 data class CommerceCreditsResponse(
     @get:JsonInclude val proration: CommerceProrationCreditDetailResponse?,
     @get:JsonInclude val payer: CommercePayerCreditResponse?,
-    val total: CommerceMoneyResponse
+    val total: CommerceMoneyResponse,
 ) : SdkResource()
 
 data class CommerceDiscountsResponse(
     @get:JsonInclude val proration: CommerceProrationDiscountResponse?,
-    val total: CommerceMoneyResponse
+    val total: CommerceMoneyResponse,
 ) : SdkResource()
 
 data class CommerceMoneyResponse(
-    /**
-     * The amount in cents.
-     */
+    /** The amount in cents. */
     val amount: Long,
-    /**
-     * The formatted amount as a string (e.g., "$49.99").
-     */
+    /** The formatted amount as a string (e.g., "$49.99"). */
     @JsonProperty("amount_formatted") val amountFormatted: String,
-    /**
-     * The currency code (e.g., "USD").
-     */
+    /** The currency code (e.g., "USD"). */
     val currency: String,
-    /**
-     * The currency symbol (e.g., "$").
-     */
-    @JsonProperty("currency_symbol") val currencySymbol: String
+    /** The currency symbol (e.g., "$"). */
+    @JsonProperty("currency_symbol") val currencySymbol: String,
 ) : SdkResource()
 
 data class CommercePayerCreditResponse(
     @JsonProperty("remaining_balance") val remainingBalance: CommerceMoneyResponse,
-    @JsonProperty("applied_amount") val appliedAmount: CommerceMoneyResponse
+    @JsonProperty("applied_amount") val appliedAmount: CommerceMoneyResponse,
 ) : SdkResource()
 
 data class CommercePayerResponse(
-    /**
-     * String representing the object's type. Objects of the same type share the same value.
-     */
+    /** String representing the object's type. Objects of the same type share the same value. */
     @JsonProperty("object") val `object`: CommercePayerResponseObjectEnum,
-    /**
-     * Unique identifier for the payer.
-     */
+    /** Unique identifier for the payer. */
     val id: String,
-    /**
-     * Unique identifier for the Clerk instance.
-     */
+    /** Unique identifier for the Clerk instance. */
     @JsonProperty("instance_id") val instanceId: String,
-    /**
-     * User ID for user-type payers.
-     */
+    /** User ID for user-type payers. */
     @JsonProperty("user_id") val userId: String? = null,
-    /**
-     * First name of the payer.
-     */
+    /** First name of the payer. */
     @JsonProperty("first_name") val firstName: String? = null,
-    /**
-     * Last name of the payer.
-     */
+    /** Last name of the payer. */
     @JsonProperty("last_name") val lastName: String? = null,
-    /**
-     * Email address of the payer.
-     */
+    /** Email address of the payer. */
     val email: String? = null,
-    /**
-     * Organization ID for org-type payers.
-     */
+    /** Organization ID for org-type payers. */
     @JsonProperty("organization_id") val organizationId: String? = null,
-    /**
-     * Organization name for org-type payers.
-     */
+    /** Organization name for org-type payers. */
     @JsonProperty("organization_name") val organizationName: String? = null,
-    /**
-     * URL of the payer's image/avatar.
-     */
+    /** URL of the payer's image/avatar. */
     @JsonProperty("image_url") val imageUrl: String? = null,
-    /**
-     * Current credits balance for the payer.
-     */
+    /** Current credits balance for the payer. */
     @JsonProperty("credits_balance") val creditsBalance: CommerceMoneyResponse? = null,
-    /**
-     * Unix timestamp (in milliseconds) when the payer was created.
-     */
+    /** Unix timestamp (in milliseconds) when the payer was created. */
     @JsonProperty("created_at") val createdAt: Long? = null,
-    /**
-     * Unix timestamp (in milliseconds) when the payer was last updated.
-     */
-    @JsonProperty("updated_at") val updatedAt: Long? = null
+    /** Unix timestamp (in milliseconds) when the payer was last updated. */
+    @JsonProperty("updated_at") val updatedAt: Long? = null,
 ) : SdkResource()
 
-/**
- * String representing the object's type. Objects of the same type share the same value.
- */
-class CommercePayerResponseObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CommercePayerResponseObjectEnum && value == other.value
+/** String representing the object's type. Objects of the same type share the same value. */
+class CommercePayerResponseObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CommercePayerResponseObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -161,109 +106,80 @@ class CommercePayerResponseObjectEnum private constructor(
         @JvmField val COMMERCE_PAYER = CommercePayerResponseObjectEnum("commerce_payer")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CommercePayerResponseObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CommercePayerResponseObjectEnum(value)
     }
 }
 
 data class CommercePaymentMethodResponse(
-    /**
-     * String representing the object's type. Objects of the same type share the same value.
-     */
+    /** String representing the object's type. Objects of the same type share the same value. */
     @JsonProperty("object") val `object`: CommercePaymentMethodResponseObjectEnum,
-    /**
-     * Unique identifier for the payment method.
-     */
+    /** Unique identifier for the payment method. */
     val id: String,
-    /**
-     * Unique identifier for the payer.
-     */
+    /** Unique identifier for the payer. */
     @JsonProperty("payer_id") val payerId: String,
-    /**
-     * The payment method type.
-     */
+    /** The payment method type. */
     @JsonProperty("payment_type") val paymentType: CommercePaymentMethodResponsePaymentTypeEnum,
-    /**
-     * The payment gateway.
-     */
+    /** The payment gateway. */
     val gateway: String,
-    /**
-     * External ID in the payment gateway.
-     */
+    /** External ID in the payment gateway. */
     @JsonProperty("gateway_external_id") val gatewayExternalId: String,
-    /**
-     * External account ID in the payment gateway.
-     */
-    @get:JsonInclude @JsonProperty("gateway_external_account_id") val gatewayExternalAccountId: String?,
-    /**
-     * Last 4 digits of the card (for card payment methods).
-     */
+    /** External account ID in the payment gateway. */
+    @get:JsonInclude
+    @JsonProperty("gateway_external_account_id")
+    val gatewayExternalAccountId: String?,
+    /** Last 4 digits of the card (for card payment methods). */
     @get:JsonInclude val last4: String?,
-    /**
-     * Status of the payment method.
-     */
+    /** Status of the payment method. */
     val status: CommercePaymentMethodResponseStatusEnum,
-    /**
-     * Type of card (if applicable).
-     */
+    /** Type of card (if applicable). */
     @get:JsonInclude @JsonProperty("card_type") val cardType: String?,
-    /**
-     * Whether this is the default payment method for the payer.
-     */
+    /** Whether this is the default payment method for the payer. */
     @JsonProperty("is_default") val isDefault: Boolean? = null,
-    /**
-     * Type of wallet (if applicable).
-     */
+    /** Type of wallet (if applicable). */
     @JsonProperty("wallet_type") val walletType: String? = null,
-    /**
-     * Card expiration year (for card payment methods).
-     */
+    /** Card expiration year (for card payment methods). */
     @JsonProperty("expiry_year") val expiryYear: Long? = null,
-    /**
-     * Card expiration month (for card payment methods).
-     */
+    /** Card expiration month (for card payment methods). */
     @JsonProperty("expiry_month") val expiryMonth: Long? = null,
-    /**
-     * Unix timestamp (in milliseconds) when the payment method was created.
-     */
+    /** Unix timestamp (in milliseconds) when the payment method was created. */
     @JsonProperty("created_at") val createdAt: Long? = null,
-    /**
-     * Unix timestamp (in milliseconds) when the payment method was last updated.
-     */
+    /** Unix timestamp (in milliseconds) when the payment method was last updated. */
     @JsonProperty("updated_at") val updatedAt: Long? = null,
-    /**
-     * Whether this payment method can be removed.
-     */
-    @JsonProperty("is_removable") val isRemovable: Boolean? = null
+    /** Whether this payment method can be removed. */
+    @JsonProperty("is_removable") val isRemovable: Boolean? = null,
 ) : SdkResource()
 
-/**
- * String representing the object's type. Objects of the same type share the same value.
- */
-class CommercePaymentMethodResponseObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CommercePaymentMethodResponseObjectEnum && value == other.value
+/** String representing the object's type. Objects of the same type share the same value. */
+class CommercePaymentMethodResponseObjectEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CommercePaymentMethodResponseObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val COMMERCE_PAYMENT_METHOD = CommercePaymentMethodResponseObjectEnum("commerce_payment_method")
+        @JvmField
+        val COMMERCE_PAYMENT_METHOD =
+            CommercePaymentMethodResponseObjectEnum("commerce_payment_method")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CommercePaymentMethodResponseObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CommercePaymentMethodResponseObjectEnum(value)
     }
 }
 
-/**
- * The payment method type.
- */
-class CommercePaymentMethodResponsePaymentTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The payment method type. */
+class CommercePaymentMethodResponsePaymentTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CommercePaymentMethodResponsePaymentTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -273,18 +189,19 @@ class CommercePaymentMethodResponsePaymentTypeEnum private constructor(
         @JvmField val PAYER_CREDITS = CommercePaymentMethodResponsePaymentTypeEnum("payer-credits")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CommercePaymentMethodResponsePaymentTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CommercePaymentMethodResponsePaymentTypeEnum(value)
     }
 }
 
-/**
- * Status of the payment method.
- */
-class CommercePaymentMethodResponseStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CommercePaymentMethodResponseStatusEnum && value == other.value
+/** Status of the payment method. */
+class CommercePaymentMethodResponseStatusEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CommercePaymentMethodResponseStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -293,148 +210,94 @@ class CommercePaymentMethodResponseStatusEnum private constructor(
         @JvmField val DISCONNECTED = CommercePaymentMethodResponseStatusEnum("disconnected")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CommercePaymentMethodResponseStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CommercePaymentMethodResponseStatusEnum(value)
     }
 }
 
 data class CommercePerUnitTotal(
-    /**
-     * Name of the billable unit (for example, `seats`).
-     */
+    /** Name of the billable unit (for example, `seats`). */
     val name: String,
-    /**
-     * Number of units included in each pricing block.
-     */
+    /** Number of units included in each pricing block. */
     @JsonProperty("block_size") val blockSize: Long,
-    /**
-     * Computed totals for each pricing tier.
-     */
-    val tiers: List<CommercePerUnitTotalTier>
+    /** Computed totals for each pricing tier. */
+    val tiers: List<CommercePerUnitTotalTier>,
 ) : SdkResource()
 
 data class CommercePerUnitTotal2(
-    /**
-     * Name of the billable unit (for example, seats)
-     */
+    /** Name of the billable unit (for example, seats) */
     val name: String,
-    /**
-     * Number of units included in each pricing block
-     */
+    /** Number of units included in each pricing block */
     @JsonProperty("block_size") val blockSize: Long,
-    /**
-     * Computed totals for each pricing tier
-     */
-    val tiers: List<CommercePerUnitTotalTier2>
+    /** Computed totals for each pricing tier */
+    val tiers: List<CommercePerUnitTotalTier2>,
 ) : SdkResource()
 
 data class CommercePerUnitTotalTier(
-    /**
-     * Price charged per block in this tier.
-     */
+    /** Price charged per block in this tier. */
     @JsonProperty("fee_per_block") val feePerBlock: CommerceMoneyResponse,
-    /**
-     * Total charge for this tier.
-     */
+    /** Total charge for this tier. */
     val total: CommerceMoneyResponse,
-    /**
-     * Units billed in this tier; null means unlimited.
-     */
-    val quantity: Long? = null
+    /** Units billed in this tier; null means unlimited. */
+    val quantity: Long? = null,
 ) : SdkResource()
 
 data class CommercePerUnitTotalTier2(
-    /**
-     * Price charged per block in this tier
-     */
+    /** Price charged per block in this tier */
     @JsonProperty("fee_per_block") val feePerBlock: CommerceMoneyResponse,
-    /**
-     * Total charge for this tier
-     */
+    /** Total charge for this tier */
     val total: CommerceMoneyResponse,
-    /**
-     * Units billed in this tier; null means unlimited
-     */
-    val quantity: Long? = null
+    /** Units billed in this tier; null means unlimited */
+    val quantity: Long? = null,
 ) : SdkResource()
 
 data class CommercePlan(
-    /**
-     * String representing the object's type. Objects of the same type share the same value.
-     */
+    /** String representing the object's type. Objects of the same type share the same value. */
     @JsonProperty("object") val `object`: CommercePlanObjectEnum,
-    /**
-     * Unique identifier for the plan.
-     */
+    /** Unique identifier for the plan. */
     val id: String,
-    /**
-     * The name of the plan.
-     */
+    /** The name of the plan. */
     val name: String,
     @get:JsonInclude val fee: CommerceMoneyResponse?,
-    @get:JsonInclude @JsonProperty("annual_monthly_fee") val annualMonthlyFee: CommerceMoneyResponse?,
+    @get:JsonInclude
+    @JsonProperty("annual_monthly_fee")
+    val annualMonthlyFee: CommerceMoneyResponse?,
     @get:JsonInclude @JsonProperty("annual_fee") val annualFee: CommerceMoneyResponse?,
-    /**
-     * The description of the plan.
-     */
+    /** The description of the plan. */
     @get:JsonInclude val description: String?,
-    /**
-     * The ID of the product this plan belongs to.
-     */
+    /** The ID of the product this plan belongs to. */
     @JsonProperty("product_id") val productId: String,
-    /**
-     * Whether this is the default plan.
-     */
+    /** Whether this is the default plan. */
     @JsonProperty("is_default") val isDefault: Boolean,
-    /**
-     * Whether this is a recurring plan.
-     */
+    /** Whether this is a recurring plan. */
     @JsonProperty("is_recurring") val isRecurring: Boolean,
-    /**
-     * Whether this plan is publicly visible.
-     */
+    /** Whether this plan is publicly visible. */
     @JsonProperty("publicly_visible") val publiclyVisible: Boolean,
-    /**
-     * Whether this plan has a base fee.
-     */
+    /** Whether this plan has a base fee. */
     @JsonProperty("has_base_fee") val hasBaseFee: Boolean,
-    /**
-     * The payer type this plan is designed for.
-     */
+    /** The payer type this plan is designed for. */
     @JsonProperty("for_payer_type") val forPayerType: String,
-    /**
-     * The URL-friendly slug for the plan.
-     */
+    /** The URL-friendly slug for the plan. */
     val slug: String,
-    /**
-     * The URL of the plan's avatar image.
-     */
+    /** The URL of the plan's avatar image. */
     @get:JsonInclude @JsonProperty("avatar_url") val avatarUrl: String?,
-    /**
-     * Whether free trial is enabled for this plan.
-     */
+    /** Whether free trial is enabled for this plan. */
     @JsonProperty("free_trial_enabled") val freeTrialEnabled: Boolean,
-    /**
-     * Number of free trial days for this plan.
-     */
+    /** Number of free trial days for this plan. */
     @get:JsonInclude @JsonProperty("free_trial_days") val freeTrialDays: Long?,
-    /**
-     * The features included in this plan.
-     */
+    /** The features included in this plan. */
     val features: List<FeatureResponse>? = null,
-    /**
-     * Per-unit pricing tiers for this plan (for example, seats)
-     */
-    @JsonProperty("unit_prices") val unitPrices: List<CommercePlanUnitPrice>? = null
+    /** Per-unit pricing tiers for this plan (for example, seats) */
+    @JsonProperty("unit_prices") val unitPrices: List<CommercePlanUnitPrice>? = null,
 ) : SdkResource()
 
-/**
- * String representing the object's type. Objects of the same type share the same value.
- */
-class CommercePlanObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CommercePlanObjectEnum && value == other.value
+/** String representing the object's type. Objects of the same type share the same value. */
+class CommercePlanObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CommercePlanObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -442,132 +305,97 @@ class CommercePlanObjectEnum private constructor(
         @JvmField val COMMERCE_PLAN = CommercePlanObjectEnum("commerce_plan")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CommercePlanObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CommercePlanObjectEnum(value)
     }
 }
 
 data class CommercePlanUnitPrice(
-    /**
-     * Name of the billable unit (for example, seats)
-     */
+    /** Name of the billable unit (for example, seats) */
     val name: String,
-    /**
-     * Number of units included in each pricing block
-     */
+    /** Number of units included in each pricing block */
     @JsonProperty("block_size") val blockSize: Long,
-    /**
-     * Tiered pricing configuration for this unit
-     */
-    val tiers: List<CommercePlanUnitPriceTier>
+    /** Tiered pricing configuration for this unit */
+    val tiers: List<CommercePlanUnitPriceTier>,
 ) : SdkResource()
 
 data class CommercePlanUnitPriceTier(
-    /**
-     * Start block (inclusive) for this tier
-     */
+    /** Start block (inclusive) for this tier */
     @JsonProperty("starts_at_block") val startsAtBlock: Long,
-    /**
-     * Price charged per block in this tier
-     */
+    /** Price charged per block in this tier */
     @JsonProperty("fee_per_block") val feePerBlock: CommerceMoneyResponse,
-    /**
-     * End block (inclusive) for this tier; null means unlimited
-     */
-    @JsonProperty("ends_after_block") val endsAfterBlock: Long? = null
+    /** End block (inclusive) for this tier; null means unlimited */
+    @JsonProperty("ends_after_block") val endsAfterBlock: Long? = null,
 ) : SdkResource()
 
 data class CommerceProrationCreditDetailResponse(
     val amount: CommerceMoneyResponse,
     @JsonProperty("cycle_days_remaining") val cycleDaysRemaining: Long,
     @JsonProperty("cycle_days_total") val cycleDaysTotal: Long,
-    @JsonProperty("cycle_remaining_percent") val cycleRemainingPercent: Double
+    @JsonProperty("cycle_remaining_percent") val cycleRemainingPercent: Double,
 ) : SdkResource()
 
 data class CommerceProrationDiscountResponse(
     val amount: CommerceMoneyResponse,
     @JsonProperty("cycle_days_passed") val cycleDaysPassed: Long,
     @JsonProperty("cycle_days_total") val cycleDaysTotal: Long,
-    @JsonProperty("cycle_passed_percent") val cyclePassedPercent: Double
+    @JsonProperty("cycle_passed_percent") val cyclePassedPercent: Double,
 ) : SdkResource()
 
 data class CommerceSubscription(
-    /**
-     * String representing the object's type. Objects of the same type share the same value.
-     */
+    /** String representing the object's type. Objects of the same type share the same value. */
     @JsonProperty("object") val `object`: CommerceSubscriptionObjectEnum,
-    /**
-     * Unique identifier for the commerce subscription.
-     */
+    /** Unique identifier for the commerce subscription. */
     val id: String,
-    /**
-     * The ID of the instance this subscription belongs to.
-     */
+    /** The ID of the instance this subscription belongs to. */
     @JsonProperty("instance_id") val instanceId: String,
-    /**
-     * The current status of the subscription.
-     */
+    /** The current status of the subscription. */
     val status: CommerceSubscriptionStatusEnum,
-    /**
-     * The ID of the payer for this subscription.
-     */
+    /** The ID of the payer for this subscription. */
     @JsonProperty("payer_id") val payerId: String,
-    /**
-     * Unix timestamp (milliseconds) of creation.
-     */
+    /** Unix timestamp (milliseconds) of creation. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Unix timestamp (milliseconds) of last update.
-     */
+    /** Unix timestamp (milliseconds) of last update. */
     @JsonProperty("updated_at") val updatedAt: Long,
-    /**
-     * Unix timestamp (milliseconds) when the subscription became active.
-     */
+    /** Unix timestamp (milliseconds) when the subscription became active. */
     @get:JsonInclude @JsonProperty("active_at") val activeAt: Long?,
-    /**
-     * Unix timestamp (milliseconds) when the subscription became past due.
-     */
+    /** Unix timestamp (milliseconds) when the subscription became past due. */
     @get:JsonInclude @JsonProperty("past_due_at") val pastDueAt: Long?,
-    /**
-     * Array of subscription items in this subscription.
-     */
+    /** Array of subscription items in this subscription. */
     @JsonProperty("subscription_items") val subscriptionItems: List<CommerceSubscriptionItem>,
-    /**
-     * Information about the next scheduled payment.
-     */
+    /** Information about the next scheduled payment. */
     @JsonProperty("next_payment") val nextPayment: CommerceSubscriptionNextPayment? = null,
-    /**
-     * Whether the payer is eligible for a free trial.
-     */
-    @JsonProperty("eligible_for_free_trial") val eligibleForFreeTrial: Boolean? = null
+    /** Whether the payer is eligible for a free trial. */
+    @JsonProperty("eligible_for_free_trial") val eligibleForFreeTrial: Boolean? = null,
 ) : SdkResource()
 
-/**
- * String representing the object's type. Objects of the same type share the same value.
- */
-class CommerceSubscriptionObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CommerceSubscriptionObjectEnum && value == other.value
+/** String representing the object's type. Objects of the same type share the same value. */
+class CommerceSubscriptionObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CommerceSubscriptionObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val COMMERCE_SUBSCRIPTION = CommerceSubscriptionObjectEnum("commerce_subscription")
+        @JvmField
+        val COMMERCE_SUBSCRIPTION = CommerceSubscriptionObjectEnum("commerce_subscription")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CommerceSubscriptionObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CommerceSubscriptionObjectEnum(value)
     }
 }
 
-/**
- * The current status of the subscription.
- */
-class CommerceSubscriptionStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CommerceSubscriptionStatusEnum && value == other.value
+/** The current status of the subscription. */
+class CommerceSubscriptionStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CommerceSubscriptionStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -580,17 +408,14 @@ class CommerceSubscriptionStatusEnum private constructor(
         @JvmField val INCOMPLETE = CommerceSubscriptionStatusEnum("incomplete")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CommerceSubscriptionStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CommerceSubscriptionStatusEnum(value)
     }
 }
 
 data class CommerceSubscriptionCreditResponse(
-    /**
-     * Credit amount.
-     */
+    /** Credit amount. */
     val amount: CommerceMoneyResponse? = null,
-    /**
-     * Percentage of the billing cycle remaining.
-     */
-    @JsonProperty("cycle_remaining_percent") val cycleRemainingPercent: Double? = null
+    /** Percentage of the billing cycle remaining. */
+    @JsonProperty("cycle_remaining_percent") val cycleRemainingPercent: Double? = null,
 ) : SdkResource()

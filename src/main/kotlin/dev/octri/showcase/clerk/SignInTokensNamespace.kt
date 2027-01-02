@@ -8,15 +8,16 @@ import dev.octri.showcase.clerk.models.SignInToken
 
 class SignInTokensNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Creates a new sign-in token and associates it with the given user. By default, sign-in tokens expire in 30 days.
-     * You can optionally supply a different duration in seconds using the `expires_in_seconds` property.
+     * Creates a new sign-in token and associates it with the given user. By default, sign-in tokens
+     * expire in 30 days. You can optionally supply a different duration in seconds using the
+     * `expires_in_seconds` property.
      */
     suspend fun create(
         userId: String,
         orgId: String? = null,
         expiresInSeconds: Long? = null,
         secondFactorVerification: CreateSignInTokenSecondFactorVerificationEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SignInToken {
         return dev.octri.showcase.clerk.methods.SignInTokens.createSignInToken(
             clientConfig,
@@ -24,35 +25,46 @@ class SignInTokensNamespace(private val clientConfig: ClientConfig) {
             orgId,
             expiresInSeconds,
             secondFactorVerification,
-            options
+            options,
         )
     }
 
     /**
-     * Revokes a pending sign-in token. Use the `sign_in_token_id` path parameter to identify the token; a successful
-     * response returns the token with its updated status.
+     * Revokes a pending sign-in token. Use the `sign_in_token_id` path parameter to identify the
+     * token; a successful response returns the token with its updated status.
      *
      * Revokes a pending sign-in token
      */
     suspend fun revoke(signInTokenId: String, options: RequestOptions? = null): SignInToken {
-        return dev.octri.showcase.clerk.methods.SignInTokens.revokeSignInToken(clientConfig, signInTokenId, options)
+        return dev.octri.showcase.clerk.methods.SignInTokens.revokeSignInToken(
+            clientConfig,
+            signInTokenId,
+            options,
+        )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [SignInTokensNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [SignInTokensNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates a new sign-in token and associates it with the given user. By default, sign-in tokens expire in 30
-         * days. You can optionally supply a different duration in seconds using the `expires_in_seconds` property.
+         * Creates a new sign-in token and associates it with the given user. By default, sign-in
+         * tokens expire in 30 days. You can optionally supply a different duration in seconds using
+         * the `expires_in_seconds` property.
          */
         suspend fun create(
             userId: String,
             orgId: String? = null,
             expiresInSeconds: Long? = null,
             secondFactorVerification: CreateSignInTokenSecondFactorVerificationEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<SignInToken> {
             return dev.octri.showcase.clerk.methods.SignInTokens.createSignInTokenWithRawResponse(
                 clientConfig,
@@ -60,23 +72,25 @@ class SignInTokensNamespace(private val clientConfig: ClientConfig) {
                 orgId,
                 expiresInSeconds,
                 secondFactorVerification,
-                options
+                options,
             )
         }
 
         /**
-         * Revokes a pending sign-in token. Use the `sign_in_token_id` path parameter to identify the token; a
-         * successful response returns the token with its updated status.
+         * Revokes a pending sign-in token. Use the `sign_in_token_id` path parameter to identify
+         * the token; a successful response returns the token with its updated status.
          *
          * Revokes a pending sign-in token
          */
-        suspend fun revoke(signInTokenId: String, options: RequestOptions? = null): SdkResponse<SignInToken> {
+        suspend fun revoke(
+            signInTokenId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<SignInToken> {
             return dev.octri.showcase.clerk.methods.SignInTokens.revokeSignInTokenWithRawResponse(
                 clientConfig,
                 signInTokenId,
-                options
+                options,
             )
         }
-
     }
 }

@@ -12,8 +12,8 @@ import dev.octri.showcase.clerk.models.DeletedObject
 
 internal object UsersDeleteExternalAccountOperation {
     /**
-     * Deletes an external account associated with a user. Supply the `user_id` and `external_account_id` for the
-     * account you want to remove.
+     * Deletes an external account associated with a user. Supply the `user_id` and
+     * `external_account_id` for the account you want to remove.
      *
      * Delete an external account by ID.
      *
@@ -24,17 +24,26 @@ internal object UsersDeleteExternalAccountOperation {
         clientConfig: ClientConfig,
         userId: String,
         externalAccountId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedObject {
-        return deleteExternalAccountWithRawResponse(clientConfig, userId, externalAccountId, options).data
+        return deleteExternalAccountWithRawResponse(
+                clientConfig,
+                userId,
+                externalAccountId,
+                options,
+            )
+            .data
     }
 
-    /** [deleteExternalAccount], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteExternalAccount], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun deleteExternalAccountWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
         externalAccountId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedObject> {
         return SdkClient.request<DeletedObject>(
             SdkClient.RequestSpec(
@@ -45,12 +54,13 @@ internal object UsersDeleteExternalAccountOperation {
                 config = clientConfig,
                 operationId = "deleteExternalAccount",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "500" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "500" to ClerkErrors::class.java,
+                    ),
             )
         )
     }

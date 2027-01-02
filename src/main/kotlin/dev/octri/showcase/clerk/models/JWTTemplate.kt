@@ -17,21 +17,18 @@ data class JWTTemplate(
     @JsonProperty("allowed_clock_skew") val allowedClockSkew: Long,
     @JsonProperty("custom_signing_key") val customSigningKey: Boolean,
     @JsonProperty("signing_algorithm") val signingAlgorithm: String,
-    /**
-     * Unix timestamp of creation.
-     */
+    /** Unix timestamp of creation. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Unix timestamp of last update.
-     */
-    @JsonProperty("updated_at") val updatedAt: Long
+    /** Unix timestamp of last update. */
+    @JsonProperty("updated_at") val updatedAt: Long,
 ) : SdkResource()
 
-class JWTTemplateObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is JWTTemplateObjectEnum && value == other.value
+class JWTTemplateObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is JWTTemplateObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -39,6 +36,7 @@ class JWTTemplateObjectEnum private constructor(
         @JvmField val JWT_TEMPLATE = JWTTemplateObjectEnum("jwt_template")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = JWTTemplateObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = JWTTemplateObjectEnum(value)
     }
 }

@@ -18,18 +18,19 @@ import kotlinx.coroutines.flow.Flow
 
 internal object UsersGetOAuthAccessTokenOperation {
     /**
-     * Fetch the corresponding OAuth access token for a user that has previously authenticated with a particular OAuth
-     * provider. For OAuth 2.0, if the access token has expired and we have a corresponding refresh token, the access
-     * token will be refreshed transparently the new one will be returned.
+     * Fetch the corresponding OAuth access token for a user that has previously authenticated with
+     * a particular OAuth provider. For OAuth 2.0, if the access token has expired and we have a
+     * corresponding refresh token, the access token will be refreshed transparently the new one
+     * will be returned.
      *
      * @param userId The ID of the user for which to retrieve the OAuth access token
      * @param provider The ID of the OAuth provider (e.g. `oauth_google`)
-     * @param paginated Whether to paginate the results. If true, the results will be
-     *   paginated. If false, the results will not be paginated.
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
+     * @param paginated Whether to paginate the results. If true, the results will be paginated. If
+     *   false, the results will not be paginated.
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
      */
     suspend fun getOAuthAccessToken(
         clientConfig: ClientConfig,
@@ -38,20 +39,24 @@ internal object UsersGetOAuthAccessTokenOperation {
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OAuthAccessToken {
         return getOAuthAccessTokenWithRawResponse(
-            clientConfig,
-            userId,
-            provider,
-            paginated,
-            limit,
-            offset,
-            options
-        ).data
+                clientConfig,
+                userId,
+                provider,
+                paginated,
+                limit,
+                offset,
+                options,
+            )
+            .data
     }
 
-    /** [getOAuthAccessToken], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getOAuthAccessToken], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun getOAuthAccessTokenWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
@@ -59,7 +64,7 @@ internal object UsersGetOAuthAccessTokenOperation {
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OAuthAccessToken> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 500.0))
@@ -75,35 +80,38 @@ internal object UsersGetOAuthAccessTokenOperation {
                 "/users/${SdkClient.encodePathSegment(userId, name = "user_id")}" +
                     "/oauth_access_tokens/${SdkClient.encodePathSegment(provider, name = "provider")}",
                 config = clientConfig,
-                query = mapOf(
-                    "paginated" to SdkClient.queryValue(paginated),
-                    "limit" to SdkClient.queryValue(limit),
-                    "offset" to SdkClient.queryValue(offset)
-                ),
+                query =
+                    mapOf(
+                        "paginated" to SdkClient.queryValue(paginated),
+                        "limit" to SdkClient.queryValue(limit),
+                        "offset" to SdkClient.queryValue(offset),
+                    ),
                 operationId = "getOAuthAccessToken",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Fetch the corresponding OAuth access token for a user that has previously authenticated with a particular OAuth
-     * provider. For OAuth 2.0, if the access token has expired and we have a corresponding refresh token, the access
-     * token will be refreshed transparently the new one will be returned.
+     * Fetch the corresponding OAuth access token for a user that has previously authenticated with
+     * a particular OAuth provider. For OAuth 2.0, if the access token has expired and we have a
+     * corresponding refresh token, the access token will be refreshed transparently the new one
+     * will be returned.
      *
      * @param userId The ID of the user for which to retrieve the OAuth access token
      * @param provider The ID of the OAuth provider (e.g. `oauth_google`)
-     * @param paginated Whether to paginate the results. If true, the results will be
-     *   paginated. If false, the results will not be paginated.
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
+     * @param paginated Whether to paginate the results. If true, the results will be paginated. If
+     *   false, the results will not be paginated.
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
      */
     fun getOAuthAccessTokenPaginated(
         clientConfig: ClientConfig,
@@ -112,9 +120,19 @@ internal object UsersGetOAuthAccessTokenOperation {
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OAuthAccessTokenItem> =
-        sdkItems(getOAuthAccessTokenPages(clientConfig, userId, provider, paginated, limit, offset, options))
+        sdkItems(
+            getOAuthAccessTokenPages(
+                clientConfig,
+                userId,
+                provider,
+                paginated,
+                limit,
+                offset,
+                options,
+            )
+        )
 
     /** The pages of [getOAuthAccessTokenPaginated], each with the answer it came in. */
     fun getOAuthAccessTokenPages(
@@ -124,13 +142,23 @@ internal object UsersGetOAuthAccessTokenOperation {
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<OAuthAccessToken, OAuthAccessTokenItem>> = sdkPages(offset) { position ->
-        val count = position ?: 0L
-        val found = getOAuthAccessToken(clientConfig, userId, provider, paginated, limit, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val isLast = limit != null && limit <= 500 && found.size < limit
-        val next: Long? = if (isLast) null else count + found.size
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<OAuthAccessToken, OAuthAccessTokenItem>> =
+        sdkPages(offset) { position ->
+            val count = position ?: 0L
+            val found =
+                getOAuthAccessToken(
+                    clientConfig,
+                    userId,
+                    provider,
+                    paginated,
+                    limit,
+                    count,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val isLast = limit != null && limit <= 500 && found.size < limit
+            val next: Long? = if (isLast) null else count + found.size
+            Triple(found, found, next)
+        }
 }

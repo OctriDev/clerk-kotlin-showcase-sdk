@@ -6,28 +6,33 @@ package dev.octri.showcase.clerk.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class GetM2MTokensResponseM2mTokensItemObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetM2MTokensResponseM2mTokensItemObjectEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetM2MTokensResponseM2mTokensItemObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val MACHINE_TO_MACHINE_TOKEN = GetM2MTokensResponseM2mTokensItemObjectEnum("machine_to_machine_token")
+        @JvmField
+        val MACHINE_TO_MACHINE_TOKEN =
+            GetM2MTokensResponseM2mTokensItemObjectEnum("machine_to_machine_token")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetM2MTokensResponseM2mTokensItemObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetM2MTokensResponseM2mTokensItemObjectEnum(value)
     }
 }
 
-class CreateM2MTokenTokenFormatEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateM2MTokenTokenFormatEnum && value == other.value
+class CreateM2MTokenTokenFormatEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateM2MTokenTokenFormatEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -36,54 +41,64 @@ class CreateM2MTokenTokenFormatEnum private constructor(
         @JvmField val JWT = CreateM2MTokenTokenFormatEnum("jwt")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateM2MTokenTokenFormatEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateM2MTokenTokenFormatEnum(value)
     }
 }
 
-class CreateM2MTokenResponseObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateM2MTokenResponseObjectEnum && value == other.value
+class CreateM2MTokenResponseObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateM2MTokenResponseObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val MACHINE_TO_MACHINE_TOKEN = CreateM2MTokenResponseObjectEnum("machine_to_machine_token")
+        @JvmField
+        val MACHINE_TO_MACHINE_TOKEN = CreateM2MTokenResponseObjectEnum("machine_to_machine_token")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateM2MTokenResponseObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateM2MTokenResponseObjectEnum(value)
     }
 }
 
-class RevokeM2MTokenResponseObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is RevokeM2MTokenResponseObjectEnum && value == other.value
+class RevokeM2MTokenResponseObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is RevokeM2MTokenResponseObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val MACHINE_TO_MACHINE_TOKEN = RevokeM2MTokenResponseObjectEnum("machine_to_machine_token")
+        @JvmField
+        val MACHINE_TO_MACHINE_TOKEN = RevokeM2MTokenResponseObjectEnum("machine_to_machine_token")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RevokeM2MTokenResponseObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RevokeM2MTokenResponseObjectEnum(value)
     }
 }
 
-class VerifyM2MTokenResponseObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VerifyM2MTokenResponseObjectEnum && value == other.value
+class VerifyM2MTokenResponseObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VerifyM2MTokenResponseObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val MACHINE_TO_MACHINE_TOKEN = VerifyM2MTokenResponseObjectEnum("machine_to_machine_token")
+        @JvmField
+        val MACHINE_TO_MACHINE_TOKEN = VerifyM2MTokenResponseObjectEnum("machine_to_machine_token")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VerifyM2MTokenResponseObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VerifyM2MTokenResponseObjectEnum(value)
     }
 }

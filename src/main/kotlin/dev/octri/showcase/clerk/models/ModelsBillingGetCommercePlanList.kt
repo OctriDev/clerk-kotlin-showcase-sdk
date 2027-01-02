@@ -7,12 +7,8 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.clerk.SdkResource
 
 data class PaginatedCommercePlanResponse(
-    /**
-     * Array of plans.
-     */
+    /** Array of plans. */
     val data: List<CommercePlan>,
-    /**
-     * Total number of plans.
-     */
-    @JsonProperty("total_count") val totalCount: Long
+    /** Total number of plans. */
+    @JsonProperty("total_count") val totalCount: Long,
 ) : SdkResource()

@@ -11,8 +11,9 @@ import kotlinx.coroutines.flow.Flow
 
 class WaitlistEntriesNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Retrieve a list of waitlist entries for the instance. Entries are ordered by creation date in descending order by
-     * default. Supports filtering by email address or status and pagination with limit and offset parameters.
+     * Retrieve a list of waitlist entries for the instance. Entries are ordered by creation date in
+     * descending order by default. Supports filtering by email address or status and pagination
+     * with limit and offset parameters.
      */
     suspend fun list(
         limit: Long? = null,
@@ -20,7 +21,7 @@ class WaitlistEntriesNamespace(private val clientConfig: ClientConfig) {
         query: String? = null,
         status: ListWaitlistEntriesStatus? = null,
         orderBy: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): WaitlistEntries {
         return dev.octri.showcase.clerk.methods.WaitlistEntriesMethods.listWaitlistEntries(
             clientConfig,
@@ -29,13 +30,14 @@ class WaitlistEntriesNamespace(private val clientConfig: ClientConfig) {
             query,
             status,
             orderBy,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieve a list of waitlist entries for the instance. Entries are ordered by creation date in descending order by
-     * default. Supports filtering by email address or status and pagination with limit and offset parameters.
+     * Retrieve a list of waitlist entries for the instance. Entries are ordered by creation date in
+     * descending order by default. Supports filtering by email address or status and pagination
+     * with limit and offset parameters.
      */
     fun listPaginated(
         limit: Long? = null,
@@ -43,7 +45,7 @@ class WaitlistEntriesNamespace(private val clientConfig: ClientConfig) {
         query: String? = null,
         status: ListWaitlistEntriesStatus? = null,
         orderBy: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<WaitlistEntry> {
         return dev.octri.showcase.clerk.methods.WaitlistEntriesMethods.listWaitlistEntriesPaginated(
             clientConfig,
@@ -52,13 +54,14 @@ class WaitlistEntriesNamespace(private val clientConfig: ClientConfig) {
             query,
             status,
             orderBy,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieve a list of waitlist entries for the instance. Entries are ordered by creation date in descending order by
-     * default. Supports filtering by email address or status and pagination with limit and offset parameters.
+     * Retrieve a list of waitlist entries for the instance. Entries are ordered by creation date in
+     * descending order by default. Supports filtering by email address or status and pagination
+     * with limit and offset parameters.
      */
     fun listPages(
         limit: Long? = null,
@@ -66,7 +69,7 @@ class WaitlistEntriesNamespace(private val clientConfig: ClientConfig) {
         query: String? = null,
         status: ListWaitlistEntriesStatus? = null,
         orderBy: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<WaitlistEntries, WaitlistEntry>> {
         return dev.octri.showcase.clerk.methods.WaitlistEntriesMethods.listWaitlistEntriesPages(
             clientConfig,
@@ -75,48 +78,59 @@ class WaitlistEntriesNamespace(private val clientConfig: ClientConfig) {
             query,
             status,
             orderBy,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a new waitlist entry for the given email address. If the email address is already on the waitlist, no new
-     * entry will be created and the existing waitlist entry will be returned.
+     * Creates a new waitlist entry for the given email address. If the email address is already on
+     * the waitlist, no new entry will be created and the existing waitlist entry will be returned.
      */
-    suspend fun create(emailAddress: String, notify: Boolean? = null, options: RequestOptions? = null): WaitlistEntry {
+    suspend fun create(
+        emailAddress: String,
+        notify: Boolean? = null,
+        options: RequestOptions? = null,
+    ): WaitlistEntry {
         return dev.octri.showcase.clerk.methods.WaitlistEntriesMethods.createWaitlistEntry(
             clientConfig,
             emailAddress,
             notify,
-            options
+            options,
         )
     }
 
     /**
-     * Creates multiple waitlist entries from email addresses in a single request. Each entry requires `email_address`;
-     * `notify` defaults to true when omitted. You can submit 1 to 50 entries per request, but duplicate email addresses
-     * within the request are not allowed, and existing waitlist entries are returned without creating new entries.
+     * Creates multiple waitlist entries from email addresses in a single request. Each entry
+     * requires `email_address`; `notify` defaults to true when omitted. You can submit 1 to 50
+     * entries per request, but duplicate email addresses within the request are not allowed, and
+     * existing waitlist entries are returned without creating new entries.
      *
-     * Creates multiple waitlist entries for the provided email addresses. You can choose whether to send confirmation
-     * emails by setting the `notify` parameter to `true` or `false` for each entry. If the `notify` parameter is
-     * omitted, it defaults to `true`. If an email address is already on the waitlist, no new entry will be created and
-     * the existing waitlist entry will be returned. Duplicate email addresses within the same request are not allowed.
-     * This endpoint is limited to a…
+     * Creates multiple waitlist entries for the provided email addresses. You can choose whether to
+     * send confirmation emails by setting the `notify` parameter to `true` or `false` for each
+     * entry. If the `notify` parameter is omitted, it defaults to `true`. If an email address is
+     * already on the waitlist, no new entry will be created and the existing waitlist entry will be
+     * returned. Duplicate email addresses within the same request are not allowed. This endpoint is
+     * limited to a…
      */
     suspend fun createBulk(
-        body: List<dev.octri.showcase.clerk.methods.WaitlistEntriesMethods.CreateBulkWaitlistEntriesItem>? = null,
-        options: RequestOptions? = null
+        body:
+            List<
+                dev.octri.showcase.clerk.methods.WaitlistEntriesMethods.CreateBulkWaitlistEntriesItem
+            >? =
+            null,
+        options: RequestOptions? = null,
     ): List<WaitlistEntry> {
         return dev.octri.showcase.clerk.methods.WaitlistEntriesMethods.createBulkWaitlistEntries(
             clientConfig,
             body,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a pending waitlist entry. Use the `waitlist_entry_id` path parameter to identify the entry to delete.
-     * Entries locked while a batch action is processing are unavailable for other actions.
+     * Deletes a pending waitlist entry. Use the `waitlist_entry_id` path parameter to identify the
+     * entry to delete. Entries locked while a batch action is processing are unavailable for other
+     * actions.
      *
      * Delete a pending waitlist entry.
      */
@@ -124,29 +138,28 @@ class WaitlistEntriesNamespace(private val clientConfig: ClientConfig) {
         return dev.octri.showcase.clerk.methods.WaitlistEntriesMethods.deleteWaitlistEntry(
             clientConfig,
             waitlistEntryId,
-            options
+            options,
         )
     }
 
-    /**
-     * Send an invite to the email address in a waitlist entry.
-     */
+    /** Send an invite to the email address in a waitlist entry. */
     suspend fun invite(
         waitlistEntryId: String,
         ignoreExisting: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): WaitlistEntry {
         return dev.octri.showcase.clerk.methods.WaitlistEntriesMethods.inviteWaitlistEntry(
             clientConfig,
             waitlistEntryId,
             ignoreExisting,
-            options
+            options,
         )
     }
 
     /**
-     * Rejects a waitlist entry and returns the resulting entry. Use the `waitlist_entry_id` path parameter to identify
-     * the entry to reject. Entries locked while a batch action is processing are unavailable for other actions.
+     * Rejects a waitlist entry and returns the resulting entry. Use the `waitlist_entry_id` path
+     * parameter to identify the entry to reject. Entries locked while a batch action is processing
+     * are unavailable for other actions.
      *
      * Reject a waitlist entry.
      */
@@ -154,19 +167,25 @@ class WaitlistEntriesNamespace(private val clientConfig: ClientConfig) {
         return dev.octri.showcase.clerk.methods.WaitlistEntriesMethods.rejectWaitlistEntry(
             clientConfig,
             waitlistEntryId,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [WaitlistEntriesNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [WaitlistEntriesNamespace], returning the [SdkResponse] envelope around
+     * each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Retrieve a list of waitlist entries for the instance. Entries are ordered by creation date in descending
-         * order by default. Supports filtering by email address or status and pagination with limit and offset
-         * parameters.
+         * Retrieve a list of waitlist entries for the instance. Entries are ordered by creation
+         * date in descending order by default. Supports filtering by email address or status and
+         * pagination with limit and offset parameters.
          */
         suspend fun list(
             limit: Long? = null,
@@ -174,103 +193,119 @@ class WaitlistEntriesNamespace(private val clientConfig: ClientConfig) {
             query: String? = null,
             status: ListWaitlistEntriesStatus? = null,
             orderBy: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<WaitlistEntries> {
-            return dev.octri.showcase.clerk.methods.WaitlistEntriesMethods.listWaitlistEntriesWithRawResponse(
-                clientConfig,
-                limit,
-                offset,
-                query,
-                status,
-                orderBy,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.WaitlistEntriesMethods
+                .listWaitlistEntriesWithRawResponse(
+                    clientConfig,
+                    limit,
+                    offset,
+                    query,
+                    status,
+                    orderBy,
+                    options,
+                )
         }
 
         /**
-         * Creates a new waitlist entry for the given email address. If the email address is already on the waitlist, no
-         * new entry will be created and the existing waitlist entry will be returned.
+         * Creates a new waitlist entry for the given email address. If the email address is already
+         * on the waitlist, no new entry will be created and the existing waitlist entry will be
+         * returned.
          */
         suspend fun create(
             emailAddress: String,
             notify: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<WaitlistEntry> {
-            return dev.octri.showcase.clerk.methods.WaitlistEntriesMethods.createWaitlistEntryWithRawResponse(
-                clientConfig,
-                emailAddress,
-                notify,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.WaitlistEntriesMethods
+                .createWaitlistEntryWithRawResponse(
+                    clientConfig,
+                    emailAddress,
+                    notify,
+                    options,
+                )
         }
 
         /**
-         * Creates multiple waitlist entries from email addresses in a single request. Each entry requires
-         * `email_address`; `notify` defaults to true when omitted. You can submit 1 to 50 entries per request, but
-         * duplicate email addresses within the request are not allowed, and existing waitlist entries are returned
-         * without creating new entries.
+         * Creates multiple waitlist entries from email addresses in a single request. Each entry
+         * requires `email_address`; `notify` defaults to true when omitted. You can submit 1 to 50
+         * entries per request, but duplicate email addresses within the request are not allowed,
+         * and existing waitlist entries are returned without creating new entries.
          *
-         * Creates multiple waitlist entries for the provided email addresses. You can choose whether to send
-         * confirmation emails by setting the `notify` parameter to `true` or `false` for each entry. If the `notify`
-         * parameter is omitted, it defaults to `true`. If an email address is already on the waitlist, no new entry
-         * will be created and the existing waitlist entry will be returned. Duplicate email addresses within the same
+         * Creates multiple waitlist entries for the provided email addresses. You can choose
+         * whether to send confirmation emails by setting the `notify` parameter to `true` or
+         * `false` for each entry. If the `notify` parameter is omitted, it defaults to `true`. If
+         * an email address is already on the waitlist, no new entry will be created and the
+         * existing waitlist entry will be returned. Duplicate email addresses within the same
          * request are not allowed. This endpoint is limited to a…
          */
         suspend fun createBulk(
-            body: List<dev.octri.showcase.clerk.methods.WaitlistEntriesMethods.CreateBulkWaitlistEntriesItem>? = null,
-            options: RequestOptions? = null
+            body:
+                List<
+                    dev.octri.showcase.clerk.methods.WaitlistEntriesMethods.CreateBulkWaitlistEntriesItem
+                >? =
+                null,
+            options: RequestOptions? = null,
         ): SdkResponse<List<WaitlistEntry>> {
-            return dev.octri.showcase.clerk.methods.WaitlistEntriesMethods.createBulkWaitlistEntriesWithRawResponse(
-                clientConfig,
-                body,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.WaitlistEntriesMethods
+                .createBulkWaitlistEntriesWithRawResponse(
+                    clientConfig,
+                    body,
+                    options,
+                )
         }
 
         /**
-         * Deletes a pending waitlist entry. Use the `waitlist_entry_id` path parameter to identify the entry to delete.
-         * Entries locked while a batch action is processing are unavailable for other actions.
+         * Deletes a pending waitlist entry. Use the `waitlist_entry_id` path parameter to identify
+         * the entry to delete. Entries locked while a batch action is processing are unavailable
+         * for other actions.
          *
          * Delete a pending waitlist entry.
          */
-        suspend fun delete(waitlistEntryId: String, options: RequestOptions? = null): SdkResponse<DeletedObject> {
-            return dev.octri.showcase.clerk.methods.WaitlistEntriesMethods.deleteWaitlistEntryWithRawResponse(
-                clientConfig,
-                waitlistEntryId,
-                options
-            )
+        suspend fun delete(
+            waitlistEntryId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<DeletedObject> {
+            return dev.octri.showcase.clerk.methods.WaitlistEntriesMethods
+                .deleteWaitlistEntryWithRawResponse(
+                    clientConfig,
+                    waitlistEntryId,
+                    options,
+                )
         }
 
-        /**
-         * Send an invite to the email address in a waitlist entry.
-         */
+        /** Send an invite to the email address in a waitlist entry. */
         suspend fun invite(
             waitlistEntryId: String,
             ignoreExisting: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<WaitlistEntry> {
-            return dev.octri.showcase.clerk.methods.WaitlistEntriesMethods.inviteWaitlistEntryWithRawResponse(
-                clientConfig,
-                waitlistEntryId,
-                ignoreExisting,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.WaitlistEntriesMethods
+                .inviteWaitlistEntryWithRawResponse(
+                    clientConfig,
+                    waitlistEntryId,
+                    ignoreExisting,
+                    options,
+                )
         }
 
         /**
-         * Rejects a waitlist entry and returns the resulting entry. Use the `waitlist_entry_id` path parameter to
-         * identify the entry to reject. Entries locked while a batch action is processing are unavailable for other
-         * actions.
+         * Rejects a waitlist entry and returns the resulting entry. Use the `waitlist_entry_id`
+         * path parameter to identify the entry to reject. Entries locked while a batch action is
+         * processing are unavailable for other actions.
          *
          * Reject a waitlist entry.
          */
-        suspend fun reject(waitlistEntryId: String, options: RequestOptions? = null): SdkResponse<WaitlistEntry> {
-            return dev.octri.showcase.clerk.methods.WaitlistEntriesMethods.rejectWaitlistEntryWithRawResponse(
-                clientConfig,
-                waitlistEntryId,
-                options
-            )
+        suspend fun reject(
+            waitlistEntryId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<WaitlistEntry> {
+            return dev.octri.showcase.clerk.methods.WaitlistEntriesMethods
+                .rejectWaitlistEntryWithRawResponse(
+                    clientConfig,
+                    waitlistEntryId,
+                    options,
+                )
         }
-
     }
 }

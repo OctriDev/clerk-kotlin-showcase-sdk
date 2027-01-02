@@ -13,22 +13,29 @@ import dev.octri.showcase.clerk.models.User
 
 internal object UsersUnbanUserOperation {
     /**
-     * Removes the ban mark from a user account. Use `user_id` to identify the user whose ban you want to remove. A 200
-     * response returns the updated user object.
+     * Removes the ban mark from a user account. Use `user_id` to identify the user whose ban you
+     * want to remove. A 200 response returns the updated user object.
      *
      * Removes the ban mark from the given user.
      *
      * @param userId The ID of the user to unban
      */
-    suspend fun unbanUser(clientConfig: ClientConfig, userId: String, options: RequestOptions? = null): User {
+    suspend fun unbanUser(
+        clientConfig: ClientConfig,
+        userId: String,
+        options: RequestOptions? = null,
+    ): User {
         return unbanUserWithRawResponse(clientConfig, userId, options).data
     }
 
-    /** [unbanUser], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [unbanUser], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun unbanUserWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<User> {
         return SdkClient.request<User>(
             SdkClient.RequestSpec(
@@ -37,7 +44,7 @@ internal object UsersUnbanUserOperation {
                 config = clientConfig,
                 operationId = "unbanUser",
                 options = options,
-                errors = mapOf("402" to ClerkErrors::class.java)
+                errors = mapOf("402" to ClerkErrors::class.java),
             )
         )
     }
@@ -45,8 +52,8 @@ internal object UsersUnbanUserOperation {
 
 internal object UsersUnbanUsersBulkOperation {
     /**
-     * Removes the ban marks from multiple user accounts in one request. Supply `user_ids` with between 1 and 50 user
-     * IDs. A 200 response returns the updated user objects.
+     * Removes the ban marks from multiple user accounts in one request. Supply `user_ids` with
+     * between 1 and 50 user IDs. A 200 response returns the updated user objects.
      *
      * Removes the ban mark from multiple users.
      *
@@ -55,16 +62,19 @@ internal object UsersUnbanUsersBulkOperation {
     suspend fun unbanUsersBulk(
         clientConfig: ClientConfig,
         userIds: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<User> {
         return unbanUsersBulkWithRawResponse(clientConfig, userIds, options).data
     }
 
-    /** [unbanUsersBulk], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [unbanUsersBulk], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun unbanUsersBulkWithRawResponse(
         clientConfig: ClientConfig,
         userIds: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<User>> {
         Validation.validateItems("user_ids", userIds, Validation.LengthOpts(min = 1, max = 50))
 
@@ -76,7 +86,7 @@ internal object UsersUnbanUsersBulkOperation {
                 body = SdkClient.bodyMap("user_ids" to userIds),
                 operationId = "unbanUsersBulk",
                 options = options,
-                errors = mapOf("400" to ClerkErrors::class.java, "402" to ClerkErrors::class.java)
+                errors = mapOf("400" to ClerkErrors::class.java, "402" to ClerkErrors::class.java),
             )
         )
     }

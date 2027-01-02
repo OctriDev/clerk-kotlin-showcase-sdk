@@ -6,14 +6,13 @@ package dev.octri.showcase.clerk.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * The permissions granted to the agent task. Must be "*" (all permissions).
- */
-class CreateAgentTaskPermissionsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateAgentTaskPermissionsEnum && value == other.value
+/** The permissions granted to the agent task. Must be "*" (all permissions). */
+class CreateAgentTaskPermissionsEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateAgentTaskPermissionsEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -21,6 +20,7 @@ class CreateAgentTaskPermissionsEnum private constructor(
         @JvmField val UNKNOWN = CreateAgentTaskPermissionsEnum("*")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateAgentTaskPermissionsEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateAgentTaskPermissionsEnum(value)
     }
 }

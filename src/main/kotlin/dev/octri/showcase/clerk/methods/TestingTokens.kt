@@ -12,19 +12,26 @@ import dev.octri.showcase.clerk.models.TestingToken
 object TestingTokens {
 
     /**
-     * Creates a testing token for use with Frontend API requests. Pass the returned `token` value in the
-     * `__clerk_testing_token` query parameter; the response includes its expiration time as `expires_at`.
+     * Creates a testing token for use with Frontend API requests. Pass the returned `token` value
+     * in the `__clerk_testing_token` query parameter; the response includes its expiration time as
+     * `expires_at`.
      *
      * Retrieve a new testing token.
      */
-    suspend fun createTestingToken(clientConfig: ClientConfig, options: RequestOptions? = null): TestingToken {
+    suspend fun createTestingToken(
+        clientConfig: ClientConfig,
+        options: RequestOptions? = null,
+    ): TestingToken {
         return createTestingTokenWithRawResponse(clientConfig, options).data
     }
 
-    /** [createTestingToken], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createTestingToken], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun createTestingTokenWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TestingToken> {
         return SdkClient.request<TestingToken>(
             SdkClient.RequestSpec(
@@ -32,9 +39,8 @@ object TestingTokens {
                 "/testing_tokens",
                 config = clientConfig,
                 operationId = "createTestingToken",
-                options = options
+                options = options,
             )
         )
     }
-
 }

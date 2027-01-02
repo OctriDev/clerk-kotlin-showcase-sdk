@@ -6,6 +6,4 @@ package dev.octri.showcase.clerk.models
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.clerk.SdkResource
 
-data class SvixURL(
-    @JsonProperty("svix_url") val svixUrl: String
-) : SdkResource()
+data class SvixURL(@JsonProperty("svix_url") val svixUrl: String) : SdkResource()

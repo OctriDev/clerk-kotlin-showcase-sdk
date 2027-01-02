@@ -12,17 +12,21 @@ import dev.octri.showcase.clerk.models.SvixURL
 
 object Webhooks {
 
-    /**
-     * Create a Svix app and associate it with the current instance
-     */
-    suspend fun createSvixApp(clientConfig: ClientConfig, options: RequestOptions? = null): SvixURL {
+    /** Create a Svix app and associate it with the current instance */
+    suspend fun createSvixApp(
+        clientConfig: ClientConfig,
+        options: RequestOptions? = null,
+    ): SvixURL {
         return createSvixAppWithRawResponse(clientConfig, options).data
     }
 
-    /** [createSvixApp], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createSvixApp], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun createSvixAppWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SvixURL> {
         return SdkClient.request<SvixURL>(
             SdkClient.RequestSpec(
@@ -31,22 +35,23 @@ object Webhooks {
                 config = clientConfig,
                 operationId = "createSvixApp",
                 options = options,
-                errors = mapOf("400" to ClerkErrors::class.java)
+                errors = mapOf("400" to ClerkErrors::class.java),
             )
         )
     }
 
-    /**
-     * Delete a Svix app and disassociate it from the current instance
-     */
+    /** Delete a Svix app and disassociate it from the current instance */
     suspend fun deleteSvixApp(clientConfig: ClientConfig, options: RequestOptions? = null): Unit {
         return deleteSvixAppWithRawResponse(clientConfig, options).data
     }
 
-    /** [deleteSvixApp], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteSvixApp], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun deleteSvixAppWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -56,7 +61,7 @@ object Webhooks {
                 operationId = "deleteSvixApp",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("400" to ClerkErrors::class.java)
+                errors = mapOf("400" to ClerkErrors::class.java),
             )
         )
     }
@@ -64,14 +69,20 @@ object Webhooks {
     /**
      * Generate a new URL for accessing the Svix's management dashboard for that particular instance
      */
-    suspend fun generateSvixAuthUrl(clientConfig: ClientConfig, options: RequestOptions? = null): SvixURL {
+    suspend fun generateSvixAuthUrl(
+        clientConfig: ClientConfig,
+        options: RequestOptions? = null,
+    ): SvixURL {
         return generateSvixAuthUrlWithRawResponse(clientConfig, options).data
     }
 
-    /** [generateSvixAuthUrl], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [generateSvixAuthUrl], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun generateSvixAuthUrlWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SvixURL> {
         return SdkClient.request<SvixURL>(
             SdkClient.RequestSpec(
@@ -80,9 +91,8 @@ object Webhooks {
                 config = clientConfig,
                 operationId = "generateSvixAuthUrl",
                 options = options,
-                errors = mapOf("400" to ClerkErrors::class.java)
+                errors = mapOf("400" to ClerkErrors::class.java),
             )
         )
     }
-
 }

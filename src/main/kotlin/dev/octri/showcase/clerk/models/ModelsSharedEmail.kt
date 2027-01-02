@@ -15,37 +15,28 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.clerk.SdkResource
 
 data class EmailAddress(
-    /**
-     * String representing the object's type. Objects of the same type share the same value.
-     */
+    /** String representing the object's type. Objects of the same type share the same value. */
     @JsonProperty("object") val `object`: EmailAddressObjectEnum,
     @JsonProperty("email_address") val emailAddress: String,
     val reserved: Boolean,
     @get:JsonInclude val verification: EmailAddressVerification?,
     @JsonProperty("linked_to") val linkedTo: List<IdentificationLink>,
-    /**
-     * Unix timestamp of creation
-     */
+    /** Unix timestamp of creation */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Unix timestamp of creation
-     */
+    /** Unix timestamp of creation */
     @JsonProperty("updated_at") val updatedAt: Long,
     val id: String? = null,
-    /**
-     * Indicates whether this email address domain matches an active enterprise connection.
-     */
-    @JsonProperty("matches_sso_connection") val matchesSsoConnection: Boolean? = null
+    /** Indicates whether this email address domain matches an active enterprise connection. */
+    @JsonProperty("matches_sso_connection") val matchesSsoConnection: Boolean? = null,
 ) : SdkResource()
 
-/**
- * String representing the object's type. Objects of the same type share the same value.
- */
-class EmailAddressObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is EmailAddressObjectEnum && value == other.value
+/** String representing the object's type. Objects of the same type share the same value. */
+class EmailAddressObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is EmailAddressObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -53,7 +44,8 @@ class EmailAddressObjectEnum private constructor(
         @JvmField val EMAIL_ADDRESS = EmailAddressObjectEnum("email_address")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = EmailAddressObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = EmailAddressObjectEnum(value)
     }
 }
 
@@ -61,7 +53,7 @@ class EmailAddressObjectEnum private constructor(
     use = JsonTypeInfo.Id.NAME,
     property = "object",
     visible = true,
-    defaultImpl = EmailAddressVerification.Unknown::class
+    defaultImpl = EmailAddressVerification.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = VerificationOtp::class, name = "verification_otp"),
@@ -70,34 +62,40 @@ class EmailAddressObjectEnum private constructor(
     JsonSubTypes.Type(value = VerificationTicket::class, name = "verification_ticket"),
     JsonSubTypes.Type(value = VerificationSaml::class, name = "verification_saml"),
     JsonSubTypes.Type(value = VerificationEmailLink::class, name = "verification_email_link"),
-    JsonSubTypes.Type(value = VerificationScim::class, name = "verification_scim")
+    JsonSubTypes.Type(value = VerificationScim::class, name = "verification_scim"),
 )
 sealed interface EmailAddressVerification {
-    /** A [EmailAddressVerification] whose `object` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : EmailAddressVerification {
+    /**
+     * A [EmailAddressVerification] whose `object` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : EmailAddressVerification {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("object").asText()
+        val tag: String
+            get() = raw.path("object").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class VerificationAdmin(
     val status: VerificationAdminStatusEnum,
     val strategy: VerificationAdminStrategyEnum,
     @get:JsonInclude val attempts: Long?,
     @get:JsonInclude @JsonProperty("expire_at") val expireAt: Long?,
     @JsonProperty("object") val `object`: VerificationAdminObjectEnum? = null,
-    @JsonProperty("verified_at_client") val verifiedAtClient: String? = null
+    @JsonProperty("verified_at_client") val verifiedAtClient: String? = null,
 ) : SdkResource(), EmailAddressVerification, PhoneNumberVerification, Web3WalletVerification
 
-class VerificationAdminStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VerificationAdminStatusEnum && value == other.value
+class VerificationAdminStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VerificationAdminStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -105,15 +103,17 @@ class VerificationAdminStatusEnum private constructor(
         @JvmField val VERIFIED = VerificationAdminStatusEnum("verified")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VerificationAdminStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VerificationAdminStatusEnum(value)
     }
 }
 
-class VerificationAdminStrategyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VerificationAdminStrategyEnum && value == other.value
+class VerificationAdminStrategyEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VerificationAdminStrategyEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -121,7 +121,8 @@ class VerificationAdminStrategyEnum private constructor(
         @JvmField val ADMIN = VerificationAdminStrategyEnum("admin")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VerificationAdminStrategyEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VerificationAdminStrategyEnum(value)
     }
 }
 
@@ -133,26 +134,29 @@ enum class VerificationAdminObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class VerificationEmailLink(
     val status: VerificationEmailLinkStatusEnum,
     val strategy: VerificationEmailLinkStrategyEnum,
     @get:JsonInclude val attempts: Long?,
     @get:JsonInclude @JsonProperty("expire_at") val expireAt: Long?,
     @JsonProperty("object") val `object`: VerificationEmailLinkObjectEnum? = null,
-    @JsonProperty("verified_at_client") val verifiedAtClient: String? = null
+    @JsonProperty("verified_at_client") val verifiedAtClient: String? = null,
 ) : SdkResource(), EmailAddressVerification
 
-class VerificationEmailLinkStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VerificationEmailLinkStatusEnum && value == other.value
+class VerificationEmailLinkStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VerificationEmailLinkStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -163,15 +167,17 @@ class VerificationEmailLinkStatusEnum private constructor(
         @JvmField val EXPIRED = VerificationEmailLinkStatusEnum("expired")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VerificationEmailLinkStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VerificationEmailLinkStatusEnum(value)
     }
 }
 
-class VerificationEmailLinkStrategyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VerificationEmailLinkStrategyEnum && value == other.value
+class VerificationEmailLinkStrategyEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VerificationEmailLinkStrategyEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -179,7 +185,8 @@ class VerificationEmailLinkStrategyEnum private constructor(
         @JvmField val EMAIL_LINK = VerificationEmailLinkStrategyEnum("email_link")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VerificationEmailLinkStrategyEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VerificationEmailLinkStrategyEnum(value)
     }
 }
 
@@ -191,12 +198,14 @@ enum class VerificationEmailLinkObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class VerificationFromOauth(
     val status: VerificationFromOauthStatusEnum,
     val strategy: String,
@@ -204,14 +213,15 @@ data class VerificationFromOauth(
     @get:JsonInclude val attempts: Long?,
     @JsonProperty("object") val `object`: VerificationFromOauthObjectEnum? = null,
     val error: ClerkError? = null,
-    @JsonProperty("verified_at_client") val verifiedAtClient: String? = null
+    @JsonProperty("verified_at_client") val verifiedAtClient: String? = null,
 ) : SdkResource(), EmailAddressVerification
 
-class VerificationFromOauthStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VerificationFromOauthStatusEnum && value == other.value
+class VerificationFromOauthStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VerificationFromOauthStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -220,7 +230,8 @@ class VerificationFromOauthStatusEnum private constructor(
         @JvmField val VERIFIED = VerificationFromOauthStatusEnum("verified")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VerificationFromOauthStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VerificationFromOauthStatusEnum(value)
     }
 }
 
@@ -232,30 +243,31 @@ enum class VerificationFromOauthObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class VerificationOtp(
     val status: VerificationOtpStatusEnum,
     val strategy: VerificationOtpStrategyEnum,
     @get:JsonInclude val attempts: Long?,
     @get:JsonInclude @JsonProperty("expire_at") val expireAt: Long?,
     @JsonProperty("object") val `object`: VerificationOtpObjectEnum? = null,
-    /**
-     * The delivery channel of the code (phone codes only).
-     */
+    /** The delivery channel of the code (phone codes only). */
     val channel: String? = null,
-    @JsonProperty("verified_at_client") val verifiedAtClient: String? = null
+    @JsonProperty("verified_at_client") val verifiedAtClient: String? = null,
 ) : SdkResource(), EmailAddressVerification, PhoneNumberVerification
 
-class VerificationOtpStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VerificationOtpStatusEnum && value == other.value
+class VerificationOtpStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VerificationOtpStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -266,25 +278,29 @@ class VerificationOtpStatusEnum private constructor(
         @JvmField val EXPIRED = VerificationOtpStatusEnum("expired")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VerificationOtpStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VerificationOtpStatusEnum(value)
     }
 }
 
-class VerificationOtpStrategyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VerificationOtpStrategyEnum && value == other.value
+class VerificationOtpStrategyEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VerificationOtpStrategyEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val PHONE_CODE = VerificationOtpStrategyEnum("phone_code")
         @JvmField val EMAIL_CODE = VerificationOtpStrategyEnum("email_code")
-        @JvmField val RESET_PASSWORD_EMAIL_CODE = VerificationOtpStrategyEnum("reset_password_email_code")
+        @JvmField
+        val RESET_PASSWORD_EMAIL_CODE = VerificationOtpStrategyEnum("reset_password_email_code")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VerificationOtpStrategyEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VerificationOtpStrategyEnum(value)
     }
 }
 
@@ -296,28 +312,32 @@ enum class VerificationOtpObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class VerificationSaml(
     val status: VerificationSamlStatusEnum,
     val strategy: VerificationSamlStrategyEnum,
     @get:JsonInclude val attempts: Long?,
     @JsonProperty("object") val `object`: VerificationSamlObjectEnum? = null,
-    @JsonProperty("external_verification_redirect_url") val externalVerificationRedirectUrl: String? = null,
+    @JsonProperty("external_verification_redirect_url")
+    val externalVerificationRedirectUrl: String? = null,
     val error: ClerkError? = null,
     @JsonProperty("expire_at") val expireAt: Long? = null,
-    @JsonProperty("verified_at_client") val verifiedAtClient: String? = null
+    @JsonProperty("verified_at_client") val verifiedAtClient: String? = null,
 ) : SdkResource(), EmailAddressVerification, SAMLAccountVerification, EnterpriseAccountVerification
 
-class VerificationSamlStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VerificationSamlStatusEnum && value == other.value
+class VerificationSamlStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VerificationSamlStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -329,15 +349,17 @@ class VerificationSamlStatusEnum private constructor(
         @JvmField val TRANSFERABLE = VerificationSamlStatusEnum("transferable")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VerificationSamlStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VerificationSamlStatusEnum(value)
     }
 }
 
-class VerificationSamlStrategyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VerificationSamlStrategyEnum && value == other.value
+class VerificationSamlStrategyEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VerificationSamlStrategyEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -345,7 +367,8 @@ class VerificationSamlStrategyEnum private constructor(
         @JvmField val SAML = VerificationSamlStrategyEnum("saml")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VerificationSamlStrategyEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VerificationSamlStrategyEnum(value)
     }
 }
 
@@ -357,25 +380,28 @@ enum class VerificationSamlObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class VerificationScim(
     val status: VerificationScimStatusEnum,
     val strategy: VerificationScimStrategyEnum,
     @get:JsonInclude val attempts: Long?,
     @get:JsonInclude @JsonProperty("expire_at") val expireAt: Long?,
-    @JsonProperty("object") val `object`: VerificationScimObjectEnum? = null
+    @JsonProperty("object") val `object`: VerificationScimObjectEnum? = null,
 ) : SdkResource(), EmailAddressVerification
 
-class VerificationScimStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VerificationScimStatusEnum && value == other.value
+class VerificationScimStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VerificationScimStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -383,15 +409,17 @@ class VerificationScimStatusEnum private constructor(
         @JvmField val VERIFIED = VerificationScimStatusEnum("verified")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VerificationScimStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VerificationScimStatusEnum(value)
     }
 }
 
-class VerificationScimStrategyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VerificationScimStrategyEnum && value == other.value
+class VerificationScimStrategyEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VerificationScimStrategyEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -399,7 +427,8 @@ class VerificationScimStrategyEnum private constructor(
         @JvmField val SCIM = VerificationScimStrategyEnum("scim")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VerificationScimStrategyEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VerificationScimStrategyEnum(value)
     }
 }
 
@@ -411,26 +440,29 @@ enum class VerificationScimObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class VerificationTicket(
     val status: VerificationTicketStatusEnum,
     val strategy: VerificationTicketStrategyEnum,
     @get:JsonInclude val attempts: Long?,
     @get:JsonInclude @JsonProperty("expire_at") val expireAt: Long?,
     @JsonProperty("object") val `object`: VerificationTicketObjectEnum? = null,
-    @JsonProperty("verified_at_client") val verifiedAtClient: String? = null
+    @JsonProperty("verified_at_client") val verifiedAtClient: String? = null,
 ) : SdkResource(), EmailAddressVerification, SAMLAccountVerification, EnterpriseAccountVerification
 
-class VerificationTicketStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VerificationTicketStatusEnum && value == other.value
+class VerificationTicketStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VerificationTicketStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -440,15 +472,17 @@ class VerificationTicketStatusEnum private constructor(
         @JvmField val EXPIRED = VerificationTicketStatusEnum("expired")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VerificationTicketStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VerificationTicketStatusEnum(value)
     }
 }
 
-class VerificationTicketStrategyEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VerificationTicketStrategyEnum && value == other.value
+class VerificationTicketStrategyEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VerificationTicketStrategyEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -456,7 +490,8 @@ class VerificationTicketStrategyEnum private constructor(
         @JvmField val TICKET = VerificationTicketStrategyEnum("ticket")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VerificationTicketStrategyEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VerificationTicketStrategyEnum(value)
     }
 }
 
@@ -468,7 +503,8 @@ enum class VerificationTicketObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

@@ -10,10 +10,8 @@ import dev.octri.showcase.clerk.SdkResource
 
 data class Organizations(
     val data: List<Organization>,
-    /**
-     * Total number of organizations
-     */
-    @JsonProperty("total_count") val totalCount: Long
+    /** Total number of organizations */
+    @JsonProperty("total_count") val totalCount: Long,
 ) : SdkResource()
 
 data class OrganizationWithLogo(
@@ -26,43 +24,34 @@ data class OrganizationWithLogo(
     @JsonProperty("max_allowed_memberships") val maxAllowedMemberships: Long,
     @JsonProperty("admin_delete_enabled") val adminDeleteEnabled: Boolean,
     @JsonProperty("public_metadata") val publicMetadata: Map<String, Any>,
-    /**
-     * Unix timestamp of creation.
-     */
+    /** Unix timestamp of creation. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Unix timestamp of last update.
-     */
+    /** Unix timestamp of last update. */
     @JsonProperty("updated_at") val updatedAt: Long,
     @JsonProperty("members_count") val membersCount: Long? = null,
-    @JsonProperty("missing_member_with_elevated_permissions") val missingMemberWithElevatedPermissions: Boolean? = null,
+    @JsonProperty("missing_member_with_elevated_permissions")
+    val missingMemberWithElevatedPermissions: Boolean? = null,
     @JsonProperty("pending_invitations_count") val pendingInvitationsCount: Long? = null,
-    /**
-     * Whether this organization can configure self-serve enterprise SSO.
-     */
+    /** Whether this organization can configure self-serve enterprise SSO. */
     @JsonProperty("self_serve_sso_enabled") val selfServeSsoEnabled: Boolean? = null,
-    /**
-     * Whether this organization can configure self-serve Directory Sync (SCIM).
-     */
-    @JsonProperty("self_serve_directory_sync_enabled") val selfServeDirectorySyncEnabled: Boolean? = null,
+    /** Whether this organization can configure self-serve Directory Sync (SCIM). */
+    @JsonProperty("self_serve_directory_sync_enabled")
+    val selfServeDirectorySyncEnabled: Boolean? = null,
     @JsonProperty("private_metadata") val privateMetadata: Map<String, Any>? = null,
     @JsonProperty("created_by") val createdBy: String? = null,
-    /**
-     * Unix timestamp of last activity.
-     */
+    /** Unix timestamp of last activity. */
     @JsonProperty("last_active_at") val lastActiveAt: Long? = null,
-    /**
-     * The key of the role set assigned to this organization.
-     */
+    /** The key of the role set assigned to this organization. */
     @JsonProperty("role_set_key") val roleSetKey: String? = null,
-    @JsonProperty("logo_url") val logoUrl: String? = null
+    @JsonProperty("logo_url") val logoUrl: String? = null,
 ) : SdkResource()
 
-class OrganizationObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is OrganizationObjectEnum && value == other.value
+class OrganizationObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is OrganizationObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -70,6 +59,7 @@ class OrganizationObjectEnum private constructor(
         @JvmField val ORGANIZATION = OrganizationObjectEnum("organization")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OrganizationObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = OrganizationObjectEnum(value)
     }
 }

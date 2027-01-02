@@ -54,24 +54,16 @@ object ApiKeys {
         val revoked: Boolean,
         @get:JsonInclude @JsonProperty("revocation_reason") val revocationReason: String?,
         val expired: Boolean,
-        /**
-         * The timestamp for when the API key will expire, in milliseconds
-         */
+        /** The timestamp for when the API key will expire, in milliseconds */
         @get:JsonInclude val expiration: Double?,
         @get:JsonInclude @JsonProperty("created_by") val createdBy: String?,
-        /**
-         * The timestamp for when the API key was last used, in milliseconds
-         */
+        /** The timestamp for when the API key was last used, in milliseconds */
         @get:JsonInclude @JsonProperty("last_used_at") val lastUsedAt: Double?,
-        /**
-         * The timestamp for when the API key was created, in milliseconds
-         */
+        /** The timestamp for when the API key was created, in milliseconds */
         @JsonProperty("created_at") val createdAt: Double,
-        /**
-         * The timestamp for when the API key was last updated, in milliseconds
-         */
+        /** The timestamp for when the API key was last updated, in milliseconds */
         @JsonProperty("updated_at") val updatedAt: Double,
-        val description: String? = null
+        val description: String? = null,
     ) : SdkResource()
 
     data class ListApiKeysResponseDataItem(
@@ -85,29 +77,21 @@ object ApiKeys {
         val revoked: Boolean,
         @get:JsonInclude @JsonProperty("revocation_reason") val revocationReason: String?,
         val expired: Boolean,
-        /**
-         * The timestamp for when the API key will expire, in milliseconds
-         */
+        /** The timestamp for when the API key will expire, in milliseconds */
         @get:JsonInclude val expiration: Double?,
         @get:JsonInclude @JsonProperty("created_by") val createdBy: String?,
-        /**
-         * The timestamp for when the API key was last used, in milliseconds
-         */
+        /** The timestamp for when the API key was last used, in milliseconds */
         @get:JsonInclude @JsonProperty("last_used_at") val lastUsedAt: Double?,
-        /**
-         * The timestamp for when the API key was created, in milliseconds
-         */
+        /** The timestamp for when the API key was created, in milliseconds */
         @JsonProperty("created_at") val createdAt: Double,
-        /**
-         * The timestamp for when the API key was last updated, in milliseconds
-         */
+        /** The timestamp for when the API key was last updated, in milliseconds */
         @JsonProperty("updated_at") val updatedAt: Double,
-        val description: String? = null
+        val description: String? = null,
     ) : SdkResource()
 
     data class ListApiKeysResponse(
         val data: List<ListApiKeysResponseDataItem>,
-        @JsonProperty("total_count") val totalCount: Double
+        @JsonProperty("total_count") val totalCount: Double,
     ) : SdkResource()
 
     data class GetApiKeyResponse(
@@ -121,24 +105,16 @@ object ApiKeys {
         val revoked: Boolean,
         @get:JsonInclude @JsonProperty("revocation_reason") val revocationReason: String?,
         val expired: Boolean,
-        /**
-         * The timestamp for when the API key will expire, in milliseconds
-         */
+        /** The timestamp for when the API key will expire, in milliseconds */
         @get:JsonInclude val expiration: Double?,
         @get:JsonInclude @JsonProperty("created_by") val createdBy: String?,
-        /**
-         * The timestamp for when the API key was last used, in milliseconds
-         */
+        /** The timestamp for when the API key was last used, in milliseconds */
         @get:JsonInclude @JsonProperty("last_used_at") val lastUsedAt: Double?,
-        /**
-         * The timestamp for when the API key was created, in milliseconds
-         */
+        /** The timestamp for when the API key was created, in milliseconds */
         @JsonProperty("created_at") val createdAt: Double,
-        /**
-         * The timestamp for when the API key was last updated, in milliseconds
-         */
+        /** The timestamp for when the API key was last updated, in milliseconds */
         @JsonProperty("updated_at") val updatedAt: Double,
-        val description: String? = null
+        val description: String? = null,
     ) : SdkResource()
 
     data class UpdateApiKeyResponse(
@@ -152,35 +128,25 @@ object ApiKeys {
         val revoked: Boolean,
         @get:JsonInclude @JsonProperty("revocation_reason") val revocationReason: String?,
         val expired: Boolean,
-        /**
-         * The timestamp for when the API key will expire, in milliseconds
-         */
+        /** The timestamp for when the API key will expire, in milliseconds */
         @get:JsonInclude val expiration: Double?,
         @get:JsonInclude @JsonProperty("created_by") val createdBy: String?,
-        /**
-         * The timestamp for when the API key was last used, in milliseconds
-         */
+        /** The timestamp for when the API key was last used, in milliseconds */
         @get:JsonInclude @JsonProperty("last_used_at") val lastUsedAt: Double?,
-        /**
-         * The timestamp for when the API key was created, in milliseconds
-         */
+        /** The timestamp for when the API key was created, in milliseconds */
         @JsonProperty("created_at") val createdAt: Double,
-        /**
-         * The timestamp for when the API key was last updated, in milliseconds
-         */
+        /** The timestamp for when the API key was last updated, in milliseconds */
         @JsonProperty("updated_at") val updatedAt: Double,
-        val description: String? = null
+        val description: String? = null,
     ) : SdkResource()
 
     data class DeleteApiKeyResponse(
         val id: String,
         @JsonProperty("object") val `object`: DeleteApiKeyResponseObjectEnum,
-        val deleted: Boolean
+        val deleted: Boolean,
     ) : SdkResource()
 
-    data class GetApiKeySecretResponse(
-        val secret: String
-    ) : SdkResource()
+    data class GetApiKeySecretResponse(val secret: String) : SdkResource()
 
     data class RevokeApiKeyResponse(
         @JsonProperty("object") val `object`: RevokeApiKeyResponseObjectEnum,
@@ -193,24 +159,16 @@ object ApiKeys {
         val revoked: Boolean,
         @get:JsonInclude @JsonProperty("revocation_reason") val revocationReason: String?,
         val expired: Boolean,
-        /**
-         * The timestamp for when the API key will expire, in milliseconds
-         */
+        /** The timestamp for when the API key will expire, in milliseconds */
         @get:JsonInclude val expiration: Double?,
         @get:JsonInclude @JsonProperty("created_by") val createdBy: String?,
-        /**
-         * The timestamp for when the API key was last used, in milliseconds
-         */
+        /** The timestamp for when the API key was last used, in milliseconds */
         @get:JsonInclude @JsonProperty("last_used_at") val lastUsedAt: Double?,
-        /**
-         * The timestamp for when the API key was created, in milliseconds
-         */
+        /** The timestamp for when the API key was created, in milliseconds */
         @JsonProperty("created_at") val createdAt: Double,
-        /**
-         * The timestamp for when the API key was last updated, in milliseconds
-         */
+        /** The timestamp for when the API key was last updated, in milliseconds */
         @JsonProperty("updated_at") val updatedAt: Double,
-        val description: String? = null
+        val description: String? = null,
     ) : SdkResource()
 
     data class VerifyApiKeyResponse(
@@ -224,29 +182,22 @@ object ApiKeys {
         val revoked: Boolean,
         @get:JsonInclude @JsonProperty("revocation_reason") val revocationReason: String?,
         val expired: Boolean,
-        /**
-         * The timestamp for when the API key will expire, in milliseconds
-         */
+        /** The timestamp for when the API key will expire, in milliseconds */
         @get:JsonInclude val expiration: Double?,
         @get:JsonInclude @JsonProperty("created_by") val createdBy: String?,
-        /**
-         * The timestamp for when the API key was last used, in milliseconds
-         */
+        /** The timestamp for when the API key was last used, in milliseconds */
         @get:JsonInclude @JsonProperty("last_used_at") val lastUsedAt: Double?,
-        /**
-         * The timestamp for when the API key was created, in milliseconds
-         */
+        /** The timestamp for when the API key was created, in milliseconds */
         @JsonProperty("created_at") val createdAt: Double,
-        /**
-         * The timestamp for when the API key was last updated, in milliseconds
-         */
+        /** The timestamp for when the API key was last updated, in milliseconds */
         @JsonProperty("updated_at") val updatedAt: Double,
-        val description: String? = null
+        val description: String? = null,
     ) : SdkResource()
 
     /**
-     * Creates an API key for the specified subject. Supply `name` and `subject`, and provide optional claims, scopes,
-     * creator, and expiration settings as needed. The response includes the key secret, so handle it as a credential.
+     * Creates an API key for the specified subject. Supply `name` and `subject`, and provide
+     * optional claims, scopes, creator, and expiration settings as needed. The response includes
+     * the key secret, so handle it as a credential.
      */
     suspend fun createApiKey(
         clientConfig: ClientConfig,
@@ -258,23 +209,27 @@ object ApiKeys {
         scopes: List<String>? = null,
         createdBy: String? = null,
         secondsUntilExpiration: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateApiKeyResponse {
         return createApiKeyWithRawResponse(
-            clientConfig,
-            name,
-            subject,
-            type,
-            description,
-            claims,
-            scopes,
-            createdBy,
-            secondsUntilExpiration,
-            options
-        ).data
+                clientConfig,
+                name,
+                subject,
+                type,
+                description,
+                claims,
+                scopes,
+                createdBy,
+                secondsUntilExpiration,
+                options,
+            )
+            .data
     }
 
-    /** [createApiKey], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createApiKey], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun createApiKeyWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
@@ -285,7 +240,7 @@ object ApiKeys {
         scopes: List<String>? = null,
         createdBy: String? = null,
         secondsUntilExpiration: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateApiKeyResponse> {
         Validation.validateLength("name", name, Validation.LengthOpts(min = 3))
         Validation.validatePattern("name", name, "^(\\S(.*\\S)?)?$")
@@ -308,7 +263,7 @@ object ApiKeys {
             Validation.validateRange(
                 "seconds_until_expiration",
                 secondsUntilExpiration,
-                Validation.RangeOpts(exclusiveMin = 0.0)
+                Validation.RangeOpts(exclusiveMin = 0.0),
             )
         }
 
@@ -317,29 +272,32 @@ object ApiKeys {
                 "POST",
                 "/api_keys",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "subject" to subject,
-                    "type" to SdkClient.omitIfNull(type),
-                    "description" to SdkClient.omitIfNull(description),
-                    "claims" to SdkClient.omitIfNull(claims),
-                    "scopes" to SdkClient.omitIfNull(scopes),
-                    "created_by" to SdkClient.omitIfNull(createdBy),
-                    "seconds_until_expiration" to
-                            SdkClient.omitIfNull(secondsUntilExpiration)),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "subject" to subject,
+                        "type" to SdkClient.omitIfNull(type),
+                        "description" to SdkClient.omitIfNull(description),
+                        "claims" to SdkClient.omitIfNull(claims),
+                        "scopes" to SdkClient.omitIfNull(scopes),
+                        "created_by" to SdkClient.omitIfNull(createdBy),
+                        "seconds_until_expiration" to SdkClient.omitIfNull(secondsUntilExpiration),
+                    ),
                 operationId = "createApiKey",
                 options = options,
-                errors = mapOf(
-                    "400" to CreateApiKeyBadRequestError::class.java,
-                    "409" to CreateApiKeyConflictError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to CreateApiKeyBadRequestError::class.java,
+                        "409" to CreateApiKeyConflictError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists API keys associated with a specified subject. Use `include_invalid` to control whether invalid keys are
-     * included, and use `query` to filter the results. Use `limit` and `offset` to paginate the results.
+     * Lists API keys associated with a specified subject. Use `include_invalid` to control whether
+     * invalid keys are included, and use `query` to filter the results. Use `limit` and `offset` to
+     * paginate the results.
      */
     suspend fun listApiKeys(
         clientConfig: ClientConfig,
@@ -349,21 +307,25 @@ object ApiKeys {
         limit: Double? = null,
         offset: Double? = null,
         query: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListApiKeysResponse {
         return listApiKeysWithRawResponse(
-            clientConfig,
-            subject,
-            type,
-            includeInvalid,
-            limit,
-            offset,
-            query,
-            options
-        ).data
+                clientConfig,
+                subject,
+                type,
+                includeInvalid,
+                limit,
+                offset,
+                query,
+                options,
+            )
+            .data
     }
 
-    /** [listApiKeys], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listApiKeys], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listApiKeysWithRawResponse(
         clientConfig: ClientConfig,
         subject: String,
@@ -372,7 +334,7 @@ object ApiKeys {
         limit: Double? = null,
         offset: Double? = null,
         query: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListApiKeysResponse> {
         Validation.validatePattern("subject", subject, "^(user|org|mch|scim)_\\w{27}$")
 
@@ -393,27 +355,30 @@ object ApiKeys {
                 "GET",
                 "/api_keys",
                 config = clientConfig,
-                query = mapOf(
-                    "subject" to SdkClient.queryValue(subject),
-                    "type" to SdkClient.queryValue(type),
-                    "include_invalid" to SdkClient.queryValue(includeInvalid),
-                    "limit" to SdkClient.queryValue(limit),
-                    "offset" to SdkClient.queryValue(offset),
-                    "query" to SdkClient.queryValue(query)
-                ),
+                query =
+                    mapOf(
+                        "subject" to SdkClient.queryValue(subject),
+                        "type" to SdkClient.queryValue(type),
+                        "include_invalid" to SdkClient.queryValue(includeInvalid),
+                        "limit" to SdkClient.queryValue(limit),
+                        "offset" to SdkClient.queryValue(offset),
+                        "query" to SdkClient.queryValue(query),
+                    ),
                 operationId = "listApiKeys",
                 options = options,
-                errors = mapOf(
-                    "400" to ListApiKeysBadRequestError::class.java,
-                    "404" to ListApiKeysNotFoundError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ListApiKeysBadRequestError::class.java,
+                        "404" to ListApiKeysNotFoundError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists API keys associated with a specified subject. Use `include_invalid` to control whether invalid keys are
-     * included, and use `query` to filter the results. Use `limit` and `offset` to paginate the results.
+     * Lists API keys associated with a specified subject. Use `include_invalid` to control whether
+     * invalid keys are included, and use `query` to filter the results. Use `limit` and `offset` to
+     * paginate the results.
      */
     fun listApiKeysPaginated(
         clientConfig: ClientConfig,
@@ -423,9 +388,20 @@ object ApiKeys {
         limit: Double? = null,
         offset: Double? = null,
         query: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ListApiKeysResponseDataItem> =
-        sdkItems(listApiKeysPages(clientConfig, subject, type, includeInvalid, limit, offset, query, options))
+        sdkItems(
+            listApiKeysPages(
+                clientConfig,
+                subject,
+                type,
+                includeInvalid,
+                limit,
+                offset,
+                query,
+                options,
+            )
+        )
 
     /** The pages of [listApiKeysPaginated], each with the answer it came in. */
     fun listApiKeysPages(
@@ -436,33 +412,48 @@ object ApiKeys {
         limit: Double? = null,
         offset: Double? = null,
         query: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListApiKeysResponse, ListApiKeysResponseDataItem>> = sdkPages(offset?.toLong()) { position ->
-        val count = position ?: 0L
-        val answer = listApiKeys(clientConfig, subject, type, includeInvalid, limit, count.toDouble(), query, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + found.size).takeIf { it < answer.totalCount.toLong() }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListApiKeysResponse, ListApiKeysResponseDataItem>> =
+        sdkPages(offset?.toLong()) { position ->
+            val count = position ?: 0L
+            val answer =
+                listApiKeys(
+                    clientConfig,
+                    subject,
+                    type,
+                    includeInvalid,
+                    limit,
+                    count.toDouble(),
+                    query,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + found.size).takeIf { it < answer.totalCount.toLong() }
+            Triple(answer, found, next)
+        }
 
     /**
-     * Retrieves an API key by its identifier. Supply the key ID in the path using either the `ak_` or `api_key_` prefix
-     * followed by 32 hexadecimal characters. The response contains the key's configuration and status.
+     * Retrieves an API key by its identifier. Supply the key ID in the path using either the `ak_`
+     * or `api_key_` prefix followed by 32 hexadecimal characters. The response contains the key's
+     * configuration and status.
      */
     suspend fun getApiKey(
         clientConfig: ClientConfig,
         apiKeyId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetApiKeyResponse {
         return getApiKeyWithRawResponse(clientConfig, apiKeyId, options).data
     }
 
-    /** [getApiKey], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getApiKey], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getApiKeyWithRawResponse(
         clientConfig: ClientConfig,
         apiKeyId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetApiKeyResponse> {
         Validation.validatePattern("apiKeyID", apiKeyId, "^(ak|api_key)_[0-9A-Fa-f]{32}$")
 
@@ -473,17 +464,19 @@ object ApiKeys {
                 config = clientConfig,
                 operationId = "getApiKey",
                 options = options,
-                errors = mapOf(
-                    "400" to GetApiKeyBadRequestError::class.java,
-                    "404" to GetApiKeyNotFoundError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to GetApiKeyBadRequestError::class.java,
+                        "404" to GetApiKeyNotFoundError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Updates configurable properties of an API key. Include only the fields you want to change, such as `scopes`,
-     * `description`, `subject`, or `seconds_until_expiration`. The response contains the updated API key object.
+     * Updates configurable properties of an API key. Include only the fields you want to change,
+     * such as `scopes`, `description`, `subject`, or `seconds_until_expiration`. The response
+     * contains the updated API key object.
      */
     suspend fun updateApiKey(
         clientConfig: ClientConfig,
@@ -493,21 +486,25 @@ object ApiKeys {
         description: String? = null,
         subject: String? = null,
         secondsUntilExpiration: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateApiKeyResponse {
         return updateApiKeyWithRawResponse(
-            clientConfig,
-            apiKeyId,
-            claims,
-            scopes,
-            description,
-            subject,
-            secondsUntilExpiration,
-            options
-        ).data
+                clientConfig,
+                apiKeyId,
+                claims,
+                scopes,
+                description,
+                subject,
+                secondsUntilExpiration,
+                options,
+            )
+            .data
     }
 
-    /** [updateApiKey], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateApiKey], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun updateApiKeyWithRawResponse(
         clientConfig: ClientConfig,
         apiKeyId: String,
@@ -516,7 +513,7 @@ object ApiKeys {
         description: String? = null,
         subject: String? = null,
         secondsUntilExpiration: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdateApiKeyResponse> {
         Validation.validatePattern("apiKeyID", apiKeyId, "^(ak|api_key)_[0-9A-Fa-f]{32}$")
 
@@ -532,7 +529,7 @@ object ApiKeys {
             Validation.validateRange(
                 "seconds_until_expiration",
                 secondsUntilExpiration,
-                Validation.RangeOpts(exclusiveMin = 0.0)
+                Validation.RangeOpts(exclusiveMin = 0.0),
             )
         }
 
@@ -541,40 +538,45 @@ object ApiKeys {
                 "PATCH",
                 "/api_keys/${SdkClient.encodePathSegment(apiKeyId, name = "apiKeyID")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "claims" to SdkClient.omitIfNull(claims),
-                    "scopes" to SdkClient.omitIfNull(scopes),
-                    "description" to SdkClient.omitIfNull(description),
-                    "subject" to SdkClient.omitIfNull(subject),
-                    "seconds_until_expiration" to
-                            SdkClient.omitIfNull(secondsUntilExpiration)),
+                body =
+                    SdkClient.bodyMap(
+                        "claims" to SdkClient.omitIfNull(claims),
+                        "scopes" to SdkClient.omitIfNull(scopes),
+                        "description" to SdkClient.omitIfNull(description),
+                        "subject" to SdkClient.omitIfNull(subject),
+                        "seconds_until_expiration" to SdkClient.omitIfNull(secondsUntilExpiration),
+                    ),
                 operationId = "updateApiKey",
                 options = options,
-                errors = mapOf(
-                    "400" to UpdateApiKeyBadRequestError::class.java,
-                    "404" to UpdateApiKeyNotFoundError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to UpdateApiKeyBadRequestError::class.java,
+                        "404" to UpdateApiKeyNotFoundError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Deletes an API key identified by its ID. Supply the identifier using the `ak_` or `api_key_` prefix followed by
-     * 32 hexadecimal characters. The response confirms that the key was deleted.
+     * Deletes an API key identified by its ID. Supply the identifier using the `ak_` or `api_key_`
+     * prefix followed by 32 hexadecimal characters. The response confirms that the key was deleted.
      */
     suspend fun deleteApiKey(
         clientConfig: ClientConfig,
         apiKeyId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeleteApiKeyResponse {
         return deleteApiKeyWithRawResponse(clientConfig, apiKeyId, options).data
     }
 
-    /** [deleteApiKey], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteApiKey], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun deleteApiKeyWithRawResponse(
         clientConfig: ClientConfig,
         apiKeyId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeleteApiKeyResponse> {
         Validation.validatePattern("apiKeyID", apiKeyId, "^(ak|api_key)_[0-9A-Fa-f]{32}$")
 
@@ -585,31 +587,36 @@ object ApiKeys {
                 config = clientConfig,
                 operationId = "deleteApiKey",
                 options = options,
-                errors = mapOf(
-                    "400" to DeleteApiKeyBadRequestError::class.java,
-                    "404" to DeleteApiKeyNotFoundError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to DeleteApiKeyBadRequestError::class.java,
+                        "404" to DeleteApiKeyNotFoundError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Retrieves the secret for an API key by its identifier. Supply the key ID using the `ak_` or `api_key_` prefix
-     * followed by 32 hexadecimal characters. Treat the returned secret as a credential.
+     * Retrieves the secret for an API key by its identifier. Supply the key ID using the `ak_` or
+     * `api_key_` prefix followed by 32 hexadecimal characters. Treat the returned secret as a
+     * credential.
      */
     suspend fun getApiKeySecret(
         clientConfig: ClientConfig,
         apiKeyId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetApiKeySecretResponse {
         return getApiKeySecretWithRawResponse(clientConfig, apiKeyId, options).data
     }
 
-    /** [getApiKeySecret], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getApiKeySecret], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getApiKeySecretWithRawResponse(
         clientConfig: ClientConfig,
         apiKeyId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetApiKeySecretResponse> {
         Validation.validatePattern("apiKeyID", apiKeyId, "^(ak|api_key)_[0-9A-Fa-f]{32}$")
 
@@ -620,33 +627,37 @@ object ApiKeys {
                 config = clientConfig,
                 operationId = "getApiKeySecret",
                 options = options,
-                errors = mapOf(
-                    "400" to GetApiKeySecretBadRequestError::class.java,
-                    "404" to GetApiKeySecretNotFoundError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to GetApiKeySecretBadRequestError::class.java,
+                        "404" to GetApiKeySecretNotFoundError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Revokes an API key identified by its ID. You can include `revocation_reason` to record why the key was revoked.
-     * The response contains the API key's updated revocation state.
+     * Revokes an API key identified by its ID. You can include `revocation_reason` to record why
+     * the key was revoked. The response contains the API key's updated revocation state.
      */
     suspend fun revokeApiKey(
         clientConfig: ClientConfig,
         apiKeyId: String,
         revocationReason: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RevokeApiKeyResponse {
         return revokeApiKeyWithRawResponse(clientConfig, apiKeyId, revocationReason, options).data
     }
 
-    /** [revokeApiKey], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [revokeApiKey], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun revokeApiKeyWithRawResponse(
         clientConfig: ClientConfig,
         apiKeyId: String,
         revocationReason: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RevokeApiKeyResponse> {
         Validation.validatePattern("apiKeyID", apiKeyId, "^(ak|api_key)_[0-9A-Fa-f]{32}$")
 
@@ -655,35 +666,42 @@ object ApiKeys {
                 "POST",
                 "/api_keys/${SdkClient.encodePathSegment(apiKeyId, name = "apiKeyID")}/revoke",
                 config = clientConfig,
-                body = SdkClient.bodyMap("revocation_reason" to
-                        SdkClient.omitIfNull(revocationReason)),
+                body =
+                    SdkClient.bodyMap(
+                        "revocation_reason" to SdkClient.omitIfNull(revocationReason)
+                    ),
                 operationId = "revokeApiKey",
                 options = options,
-                errors = mapOf(
-                    "400" to RevokeApiKeyBadRequestError::class.java,
-                    "404" to RevokeApiKeyNotFoundError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to RevokeApiKeyBadRequestError::class.java,
+                        "404" to RevokeApiKeyNotFoundError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Verifies an API key using its secret. Supply the key in the `secret` field to retrieve its metadata and status.
-     * The response includes whether the key is revoked or expired and its associated subject and scopes.
+     * Verifies an API key using its secret. Supply the key in the `secret` field to retrieve its
+     * metadata and status. The response includes whether the key is revoked or expired and its
+     * associated subject and scopes.
      */
     suspend fun verifyApiKey(
         clientConfig: ClientConfig,
         secret: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VerifyApiKeyResponse {
         return verifyApiKeyWithRawResponse(clientConfig, secret, options).data
     }
 
-    /** [verifyApiKey], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [verifyApiKey], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun verifyApiKeyWithRawResponse(
         clientConfig: ClientConfig,
         secret: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VerifyApiKeyResponse> {
         return SdkClient.request<VerifyApiKeyResponse>(
             SdkClient.RequestSpec(
@@ -693,12 +711,12 @@ object ApiKeys {
                 body = SdkClient.bodyMap("secret" to secret),
                 operationId = "verifyApiKey",
                 options = options,
-                errors = mapOf(
-                    "400" to VerifyApiKeyBadRequestError::class.java,
-                    "404" to VerifyApiKeyNotFoundError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to VerifyApiKeyBadRequestError::class.java,
+                        "404" to VerifyApiKeyNotFoundError::class.java,
+                    ),
             )
         )
     }
-
 }

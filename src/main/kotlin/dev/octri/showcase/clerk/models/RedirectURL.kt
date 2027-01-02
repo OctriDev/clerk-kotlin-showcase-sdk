@@ -12,21 +12,18 @@ data class RedirectURL(
     @JsonProperty("object") val `object`: RedirectURLObjectEnum,
     val id: String,
     val url: String,
-    /**
-     * Unix timestamp of creation.
-     */
+    /** Unix timestamp of creation. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Unix timestamp of last update.
-     */
-    @JsonProperty("updated_at") val updatedAt: Long
+    /** Unix timestamp of last update. */
+    @JsonProperty("updated_at") val updatedAt: Long,
 ) : SdkResource()
 
-class RedirectURLObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is RedirectURLObjectEnum && value == other.value
+class RedirectURLObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is RedirectURLObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -34,6 +31,7 @@ class RedirectURLObjectEnum private constructor(
         @JvmField val REDIRECT_URL = RedirectURLObjectEnum("redirect_url")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RedirectURLObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RedirectURLObjectEnum(value)
     }
 }

@@ -20,7 +20,7 @@ import dev.octri.showcase.clerk.SdkResource
 data class VerifyOAuthAccessTokenBadRequestErrorErrorsItem(
     val message: String,
     @JsonProperty("long_message") val longMessage: String,
-    val code: String
+    val code: String,
 ) : SdkResource()
 
 data class VerifyOAuthAccessTokenBadRequestError(
@@ -30,7 +30,7 @@ data class VerifyOAuthAccessTokenBadRequestError(
 data class VerifyOAuthAccessTokenNotFoundErrorErrorsItem(
     val message: String,
     @JsonProperty("long_message") val longMessage: String,
-    val code: String
+    val code: String,
 ) : SdkResource()
 
 data class VerifyOAuthAccessTokenNotFoundError(
@@ -39,22 +39,24 @@ data class VerifyOAuthAccessTokenNotFoundError(
 
 data class VerifyOAuthAccessTokenResponseClerkIdpOauthAccessTokenActAct(
     val sub: String,
-    val iss: String? = null
+    val iss: String? = null,
 ) : SdkResource()
 
 /**
- * The actor chain of an access token issued by an OAuth 2.0 Token Exchange (RFC 8693 section 4.1). Omitted for other
- * access tokens.
+ * The actor chain of an access token issued by an OAuth 2.0 Token Exchange (RFC 8693 section 4.1).
+ * Omitted for other access tokens.
  */
 data class VerifyOAuthAccessTokenResponseClerkIdpOauthAccessTokenAct(
     val sub: String,
     val iss: String? = null,
-    val act: VerifyOAuthAccessTokenResponseClerkIdpOauthAccessTokenActAct? = null
+    val act: VerifyOAuthAccessTokenResponseClerkIdpOauthAccessTokenActAct? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class VerifyOAuthAccessTokenResponseClerkIdpOauthAccessToken(
-    @JsonProperty("object") val `object`: VerifyOAuthAccessTokenResponseClerkIdpOauthAccessTokenObjectEnum,
+    @JsonProperty("object")
+    val `object`: VerifyOAuthAccessTokenResponseClerkIdpOauthAccessTokenObjectEnum,
     val id: String,
     @JsonProperty("client_id") val clientId: String,
     val subject: String,
@@ -65,42 +67,44 @@ data class VerifyOAuthAccessTokenResponseClerkIdpOauthAccessToken(
     @get:JsonInclude val expiration: Double?,
     @JsonProperty("created_at") val createdAt: Double,
     @JsonProperty("updated_at") val updatedAt: Double,
-    /**
-     * The audiences of the access token. Omitted when no audience is set.
-     */
+    /** The audiences of the access token. Omitted when no audience is set. */
     val aud: List<String>? = null,
     /**
-     * The actor chain of an access token issued by an OAuth 2.0 Token Exchange (RFC 8693 section 4.1). Omitted for
-     * other access tokens.
+     * The actor chain of an access token issued by an OAuth 2.0 Token Exchange (RFC 8693 section
+     * 4.1). Omitted for other access tokens.
      */
-    val act: VerifyOAuthAccessTokenResponseClerkIdpOauthAccessTokenAct? = null
+    val act: VerifyOAuthAccessTokenResponseClerkIdpOauthAccessTokenAct? = null,
 ) : SdkResource(), VerifyOAuthAccessTokenResponse
 
-class VerifyOAuthAccessTokenResponseClerkIdpOauthAccessTokenObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class VerifyOAuthAccessTokenResponseClerkIdpOauthAccessTokenObjectEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is VerifyOAuthAccessTokenResponseClerkIdpOauthAccessTokenObjectEnum && value == other.value
+        other is VerifyOAuthAccessTokenResponseClerkIdpOauthAccessTokenObjectEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
         val CLERK_IDP_OAUTH_ACCESS_TOKEN =
-            VerifyOAuthAccessTokenResponseClerkIdpOauthAccessTokenObjectEnum("clerk_idp_oauth_access_token")
+            VerifyOAuthAccessTokenResponseClerkIdpOauthAccessTokenObjectEnum(
+                "clerk_idp_oauth_access_token"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = VerifyOAuthAccessTokenResponseClerkIdpOauthAccessTokenObjectEnum(value)
+        fun fromValue(value: String) =
+            VerifyOAuthAccessTokenResponseClerkIdpOauthAccessTokenObjectEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class VerifyOAuthAccessTokenResponseWithActive(
-    /**
-     * Indicates that a JWT access token is not active (expired)
-     */
+    /** Indicates that a JWT access token is not active (expired) */
     val active: Boolean
 ) : SdkResource(), VerifyOAuthAccessTokenResponse
 
@@ -114,44 +118,54 @@ sealed interface VerifyOAuthAccessTokenResponse {
         ): VerifyOAuthAccessTokenResponse {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = VerifyOAuthAccessTokenResponseOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out VerifyOAuthAccessTokenResponse>> = listOf(
-                VerifyOAuthAccessTokenResponseClerkIdpOauthAccessToken::class.java,
-                VerifyOAuthAccessTokenResponseWithActive::class.java
-            )
-            dev.octri.showcase.clerk.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                VerifyOAuthAccessTokenResponseOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out VerifyOAuthAccessTokenResponse>> =
+                listOf(
+                    VerifyOAuthAccessTokenResponseClerkIdpOauthAccessToken::class.java,
+                    VerifyOAuthAccessTokenResponseWithActive::class.java,
+                )
+            dev.octri.showcase.clerk
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    VerifyOAuthAccessTokenResponse::class.java,
-                    "no VerifyOAuthAccessTokenResponse branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        VerifyOAuthAccessTokenResponse::class.java,
+                        "no VerifyOAuthAccessTokenResponse branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val VerifyOAuthAccessTokenResponseOwnedTypes: List<Pair<List<String>, Class<out VerifyOAuthAccessTokenResponse>>> =
+internal val VerifyOAuthAccessTokenResponseOwnedTypes:
+    List<Pair<List<String>, Class<out VerifyOAuthAccessTokenResponse>>> =
     listOf(
-    listOf(
-        "object",
-        "id",
-        "client_id",
-        "subject",
-        "scopes",
-        "aud",
-        "act",
-        "revoked",
-        "revocation_reason",
-        "expired",
-        "expiration",
-        "created_at",
-        "updated_at"
-    ) to VerifyOAuthAccessTokenResponseClerkIdpOauthAccessToken::class.java,
-    listOf("active") to VerifyOAuthAccessTokenResponseWithActive::class.java,
-)
+        listOf(
+            "object",
+            "id",
+            "client_id",
+            "subject",
+            "scopes",
+            "aud",
+            "act",
+            "revoked",
+            "revocation_reason",
+            "expired",
+            "expiration",
+            "created_at",
+            "updated_at",
+        ) to VerifyOAuthAccessTokenResponseClerkIdpOauthAccessToken::class.java,
+        listOf("active") to VerifyOAuthAccessTokenResponseWithActive::class.java,
+    )

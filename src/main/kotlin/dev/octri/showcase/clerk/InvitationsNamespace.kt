@@ -12,9 +12,10 @@ import kotlinx.coroutines.flow.Flow
 
 class InvitationsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Creates a new invitation for the given email address and sends the invitation email. Keep in mind that you cannot
-     * create an invitation if there is already one for the given email address. Also, trying to create an invitation
-     * for an email address that already exists in your application will result to an error.
+     * Creates a new invitation for the given email address and sends the invitation email. Keep in
+     * mind that you cannot create an invitation if there is already one for the given email
+     * address. Also, trying to create an invitation for an email address that already exists in
+     * your application will result to an error.
      */
     suspend fun create(
         emailAddress: String,
@@ -24,7 +25,7 @@ class InvitationsNamespace(private val clientConfig: ClientConfig) {
         ignoreExisting: Boolean? = null,
         expiresInDays: Long? = null,
         templateSlug: CreateInvitationTemplateSlugEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Invitation {
         return dev.octri.showcase.clerk.methods.Invitations.createInvitation(
             clientConfig,
@@ -35,13 +36,11 @@ class InvitationsNamespace(private val clientConfig: ClientConfig) {
             ignoreExisting,
             expiresInDays,
             templateSlug,
-            options
+            options,
         )
     }
 
-    /**
-     * Returns all non-revoked invitations for your application, sorted by creation date
-     */
+    /** Returns all non-revoked invitations for your application, sorted by creation date */
     suspend fun list(
         status: ListInvitationsStatus? = null,
         query: String? = null,
@@ -49,7 +48,7 @@ class InvitationsNamespace(private val clientConfig: ClientConfig) {
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Invitation> {
         return dev.octri.showcase.clerk.methods.Invitations.listInvitations(
             clientConfig,
@@ -59,13 +58,11 @@ class InvitationsNamespace(private val clientConfig: ClientConfig) {
             paginated,
             limit,
             offset,
-            options
+            options,
         )
     }
 
-    /**
-     * Returns all non-revoked invitations for your application, sorted by creation date
-     */
+    /** Returns all non-revoked invitations for your application, sorted by creation date */
     fun listPaginated(
         status: ListInvitationsStatus? = null,
         query: String? = null,
@@ -73,7 +70,7 @@ class InvitationsNamespace(private val clientConfig: ClientConfig) {
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Invitation> {
         return dev.octri.showcase.clerk.methods.Invitations.listInvitationsPaginated(
             clientConfig,
@@ -83,13 +80,11 @@ class InvitationsNamespace(private val clientConfig: ClientConfig) {
             paginated,
             limit,
             offset,
-            options
+            options,
         )
     }
 
-    /**
-     * Returns all non-revoked invitations for your application, sorted by creation date
-     */
+    /** Returns all non-revoked invitations for your application, sorted by creation date */
     fun listPages(
         status: ListInvitationsStatus? = null,
         query: String? = null,
@@ -97,7 +92,7 @@ class InvitationsNamespace(private val clientConfig: ClientConfig) {
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Invitation>, Invitation>> {
         return dev.octri.showcase.clerk.methods.Invitations.listInvitationsPages(
             clientConfig,
@@ -107,56 +102,78 @@ class InvitationsNamespace(private val clientConfig: ClientConfig) {
             paginated,
             limit,
             offset,
-            options
+            options,
         )
     }
 
     /**
-     * Creates multiple invitations for the supplied email addresses. Include an `email_address` in each item; set
-     * `ignore_existing` to allow an existing invitation, but you cannot invite an address associated with an existing
-     * user. Send at most 10 invitations per request, and use `notify` to control whether invitation emails are sent.
+     * Creates multiple invitations for the supplied email addresses. Include an `email_address` in
+     * each item; set `ignore_existing` to allow an existing invitation, but you cannot invite an
+     * address associated with an existing user. Send at most 10 invitations per request, and use
+     * `notify` to control whether invitation emails are sent.
      *
-     * Use this API operation to create multiple invitations for the provided email addresses. You can choose to send
-     * the invitations as emails by setting the `notify` parameter to `true`. There cannot be an existing invitation for
-     * any of the email addresses you provide unless you set `ignore_existing` to `true` for specific email addresses.
-     * Please note that there must be no existing user for any of the email addresses you provide, and this rule cannot
-     * be bypassed. This endpoint is…
+     * Use this API operation to create multiple invitations for the provided email addresses. You
+     * can choose to send the invitations as emails by setting the `notify` parameter to `true`.
+     * There cannot be an existing invitation for any of the email addresses you provide unless you
+     * set `ignore_existing` to `true` for specific email addresses. Please note that there must be
+     * no existing user for any of the email addresses you provide, and this rule cannot be
+     * bypassed. This endpoint is…
      */
     suspend fun createBulk(
         body: List<dev.octri.showcase.clerk.methods.Invitations.CreateBulkInvitationsItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Invitation> {
-        return dev.octri.showcase.clerk.methods.Invitations.createBulkInvitations(clientConfig, body, options)
+        return dev.octri.showcase.clerk.methods.Invitations.createBulkInvitations(
+            clientConfig,
+            body,
+            options,
+        )
     }
 
     /**
-     * Permanently deletes the given invitation and the copies of the invitation email Clerk stored for its recipient.
-     * Unlike revoking, deleting removes the invitation record itself, which helps honor a data erasure request from
-     * someone who was invited but never signed up. Other records that contain the same email address, such as users or
-     * organization invitations, are not affected. Invitations of any status can be deleted.
+     * Permanently deletes the given invitation and the copies of the invitation email Clerk stored
+     * for its recipient. Unlike revoking, deleting removes the invitation record itself, which
+     * helps honor a data erasure request from someone who was invited but never signed up. Other
+     * records that contain the same email address, such as users or organization invitations, are
+     * not affected. Invitations of any status can be deleted.
      */
     suspend fun delete(invitationId: String, options: RequestOptions? = null): DeletedObject {
-        return dev.octri.showcase.clerk.methods.Invitations.deleteInvitation(clientConfig, invitationId, options)
+        return dev.octri.showcase.clerk.methods.Invitations.deleteInvitation(
+            clientConfig,
+            invitationId,
+            options,
+        )
     }
 
     /**
-     * Revokes the given invitation. Revoking an invitation will prevent the user from using the invitation link that
-     * was sent to them. However, it doesn't prevent the user from signing up if they follow the sign up flow. Only
-     * active (i.e. non-revoked) invitations can be revoked.
+     * Revokes the given invitation. Revoking an invitation will prevent the user from using the
+     * invitation link that was sent to them. However, it doesn't prevent the user from signing up
+     * if they follow the sign up flow. Only active (i.e. non-revoked) invitations can be revoked.
      */
     suspend fun revoke(invitationId: String, options: RequestOptions? = null): InvitationRevoked {
-        return dev.octri.showcase.clerk.methods.Invitations.revokeInvitation(clientConfig, invitationId, options)
+        return dev.octri.showcase.clerk.methods.Invitations.revokeInvitation(
+            clientConfig,
+            invitationId,
+            options,
+        )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [InvitationsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [InvitationsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates a new invitation for the given email address and sends the invitation email. Keep in mind that you
-         * cannot create an invitation if there is already one for the given email address. Also, trying to create an
-         * invitation for an email address that already exists in your application will result to an error.
+         * Creates a new invitation for the given email address and sends the invitation email. Keep
+         * in mind that you cannot create an invitation if there is already one for the given email
+         * address. Also, trying to create an invitation for an email address that already exists in
+         * your application will result to an error.
          */
         suspend fun create(
             emailAddress: String,
@@ -166,7 +183,7 @@ class InvitationsNamespace(private val clientConfig: ClientConfig) {
             ignoreExisting: Boolean? = null,
             expiresInDays: Long? = null,
             templateSlug: CreateInvitationTemplateSlugEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Invitation> {
             return dev.octri.showcase.clerk.methods.Invitations.createInvitationWithRawResponse(
                 clientConfig,
@@ -177,13 +194,11 @@ class InvitationsNamespace(private val clientConfig: ClientConfig) {
                 ignoreExisting,
                 expiresInDays,
                 templateSlug,
-                options
+                options,
             )
         }
 
-        /**
-         * Returns all non-revoked invitations for your application, sorted by creation date
-         */
+        /** Returns all non-revoked invitations for your application, sorted by creation date */
         suspend fun list(
             status: ListInvitationsStatus? = null,
             query: String? = null,
@@ -191,7 +206,7 @@ class InvitationsNamespace(private val clientConfig: ClientConfig) {
             paginated: Boolean? = null,
             limit: Long? = null,
             offset: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<Invitation>> {
             return dev.octri.showcase.clerk.methods.Invitations.listInvitationsWithRawResponse(
                 clientConfig,
@@ -201,59 +216,69 @@ class InvitationsNamespace(private val clientConfig: ClientConfig) {
                 paginated,
                 limit,
                 offset,
-                options
+                options,
             )
         }
 
         /**
-         * Creates multiple invitations for the supplied email addresses. Include an `email_address` in each item; set
-         * `ignore_existing` to allow an existing invitation, but you cannot invite an address associated with an
-         * existing user. Send at most 10 invitations per request, and use `notify` to control whether invitation emails
-         * are sent.
+         * Creates multiple invitations for the supplied email addresses. Include an `email_address`
+         * in each item; set `ignore_existing` to allow an existing invitation, but you cannot
+         * invite an address associated with an existing user. Send at most 10 invitations per
+         * request, and use `notify` to control whether invitation emails are sent.
          *
-         * Use this API operation to create multiple invitations for the provided email addresses. You can choose to
-         * send the invitations as emails by setting the `notify` parameter to `true`. There cannot be an existing
-         * invitation for any of the email addresses you provide unless you set `ignore_existing` to `true` for specific
-         * email addresses. Please note that there must be no existing user for any of the email addresses you provide,
-         * and this rule cannot be bypassed. This endpoint is…
+         * Use this API operation to create multiple invitations for the provided email addresses.
+         * You can choose to send the invitations as emails by setting the `notify` parameter to
+         * `true`. There cannot be an existing invitation for any of the email addresses you provide
+         * unless you set `ignore_existing` to `true` for specific email addresses. Please note that
+         * there must be no existing user for any of the email addresses you provide, and this rule
+         * cannot be bypassed. This endpoint is…
          */
         suspend fun createBulk(
-            body: List<dev.octri.showcase.clerk.methods.Invitations.CreateBulkInvitationsItem>? = null,
-            options: RequestOptions? = null
+            body: List<dev.octri.showcase.clerk.methods.Invitations.CreateBulkInvitationsItem>? =
+                null,
+            options: RequestOptions? = null,
         ): SdkResponse<List<Invitation>> {
-            return dev.octri.showcase.clerk.methods.Invitations.createBulkInvitationsWithRawResponse(
-                clientConfig,
-                body,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.Invitations
+                .createBulkInvitationsWithRawResponse(
+                    clientConfig,
+                    body,
+                    options,
+                )
         }
 
         /**
-         * Permanently deletes the given invitation and the copies of the invitation email Clerk stored for its
-         * recipient. Unlike revoking, deleting removes the invitation record itself, which helps honor a data erasure
-         * request from someone who was invited but never signed up. Other records that contain the same email address,
-         * such as users or organization invitations, are not affected. Invitations of any status can be deleted.
+         * Permanently deletes the given invitation and the copies of the invitation email Clerk
+         * stored for its recipient. Unlike revoking, deleting removes the invitation record itself,
+         * which helps honor a data erasure request from someone who was invited but never signed
+         * up. Other records that contain the same email address, such as users or organization
+         * invitations, are not affected. Invitations of any status can be deleted.
          */
-        suspend fun delete(invitationId: String, options: RequestOptions? = null): SdkResponse<DeletedObject> {
+        suspend fun delete(
+            invitationId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<DeletedObject> {
             return dev.octri.showcase.clerk.methods.Invitations.deleteInvitationWithRawResponse(
                 clientConfig,
                 invitationId,
-                options
+                options,
             )
         }
 
         /**
-         * Revokes the given invitation. Revoking an invitation will prevent the user from using the invitation link
-         * that was sent to them. However, it doesn't prevent the user from signing up if they follow the sign up flow.
-         * Only active (i.e. non-revoked) invitations can be revoked.
+         * Revokes the given invitation. Revoking an invitation will prevent the user from using the
+         * invitation link that was sent to them. However, it doesn't prevent the user from signing
+         * up if they follow the sign up flow. Only active (i.e. non-revoked) invitations can be
+         * revoked.
          */
-        suspend fun revoke(invitationId: String, options: RequestOptions? = null): SdkResponse<InvitationRevoked> {
+        suspend fun revoke(
+            invitationId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<InvitationRevoked> {
             return dev.octri.showcase.clerk.methods.Invitations.revokeInvitationWithRawResponse(
                 clientConfig,
                 invitationId,
-                options
+                options,
             )
         }
-
     }
 }

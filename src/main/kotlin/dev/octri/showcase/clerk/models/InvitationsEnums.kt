@@ -6,14 +6,13 @@ package dev.octri.showcase.clerk.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * The slug of the email template to use for the invitation email.
- */
-class CreateInvitationTemplateSlugEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateInvitationTemplateSlugEnum && value == other.value
+/** The slug of the email template to use for the invitation email. */
+class CreateInvitationTemplateSlugEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateInvitationTemplateSlugEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -22,27 +21,29 @@ class CreateInvitationTemplateSlugEnum private constructor(
         @JvmField val WAITLIST_INVITATION = CreateInvitationTemplateSlugEnum("waitlist_invitation")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateInvitationTemplateSlugEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateInvitationTemplateSlugEnum(value)
     }
 }
 
-/**
- * The slug of the email template to use for the invitation email.
- */
-class CreateBulkInvitationsItemTemplateSlugEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The slug of the email template to use for the invitation email. */
+class CreateBulkInvitationsItemTemplateSlugEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateBulkInvitationsItemTemplateSlugEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val INVITATION = CreateBulkInvitationsItemTemplateSlugEnum("invitation")
-        @JvmField val WAITLIST_INVITATION = CreateBulkInvitationsItemTemplateSlugEnum("waitlist_invitation")
+        @JvmField
+        val WAITLIST_INVITATION = CreateBulkInvitationsItemTemplateSlugEnum("waitlist_invitation")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateBulkInvitationsItemTemplateSlugEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateBulkInvitationsItemTemplateSlugEnum(value)
     }
 }

@@ -7,18 +7,19 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
 /**
- * Optional parameter that lets a user with a second factor enabled complete the sign in without being prompted for it.
- * When omitted, redeeming the token completes only the first factor, and the user must still complete their second
- * factor. `fresh`: the second factor is treated as verified at sign in. The session token's `fva` claim reports a
- * second factor age of 0. `stale`: the second factor is treated as unverified. The session token's `fva` claim reports
- * the maximum second…
+ * Optional parameter that lets a user with a second factor enabled complete the sign in without
+ * being prompted for it. When omitted, redeeming the token completes only the first factor, and the
+ * user must still complete their second factor. `fresh`: the second factor is treated as verified
+ * at sign in. The session token's `fva` claim reports a second factor age of 0. `stale`: the second
+ * factor is treated as unverified. The session token's `fva` claim reports the maximum second…
  */
-class CreateSignInTokenSecondFactorVerificationEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateSignInTokenSecondFactorVerificationEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateSignInTokenSecondFactorVerificationEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -27,6 +28,7 @@ class CreateSignInTokenSecondFactorVerificationEnum private constructor(
         @JvmField val STALE = CreateSignInTokenSecondFactorVerificationEnum("stale")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateSignInTokenSecondFactorVerificationEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateSignInTokenSecondFactorVerificationEnum(value)
     }
 }

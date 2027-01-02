@@ -14,23 +14,20 @@ data class ActorToken(
     val status: ActorTokenStatusEnum,
     @JsonProperty("user_id") val userId: String,
     val actor: Map<String, Any>,
-    /**
-     * Unix timestamp of creation.
-     */
+    /** Unix timestamp of creation. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Unix timestamp of last update.
-     */
+    /** Unix timestamp of last update. */
     @JsonProperty("updated_at") val updatedAt: Long,
     val token: String? = null,
-    val url: String? = null
+    val url: String? = null,
 ) : SdkResource()
 
-class ActorTokenObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ActorTokenObjectEnum && value == other.value
+class ActorTokenObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ActorTokenObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -38,15 +35,17 @@ class ActorTokenObjectEnum private constructor(
         @JvmField val ACTOR_TOKEN = ActorTokenObjectEnum("actor_token")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ActorTokenObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ActorTokenObjectEnum(value)
     }
 }
 
-class ActorTokenStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ActorTokenStatusEnum && value == other.value
+class ActorTokenStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ActorTokenStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -56,6 +55,7 @@ class ActorTokenStatusEnum private constructor(
         @JvmField val REVOKED = ActorTokenStatusEnum("revoked")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ActorTokenStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ActorTokenStatusEnum(value)
     }
 }

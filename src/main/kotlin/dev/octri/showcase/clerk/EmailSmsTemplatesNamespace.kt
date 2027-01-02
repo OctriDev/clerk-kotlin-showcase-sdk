@@ -16,8 +16,7 @@ class EmailSmsTemplatesNamespace(private val clientConfig: ClientConfig) {
     /**
      * Returns a list of all templates. The templates are returned sorted by position.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -26,7 +25,7 @@ class EmailSmsTemplatesNamespace(private val clientConfig: ClientConfig) {
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Template> {
         return dev.octri.showcase.clerk.methods.EmailSmsTemplates.getTemplateList(
             clientConfig,
@@ -34,15 +33,14 @@ class EmailSmsTemplatesNamespace(private val clientConfig: ClientConfig) {
             paginated,
             limit,
             offset,
-            options
+            options,
         )
     }
 
     /**
      * Returns a list of all templates. The templates are returned sorted by position.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -51,7 +49,7 @@ class EmailSmsTemplatesNamespace(private val clientConfig: ClientConfig) {
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Template> {
         return dev.octri.showcase.clerk.methods.EmailSmsTemplates.getTemplateListPaginated(
             clientConfig,
@@ -59,15 +57,14 @@ class EmailSmsTemplatesNamespace(private val clientConfig: ClientConfig) {
             paginated,
             limit,
             offset,
-            options
+            options,
         )
     }
 
     /**
      * Returns a list of all templates. The templates are returned sorted by position.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -76,7 +73,7 @@ class EmailSmsTemplatesNamespace(private val clientConfig: ClientConfig) {
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Template>, Template>> {
         return dev.octri.showcase.clerk.methods.EmailSmsTemplates.getTemplateListPages(
             clientConfig,
@@ -84,34 +81,37 @@ class EmailSmsTemplatesNamespace(private val clientConfig: ClientConfig) {
             paginated,
             limit,
             offset,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves the details of an email or SMS template by its slug. Use `template_type` to select the template
-     * category and `slug` to identify the template. This operation is deprecated.
+     * Retrieves the details of an email or SMS template by its slug. Use `template_type` to select
+     * the template category and `slug` to identify the template. This operation is deprecated.
      *
      * Returns the details of a template
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun getTemplate(
         templateType: GetTemplateTemplateType,
         slug: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Template {
-        return dev.octri.showcase.clerk.methods.EmailSmsTemplates.getTemplate(clientConfig, templateType, slug, options)
+        return dev.octri.showcase.clerk.methods.EmailSmsTemplates.getTemplate(
+            clientConfig,
+            templateType,
+            slug,
+            options,
+        )
     }
 
     /**
      * Updates the existing template of the given type and slug
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -125,7 +125,7 @@ class EmailSmsTemplatesNamespace(private val clientConfig: ClientConfig) {
         deliveredByClerk: Boolean? = null,
         fromEmailName: String? = null,
         replyToEmailName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Template {
         return dev.octri.showcase.clerk.methods.EmailSmsTemplates.upsertTemplate(
             clientConfig,
@@ -138,42 +138,41 @@ class EmailSmsTemplatesNamespace(private val clientConfig: ClientConfig) {
             deliveredByClerk,
             fromEmailName,
             replyToEmailName,
-            options
+            options,
         )
     }
 
     /**
-     * Reverts an email or SMS template to its corresponding system default. Use `template_type` and `slug` to identify
-     * the template to restore.
+     * Reverts an email or SMS template to its corresponding system default. Use `template_type` and
+     * `slug` to identify the template to restore.
      *
      * Reverts an updated template to its default state
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     suspend fun revertTemplate(
         templateType: RevertTemplateTemplateType,
         slug: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Template {
         return dev.octri.showcase.clerk.methods.EmailSmsTemplates.revertTemplate(
             clientConfig,
             templateType,
             slug,
-            options
+            options,
         )
     }
 
     /**
-     * Returns a preview of a template using the specified template type, slug, and optional body values. Use the body
-     * fields to preview changes; `subject`, `from_email_name`, and `reply_to_email_name` apply only to email templates.
+     * Returns a preview of a template using the specified template type, slug, and optional body
+     * values. Use the body fields to preview changes; `subject`, `from_email_name`, and
+     * `reply_to_email_name` apply only to email templates.
      *
      * Returns a preview of a template for a given template_type, slug and body
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -184,7 +183,7 @@ class EmailSmsTemplatesNamespace(private val clientConfig: ClientConfig) {
         body: String? = null,
         fromEmailName: String? = null,
         replyToEmailName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> {
         return dev.octri.showcase.clerk.methods.EmailSmsTemplates.previewTemplate(
             clientConfig,
@@ -194,17 +193,16 @@ class EmailSmsTemplatesNamespace(private val clientConfig: ClientConfig) {
             body,
             fromEmailName,
             replyToEmailName,
-            options
+            options,
         )
     }
 
     /**
-     * Toggles the delivery by Clerk for a template of a given type and slug. If disabled, Clerk will not deliver the
-     * resulting email or SMS. The app developer will need to listen to the `email.created` or `sms.created` webhooks in
-     * order to handle delivery themselves.
+     * Toggles the delivery by Clerk for a template of a given type and slug. If disabled, Clerk
+     * will not deliver the resulting email or SMS. The app developer will need to listen to the
+     * `email.created` or `sms.created` webhooks in order to handle delivery themselves.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -212,27 +210,32 @@ class EmailSmsTemplatesNamespace(private val clientConfig: ClientConfig) {
         templateType: ToggleTemplateDeliveryTemplateType,
         slug: String,
         deliveredByClerk: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Template {
         return dev.octri.showcase.clerk.methods.EmailSmsTemplates.toggleTemplateDelivery(
             clientConfig,
             templateType,
             slug,
             deliveredByClerk,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [EmailSmsTemplatesNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [EmailSmsTemplatesNamespace], returning the [SdkResponse] envelope around
+     * each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
          * Returns a list of all templates. The templates are returned sorted by position.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
@@ -241,47 +244,47 @@ class EmailSmsTemplatesNamespace(private val clientConfig: ClientConfig) {
             paginated: Boolean? = null,
             limit: Long? = null,
             offset: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<Template>> {
-            return dev.octri.showcase.clerk.methods.EmailSmsTemplates.getTemplateListWithRawResponse(
-                clientConfig,
-                templateType,
-                paginated,
-                limit,
-                offset,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.EmailSmsTemplates
+                .getTemplateListWithRawResponse(
+                    clientConfig,
+                    templateType,
+                    paginated,
+                    limit,
+                    offset,
+                    options,
+                )
         }
 
         /**
-         * Retrieves the details of an email or SMS template by its slug. Use `template_type` to select the template
-         * category and `slug` to identify the template. This operation is deprecated.
+         * Retrieves the details of an email or SMS template by its slug. Use `template_type` to
+         * select the template category and `slug` to identify the template. This operation is
+         * deprecated.
          *
          * Returns the details of a template
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
         suspend fun getTemplate(
             templateType: GetTemplateTemplateType,
             slug: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Template> {
             return dev.octri.showcase.clerk.methods.EmailSmsTemplates.getTemplateWithRawResponse(
                 clientConfig,
                 templateType,
                 slug,
-                options
+                options,
             )
         }
 
         /**
          * Updates the existing template of the given type and slug
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
@@ -295,7 +298,7 @@ class EmailSmsTemplatesNamespace(private val clientConfig: ClientConfig) {
             deliveredByClerk: Boolean? = null,
             fromEmailName: String? = null,
             replyToEmailName: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Template> {
             return dev.octri.showcase.clerk.methods.EmailSmsTemplates.upsertTemplateWithRawResponse(
                 clientConfig,
@@ -308,43 +311,41 @@ class EmailSmsTemplatesNamespace(private val clientConfig: ClientConfig) {
                 deliveredByClerk,
                 fromEmailName,
                 replyToEmailName,
-                options
+                options,
             )
         }
 
         /**
-         * Reverts an email or SMS template to its corresponding system default. Use `template_type` and `slug` to
-         * identify the template to restore.
+         * Reverts an email or SMS template to its corresponding system default. Use `template_type`
+         * and `slug` to identify the template to restore.
          *
          * Reverts an updated template to its default state
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
         suspend fun revertTemplate(
             templateType: RevertTemplateTemplateType,
             slug: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Template> {
             return dev.octri.showcase.clerk.methods.EmailSmsTemplates.revertTemplateWithRawResponse(
                 clientConfig,
                 templateType,
                 slug,
-                options
+                options,
             )
         }
 
         /**
-         * Returns a preview of a template using the specified template type, slug, and optional body values. Use the
-         * body fields to preview changes; `subject`, `from_email_name`, and `reply_to_email_name` apply only to email
-         * templates.
+         * Returns a preview of a template using the specified template type, slug, and optional
+         * body values. Use the body fields to preview changes; `subject`, `from_email_name`, and
+         * `reply_to_email_name` apply only to email templates.
          *
          * Returns a preview of a template for a given template_type, slug and body
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
@@ -355,27 +356,27 @@ class EmailSmsTemplatesNamespace(private val clientConfig: ClientConfig) {
             body: String? = null,
             fromEmailName: String? = null,
             replyToEmailName: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Map<String, Any>> {
-            return dev.octri.showcase.clerk.methods.EmailSmsTemplates.previewTemplateWithRawResponse(
-                clientConfig,
-                templateType,
-                slug,
-                subject,
-                body,
-                fromEmailName,
-                replyToEmailName,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.EmailSmsTemplates
+                .previewTemplateWithRawResponse(
+                    clientConfig,
+                    templateType,
+                    slug,
+                    subject,
+                    body,
+                    fromEmailName,
+                    replyToEmailName,
+                    options,
+                )
         }
 
         /**
-         * Toggles the delivery by Clerk for a template of a given type and slug. If disabled, Clerk will not deliver
-         * the resulting email or SMS. The app developer will need to listen to the `email.created` or `sms.created`
-         * webhooks in order to handle delivery themselves.
+         * Toggles the delivery by Clerk for a template of a given type and slug. If disabled, Clerk
+         * will not deliver the resulting email or SMS. The app developer will need to listen to the
+         * `email.created` or `sms.created` webhooks in order to handle delivery themselves.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
@@ -383,16 +384,16 @@ class EmailSmsTemplatesNamespace(private val clientConfig: ClientConfig) {
             templateType: ToggleTemplateDeliveryTemplateType,
             slug: String,
             deliveredByClerk: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Template> {
-            return dev.octri.showcase.clerk.methods.EmailSmsTemplates.toggleTemplateDeliveryWithRawResponse(
-                clientConfig,
-                templateType,
-                slug,
-                deliveredByClerk,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.EmailSmsTemplates
+                .toggleTemplateDeliveryWithRawResponse(
+                    clientConfig,
+                    templateType,
+                    slug,
+                    deliveredByClerk,
+                    options,
+                )
         }
-
     }
 }

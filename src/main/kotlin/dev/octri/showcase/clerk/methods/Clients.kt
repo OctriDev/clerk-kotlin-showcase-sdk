@@ -19,17 +19,17 @@ import kotlinx.coroutines.flow.Flow
 object Clients {
 
     /**
-     * Returns a list of all clients. The clients are returned sorted by creation date, with the newest clients
-     * appearing first. Warning: the endpoint is being deprecated and will be removed in future versions.
+     * Returns a list of all clients. The clients are returned sorted by creation date, with the
+     * newest clients appearing first. Warning: the endpoint is being deprecated and will be removed
+     * in future versions.
      *
-     * @param paginated Whether to paginate the results. If true, the results will be
-     *   paginated. If false, the results will not be paginated.
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param paginated Whether to paginate the results. If true, the results will be paginated. If
+     *   false, the results will not be paginated.
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -38,19 +38,22 @@ object Clients {
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Client> {
         return listClientsWithRawResponse(clientConfig, paginated, limit, offset, options).data
     }
 
-    /** [listClients], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listClients], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun listClientsWithRawResponse(
         clientConfig: ClientConfig,
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Client>> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 500.0))
@@ -65,35 +68,37 @@ object Clients {
                 "GET",
                 "/clients",
                 config = clientConfig,
-                query = mapOf(
-                    "paginated" to SdkClient.queryValue(paginated),
-                    "limit" to SdkClient.queryValue(limit),
-                    "offset" to SdkClient.queryValue(offset)
-                ),
+                query =
+                    mapOf(
+                        "paginated" to SdkClient.queryValue(paginated),
+                        "limit" to SdkClient.queryValue(limit),
+                        "offset" to SdkClient.queryValue(offset),
+                    ),
                 operationId = "listClients",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "410" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "410" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Returns a list of all clients. The clients are returned sorted by creation date, with the newest clients
-     * appearing first. Warning: the endpoint is being deprecated and will be removed in future versions.
+     * Returns a list of all clients. The clients are returned sorted by creation date, with the
+     * newest clients appearing first. Warning: the endpoint is being deprecated and will be removed
+     * in future versions.
      *
-     * @param paginated Whether to paginate the results. If true, the results will be
-     *   paginated. If false, the results will not be paginated.
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param paginated Whether to paginate the results. If true, the results will be paginated. If
+     *   false, the results will not be paginated.
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -102,9 +107,8 @@ object Clients {
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<Client> =
-        sdkItems(listClientsPages(clientConfig, paginated, limit, offset, options))
+        options: RequestOptions? = null,
+    ): Flow<Client> = sdkItems(listClientsPages(clientConfig, paginated, limit, offset, options))
 
     /** The pages of [listClientsPaginated], each with the answer it came in. */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
@@ -114,33 +118,41 @@ object Clients {
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<Client>, Client>> = sdkPages(offset) { position ->
-        val count = position ?: 0L
-        val found = listClients(clientConfig, paginated, limit, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val isLast = limit != null && limit <= 500 && found.size < limit
-        val next: Long? = if (isLast) null else count + found.size
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<Client>, Client>> =
+        sdkPages(offset) { position ->
+            val count = position ?: 0L
+            val found = listClients(clientConfig, paginated, limit, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val isLast = limit != null && limit <= 500 && found.size < limit
+            val next: Long? = if (isLast) null else count + found.size
+            Triple(found, found, next)
+        }
 
     /**
-     * Verifies a client by validating the JWT supplied in the request body. Send the token for the active client to
-     * retrieve the associated client and session details.
+     * Verifies a client by validating the JWT supplied in the request body. Send the token for the
+     * active client to retrieve the associated client and session details.
      *
      * Verifies the client in the provided token
      *
      * @param token A JWT that represents the active client.
      */
-    suspend fun verifyClient(clientConfig: ClientConfig, token: String, options: RequestOptions? = null): Client {
+    suspend fun verifyClient(
+        clientConfig: ClientConfig,
+        token: String,
+        options: RequestOptions? = null,
+    ): Client {
         return verifyClientWithRawResponse(clientConfig, token, options).data
     }
 
-    /** [verifyClient], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [verifyClient], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun verifyClientWithRawResponse(
         clientConfig: ClientConfig,
         token: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Client> {
         return SdkClient.request<Client>(
             SdkClient.RequestSpec(
@@ -150,32 +162,40 @@ object Clients {
                 body = SdkClient.bodyMap("token" to token),
                 operationId = "verifyClient",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Retrieves the details of a client and its associated session information. Use `client_id` to look up the client
-     * whose sessions and authentication state you need to inspect.
+     * Retrieves the details of a client and its associated session information. Use `client_id` to
+     * look up the client whose sessions and authentication state you need to inspect.
      *
      * Returns the details of a client.
      *
      * @param clientId Client ID.
      */
-    suspend fun getClient(clientConfig: ClientConfig, clientId: String, options: RequestOptions? = null): Client {
+    suspend fun getClient(
+        clientConfig: ClientConfig,
+        clientId: String,
+        options: RequestOptions? = null,
+    ): Client {
         return getClientWithRawResponse(clientConfig, clientId, options).data
     }
 
-    /** [getClient], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getClient], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getClientWithRawResponse(
         clientConfig: ClientConfig,
         clientId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Client> {
         return SdkClient.request<Client>(
             SdkClient.RequestSpec(
@@ -184,13 +204,13 @@ object Clients {
                 config = clientConfig,
                 operationId = "getClient",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
-
 }

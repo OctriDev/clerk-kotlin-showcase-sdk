@@ -16,22 +16,22 @@ import dev.octri.showcase.clerk.models.VerificationResponse
 object PhoneNumbers {
 
     /**
-     * Creates a phone number for a user. Provide `user_id` and an E.164-formatted `phone_number`; set `verified` to
-     * true before reserving the number for multi-factor authentication. A 200 response returns the created phone number
-     * and its verification, linkage, and reservation details.
+     * Creates a phone number for a user. Provide `user_id` and an E.164-formatted `phone_number`;
+     * set `verified` to true before reserving the number for multi-factor authentication. A 200
+     * response returns the created phone number and its verification, linkage, and reservation
+     * details.
      *
      * Create a new phone number
      *
      * @param userId The ID representing the user
-     * @param phoneNumber The new phone number. Must adhere to the E.164 standard for
-     *   phone number format.
+     * @param phoneNumber The new phone number. Must adhere to the E.164 standard for phone number
+     *   format.
      * @param verified When created, the phone number will be marked as verified.
-     * @param primary Create this phone number as the primary phone number for the
-     *   user. Default: false, unless it is the first phone number.
-     * @param reservedForSecondFactor Create this phone number as reserved for
-     *   multi-factor authentication. The phone number must also be verified. If there
-     *   are no other reserved second factors, the phone number will be set as the
-     *   default second factor.
+     * @param primary Create this phone number as the primary phone number for the user. Default:
+     *   false, unless it is the first phone number.
+     * @param reservedForSecondFactor Create this phone number as reserved for multi-factor
+     *   authentication. The phone number must also be verified. If there are no other reserved
+     *   second factors, the phone number will be set as the default second factor.
      */
     suspend fun createPhoneNumber(
         clientConfig: ClientConfig,
@@ -40,20 +40,24 @@ object PhoneNumbers {
         verified: Boolean? = null,
         primary: Boolean? = null,
         reservedForSecondFactor: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PhoneNumber {
         return createPhoneNumberWithRawResponse(
-            clientConfig,
-            userId,
-            phoneNumber,
-            verified,
-            primary,
-            reservedForSecondFactor,
-            options
-        ).data
+                clientConfig,
+                userId,
+                phoneNumber,
+                verified,
+                primary,
+                reservedForSecondFactor,
+                options,
+            )
+            .data
     }
 
-    /** [createPhoneNumber], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createPhoneNumber], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun createPhoneNumberWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
@@ -61,36 +65,39 @@ object PhoneNumbers {
         verified: Boolean? = null,
         primary: Boolean? = null,
         reservedForSecondFactor: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PhoneNumber> {
         return SdkClient.request<PhoneNumber>(
             SdkClient.RequestSpec(
                 "POST",
                 "/phone_numbers",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "user_id" to userId,
-                    "phone_number" to phoneNumber,
-                    "verified" to SdkClient.omitIfNull(verified),
-                    "primary" to SdkClient.omitIfNull(primary),
-                    "reserved_for_second_factor" to
-                            SdkClient.omitIfNull(reservedForSecondFactor)),
+                body =
+                    SdkClient.bodyMap(
+                        "user_id" to userId,
+                        "phone_number" to phoneNumber,
+                        "verified" to SdkClient.omitIfNull(verified),
+                        "primary" to SdkClient.omitIfNull(primary),
+                        "reserved_for_second_factor" to
+                            SdkClient.omitIfNull(reservedForSecondFactor),
+                    ),
                 operationId = "createPhoneNumber",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Retrieves the details of a phone number. Use its identifier to get the phone number, verification details, linked
-     * resources, and reservation status.
+     * Retrieves the details of a phone number. Use its identifier to get the phone number,
+     * verification details, linked resources, and reservation status.
      *
      * Returns the details of a phone number
      *
@@ -99,16 +106,19 @@ object PhoneNumbers {
     suspend fun getPhoneNumber(
         clientConfig: ClientConfig,
         phoneNumberId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PhoneNumber {
         return getPhoneNumberWithRawResponse(clientConfig, phoneNumberId, options).data
     }
 
-    /** [getPhoneNumber], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getPhoneNumber], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getPhoneNumberWithRawResponse(
         clientConfig: ClientConfig,
         phoneNumberId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PhoneNumber> {
         return SdkClient.request<PhoneNumber>(
             SdkClient.RequestSpec(
@@ -118,19 +128,20 @@ object PhoneNumbers {
                 config = clientConfig,
                 operationId = "getPhoneNumber",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Deletes a phone number by its identifier. Use this operation to remove a phone number you no longer need; the
-     * response confirms whether it was deleted.
+     * Deletes a phone number by its identifier. Use this operation to remove a phone number you no
+     * longer need; the response confirms whether it was deleted.
      *
      * Delete the phone number with the given ID
      *
@@ -139,16 +150,19 @@ object PhoneNumbers {
     suspend fun deletePhoneNumber(
         clientConfig: ClientConfig,
         phoneNumberId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedObject {
         return deletePhoneNumberWithRawResponse(clientConfig, phoneNumberId, options).data
     }
 
-    /** [deletePhoneNumber], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deletePhoneNumber], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun deletePhoneNumberWithRawResponse(
         clientConfig: ClientConfig,
         phoneNumberId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedObject> {
         return SdkClient.request<DeletedObject>(
             SdkClient.RequestSpec(
@@ -158,30 +172,30 @@ object PhoneNumbers {
                 config = clientConfig,
                 operationId = "deletePhoneNumber",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Updates verification, primary-phone, or multi-factor authentication reservation settings for a phone number.
-     * Supply only the fields you want to change; reserving the number for multi-factor authentication requires it to be
-     * verified.
+     * Updates verification, primary-phone, or multi-factor authentication reservation settings for
+     * a phone number. Supply only the fields you want to change; reserving the number for
+     * multi-factor authentication requires it to be verified.
      *
      * Updates a phone number
      *
      * @param phoneNumberId The ID of the phone number to update
      * @param verified The phone number will be marked as verified.
      * @param primary Set this phone number as the primary phone number for the user.
-     * @param reservedForSecondFactor Set this phone number as reserved for
-     *   multi-factor authentication. The phone number must also be verified. If there
-     *   are no other reserved second factors, the phone number will be set as the
-     *   default second factor.
+     * @param reservedForSecondFactor Set this phone number as reserved for multi-factor
+     *   authentication. The phone number must also be verified. If there are no other reserved
+     *   second factors, the phone number will be set as the default second factor.
      */
     suspend fun updatePhoneNumber(
         clientConfig: ClientConfig,
@@ -189,26 +203,30 @@ object PhoneNumbers {
         verified: Boolean? = null,
         primary: Boolean? = null,
         reservedForSecondFactor: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PhoneNumber {
         return updatePhoneNumberWithRawResponse(
-            clientConfig,
-            phoneNumberId,
-            verified,
-            primary,
-            reservedForSecondFactor,
-            options
-        ).data
+                clientConfig,
+                phoneNumberId,
+                verified,
+                primary,
+                reservedForSecondFactor,
+                options,
+            )
+            .data
     }
 
-    /** [updatePhoneNumber], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updatePhoneNumber], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun updatePhoneNumberWithRawResponse(
         clientConfig: ClientConfig,
         phoneNumberId: String,
         verified: Boolean? = null,
         primary: Boolean? = null,
         reservedForSecondFactor: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PhoneNumber> {
         return SdkClient.request<PhoneNumber>(
             SdkClient.RequestSpec(
@@ -216,47 +234,50 @@ object PhoneNumbers {
                 "/phone_numbers" +
                     "/${SdkClient.encodePathSegment(phoneNumberId, name = "phone_number_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "verified" to SdkClient.omitIfNull(verified),
-                    "primary" to SdkClient.omitIfNull(primary),
-                    "reserved_for_second_factor" to
-                            SdkClient.omitIfNull(reservedForSecondFactor)),
+                body =
+                    SdkClient.bodyMap(
+                        "verified" to SdkClient.omitIfNull(verified),
+                        "primary" to SdkClient.omitIfNull(primary),
+                        "reserved_for_second_factor" to
+                            SdkClient.omitIfNull(reservedForSecondFactor),
+                    ),
                 operationId = "updatePhoneNumber",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Sends a one-time code to the given phone number so that a backend can verify the user controls it (for example,
-     * in a custom, backend-driven sign-in flow). The code is tracked on its own verification; confirm it with
-     * attempt_verification.
+     * Sends a one-time code to the given phone number so that a backend can verify the user
+     * controls it (for example, in a custom, backend-driven sign-in flow). The code is tracked on
+     * its own verification; confirm it with attempt_verification.
      *
-     * @param phoneNumberId The ID of the phone number to send the verification code
-     *   to
+     * @param phoneNumberId The ID of the phone number to send the verification code to
      */
     suspend fun preparePhoneNumberVerification(
         clientConfig: ClientConfig,
         phoneNumberId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VerificationResponse {
-        return preparePhoneNumberVerificationWithRawResponse(clientConfig, phoneNumberId, options).data
+        return preparePhoneNumberVerificationWithRawResponse(clientConfig, phoneNumberId, options)
+            .data
     }
 
     /**
-     * [preparePhoneNumberVerification], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [preparePhoneNumberVerification], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun preparePhoneNumberVerificationWithRawResponse(
         clientConfig: ClientConfig,
         phoneNumberId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VerificationResponse> {
         return SdkClient.request<VerificationResponse>(
             SdkClient.RequestSpec(
@@ -267,28 +288,30 @@ object PhoneNumbers {
                 config = clientConfig,
                 operationId = "preparePhoneNumberVerification",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "429" to ClerkErrors::class.java,
-                    "500" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "429" to ClerkErrors::class.java,
+                        "500" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Checks a one-time code against the verification identified by verification_id, and returns the verification with
-     * its updated status (`verified`, `unverified`, `expired`, or `failed`) and attempt count, so a backend driving its
-     * own frontend can react on every attempt — an incorrect or expired code is reported through the status, not as an
-     * error. Resubmitting a verification whose code was already accepted is rejected with a
+     * Checks a one-time code against the verification identified by verification_id, and returns
+     * the verification with its updated status (`verified`, `unverified`, `expired`, or `failed`)
+     * and attempt count, so a backend driving its own frontend can react on every attempt — an
+     * incorrect or expired code is reported through the status, not as an error. Resubmitting a
+     * verification whose code was already accepted is rejected with a
      * `verification_already_verified` error. If the code…
      *
      * @param phoneNumberId The ID of the phone number whose code is being verified
-     * @param verificationId The ID of the verification to check, such as one
-     *   returned by prepare_verification
+     * @param verificationId The ID of the verification to check, such as one returned by
+     *   prepare_verification
      * @param code The verification code that was sent to the phone number
      */
     suspend fun attemptPhoneNumberVerification(
@@ -296,27 +319,28 @@ object PhoneNumbers {
         phoneNumberId: String,
         verificationId: String,
         code: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VerificationResponse {
         return attemptPhoneNumberVerificationWithRawResponse(
-            clientConfig,
-            phoneNumberId,
-            verificationId,
-            code,
-            options
-        ).data
+                clientConfig,
+                phoneNumberId,
+                verificationId,
+                code,
+                options,
+            )
+            .data
     }
 
     /**
-     * [attemptPhoneNumberVerification], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [attemptPhoneNumberVerification], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun attemptPhoneNumberVerificationWithRawResponse(
         clientConfig: ClientConfig,
         phoneNumberId: String,
         verificationId: String,
         code: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VerificationResponse> {
         return SdkClient.request<VerificationResponse>(
             SdkClient.RequestSpec(
@@ -328,79 +352,87 @@ object PhoneNumbers {
                 body = SdkClient.bodyMap("verification_id" to verificationId, "code" to code),
                 operationId = "attemptPhoneNumberVerification",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java,
-                    "429" to ClerkErrors::class.java,
-                    "500" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                        "429" to ClerkErrors::class.java,
+                        "500" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Replaces all of the user's phone numbers with a single primary phone number. By default the new phone number is
-     * created verified, with the admin verification strategy. When `identification_status` is `reserved` it is created
-     * reserved instead: unverified but usable for sign-in and locked so no other user can claim it. When it is
-     * `unverified` the phone number is neither usable for sign-in nor locked. The new phone number is never reserved
-     * for second factor. Any existing phone…
+     * Replaces all of the user's phone numbers with a single primary phone number. By default the
+     * new phone number is created verified, with the admin verification strategy. When
+     * `identification_status` is `reserved` it is created reserved instead: unverified but usable
+     * for sign-in and locked so no other user can claim it. When it is `unverified` the phone
+     * number is neither usable for sign-in nor locked. The new phone number is never reserved for
+     * second factor. Any existing phone…
      *
      * @param userId The ID of the user whose phone number to replace
-     * @param phoneNumber The new phone number. Must adhere to the E.164 standard for
-     *   phone number format.
-     * @param identificationStatus Controls the status of the replacement phone
-     *   number. Defaults to `verified`. Set to `reserved` to create it reserved
-     *   (unverified but usable for sign-in and locked so no other user can claim it),
-     *   or to `unverified` to create it neither usable for sign-in nor locked.
-     *   **Warning:** `unverified` can lock the user out of their account. An
-     *   unverified phone number cannot be used to sign in, so if the user has no other
-     *   verified or reserved identifier, they will be unable to…
+     * @param phoneNumber The new phone number. Must adhere to the E.164 standard for phone number
+     *   format.
+     * @param identificationStatus Controls the status of the replacement phone number. Defaults to
+     *   `verified`. Set to `reserved` to create it reserved (unverified but usable for sign-in and
+     *   locked so no other user can claim it), or to `unverified` to create it neither usable for
+     *   sign-in nor locked. **Warning:** `unverified` can lock the user out of their account. An
+     *   unverified phone number cannot be used to sign in, so if the user has no other verified or
+     *   reserved identifier, they will be unable to…
      */
     suspend fun replaceUserPhoneNumber(
         clientConfig: ClientConfig,
         userId: String,
         phoneNumber: String,
         identificationStatus: ReplaceUserPhoneNumberIdentificationStatusEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PhoneNumber {
         return replaceUserPhoneNumberWithRawResponse(
-            clientConfig,
-            userId,
-            phoneNumber,
-            identificationStatus,
-            options
-        ).data
+                clientConfig,
+                userId,
+                phoneNumber,
+                identificationStatus,
+                options,
+            )
+            .data
     }
 
-    /** [replaceUserPhoneNumber], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [replaceUserPhoneNumber], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun replaceUserPhoneNumberWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
         phoneNumber: String,
         identificationStatus: ReplaceUserPhoneNumberIdentificationStatusEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PhoneNumber> {
         return SdkClient.request<PhoneNumber>(
             SdkClient.RequestSpec(
                 "PUT",
                 "/users/${SdkClient.encodePathSegment(userId, name = "user_id")}/phone_number",
                 config = clientConfig,
-                body = SdkClient.bodyMap("phone_number" to phoneNumber, "identification_status" to
-                        SdkClient.omitIfNull(identificationStatus)),
+                body =
+                    SdkClient.bodyMap(
+                        "phone_number" to phoneNumber,
+                        "identification_status" to SdkClient.omitIfNull(identificationStatus),
+                    ),
                 operationId = "replaceUserPhoneNumber",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
-
 }

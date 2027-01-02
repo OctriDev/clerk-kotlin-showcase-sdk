@@ -6,11 +6,12 @@ package dev.octri.showcase.clerk.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class GetCommercePlanListPayerType private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetCommercePlanListPayerType && value == other.value
+class GetCommercePlanListPayerType private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetCommercePlanListPayerType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -19,16 +20,18 @@ class GetCommercePlanListPayerType private constructor(
         @JvmField val ORG = GetCommercePlanListPayerType("org")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetCommercePlanListPayerType(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetCommercePlanListPayerType(value)
     }
 }
 
-class GetCommerceSubscriptionItemListPayerType private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetCommerceSubscriptionItemListPayerType
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetCommerceSubscriptionItemListPayerType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -37,15 +40,17 @@ class GetCommerceSubscriptionItemListPayerType private constructor(
         @JvmField val ORG = GetCommerceSubscriptionItemListPayerType("org")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetCommerceSubscriptionItemListPayerType(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetCommerceSubscriptionItemListPayerType(value)
     }
 }
 
-class GetCommerceSubscriptionItemListStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetCommerceSubscriptionItemListStatus && value == other.value
+class GetCommerceSubscriptionItemListStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetCommerceSubscriptionItemListStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -57,15 +62,17 @@ class GetCommerceSubscriptionItemListStatus private constructor(
         @JvmField val FREE_TRIAL = GetCommerceSubscriptionItemListStatus("free_trial")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetCommerceSubscriptionItemListStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetCommerceSubscriptionItemListStatus(value)
     }
 }
 
-class GetTemplateListTemplateType private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetTemplateListTemplateType && value == other.value
+class GetTemplateListTemplateType private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetTemplateListTemplateType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -74,15 +81,17 @@ class GetTemplateListTemplateType private constructor(
         @JvmField val SMS = GetTemplateListTemplateType("sms")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetTemplateListTemplateType(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetTemplateListTemplateType(value)
     }
 }
 
-class GetTemplateTemplateType private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetTemplateTemplateType && value == other.value
+class GetTemplateTemplateType private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetTemplateTemplateType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -91,39 +100,51 @@ class GetTemplateTemplateType private constructor(
         @JvmField val SMS = GetTemplateTemplateType("sms")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetTemplateTemplateType(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetTemplateTemplateType(value)
     }
 }
 
-class ListAllOrganizationDomainsEnrollmentMode private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListAllOrganizationDomainsEnrollmentMode
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ListAllOrganizationDomainsEnrollmentMode && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val MANUAL_INVITATION = ListAllOrganizationDomainsEnrollmentMode("manual_invitation")
-        @JvmField val AUTOMATIC_INVITATION = ListAllOrganizationDomainsEnrollmentMode("automatic_invitation")
-        @JvmField val AUTOMATIC_SUGGESTION = ListAllOrganizationDomainsEnrollmentMode("automatic_suggestion")
+        @JvmField
+        val MANUAL_INVITATION = ListAllOrganizationDomainsEnrollmentMode("manual_invitation")
+        @JvmField
+        val AUTOMATIC_INVITATION = ListAllOrganizationDomainsEnrollmentMode("automatic_invitation")
+        @JvmField
+        val AUTOMATIC_SUGGESTION = ListAllOrganizationDomainsEnrollmentMode("automatic_suggestion")
         @JvmField val ENTERPRISE_SSO = ListAllOrganizationDomainsEnrollmentMode("enterprise_sso")
-        @JvmField val MANUAL_INVITATION_2 = ListAllOrganizationDomainsEnrollmentMode("-manual_invitation")
-        @JvmField val AUTOMATIC_INVITATION_2 = ListAllOrganizationDomainsEnrollmentMode("-automatic_invitation")
-        @JvmField val AUTOMATIC_SUGGESTION_2 = ListAllOrganizationDomainsEnrollmentMode("-automatic_suggestion")
+        @JvmField
+        val MANUAL_INVITATION_2 = ListAllOrganizationDomainsEnrollmentMode("-manual_invitation")
+        @JvmField
+        val AUTOMATIC_INVITATION_2 =
+            ListAllOrganizationDomainsEnrollmentMode("-automatic_invitation")
+        @JvmField
+        val AUTOMATIC_SUGGESTION_2 =
+            ListAllOrganizationDomainsEnrollmentMode("-automatic_suggestion")
         @JvmField val ENTERPRISE_SSO_2 = ListAllOrganizationDomainsEnrollmentMode("-enterprise_sso")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListAllOrganizationDomainsEnrollmentMode(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListAllOrganizationDomainsEnrollmentMode(value)
     }
 }
 
-class ListAllOrganizationDomainsVerified private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ListAllOrganizationDomainsVerified && value == other.value
+class ListAllOrganizationDomainsVerified private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ListAllOrganizationDomainsVerified && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -132,15 +153,17 @@ class ListAllOrganizationDomainsVerified private constructor(
         @JvmField val FALSE = ListAllOrganizationDomainsVerified("false")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListAllOrganizationDomainsVerified(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListAllOrganizationDomainsVerified(value)
     }
 }
 
-class ListApiKeysIncludeInvalid private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ListApiKeysIncludeInvalid && value == other.value
+class ListApiKeysIncludeInvalid private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ListApiKeysIncludeInvalid && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -149,15 +172,17 @@ class ListApiKeysIncludeInvalid private constructor(
         @JvmField val FALSE = ListApiKeysIncludeInvalid("false")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListApiKeysIncludeInvalid(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListApiKeysIncludeInvalid(value)
     }
 }
 
-class ListEnterpriseConnectionTestRunsStatu private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ListEnterpriseConnectionTestRunsStatu && value == other.value
+class ListEnterpriseConnectionTestRunsStatu private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ListEnterpriseConnectionTestRunsStatu && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -167,16 +192,18 @@ class ListEnterpriseConnectionTestRunsStatu private constructor(
         @JvmField val FAILED = ListEnterpriseConnectionTestRunsStatu("failed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListEnterpriseConnectionTestRunsStatu(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListEnterpriseConnectionTestRunsStatu(value)
     }
 }
 
-class ListInstanceOrganizationInvitationsStatus private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListInstanceOrganizationInvitationsStatus
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ListInstanceOrganizationInvitationsStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -187,15 +214,17 @@ class ListInstanceOrganizationInvitationsStatus private constructor(
         @JvmField val EXPIRED = ListInstanceOrganizationInvitationsStatus("expired")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListInstanceOrganizationInvitationsStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListInstanceOrganizationInvitationsStatus(value)
     }
 }
 
-class ListInvitationsStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ListInvitationsStatus && value == other.value
+class ListInvitationsStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ListInvitationsStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -206,15 +235,17 @@ class ListInvitationsStatus private constructor(
         @JvmField val EXPIRED = ListInvitationsStatus("expired")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListInvitationsStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListInvitationsStatus(value)
     }
 }
 
-class ListOrganizationInvitationsStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ListOrganizationInvitationsStatus && value == other.value
+class ListOrganizationInvitationsStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ListOrganizationInvitationsStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -225,15 +256,16 @@ class ListOrganizationInvitationsStatus private constructor(
         @JvmField val EXPIRED = ListOrganizationInvitationsStatus("expired")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListOrganizationInvitationsStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListOrganizationInvitationsStatus(value)
     }
 }
 
-class ListSessionsStatus private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListSessionsStatus private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is ListSessionsStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -247,15 +279,17 @@ class ListSessionsStatus private constructor(
         @JvmField val REVOKED = ListSessionsStatus("revoked")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListSessionsStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListSessionsStatus(value)
     }
 }
 
-class ListWaitlistEntriesStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ListWaitlistEntriesStatus && value == other.value
+class ListWaitlistEntriesStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ListWaitlistEntriesStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -266,15 +300,17 @@ class ListWaitlistEntriesStatus private constructor(
         @JvmField val REJECTED = ListWaitlistEntriesStatus("rejected")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListWaitlistEntriesStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListWaitlistEntriesStatus(value)
     }
 }
 
-class RevertTemplateTemplateType private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is RevertTemplateTemplateType && value == other.value
+class RevertTemplateTemplateType private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is RevertTemplateTemplateType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -283,15 +319,17 @@ class RevertTemplateTemplateType private constructor(
         @JvmField val SMS = RevertTemplateTemplateType("sms")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RevertTemplateTemplateType(value)
+        @JvmStatic
+        fun fromValue(value: String) = RevertTemplateTemplateType(value)
     }
 }
 
-class ToggleTemplateDeliveryTemplateType private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ToggleTemplateDeliveryTemplateType && value == other.value
+class ToggleTemplateDeliveryTemplateType private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ToggleTemplateDeliveryTemplateType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -300,15 +338,17 @@ class ToggleTemplateDeliveryTemplateType private constructor(
         @JvmField val SMS = ToggleTemplateDeliveryTemplateType("sms")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ToggleTemplateDeliveryTemplateType(value)
+        @JvmStatic
+        fun fromValue(value: String) = ToggleTemplateDeliveryTemplateType(value)
     }
 }
 
-class UpsertTemplateTemplateType private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpsertTemplateTemplateType && value == other.value
+class UpsertTemplateTemplateType private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpsertTemplateTemplateType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -317,15 +357,17 @@ class UpsertTemplateTemplateType private constructor(
         @JvmField val SMS = UpsertTemplateTemplateType("sms")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpsertTemplateTemplateType(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpsertTemplateTemplateType(value)
     }
 }
 
-class UsersGetOrganizationInvitationsStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UsersGetOrganizationInvitationsStatus && value == other.value
+class UsersGetOrganizationInvitationsStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UsersGetOrganizationInvitationsStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -336,6 +378,7 @@ class UsersGetOrganizationInvitationsStatus private constructor(
         @JvmField val EXPIRED = UsersGetOrganizationInvitationsStatus("expired")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UsersGetOrganizationInvitationsStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = UsersGetOrganizationInvitationsStatus(value)
     }
 }

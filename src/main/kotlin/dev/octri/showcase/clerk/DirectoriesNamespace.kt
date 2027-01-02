@@ -12,45 +12,53 @@ import dev.octri.showcase.clerk.models.DirectoryList
 import kotlinx.coroutines.flow.Flow
 
 class DirectoriesNamespace(private val clientConfig: ClientConfig) {
-    /**
-     * Returns a list of all directories for the instance.
-     */
-    suspend fun list(limit: Long? = null, offset: Long? = null, options: RequestOptions? = null): DirectoryList {
-        return dev.octri.showcase.clerk.methods.DirectoriesMethods.listDirectories(clientConfig, limit, offset, options)
+    /** Returns a list of all directories for the instance. */
+    suspend fun list(
+        limit: Long? = null,
+        offset: Long? = null,
+        options: RequestOptions? = null,
+    ): DirectoryList {
+        return dev.octri.showcase.clerk.methods.DirectoriesMethods.listDirectories(
+            clientConfig,
+            limit,
+            offset,
+            options,
+        )
     }
 
-    /**
-     * Returns a list of all directories for the instance.
-     */
-    fun listPaginated(limit: Long? = null, offset: Long? = null, options: RequestOptions? = null): Flow<Directory> {
+    /** Returns a list of all directories for the instance. */
+    fun listPaginated(
+        limit: Long? = null,
+        offset: Long? = null,
+        options: RequestOptions? = null,
+    ): Flow<Directory> {
         return dev.octri.showcase.clerk.methods.DirectoriesMethods.listDirectoriesPaginated(
             clientConfig,
             limit,
             offset,
-            options
+            options,
         )
     }
 
-    /**
-     * Returns a list of all directories for the instance.
-     */
+    /** Returns a list of all directories for the instance. */
     fun listPages(
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<DirectoryList, Directory>> {
         return dev.octri.showcase.clerk.methods.DirectoriesMethods.listDirectoriesPages(
             clientConfig,
             limit,
             offset,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a directory for provisioning users from an identity provider and associates it with an enterprise
-     * connection. Supply `enterprise_connection_id` and `provider`; optionally include a name and group-to-role
-     * mappings to create with the directory. The response includes the directory configuration and its API key.
+     * Creates a directory for provisioning users from an identity provider and associates it with
+     * an enterprise connection. Supply `enterprise_connection_id` and `provider`; optionally
+     * include a name and group-to-role mappings to create with the directory. The response includes
+     * the directory configuration and its API key.
      *
      * Create a new directory for the instance.
      */
@@ -58,9 +66,12 @@ class DirectoriesNamespace(private val clientConfig: ClientConfig) {
         enterpriseConnectionId: String,
         provider: String,
         name: String? = null,
-        groupRoleMappings: List<dev.octri.showcase.clerk.methods.DirectoriesMethods.CreateDirectoryGroupRoleMappingsItem>? =
+        groupRoleMappings:
+            List<
+                dev.octri.showcase.clerk.methods.DirectoriesMethods.CreateDirectoryGroupRoleMappingsItem
+            >? =
             null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Directory {
         return dev.octri.showcase.clerk.methods.DirectoriesMethods.createDirectory(
             clientConfig,
@@ -68,24 +79,28 @@ class DirectoriesNamespace(private val clientConfig: ClientConfig) {
             provider,
             name,
             groupRoleMappings,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves the configuration for a directory used to provision users from an identity provider. Use `directory_id`
-     * to identify the directory whose details you need.
+     * Retrieves the configuration for a directory used to provision users from an identity
+     * provider. Use `directory_id` to identify the directory whose details you need.
      *
      * Returns the details of a directory.
      */
     suspend fun get(directoryId: String, options: RequestOptions? = null): Directory {
-        return dev.octri.showcase.clerk.methods.DirectoriesMethods.getDirectory(clientConfig, directoryId, options)
+        return dev.octri.showcase.clerk.methods.DirectoriesMethods.getDirectory(
+            clientConfig,
+            directoryId,
+            options,
+        )
     }
 
     /**
-     * Updates configurable properties of a directory used to provision users from an identity provider. Supply only the
-     * fields you want to change; `attribute_mapping` entries are merged into the existing mapping, and a key set to
-     * `null` is removed.
+     * Updates configurable properties of a directory used to provision users from an identity
+     * provider. Supply only the fields you want to change; `attribute_mapping` entries are merged
+     * into the existing mapping, and a key set to `null` is removed.
      *
      * Updates a directory.
      */
@@ -96,7 +111,7 @@ class DirectoriesNamespace(private val clientConfig: ClientConfig) {
         provider: String? = null,
         attributeMapping: Map<String, String?>? = null,
         groupRoleMappingEnabled: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Directory {
         return dev.octri.showcase.clerk.methods.DirectoriesMethods.updateDirectory(
             clientConfig,
@@ -106,48 +121,54 @@ class DirectoriesNamespace(private val clientConfig: ClientConfig) {
             provider,
             attributeMapping,
             groupRoleMappingEnabled,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a directory and stops provisioning for it. Provisioning requests authenticated with the directory's API
-     * key are rejected afterwards.
+     * Deletes a directory and stops provisioning for it. Provisioning requests authenticated with
+     * the directory's API key are rejected afterwards.
      */
     suspend fun delete(directoryId: String, options: RequestOptions? = null): DeletedObject {
-        return dev.octri.showcase.clerk.methods.DirectoriesMethods.deleteDirectory(clientConfig, directoryId, options)
+        return dev.octri.showcase.clerk.methods.DirectoriesMethods.deleteDirectory(
+            clientConfig,
+            directoryId,
+            options,
+        )
     }
 
     /**
-     * Generates a new API key for the directory and returns it in the `api_key` field. This is the only way to obtain
-     * the key after creation, so make sure to update it in your identity provider. The previous key remains valid for a
-     * short grace period before it expires.
+     * Generates a new API key for the directory and returns it in the `api_key` field. This is the
+     * only way to obtain the key after creation, so make sure to update it in your identity
+     * provider. The previous key remains valid for a short grace period before it expires.
      */
     suspend fun rotateApiKey(directoryId: String, options: RequestOptions? = null): Directory {
         return dev.octri.showcase.clerk.methods.DirectoriesMethods.rotateDirectoryApiKey(
             clientConfig,
             directoryId,
-            options
+            options,
         )
     }
 
     /**
-     * Returns the list of directory group to organization role mappings for a directory, ordered by precedence.
+     * Returns the list of directory group to organization role mappings for a directory, ordered by
+     * precedence.
      */
     suspend fun listGroupRoleMappings(
         directoryId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DirectoryGroupRoleMappingList {
         return dev.octri.showcase.clerk.methods.DirectoriesMethods.listDirectoryGroupRoleMappings(
             clientConfig,
             directoryId,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a new directory group to organization role mapping for a directory. Mappings can be created while group
-     * role mapping is disabled on the directory, but they only take effect once it is enabled.
+     * Creates a new directory group to organization role mapping for a directory. Mappings can be
+     * created while group role mapping is disabled on the directory, but they only take effect once
+     * it is enabled.
      */
     suspend fun createGroupRoleMapping(
         directoryId: String,
@@ -155,7 +176,7 @@ class DirectoriesNamespace(private val clientConfig: ClientConfig) {
         directoryGroupId: String? = null,
         scimGroupId: String? = null,
         precedence: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DirectoryGroupRoleMapping {
         return dev.octri.showcase.clerk.methods.DirectoriesMethods.createDirectoryGroupRoleMapping(
             clientConfig,
@@ -164,71 +185,81 @@ class DirectoriesNamespace(private val clientConfig: ClientConfig) {
             directoryGroupId,
             scimGroupId,
             precedence,
-            options
+            options,
         )
     }
 
     /**
-     * Replaces the entire set of directory group role mappings for a directory. The position of each item in the
-     * `mappings` array determines its precedence (the first item gets precedence 1). Passing an empty array removes all
-     * mappings. Mappings can be replaced while group role mapping is disabled on the directory, but they only take
-     * effect once it is enabled.
+     * Replaces the entire set of directory group role mappings for a directory. The position of
+     * each item in the `mappings` array determines its precedence (the first item gets precedence
+     * 1). Passing an empty array removes all mappings. Mappings can be replaced while group role
+     * mapping is disabled on the directory, but they only take effect once it is enabled.
      */
     suspend fun replaceGroupRoleMappings(
         directoryId: String,
-        mappings: List<dev.octri.showcase.clerk.methods.DirectoriesMethods.ReplaceDirectoryGroupRoleMappingsMappingsItem>,
-        options: RequestOptions? = null
+        mappings:
+            List<
+                dev.octri.showcase.clerk.methods.DirectoriesMethods.ReplaceDirectoryGroupRoleMappingsMappingsItem
+            >,
+        options: RequestOptions? = null,
     ): DirectoryGroupRoleMappingList {
-        return dev.octri.showcase.clerk.methods.DirectoriesMethods.replaceDirectoryGroupRoleMappings(
-            clientConfig,
-            directoryId,
-            mappings,
-            options
-        )
+        return dev.octri.showcase.clerk.methods.DirectoriesMethods
+            .replaceDirectoryGroupRoleMappings(
+                clientConfig,
+                directoryId,
+                mappings,
+                options,
+            )
     }
 
     /**
-     * Deletes a single directory group role mapping. Mappings can be deleted while group role mapping is disabled on
-     * the directory, but the change only takes effect once it is enabled.
+     * Deletes a single directory group role mapping. Mappings can be deleted while group role
+     * mapping is disabled on the directory, but the change only takes effect once it is enabled.
      */
     suspend fun deleteGroupRoleMapping(
         directoryId: String,
         mappingId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DirectoryGroupRoleMappingDeleted {
         return dev.octri.showcase.clerk.methods.DirectoriesMethods.deleteDirectoryGroupRoleMapping(
             clientConfig,
             directoryId,
             mappingId,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [DirectoriesNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [DirectoriesNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
-        /**
-         * Returns a list of all directories for the instance.
-         */
+        /** Returns a list of all directories for the instance. */
         suspend fun list(
             limit: Long? = null,
             offset: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DirectoryList> {
-            return dev.octri.showcase.clerk.methods.DirectoriesMethods.listDirectoriesWithRawResponse(
-                clientConfig,
-                limit,
-                offset,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.DirectoriesMethods
+                .listDirectoriesWithRawResponse(
+                    clientConfig,
+                    limit,
+                    offset,
+                    options,
+                )
         }
 
         /**
-         * Creates a directory for provisioning users from an identity provider and associates it with an enterprise
-         * connection. Supply `enterprise_connection_id` and `provider`; optionally include a name and group-to-role
-         * mappings to create with the directory. The response includes the directory configuration and its API key.
+         * Creates a directory for provisioning users from an identity provider and associates it
+         * with an enterprise connection. Supply `enterprise_connection_id` and `provider`;
+         * optionally include a name and group-to-role mappings to create with the directory. The
+         * response includes the directory configuration and its API key.
          *
          * Create a new directory for the instance.
          */
@@ -236,38 +267,45 @@ class DirectoriesNamespace(private val clientConfig: ClientConfig) {
             enterpriseConnectionId: String,
             provider: String,
             name: String? = null,
-            groupRoleMappings: List<dev.octri.showcase.clerk.methods.DirectoriesMethods.CreateDirectoryGroupRoleMappingsItem>? =
+            groupRoleMappings:
+                List<
+                    dev.octri.showcase.clerk.methods.DirectoriesMethods.CreateDirectoryGroupRoleMappingsItem
+                >? =
                 null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Directory> {
-            return dev.octri.showcase.clerk.methods.DirectoriesMethods.createDirectoryWithRawResponse(
-                clientConfig,
-                enterpriseConnectionId,
-                provider,
-                name,
-                groupRoleMappings,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.DirectoriesMethods
+                .createDirectoryWithRawResponse(
+                    clientConfig,
+                    enterpriseConnectionId,
+                    provider,
+                    name,
+                    groupRoleMappings,
+                    options,
+                )
         }
 
         /**
-         * Retrieves the configuration for a directory used to provision users from an identity provider. Use
-         * `directory_id` to identify the directory whose details you need.
+         * Retrieves the configuration for a directory used to provision users from an identity
+         * provider. Use `directory_id` to identify the directory whose details you need.
          *
          * Returns the details of a directory.
          */
-        suspend fun get(directoryId: String, options: RequestOptions? = null): SdkResponse<Directory> {
+        suspend fun get(
+            directoryId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<Directory> {
             return dev.octri.showcase.clerk.methods.DirectoriesMethods.getDirectoryWithRawResponse(
                 clientConfig,
                 directoryId,
-                options
+                options,
             )
         }
 
         /**
-         * Updates configurable properties of a directory used to provision users from an identity provider. Supply only
-         * the fields you want to change; `attribute_mapping` entries are merged into the existing mapping, and a key
-         * set to `null` is removed.
+         * Updates configurable properties of a directory used to provision users from an identity
+         * provider. Supply only the fields you want to change; `attribute_mapping` entries are
+         * merged into the existing mapping, and a key set to `null` is removed.
          *
          * Updates a directory.
          */
@@ -278,62 +316,74 @@ class DirectoriesNamespace(private val clientConfig: ClientConfig) {
             provider: String? = null,
             attributeMapping: Map<String, String?>? = null,
             groupRoleMappingEnabled: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Directory> {
-            return dev.octri.showcase.clerk.methods.DirectoriesMethods.updateDirectoryWithRawResponse(
-                clientConfig,
-                directoryId,
-                name,
-                enabled,
-                provider,
-                attributeMapping,
-                groupRoleMappingEnabled,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.DirectoriesMethods
+                .updateDirectoryWithRawResponse(
+                    clientConfig,
+                    directoryId,
+                    name,
+                    enabled,
+                    provider,
+                    attributeMapping,
+                    groupRoleMappingEnabled,
+                    options,
+                )
         }
 
         /**
-         * Deletes a directory and stops provisioning for it. Provisioning requests authenticated with the directory's
-         * API key are rejected afterwards.
+         * Deletes a directory and stops provisioning for it. Provisioning requests authenticated
+         * with the directory's API key are rejected afterwards.
          */
-        suspend fun delete(directoryId: String, options: RequestOptions? = null): SdkResponse<DeletedObject> {
-            return dev.octri.showcase.clerk.methods.DirectoriesMethods.deleteDirectoryWithRawResponse(
-                clientConfig,
-                directoryId,
-                options
-            )
+        suspend fun delete(
+            directoryId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<DeletedObject> {
+            return dev.octri.showcase.clerk.methods.DirectoriesMethods
+                .deleteDirectoryWithRawResponse(
+                    clientConfig,
+                    directoryId,
+                    options,
+                )
         }
 
         /**
-         * Generates a new API key for the directory and returns it in the `api_key` field. This is the only way to
-         * obtain the key after creation, so make sure to update it in your identity provider. The previous key remains
-         * valid for a short grace period before it expires.
+         * Generates a new API key for the directory and returns it in the `api_key` field. This is
+         * the only way to obtain the key after creation, so make sure to update it in your identity
+         * provider. The previous key remains valid for a short grace period before it expires.
          */
-        suspend fun rotateApiKey(directoryId: String, options: RequestOptions? = null): SdkResponse<Directory> {
-            return dev.octri.showcase.clerk.methods.DirectoriesMethods.rotateDirectoryApiKeyWithRawResponse(
-                clientConfig,
-                directoryId,
-                options
-            )
+        suspend fun rotateApiKey(
+            directoryId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<Directory> {
+            return dev.octri.showcase.clerk.methods.DirectoriesMethods
+                .rotateDirectoryApiKeyWithRawResponse(
+                    clientConfig,
+                    directoryId,
+                    options,
+                )
         }
 
         /**
-         * Returns the list of directory group to organization role mappings for a directory, ordered by precedence.
+         * Returns the list of directory group to organization role mappings for a directory,
+         * ordered by precedence.
          */
         suspend fun listGroupRoleMappings(
             directoryId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DirectoryGroupRoleMappingList> {
-            return dev.octri.showcase.clerk.methods.DirectoriesMethods.listDirectoryGroupRoleMappingsWithRawResponse(
-                clientConfig,
-                directoryId,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.DirectoriesMethods
+                .listDirectoryGroupRoleMappingsWithRawResponse(
+                    clientConfig,
+                    directoryId,
+                    options,
+                )
         }
 
         /**
-         * Creates a new directory group to organization role mapping for a directory. Mappings can be created while
-         * group role mapping is disabled on the directory, but they only take effect once it is enabled.
+         * Creates a new directory group to organization role mapping for a directory. Mappings can
+         * be created while group role mapping is disabled on the directory, but they only take
+         * effect once it is enabled.
          */
         suspend fun createGroupRoleMapping(
             directoryId: String,
@@ -341,54 +391,61 @@ class DirectoriesNamespace(private val clientConfig: ClientConfig) {
             directoryGroupId: String? = null,
             scimGroupId: String? = null,
             precedence: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DirectoryGroupRoleMapping> {
-            return dev.octri.showcase.clerk.methods.DirectoriesMethods.createDirectoryGroupRoleMappingWithRawResponse(
-                clientConfig,
-                directoryId,
-                roleId,
-                directoryGroupId,
-                scimGroupId,
-                precedence,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.DirectoriesMethods
+                .createDirectoryGroupRoleMappingWithRawResponse(
+                    clientConfig,
+                    directoryId,
+                    roleId,
+                    directoryGroupId,
+                    scimGroupId,
+                    precedence,
+                    options,
+                )
         }
 
         /**
-         * Replaces the entire set of directory group role mappings for a directory. The position of each item in the
-         * `mappings` array determines its precedence (the first item gets precedence 1). Passing an empty array removes
-         * all mappings. Mappings can be replaced while group role mapping is disabled on the directory, but they only
-         * take effect once it is enabled.
+         * Replaces the entire set of directory group role mappings for a directory. The position of
+         * each item in the `mappings` array determines its precedence (the first item gets
+         * precedence 1). Passing an empty array removes all mappings. Mappings can be replaced
+         * while group role mapping is disabled on the directory, but they only take effect once it
+         * is enabled.
          */
         suspend fun replaceGroupRoleMappings(
             directoryId: String,
-            mappings: List<dev.octri.showcase.clerk.methods.DirectoriesMethods.ReplaceDirectoryGroupRoleMappingsMappingsItem>,
-            options: RequestOptions? = null
+            mappings:
+                List<
+                    dev.octri.showcase.clerk.methods.DirectoriesMethods.ReplaceDirectoryGroupRoleMappingsMappingsItem
+                >,
+            options: RequestOptions? = null,
         ): SdkResponse<DirectoryGroupRoleMappingList> {
-            return dev.octri.showcase.clerk.methods.DirectoriesMethods.replaceDirectoryGroupRoleMappingsWithRawResponse(
-                clientConfig,
-                directoryId,
-                mappings,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.DirectoriesMethods
+                .replaceDirectoryGroupRoleMappingsWithRawResponse(
+                    clientConfig,
+                    directoryId,
+                    mappings,
+                    options,
+                )
         }
 
         /**
-         * Deletes a single directory group role mapping. Mappings can be deleted while group role mapping is disabled
-         * on the directory, but the change only takes effect once it is enabled.
+         * Deletes a single directory group role mapping. Mappings can be deleted while group role
+         * mapping is disabled on the directory, but the change only takes effect once it is
+         * enabled.
          */
         suspend fun deleteGroupRoleMapping(
             directoryId: String,
             mappingId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DirectoryGroupRoleMappingDeleted> {
-            return dev.octri.showcase.clerk.methods.DirectoriesMethods.deleteDirectoryGroupRoleMappingWithRawResponse(
-                clientConfig,
-                directoryId,
-                mappingId,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.DirectoriesMethods
+                .deleteDirectoryGroupRoleMappingWithRawResponse(
+                    clientConfig,
+                    directoryId,
+                    mappingId,
+                    options,
+                )
         }
-
     }
 }

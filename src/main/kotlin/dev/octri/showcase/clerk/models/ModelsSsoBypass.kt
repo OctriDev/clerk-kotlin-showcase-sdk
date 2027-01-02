@@ -9,58 +9,51 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.clerk.SdkResource
 
-/**
- * The allowlisted user's public data.
- */
+/** The allowlisted user's public data. */
 data class SSOBypassAllowlistPublicUserData(
     @get:JsonInclude @JsonProperty("first_name") val firstName: String?,
     @get:JsonInclude @JsonProperty("last_name") val lastName: String?,
     @JsonProperty("has_image") val hasImage: Boolean,
     val identifier: String,
     @get:JsonInclude val username: String?,
-    /**
-     * Use `image_url` instead.
-     */
+    /** Use `image_url` instead. */
     @get:JsonInclude @JsonProperty("profile_image_url") val profileImageUrl: String?,
-    @JsonProperty("image_url") val imageUrl: String? = null
+    @JsonProperty("image_url") val imageUrl: String? = null,
 ) : SdkResource()
 
 /**
- * A user who may verify an email code instead of reaching their identity provider when enterprise SSO is unreachable.
+ * A user who may verify an email code instead of reaching their identity provider when enterprise
+ * SSO is unreachable.
  */
 data class SSOBypassAllowlistUser(
     @JsonProperty("object") val `object`: SSOBypassAllowlistUserObjectEnum,
-    /**
-     * The allowlisted user, and the identifier the delete endpoint takes.
-     */
+    /** The allowlisted user, and the identifier the delete endpoint takes. */
     @JsonProperty("user_id") val userId: String,
-    /**
-     * The allowlisted user's public data.
-     */
+    /** The allowlisted user's public data. */
     @JsonProperty("public_user_data") val publicUserData: SSOBypassAllowlistPublicUserData,
-    /**
-     * Unix timestamp of creation.
-     */
+    /** Unix timestamp of creation. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Unix timestamp of last update.
-     */
-    @JsonProperty("updated_at") val updatedAt: Long
+    /** Unix timestamp of last update. */
+    @JsonProperty("updated_at") val updatedAt: Long,
 ) : SdkResource()
 
-class SSOBypassAllowlistUserObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SSOBypassAllowlistUserObjectEnum && value == other.value
+class SSOBypassAllowlistUserObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SSOBypassAllowlistUserObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val SSO_BYPASS_ALLOWLIST_USER = SSOBypassAllowlistUserObjectEnum("sso_bypass_allowlist_user")
+        @JvmField
+        val SSO_BYPASS_ALLOWLIST_USER =
+            SSOBypassAllowlistUserObjectEnum("sso_bypass_allowlist_user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SSOBypassAllowlistUserObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SSOBypassAllowlistUserObjectEnum(value)
     }
 }
 

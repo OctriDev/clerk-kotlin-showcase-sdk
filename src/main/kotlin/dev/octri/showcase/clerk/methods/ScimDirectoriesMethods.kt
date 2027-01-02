@@ -25,58 +25,49 @@ import kotlinx.coroutines.flow.Flow
 object ScimDirectoriesMethods {
 
     data class CreateSCIMDirectoryGroupRoleMappingsItem(
-        /**
-         * The SCIM group ID from the identity provider.
-         */
+        /** The SCIM group ID from the identity provider. */
         @JsonProperty("scim_group_id") val scimGroupId: String,
-        /**
-         * The organization role ID to assign to members of the SCIM group.
-         */
+        /** The organization role ID to assign to members of the SCIM group. */
         @JsonProperty("role_id") val roleId: String,
-        /**
-         * Optional display name for the SCIM group.
-         */
+        /** Optional display name for the SCIM group. */
         @JsonProperty("scim_group_display_name") val scimGroupDisplayName: String? = null,
-        /**
-         * The precedence for this mapping. If omitted, precedence is assigned by array order.
-         */
-        val precedence: Long? = null
+        /** The precedence for this mapping. If omitted, precedence is assigned by array order. */
+        val precedence: Long? = null,
     ) : SdkResource()
 
     data class ReplaceSCIMGroupRoleMappingsMappingsItem(
-        /**
-         * The SCIM group ID from the identity provider.
-         */
+        /** The SCIM group ID from the identity provider. */
         @JsonProperty("scim_group_id") val scimGroupId: String,
-        /**
-         * The ID of the organization role to assign to members of the SCIM group.
-         */
-        @JsonProperty("role_id") val roleId: String
+        /** The ID of the organization role to assign to members of the SCIM group. */
+        @JsonProperty("role_id") val roleId: String,
     ) : SdkResource()
 
     /**
      * Returns a list of all directories for the instance.
      *
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
      */
     suspend fun listScimDirectories(
         clientConfig: ClientConfig,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SCIMDirectoryList {
         return listScimDirectoriesWithRawResponse(clientConfig, limit, offset, options).data
     }
 
-    /** [listScimDirectories], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listScimDirectories], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun listScimDirectoriesWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SCIMDirectoryList> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 500.0))
@@ -91,10 +82,14 @@ object ScimDirectoriesMethods {
                 "GET",
                 "/scim_directories",
                 config = clientConfig,
-                query = mapOf("limit" to SdkClient.queryValue(limit), "offset" to SdkClient.queryValue(offset)),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "offset" to SdkClient.queryValue(offset),
+                    ),
                 operationId = "listScimDirectories",
                 options = options,
-                errors = mapOf("401" to ClerkErrors::class.java, "403" to ClerkErrors::class.java)
+                errors = mapOf("401" to ClerkErrors::class.java, "403" to ClerkErrors::class.java),
             )
         )
     }
@@ -102,16 +97,16 @@ object ScimDirectoriesMethods {
     /**
      * Returns a list of all directories for the instance.
      *
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
      */
     fun listScimDirectoriesPaginated(
         clientConfig: ClientConfig,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SCIMDirectory> =
         sdkItems(listScimDirectoriesPages(clientConfig, limit, offset, options))
 
@@ -120,29 +115,31 @@ object ScimDirectoriesMethods {
         clientConfig: ClientConfig,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<SCIMDirectoryList, SCIMDirectory>> = sdkPages(offset) { position ->
-        val count = position ?: 0L
-        val answer = listScimDirectories(clientConfig, limit, count, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + found.size).takeIf { it < answer.totalCount }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<SCIMDirectoryList, SCIMDirectory>> =
+        sdkPages(offset) { position ->
+            val count = position ?: 0L
+            val answer = listScimDirectories(clientConfig, limit, count, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + found.size).takeIf { it < answer.totalCount }
+            Triple(answer, found, next)
+        }
 
     /**
-     * Creates a SCIM directory for the instance and associates it with an enterprise connection. Supply
-     * `enterprise_connection_id` and `provider`; you can also include group-to-role mappings to create with the
-     * directory. The created directory response includes its SCIM endpoint URL and API key.
+     * Creates a SCIM directory for the instance and associates it with an enterprise connection.
+     * Supply `enterprise_connection_id` and `provider`; you can also include group-to-role mappings
+     * to create with the directory. The created directory response includes its SCIM endpoint URL
+     * and API key.
      *
      * Create a new directory for the instance.
      *
-     * @param enterpriseConnectionId The ID of the enterprise connection to associate
-     *   with this directory.
+     * @param enterpriseConnectionId The ID of the enterprise connection to associate with this
+     *   directory.
      * @param provider The identity provider for this directory.
      * @param name A human-friendly name for the directory.
-     * @param groupRoleMappings Optional SCIM group to organization role mappings to
-     *   create with the directory.
+     * @param groupRoleMappings Optional SCIM group to organization role mappings to create with the
+     *   directory.
      */
     suspend fun createScimDirectory(
         clientConfig: ClientConfig,
@@ -150,53 +147,59 @@ object ScimDirectoriesMethods {
         provider: String,
         name: String? = null,
         groupRoleMappings: List<CreateSCIMDirectoryGroupRoleMappingsItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SCIMDirectory {
         return createScimDirectoryWithRawResponse(
-            clientConfig,
-            enterpriseConnectionId,
-            provider,
-            name,
-            groupRoleMappings,
-            options
-        ).data
+                clientConfig,
+                enterpriseConnectionId,
+                provider,
+                name,
+                groupRoleMappings,
+                options,
+            )
+            .data
     }
 
-    /** [createScimDirectory], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createScimDirectory], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun createScimDirectoryWithRawResponse(
         clientConfig: ClientConfig,
         enterpriseConnectionId: String,
         provider: String,
         name: String? = null,
         groupRoleMappings: List<CreateSCIMDirectoryGroupRoleMappingsItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SCIMDirectory> {
         return SdkClient.request<SCIMDirectory>(
             SdkClient.RequestSpec(
                 "POST",
                 "/scim_directories",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "enterprise_connection_id" to enterpriseConnectionId,
-                    "provider" to provider,
-                    "name" to SdkClient.omitIfNull(name),
-                    "group_role_mappings" to
-                            SdkClient.omitIfNull(groupRoleMappings)),
+                body =
+                    SdkClient.bodyMap(
+                        "enterprise_connection_id" to enterpriseConnectionId,
+                        "provider" to provider,
+                        "name" to SdkClient.omitIfNull(name),
+                        "group_role_mappings" to SdkClient.omitIfNull(groupRoleMappings),
+                    ),
                 operationId = "createScimDirectory",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Retrieves the configuration for a SCIM directory. Use its identifier to look up details such as its provider,
-     * endpoint URL, enabled state, and attribute mappings.
+     * Retrieves the configuration for a SCIM directory. Use its identifier to look up details such
+     * as its provider, endpoint URL, enabled state, and attribute mappings.
      *
      * Returns the details of a directory.
      *
@@ -205,16 +208,19 @@ object ScimDirectoriesMethods {
     suspend fun getScimDirectory(
         clientConfig: ClientConfig,
         scimDirectoryId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SCIMDirectory {
         return getScimDirectoryWithRawResponse(clientConfig, scimDirectoryId, options).data
     }
 
-    /** [getScimDirectory], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getScimDirectory], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun getScimDirectoryWithRawResponse(
         clientConfig: ClientConfig,
         scimDirectoryId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SCIMDirectory> {
         return SdkClient.request<SCIMDirectory>(
             SdkClient.RequestSpec(
@@ -224,18 +230,20 @@ object ScimDirectoriesMethods {
                 config = clientConfig,
                 operationId = "getScimDirectory",
                 options = options,
-                errors = mapOf(
-                    "401" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Updates the configuration of a SCIM directory. Supply only the settings you want to change; `attribute_mapping`
-     * entries are merged, and setting a key to `null` removes it from the mapping.
+     * Updates the configuration of a SCIM directory. Supply only the settings you want to change;
+     * `attribute_mapping` entries are merged, and setting a key to `null` removes it from the
+     * mapping.
      *
      * Updates a directory.
      *
@@ -243,11 +251,9 @@ object ScimDirectoriesMethods {
      * @param name A human-friendly name for the directory.
      * @param enabled Whether the directory is enabled.
      * @param provider The identity provider for this directory.
-     * @param attributeMapping Attribute-to-SCIM-path entries to merge into the
-     *   directory's attribute mapping. Set a key to `null` to remove it from the
-     *   mapping.
-     * @param groupRoleMappingEnabled Whether group-to-role mapping is enabled for
-     *   this directory.
+     * @param attributeMapping Attribute-to-SCIM-path entries to merge into the directory's
+     *   attribute mapping. Set a key to `null` to remove it from the mapping.
+     * @param groupRoleMappingEnabled Whether group-to-role mapping is enabled for this directory.
      */
     suspend fun updateScimDirectory(
         clientConfig: ClientConfig,
@@ -257,21 +263,25 @@ object ScimDirectoriesMethods {
         provider: String? = null,
         attributeMapping: Map<String, String?>? = null,
         groupRoleMappingEnabled: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SCIMDirectory {
         return updateScimDirectoryWithRawResponse(
-            clientConfig,
-            scimDirectoryId,
-            name,
-            enabled,
-            provider,
-            attributeMapping,
-            groupRoleMappingEnabled,
-            options
-        ).data
+                clientConfig,
+                scimDirectoryId,
+                name,
+                enabled,
+                provider,
+                attributeMapping,
+                groupRoleMappingEnabled,
+                options,
+            )
+            .data
     }
 
-    /** [updateScimDirectory], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateScimDirectory], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun updateScimDirectoryWithRawResponse(
         clientConfig: ClientConfig,
         scimDirectoryId: String,
@@ -280,7 +290,7 @@ object ScimDirectoriesMethods {
         provider: String? = null,
         attributeMapping: Map<String, String?>? = null,
         groupRoleMappingEnabled: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SCIMDirectory> {
         return SdkClient.request<SCIMDirectory>(
             SdkClient.RequestSpec(
@@ -288,45 +298,51 @@ object ScimDirectoriesMethods {
                 "/scim_directories" +
                     "/${SdkClient.encodePathSegment(scimDirectoryId, name = "scim_directory_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "enabled" to SdkClient.omitIfNull(enabled),
-                    "provider" to SdkClient.omitIfNull(provider),
-                    "attribute_mapping" to
-                            SdkClient.omitIfNull(attributeMapping), "group_role_mapping_enabled" to
-                            SdkClient.omitIfNull(groupRoleMappingEnabled)),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "enabled" to SdkClient.omitIfNull(enabled),
+                        "provider" to SdkClient.omitIfNull(provider),
+                        "attribute_mapping" to SdkClient.omitIfNull(attributeMapping),
+                        "group_role_mapping_enabled" to
+                            SdkClient.omitIfNull(groupRoleMappingEnabled),
+                    ),
                 operationId = "updateScimDirectory",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Deletes a directory and stops provisioning for it. SCIM requests authenticated with the directory's API key are
-     * rejected afterwards.
+     * Deletes a directory and stops provisioning for it. SCIM requests authenticated with the
+     * directory's API key are rejected afterwards.
      *
      * @param scimDirectoryId The ID of the directory to delete
      */
     suspend fun deleteScimDirectory(
         clientConfig: ClientConfig,
         scimDirectoryId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedObject {
         return deleteScimDirectoryWithRawResponse(clientConfig, scimDirectoryId, options).data
     }
 
-    /** [deleteScimDirectory], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteScimDirectory], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun deleteScimDirectoryWithRawResponse(
         clientConfig: ClientConfig,
         scimDirectoryId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedObject> {
         return SdkClient.request<DeletedObject>(
             SdkClient.RequestSpec(
@@ -336,37 +352,39 @@ object ScimDirectoriesMethods {
                 config = clientConfig,
                 operationId = "deleteScimDirectory",
                 options = options,
-                errors = mapOf(
-                    "401" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Generates a new API key for the directory and returns it in the `api_key` field. This is the only way to obtain
-     * the key after creation, so make sure to update it in your identity provider. The previous key remains valid for a
-     * short grace period before it expires.
+     * Generates a new API key for the directory and returns it in the `api_key` field. This is the
+     * only way to obtain the key after creation, so make sure to update it in your identity
+     * provider. The previous key remains valid for a short grace period before it expires.
      *
      * @param scimDirectoryId The ID of the directory whose API key to rotate
      */
     suspend fun rotateScimDirectoryApiKey(
         clientConfig: ClientConfig,
         scimDirectoryId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SCIMDirectory {
         return rotateScimDirectoryApiKeyWithRawResponse(clientConfig, scimDirectoryId, options).data
     }
 
     /**
-     * [rotateScimDirectoryApiKey], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [rotateScimDirectoryApiKey], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun rotateScimDirectoryApiKeyWithRawResponse(
         clientConfig: ClientConfig,
         scimDirectoryId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SCIMDirectory> {
         return SdkClient.request<SCIMDirectory>(
             SdkClient.RequestSpec(
@@ -377,36 +395,39 @@ object ScimDirectoriesMethods {
                 config = clientConfig,
                 operationId = "rotateScimDirectoryApiKey",
                 options = options,
-                errors = mapOf(
-                    "401" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Returns the list of SCIM group to organization role mappings for a directory, ordered by precedence.
+     * Returns the list of SCIM group to organization role mappings for a directory, ordered by
+     * precedence.
      *
      * @param scimDirectoryId The ID of the directory.
      */
     suspend fun listScimGroupRoleMappings(
         clientConfig: ClientConfig,
         scimDirectoryId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SCIMGroupRoleMappingList {
         return listScimGroupRoleMappingsWithRawResponse(clientConfig, scimDirectoryId, options).data
     }
 
     /**
-     * [listScimGroupRoleMappings], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [listScimGroupRoleMappings], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listScimGroupRoleMappingsWithRawResponse(
         clientConfig: ClientConfig,
         scimDirectoryId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SCIMGroupRoleMappingList> {
         return SdkClient.request<SCIMGroupRoleMappingList>(
             SdkClient.RequestSpec(
@@ -417,26 +438,27 @@ object ScimDirectoriesMethods {
                 config = clientConfig,
                 operationId = "listScimGroupRoleMappings",
                 options = options,
-                errors = mapOf(
-                    "401" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Creates a new SCIM group to organization role mapping for a directory. Mappings can be created while group role
-     * mapping is disabled on the directory, but they only take effect once it is enabled.
+     * Creates a new SCIM group to organization role mapping for a directory. Mappings can be
+     * created while group role mapping is disabled on the directory, but they only take effect once
+     * it is enabled.
      *
      * @param scimDirectoryId The ID of the directory.
      * @param scimGroupId The SCIM group ID from the identity provider.
-     * @param roleId The ID of the organization role to assign to members of the SCIM
-     *   group.
-     * @param precedence The precedence for this mapping. Lower values take priority
-     *   when a user belongs to multiple mapped groups. If omitted, the mapping is
-     *   appended with the next-highest precedence.
+     * @param roleId The ID of the organization role to assign to members of the SCIM group.
+     * @param precedence The precedence for this mapping. Lower values take priority when a user
+     *   belongs to multiple mapped groups. If omitted, the mapping is appended with the
+     *   next-highest precedence.
      */
     suspend fun createScimGroupRoleMapping(
         clientConfig: ClientConfig,
@@ -444,20 +466,22 @@ object ScimDirectoriesMethods {
         scimGroupId: String,
         roleId: String,
         precedence: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SCIMGroupRoleMapping {
         return createScimGroupRoleMappingWithRawResponse(
-            clientConfig,
-            scimDirectoryId,
-            scimGroupId,
-            roleId,
-            precedence,
-            options
-        ).data
+                clientConfig,
+                scimDirectoryId,
+                scimGroupId,
+                roleId,
+                precedence,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createScimGroupRoleMapping], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [createScimGroupRoleMapping], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun createScimGroupRoleMappingWithRawResponse(
         clientConfig: ClientConfig,
@@ -465,7 +489,7 @@ object ScimDirectoriesMethods {
         scimGroupId: String,
         roleId: String,
         precedence: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SCIMGroupRoleMapping> {
         if (precedence != null) {
             Validation.validateRange("precedence", precedence, Validation.RangeOpts(min = 1.0))
@@ -478,52 +502,60 @@ object ScimDirectoriesMethods {
                     "/${SdkClient.encodePathSegment(scimDirectoryId, name = "scim_directory_id")}" +
                     "/group_role_mappings",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "scim_group_id" to scimGroupId,
-                    "role_id" to roleId,
-                    "precedence" to SdkClient.omitIfNull(precedence)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "scim_group_id" to scimGroupId,
+                        "role_id" to roleId,
+                        "precedence" to SdkClient.omitIfNull(precedence),
+                    ),
                 operationId = "createScimGroupRoleMapping",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Replaces the entire set of SCIM group role mappings for a directory. The position of each item in the `mappings`
-     * array determines its precedence (the first item gets precedence 1). Passing an empty array removes all mappings.
-     * Mappings can be replaced while group role mapping is disabled on the directory, but they only take effect once it
-     * is enabled.
+     * Replaces the entire set of SCIM group role mappings for a directory. The position of each
+     * item in the `mappings` array determines its precedence (the first item gets precedence 1).
+     * Passing an empty array removes all mappings. Mappings can be replaced while group role
+     * mapping is disabled on the directory, but they only take effect once it is enabled.
      *
      * @param scimDirectoryId The ID of the directory.
-     * @param mappings The desired set of mappings. Array order sets precedence
-     *   (1-indexed). An empty array clears all mappings.
+     * @param mappings The desired set of mappings. Array order sets precedence (1-indexed). An
+     *   empty array clears all mappings.
      */
     suspend fun replaceScimGroupRoleMappings(
         clientConfig: ClientConfig,
         scimDirectoryId: String,
         mappings: List<ReplaceSCIMGroupRoleMappingsMappingsItem>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SCIMGroupRoleMappingList {
-        return replaceScimGroupRoleMappingsWithRawResponse(clientConfig, scimDirectoryId, mappings, options).data
+        return replaceScimGroupRoleMappingsWithRawResponse(
+                clientConfig,
+                scimDirectoryId,
+                mappings,
+                options,
+            )
+            .data
     }
 
     /**
-     * [replaceScimGroupRoleMappings], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [replaceScimGroupRoleMappings], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun replaceScimGroupRoleMappingsWithRawResponse(
         clientConfig: ClientConfig,
         scimDirectoryId: String,
         mappings: List<ReplaceSCIMGroupRoleMappingsMappingsItem>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SCIMGroupRoleMappingList> {
         return SdkClient.request<SCIMGroupRoleMappingList>(
             SdkClient.RequestSpec(
@@ -535,20 +567,21 @@ object ScimDirectoriesMethods {
                 body = SdkClient.bodyMap("mappings" to mappings),
                 operationId = "replaceScimGroupRoleMappings",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Deletes a single SCIM group role mapping. Mappings can be deleted while group role mapping is disabled on the
-     * directory, but the change only takes effect once it is enabled.
+     * Deletes a single SCIM group role mapping. Mappings can be deleted while group role mapping is
+     * disabled on the directory, but the change only takes effect once it is enabled.
      *
      * @param scimDirectoryId The ID of the directory.
      * @param mappingId The ID of the SCIM group role mapping to delete.
@@ -557,19 +590,26 @@ object ScimDirectoriesMethods {
         clientConfig: ClientConfig,
         scimDirectoryId: String,
         mappingId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SCIMGroupRoleMappingDeleted {
-        return deleteScimGroupRoleMappingWithRawResponse(clientConfig, scimDirectoryId, mappingId, options).data
+        return deleteScimGroupRoleMappingWithRawResponse(
+                clientConfig,
+                scimDirectoryId,
+                mappingId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [deleteScimGroupRoleMapping], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [deleteScimGroupRoleMapping], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun deleteScimGroupRoleMappingWithRawResponse(
         clientConfig: ClientConfig,
         scimDirectoryId: String,
         mappingId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SCIMGroupRoleMappingDeleted> {
         return SdkClient.request<SCIMGroupRoleMappingDeleted>(
             SdkClient.RequestSpec(
@@ -581,14 +621,14 @@ object ScimDirectoriesMethods {
                 config = clientConfig,
                 operationId = "deleteScimGroupRoleMapping",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
-
 }

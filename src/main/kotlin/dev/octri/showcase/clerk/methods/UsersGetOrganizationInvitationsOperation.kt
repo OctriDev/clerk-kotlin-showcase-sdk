@@ -21,12 +21,11 @@ internal object UsersGetOrganizationInvitationsOperation {
     /**
      * Retrieve a paginated list of the user's organization invitations
      *
-     * @param userId The ID of the user whose organization invitations we want to
-     *   retrieve
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
+     * @param userId The ID of the user whose organization invitations we want to retrieve
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
      * @param status Filter organization invitations based on their status
      */
     suspend fun usersGetOrganizationInvitations(
@@ -35,14 +34,22 @@ internal object UsersGetOrganizationInvitationsOperation {
         limit: Long? = null,
         offset: Long? = null,
         status: UsersGetOrganizationInvitationsStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationInvitationsWithPublicOrganizationData {
-        return usersGetOrganizationInvitationsWithRawResponse(clientConfig, userId, limit, offset, status, options).data
+        return usersGetOrganizationInvitationsWithRawResponse(
+                clientConfig,
+                userId,
+                limit,
+                offset,
+                status,
+                options,
+            )
+            .data
     }
 
     /**
-     * [usersGetOrganizationInvitations], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [usersGetOrganizationInvitations], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun usersGetOrganizationInvitationsWithRawResponse(
         clientConfig: ClientConfig,
@@ -50,7 +57,7 @@ internal object UsersGetOrganizationInvitationsOperation {
         limit: Long? = null,
         offset: Long? = null,
         status: UsersGetOrganizationInvitationsStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationInvitationsWithPublicOrganizationData> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 500.0))
@@ -66,18 +73,20 @@ internal object UsersGetOrganizationInvitationsOperation {
                 "/users/${SdkClient.encodePathSegment(userId, name = "user_id")}" +
                     "/organization_invitations",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "offset" to SdkClient.queryValue(offset),
-                    "status" to SdkClient.queryValue(status)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "offset" to SdkClient.queryValue(offset),
+                        "status" to SdkClient.queryValue(status),
+                    ),
                 operationId = "usersGetOrganizationInvitations",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
@@ -85,12 +94,11 @@ internal object UsersGetOrganizationInvitationsOperation {
     /**
      * Retrieve a paginated list of the user's organization invitations
      *
-     * @param userId The ID of the user whose organization invitations we want to
-     *   retrieve
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
+     * @param userId The ID of the user whose organization invitations we want to retrieve
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
      * @param status Filter organization invitations based on their status
      */
     fun usersGetOrganizationInvitationsPaginated(
@@ -99,9 +107,18 @@ internal object UsersGetOrganizationInvitationsOperation {
         limit: Long? = null,
         offset: Long? = null,
         status: UsersGetOrganizationInvitationsStatus? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrganizationInvitationWithPublicOrganizationData> =
-        sdkItems(usersGetOrganizationInvitationsPages(clientConfig, userId, limit, offset, status, options))
+        sdkItems(
+            usersGetOrganizationInvitationsPages(
+                clientConfig,
+                userId,
+                limit,
+                offset,
+                status,
+                options,
+            )
+        )
 
     /** The pages of [usersGetOrganizationInvitationsPaginated], each with the answer it came in. */
     fun usersGetOrganizationInvitationsPages(
@@ -110,14 +127,20 @@ internal object UsersGetOrganizationInvitationsOperation {
         limit: Long? = null,
         offset: Long? = null,
         status: UsersGetOrganizationInvitationsStatus? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<OrganizationInvitationsWithPublicOrganizationData, OrganizationInvitationWithPublicOrganizationData>> =
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            OrganizationInvitationsWithPublicOrganizationData,
+            OrganizationInvitationWithPublicOrganizationData,
+        >
+    > =
         sdkPages(offset) { position ->
-        val count = position ?: 0L
-        val answer = usersGetOrganizationInvitations(clientConfig, userId, limit, count, status, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + found.size).takeIf { it < answer.totalCount }
-        Triple(answer, found, next)
-    }
+            val count = position ?: 0L
+            val answer =
+                usersGetOrganizationInvitations(clientConfig, userId, limit, count, status, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + found.size).takeIf { it < answer.totalCount }
+            Triple(answer, found, next)
+        }
 }

@@ -25,15 +25,16 @@ import kotlinx.coroutines.flow.Flow
 
 class BillingNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Returns a list of all billing plans for the instance. The plans are returned sorted by creation date, with the
-     * newest plans appearing first. This includes both free and paid plans. Pagination is supported.
+     * Returns a list of all billing plans for the instance. The plans are returned sorted by
+     * creation date, with the newest plans appearing first. This includes both free and paid plans.
+     * Pagination is supported.
      */
     suspend fun getCommercePlanList(
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
         payerType: GetCommercePlanListPayerType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PaginatedCommercePlanResponse {
         return dev.octri.showcase.clerk.methods.Billing.getCommercePlanList(
             clientConfig,
@@ -41,20 +42,21 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
             limit,
             offset,
             payerType,
-            options
+            options,
         )
     }
 
     /**
-     * Returns a list of all billing plans for the instance. The plans are returned sorted by creation date, with the
-     * newest plans appearing first. This includes both free and paid plans. Pagination is supported.
+     * Returns a list of all billing plans for the instance. The plans are returned sorted by
+     * creation date, with the newest plans appearing first. This includes both free and paid plans.
+     * Pagination is supported.
      */
     fun getCommercePlanListPaginated(
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
         payerType: GetCommercePlanListPayerType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<CommercePlan> {
         return dev.octri.showcase.clerk.methods.Billing.getCommercePlanListPaginated(
             clientConfig,
@@ -62,20 +64,21 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
             limit,
             offset,
             payerType,
-            options
+            options,
         )
     }
 
     /**
-     * Returns a list of all billing plans for the instance. The plans are returned sorted by creation date, with the
-     * newest plans appearing first. This includes both free and paid plans. Pagination is supported.
+     * Returns a list of all billing plans for the instance. The plans are returned sorted by
+     * creation date, with the newest plans appearing first. This includes both free and paid plans.
+     * Pagination is supported.
      */
     fun getCommercePlanListPages(
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
         payerType: GetCommercePlanListPayerType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<PaginatedCommercePlanResponse, CommercePlan>> {
         return dev.octri.showcase.clerk.methods.Billing.getCommercePlanListPages(
             clientConfig,
@@ -83,20 +86,21 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
             limit,
             offset,
             payerType,
-            options
+            options,
         )
     }
 
     /**
-     * Returns a list of all prices for the instance. The prices are returned sorted by amount ascending, then by
-     * creation date descending. This includes both default and custom prices. Pagination is supported.
+     * Returns a list of all prices for the instance. The prices are returned sorted by amount
+     * ascending, then by creation date descending. This includes both default and custom prices.
+     * Pagination is supported.
      */
     suspend fun getPriceList(
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
         planId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PaginatedBillingPriceResponse {
         return dev.octri.showcase.clerk.methods.Billing.getBillingPriceList(
             clientConfig,
@@ -104,20 +108,21 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
             limit,
             offset,
             planId,
-            options
+            options,
         )
     }
 
     /**
-     * Returns a list of all prices for the instance. The prices are returned sorted by amount ascending, then by
-     * creation date descending. This includes both default and custom prices. Pagination is supported.
+     * Returns a list of all prices for the instance. The prices are returned sorted by amount
+     * ascending, then by creation date descending. This includes both default and custom prices.
+     * Pagination is supported.
      */
     fun getPriceListPaginated(
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
         planId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<BillingPriceResponse> {
         return dev.octri.showcase.clerk.methods.Billing.getBillingPriceListPaginated(
             clientConfig,
@@ -125,20 +130,21 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
             limit,
             offset,
             planId,
-            options
+            options,
         )
     }
 
     /**
-     * Returns a list of all prices for the instance. The prices are returned sorted by amount ascending, then by
-     * creation date descending. This includes both default and custom prices. Pagination is supported.
+     * Returns a list of all prices for the instance. The prices are returned sorted by amount
+     * ascending, then by creation date descending. This includes both default and custom prices.
+     * Pagination is supported.
      */
     fun getPriceListPages(
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
         planId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<PaginatedBillingPriceResponse, BillingPriceResponse>> {
         return dev.octri.showcase.clerk.methods.Billing.getBillingPriceListPages(
             clientConfig,
@@ -146,13 +152,13 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
             limit,
             offset,
             planId,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a custom price for a billing plan. Custom prices allow you to offer different pricing to specific
-     * customers while maintaining the same plan structure.
+     * Creates a custom price for a billing plan. Custom prices allow you to offer different pricing
+     * to specific customers while maintaining the same plan structure.
      */
     suspend fun createPrice(
         planId: String,
@@ -161,7 +167,7 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
         annualMonthlyAmount: Long? = null,
         description: String? = null,
         supportedBillingPeriods: CreateBillingPriceRequestSupportedBillingPeriodsEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BillingPriceResponse {
         return dev.octri.showcase.clerk.methods.Billing.createBillingPrice(
             clientConfig,
@@ -171,14 +177,14 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
             annualMonthlyAmount,
             description,
             supportedBillingPeriods,
-            options
+            options,
         )
     }
 
     /**
-     * Returns a list of all subscription items for the instance. The subscription items are returned sorted by creation
-     * date, with the newest appearing first. This includes subscriptions for both users and organizations. Pagination
-     * is supported.
+     * Returns a list of all subscription items for the instance. The subscription items are
+     * returned sorted by creation date, with the newest appearing first. This includes
+     * subscriptions for both users and organizations. Pagination is supported.
      */
     suspend fun getCommerceSubscriptionItemList(
         paginated: Boolean? = null,
@@ -189,7 +195,7 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
         planId: String? = null,
         includeFree: Boolean? = null,
         query: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PaginatedCommerceSubscriptionItemResponse {
         return dev.octri.showcase.clerk.methods.Billing.getCommerceSubscriptionItemList(
             clientConfig,
@@ -201,14 +207,14 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
             planId,
             includeFree,
             query,
-            options
+            options,
         )
     }
 
     /**
-     * Returns a list of all subscription items for the instance. The subscription items are returned sorted by creation
-     * date, with the newest appearing first. This includes subscriptions for both users and organizations. Pagination
-     * is supported.
+     * Returns a list of all subscription items for the instance. The subscription items are
+     * returned sorted by creation date, with the newest appearing first. This includes
+     * subscriptions for both users and organizations. Pagination is supported.
      */
     fun getCommerceSubscriptionItemListPaginated(
         paginated: Boolean? = null,
@@ -219,7 +225,7 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
         planId: String? = null,
         includeFree: Boolean? = null,
         query: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<CommerceSubscriptionItem> {
         return dev.octri.showcase.clerk.methods.Billing.getCommerceSubscriptionItemListPaginated(
             clientConfig,
@@ -231,14 +237,14 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
             planId,
             includeFree,
             query,
-            options
+            options,
         )
     }
 
     /**
-     * Returns a list of all subscription items for the instance. The subscription items are returned sorted by creation
-     * date, with the newest appearing first. This includes subscriptions for both users and organizations. Pagination
-     * is supported.
+     * Returns a list of all subscription items for the instance. The subscription items are
+     * returned sorted by creation date, with the newest appearing first. This includes
+     * subscriptions for both users and organizations. Pagination is supported.
      */
     fun getCommerceSubscriptionItemListPages(
         paginated: Boolean? = null,
@@ -249,7 +255,7 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
         planId: String? = null,
         includeFree: Boolean? = null,
         query: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<PaginatedCommerceSubscriptionItemResponse, CommerceSubscriptionItem>> {
         return dev.octri.showcase.clerk.methods.Billing.getCommerceSubscriptionItemListPages(
             clientConfig,
@@ -261,177 +267,187 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
             planId,
             includeFree,
             query,
-            options
+            options,
         )
     }
 
     /**
-     * Cancel a specific subscription item. The subscription item can be canceled immediately or at the end of the
-     * current billing period.
+     * Cancel a specific subscription item. The subscription item can be canceled immediately or at
+     * the end of the current billing period.
      */
     suspend fun cancelCommerceSubscriptionItem(
         subscriptionItemId: String,
         endNow: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CommerceSubscriptionItem {
         return dev.octri.showcase.clerk.methods.Billing.cancelCommerceSubscriptionItem(
             clientConfig,
             subscriptionItemId,
             endNow,
-            options
+            options,
         )
     }
 
     /**
-     * Extends the free trial period for a specific subscription item to the specified timestamp. The subscription item
-     * must be currently in a free trial period, and the plan must support free trials. The timestamp must be in the
-     * future and not more than 365 days from the end of the current trial period This operation is idempotent -
-     * repeated requests with the same timestamp will not change the trial period.
+     * Extends the free trial period for a specific subscription item to the specified timestamp.
+     * The subscription item must be currently in a free trial period, and the plan must support
+     * free trials. The timestamp must be in the future and not more than 365 days from the end of
+     * the current trial period This operation is idempotent - repeated requests with the same
+     * timestamp will not change the trial period.
      */
     suspend fun extendSubscriptionItemFreeTrial(
         subscriptionItemId: String,
         extendTo: OffsetDateTime,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CommerceSubscriptionItem2 {
         return dev.octri.showcase.clerk.methods.Billing.extendBillingSubscriptionItemFreeTrial(
             clientConfig,
             subscriptionItemId,
             extendTo,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a price transition for the specified subscription item. This may create an upcoming subscription item or
-     * activate immediately depending on plan and payer rules.
+     * Creates a price transition for the specified subscription item. This may create an upcoming
+     * subscription item or activate immediately depending on plan and payer rules.
      */
     suspend fun createPriceTransition(
         subscriptionItemId: String,
         fromPriceId: String,
         toPriceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CommercePriceTransitionResponse {
         return dev.octri.showcase.clerk.methods.Billing.createBillingPriceTransition(
             clientConfig,
             subscriptionItemId,
             fromPriceId,
             toPriceId,
-            options
+            options,
         )
     }
 
     /**
-     * Applies an existing discount to a subscription item. Manual application is an override path: self-serve
-     * distribution rules are not enforced. At most one active discount is allowed per subscription item; applying a
-     * different discount replaces the currently active one. Re-applying the same active discount returns a conflict.
+     * Applies an existing discount to a subscription item. Manual application is an override path:
+     * self-serve distribution rules are not enforced. At most one active discount is allowed per
+     * subscription item; applying a different discount replaces the currently active one.
+     * Re-applying the same active discount returns a conflict.
      */
     suspend fun applySubscriptionItemDiscount(
         subscriptionItemId: String,
         discountId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CommerceDiscountRedemptionResponse {
         return dev.octri.showcase.clerk.methods.Billing.applyBillingSubscriptionItemDiscount(
             clientConfig,
             subscriptionItemId,
             discountId,
-            options
+            options,
         )
     }
 
     /**
-     * Removes the active discount from a subscription item. The discount_id must match the subscription item's
-     * currently active discount.
+     * Removes the active discount from a subscription item. The discount_id must match the
+     * subscription item's currently active discount.
      */
     suspend fun removeSubscriptionItemDiscount(
         subscriptionItemId: String,
         discountId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CommerceDiscountRedemptionResponse {
         return dev.octri.showcase.clerk.methods.Billing.removeBillingSubscriptionItemDiscount(
             clientConfig,
             subscriptionItemId,
             discountId,
-            options
+            options,
         )
     }
 
     /**
-     * Returns a list of all billing statements for the instance. The statements are returned sorted by creation date,
-     * with the newest statements appearing first. Pagination is supported.
+     * Returns a list of all billing statements for the instance. The statements are returned sorted
+     * by creation date, with the newest statements appearing first. Pagination is supported.
      */
     suspend fun getStatementList(
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PaginatedBillingStatementResponse {
         return dev.octri.showcase.clerk.methods.Billing.getBillingStatementList(
             clientConfig,
             paginated,
             limit,
             offset,
-            options
+            options,
         )
     }
 
     /**
-     * Returns a list of all billing statements for the instance. The statements are returned sorted by creation date,
-     * with the newest statements appearing first. Pagination is supported.
+     * Returns a list of all billing statements for the instance. The statements are returned sorted
+     * by creation date, with the newest statements appearing first. Pagination is supported.
      */
     fun getStatementListPaginated(
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<BillingStatement> {
         return dev.octri.showcase.clerk.methods.Billing.getBillingStatementListPaginated(
             clientConfig,
             paginated,
             limit,
             offset,
-            options
+            options,
         )
     }
 
     /**
-     * Returns a list of all billing statements for the instance. The statements are returned sorted by creation date,
-     * with the newest statements appearing first. Pagination is supported.
+     * Returns a list of all billing statements for the instance. The statements are returned sorted
+     * by creation date, with the newest statements appearing first. Pagination is supported.
      */
     fun getStatementListPages(
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<PaginatedBillingStatementResponse, BillingStatement>> {
         return dev.octri.showcase.clerk.methods.Billing.getBillingStatementListPages(
             clientConfig,
             paginated,
             limit,
             offset,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a billing statement by its unique identifier. Use `statementID` to inspect the statement’s payer,
-     * current status, totals, and grouped items.
+     * Retrieves a billing statement by its unique identifier. Use `statementID` to inspect the
+     * statement’s payer, current status, totals, and grouped items.
      *
      * Retrieves the details of a billing statement.
      */
-    suspend fun getStatement(statementId: String, options: RequestOptions? = null): BillingStatement {
-        return dev.octri.showcase.clerk.methods.Billing.getBillingStatement(clientConfig, statementId, options)
+    suspend fun getStatement(
+        statementId: String,
+        options: RequestOptions? = null,
+    ): BillingStatement {
+        return dev.octri.showcase.clerk.methods.Billing.getBillingStatement(
+            clientConfig,
+            statementId,
+            options,
+        )
     }
 
     /**
-     * Returns a list of all payment attempts for a specific billing statement. The payment attempts are returned sorted
-     * by creation date, with the newest payment attempts appearing first. Pagination is supported.
+     * Returns a list of all payment attempts for a specific billing statement. The payment attempts
+     * are returned sorted by creation date, with the newest payment attempts appearing first.
+     * Pagination is supported.
      */
     suspend fun getStatementPaymentAttempts(
         statementId: String,
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PaginatedBillingPaymentAttemptResponse {
         return dev.octri.showcase.clerk.methods.Billing.getBillingStatementPaymentAttempts(
             clientConfig,
@@ -439,20 +455,21 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
             paginated,
             limit,
             offset,
-            options
+            options,
         )
     }
 
     /**
-     * Returns a list of all payment attempts for a specific billing statement. The payment attempts are returned sorted
-     * by creation date, with the newest payment attempts appearing first. Pagination is supported.
+     * Returns a list of all payment attempts for a specific billing statement. The payment attempts
+     * are returned sorted by creation date, with the newest payment attempts appearing first.
+     * Pagination is supported.
      */
     fun getStatementPaymentAttemptsPaginated(
         statementId: String,
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<BillingPaymentAttempt> {
         return dev.octri.showcase.clerk.methods.Billing.getBillingStatementPaymentAttemptsPaginated(
             clientConfig,
@@ -460,20 +477,21 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
             paginated,
             limit,
             offset,
-            options
+            options,
         )
     }
 
     /**
-     * Returns a list of all payment attempts for a specific billing statement. The payment attempts are returned sorted
-     * by creation date, with the newest payment attempts appearing first. Pagination is supported.
+     * Returns a list of all payment attempts for a specific billing statement. The payment attempts
+     * are returned sorted by creation date, with the newest payment attempts appearing first.
+     * Pagination is supported.
      */
     fun getStatementPaymentAttemptsPages(
         statementId: String,
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<PaginatedBillingPaymentAttemptResponse, BillingPaymentAttempt>> {
         return dev.octri.showcase.clerk.methods.Billing.getBillingStatementPaymentAttemptsPages(
             clientConfig,
@@ -481,25 +499,32 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
             paginated,
             limit,
             offset,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [BillingNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [BillingNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Returns a list of all billing plans for the instance. The plans are returned sorted by creation date, with
-         * the newest plans appearing first. This includes both free and paid plans. Pagination is supported.
+         * Returns a list of all billing plans for the instance. The plans are returned sorted by
+         * creation date, with the newest plans appearing first. This includes both free and paid
+         * plans. Pagination is supported.
          */
         suspend fun getCommercePlanList(
             paginated: Boolean? = null,
             limit: Long? = null,
             offset: Long? = null,
             payerType: GetCommercePlanListPayerType? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PaginatedCommercePlanResponse> {
             return dev.octri.showcase.clerk.methods.Billing.getCommercePlanListWithRawResponse(
                 clientConfig,
@@ -507,20 +532,21 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
                 limit,
                 offset,
                 payerType,
-                options
+                options,
             )
         }
 
         /**
-         * Returns a list of all prices for the instance. The prices are returned sorted by amount ascending, then by
-         * creation date descending. This includes both default and custom prices. Pagination is supported.
+         * Returns a list of all prices for the instance. The prices are returned sorted by amount
+         * ascending, then by creation date descending. This includes both default and custom
+         * prices. Pagination is supported.
          */
         suspend fun getPriceList(
             paginated: Boolean? = null,
             limit: Long? = null,
             offset: Long? = null,
             planId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PaginatedBillingPriceResponse> {
             return dev.octri.showcase.clerk.methods.Billing.getBillingPriceListWithRawResponse(
                 clientConfig,
@@ -528,13 +554,13 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
                 limit,
                 offset,
                 planId,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a custom price for a billing plan. Custom prices allow you to offer different pricing to specific
-         * customers while maintaining the same plan structure.
+         * Creates a custom price for a billing plan. Custom prices allow you to offer different
+         * pricing to specific customers while maintaining the same plan structure.
          */
         suspend fun createPrice(
             planId: String,
@@ -543,7 +569,7 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
             annualMonthlyAmount: Long? = null,
             description: String? = null,
             supportedBillingPeriods: CreateBillingPriceRequestSupportedBillingPeriodsEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BillingPriceResponse> {
             return dev.octri.showcase.clerk.methods.Billing.createBillingPriceWithRawResponse(
                 clientConfig,
@@ -553,14 +579,14 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
                 annualMonthlyAmount,
                 description,
                 supportedBillingPeriods,
-                options
+                options,
             )
         }
 
         /**
-         * Returns a list of all subscription items for the instance. The subscription items are returned sorted by
-         * creation date, with the newest appearing first. This includes subscriptions for both users and organizations.
-         * Pagination is supported.
+         * Returns a list of all subscription items for the instance. The subscription items are
+         * returned sorted by creation date, with the newest appearing first. This includes
+         * subscriptions for both users and organizations. Pagination is supported.
          */
         suspend fun getCommerceSubscriptionItemList(
             paginated: Boolean? = null,
@@ -571,166 +597,178 @@ class BillingNamespace(private val clientConfig: ClientConfig) {
             planId: String? = null,
             includeFree: Boolean? = null,
             query: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PaginatedCommerceSubscriptionItemResponse> {
-            return dev.octri.showcase.clerk.methods.Billing.getCommerceSubscriptionItemListWithRawResponse(
-                clientConfig,
-                paginated,
-                limit,
-                offset,
-                status,
-                payerType,
-                planId,
-                includeFree,
-                query,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.Billing
+                .getCommerceSubscriptionItemListWithRawResponse(
+                    clientConfig,
+                    paginated,
+                    limit,
+                    offset,
+                    status,
+                    payerType,
+                    planId,
+                    includeFree,
+                    query,
+                    options,
+                )
         }
 
         /**
-         * Cancel a specific subscription item. The subscription item can be canceled immediately or at the end of the
-         * current billing period.
+         * Cancel a specific subscription item. The subscription item can be canceled immediately or
+         * at the end of the current billing period.
          */
         suspend fun cancelCommerceSubscriptionItem(
             subscriptionItemId: String,
             endNow: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CommerceSubscriptionItem> {
-            return dev.octri.showcase.clerk.methods.Billing.cancelCommerceSubscriptionItemWithRawResponse(
-                clientConfig,
-                subscriptionItemId,
-                endNow,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.Billing
+                .cancelCommerceSubscriptionItemWithRawResponse(
+                    clientConfig,
+                    subscriptionItemId,
+                    endNow,
+                    options,
+                )
         }
 
         /**
-         * Extends the free trial period for a specific subscription item to the specified timestamp. The subscription
-         * item must be currently in a free trial period, and the plan must support free trials. The timestamp must be
-         * in the future and not more than 365 days from the end of the current trial period This operation is
-         * idempotent - repeated requests with the same timestamp will not change the trial period.
+         * Extends the free trial period for a specific subscription item to the specified
+         * timestamp. The subscription item must be currently in a free trial period, and the plan
+         * must support free trials. The timestamp must be in the future and not more than 365 days
+         * from the end of the current trial period This operation is idempotent - repeated requests
+         * with the same timestamp will not change the trial period.
          */
         suspend fun extendSubscriptionItemFreeTrial(
             subscriptionItemId: String,
             extendTo: OffsetDateTime,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CommerceSubscriptionItem2> {
-            return dev.octri.showcase.clerk.methods.Billing.extendBillingSubscriptionItemFreeTrialWithRawResponse(
-                clientConfig,
-                subscriptionItemId,
-                extendTo,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.Billing
+                .extendBillingSubscriptionItemFreeTrialWithRawResponse(
+                    clientConfig,
+                    subscriptionItemId,
+                    extendTo,
+                    options,
+                )
         }
 
         /**
-         * Creates a price transition for the specified subscription item. This may create an upcoming subscription item
-         * or activate immediately depending on plan and payer rules.
+         * Creates a price transition for the specified subscription item. This may create an
+         * upcoming subscription item or activate immediately depending on plan and payer rules.
          */
         suspend fun createPriceTransition(
             subscriptionItemId: String,
             fromPriceId: String,
             toPriceId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CommercePriceTransitionResponse> {
-            return dev.octri.showcase.clerk.methods.Billing.createBillingPriceTransitionWithRawResponse(
-                clientConfig,
-                subscriptionItemId,
-                fromPriceId,
-                toPriceId,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.Billing
+                .createBillingPriceTransitionWithRawResponse(
+                    clientConfig,
+                    subscriptionItemId,
+                    fromPriceId,
+                    toPriceId,
+                    options,
+                )
         }
 
         /**
-         * Applies an existing discount to a subscription item. Manual application is an override path: self-serve
-         * distribution rules are not enforced. At most one active discount is allowed per subscription item; applying a
-         * different discount replaces the currently active one. Re-applying the same active discount returns a
-         * conflict.
+         * Applies an existing discount to a subscription item. Manual application is an override
+         * path: self-serve distribution rules are not enforced. At most one active discount is
+         * allowed per subscription item; applying a different discount replaces the currently
+         * active one. Re-applying the same active discount returns a conflict.
          */
         suspend fun applySubscriptionItemDiscount(
             subscriptionItemId: String,
             discountId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CommerceDiscountRedemptionResponse> {
-            return dev.octri.showcase.clerk.methods.Billing.applyBillingSubscriptionItemDiscountWithRawResponse(
-                clientConfig,
-                subscriptionItemId,
-                discountId,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.Billing
+                .applyBillingSubscriptionItemDiscountWithRawResponse(
+                    clientConfig,
+                    subscriptionItemId,
+                    discountId,
+                    options,
+                )
         }
 
         /**
-         * Removes the active discount from a subscription item. The discount_id must match the subscription item's
-         * currently active discount.
+         * Removes the active discount from a subscription item. The discount_id must match the
+         * subscription item's currently active discount.
          */
         suspend fun removeSubscriptionItemDiscount(
             subscriptionItemId: String,
             discountId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CommerceDiscountRedemptionResponse> {
-            return dev.octri.showcase.clerk.methods.Billing.removeBillingSubscriptionItemDiscountWithRawResponse(
-                clientConfig,
-                subscriptionItemId,
-                discountId,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.Billing
+                .removeBillingSubscriptionItemDiscountWithRawResponse(
+                    clientConfig,
+                    subscriptionItemId,
+                    discountId,
+                    options,
+                )
         }
 
         /**
-         * Returns a list of all billing statements for the instance. The statements are returned sorted by creation
-         * date, with the newest statements appearing first. Pagination is supported.
+         * Returns a list of all billing statements for the instance. The statements are returned
+         * sorted by creation date, with the newest statements appearing first. Pagination is
+         * supported.
          */
         suspend fun getStatementList(
             paginated: Boolean? = null,
             limit: Long? = null,
             offset: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PaginatedBillingStatementResponse> {
             return dev.octri.showcase.clerk.methods.Billing.getBillingStatementListWithRawResponse(
                 clientConfig,
                 paginated,
                 limit,
                 offset,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a billing statement by its unique identifier. Use `statementID` to inspect the statement’s payer,
-         * current status, totals, and grouped items.
+         * Retrieves a billing statement by its unique identifier. Use `statementID` to inspect the
+         * statement’s payer, current status, totals, and grouped items.
          *
          * Retrieves the details of a billing statement.
          */
-        suspend fun getStatement(statementId: String, options: RequestOptions? = null): SdkResponse<BillingStatement> {
+        suspend fun getStatement(
+            statementId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<BillingStatement> {
             return dev.octri.showcase.clerk.methods.Billing.getBillingStatementWithRawResponse(
                 clientConfig,
                 statementId,
-                options
+                options,
             )
         }
 
         /**
-         * Returns a list of all payment attempts for a specific billing statement. The payment attempts are returned
-         * sorted by creation date, with the newest payment attempts appearing first. Pagination is supported.
+         * Returns a list of all payment attempts for a specific billing statement. The payment
+         * attempts are returned sorted by creation date, with the newest payment attempts appearing
+         * first. Pagination is supported.
          */
         suspend fun getStatementPaymentAttempts(
             statementId: String,
             paginated: Boolean? = null,
             limit: Long? = null,
             offset: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PaginatedBillingPaymentAttemptResponse> {
-            return dev.octri.showcase.clerk.methods.Billing.getBillingStatementPaymentAttemptsWithRawResponse(
-                clientConfig,
-                statementId,
-                paginated,
-                limit,
-                offset,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.Billing
+                .getBillingStatementPaymentAttemptsWithRawResponse(
+                    clientConfig,
+                    statementId,
+                    paginated,
+                    limit,
+                    offset,
+                    options,
+                )
         }
-
     }
 }

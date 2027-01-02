@@ -9,7 +9,8 @@ import java.time.OffsetDateTime
 
 data class ExtendFreeTrialRequest(
     /**
-     * RFC3339 timestamp to extend the free trial to. Must be in the future and not more than 365 days from now.
+     * RFC3339 timestamp to extend the free trial to. Must be in the future and not more than 365
+     * days from now.
      */
     @JsonProperty("extend_to") val extendTo: OffsetDateTime
 ) : SdkResource()

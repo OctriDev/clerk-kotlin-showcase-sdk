@@ -8,8 +8,6 @@ import dev.octri.showcase.clerk.SdkResource
 
 data class Permissions(
     val data: List<Permission>,
-    /**
-     * Total number of permissions
-     */
-    @JsonProperty("total_count") val totalCount: Long
+    /** Total number of permissions */
+    @JsonProperty("total_count") val totalCount: Long,
 ) : SdkResource()

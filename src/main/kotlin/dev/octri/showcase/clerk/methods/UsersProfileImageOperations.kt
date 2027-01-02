@@ -12,8 +12,9 @@ import dev.octri.showcase.clerk.models.User
 
 internal object UsersSetUserProfileImageOperation {
     /**
-     * Sets or replaces a user's profile image. Send the image in the `file` field as multipart form data, and use
-     * `user_id` to identify the account to update. A 200 response returns the updated user object.
+     * Sets or replaces a user's profile image. Send the image in the `file` field as multipart form
+     * data, and use `user_id` to identify the account to update. A 200 response returns the updated
+     * user object.
      *
      * Update a user's profile image
      *
@@ -23,17 +24,20 @@ internal object UsersSetUserProfileImageOperation {
         clientConfig: ClientConfig,
         userId: String,
         file: SdkClient.UploadFile? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): User {
         return setUserProfileImageWithRawResponse(clientConfig, userId, file, options).data
     }
 
-    /** [setUserProfileImage], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [setUserProfileImage], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun setUserProfileImageWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
         file: SdkClient.UploadFile? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<User> {
         return SdkClient.request<User>(
             SdkClient.RequestSpec(
@@ -44,11 +48,12 @@ internal object UsersSetUserProfileImageOperation {
                 contentType = "multipart/form-data",
                 operationId = "setUserProfileImage",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
@@ -56,8 +61,8 @@ internal object UsersSetUserProfileImageOperation {
 
 internal object UsersDeleteUserProfileImageOperation {
     /**
-     * Deletes the profile image associated with a user account. Use `user_id` to identify the account whose image you
-     * want to remove. A 200 response returns the updated user object.
+     * Deletes the profile image associated with a user account. Use `user_id` to identify the
+     * account whose image you want to remove. A 200 response returns the updated user object.
      *
      * Delete a user's profile image
      *
@@ -66,16 +71,19 @@ internal object UsersDeleteUserProfileImageOperation {
     suspend fun deleteUserProfileImage(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): User {
         return deleteUserProfileImageWithRawResponse(clientConfig, userId, options).data
     }
 
-    /** [deleteUserProfileImage], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteUserProfileImage], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun deleteUserProfileImageWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<User> {
         return SdkClient.request<User>(
             SdkClient.RequestSpec(
@@ -84,7 +92,7 @@ internal object UsersDeleteUserProfileImageOperation {
                 config = clientConfig,
                 operationId = "deleteUserProfileImage",
                 options = options,
-                errors = mapOf("404" to ClerkErrors::class.java)
+                errors = mapOf("404" to ClerkErrors::class.java),
             )
         )
     }

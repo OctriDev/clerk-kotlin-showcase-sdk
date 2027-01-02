@@ -7,12 +7,8 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.clerk.SdkResource
 
 data class PaginatedBillingPriceResponse(
-    /**
-     * Array of prices.
-     */
+    /** Array of prices. */
     val data: List<BillingPriceResponse>,
-    /**
-     * Total number of prices.
-     */
-    @JsonProperty("total_count") val totalCount: Long
+    /** Total number of prices. */
+    @JsonProperty("total_count") val totalCount: Long,
 ) : SdkResource()

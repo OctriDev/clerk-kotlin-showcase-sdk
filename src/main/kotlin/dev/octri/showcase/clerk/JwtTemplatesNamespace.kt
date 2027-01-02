@@ -9,66 +9,67 @@ import kotlinx.coroutines.flow.Flow
 
 class JwtTemplatesNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists JWT templates, with an option to return paginated or unpaginated results. Use `limit` and `offset` to
-     * control the number of templates returned and the starting position.
+     * Lists JWT templates, with an option to return paginated or unpaginated results. Use `limit`
+     * and `offset` to control the number of templates returned and the starting position.
      */
     suspend fun list(
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<JWTTemplate> {
         return dev.octri.showcase.clerk.methods.JwtTemplates.listJwtTemplates(
             clientConfig,
             paginated,
             limit,
             offset,
-            options
+            options,
         )
     }
 
     /**
-     * Lists JWT templates, with an option to return paginated or unpaginated results. Use `limit` and `offset` to
-     * control the number of templates returned and the starting position.
+     * Lists JWT templates, with an option to return paginated or unpaginated results. Use `limit`
+     * and `offset` to control the number of templates returned and the starting position.
      */
     fun listPaginated(
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<JWTTemplate> {
         return dev.octri.showcase.clerk.methods.JwtTemplates.listJwtTemplatesPaginated(
             clientConfig,
             paginated,
             limit,
             offset,
-            options
+            options,
         )
     }
 
     /**
-     * Lists JWT templates, with an option to return paginated or unpaginated results. Use `limit` and `offset` to
-     * control the number of templates returned and the starting position.
+     * Lists JWT templates, with an option to return paginated or unpaginated results. Use `limit`
+     * and `offset` to control the number of templates returned and the starting position.
      */
     fun listPages(
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<JWTTemplate>, JWTTemplate>> {
         return dev.octri.showcase.clerk.methods.JwtTemplates.listJwtTemplatesPages(
             clientConfig,
             paginated,
             limit,
             offset,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a JWT template with the supplied name and claims. Include `name` and `claims`; set `lifetime` and
-     * `allowed_clock_skew` within their permitted ranges, and provide a signing algorithm and key when
-     * `custom_signing_key` is true. The response returns the created template.
+     * Creates a JWT template with the supplied name and claims. Include `name` and `claims`; set
+     * `lifetime` and `allowed_clock_skew` within their permitted ranges, and provide a signing
+     * algorithm and key when `custom_signing_key` is true. The response returns the created
+     * template.
      *
      * Create a new JWT template
      */
@@ -80,7 +81,7 @@ class JwtTemplatesNamespace(private val clientConfig: ClientConfig) {
         customSigningKey: Boolean? = null,
         signingAlgorithm: String? = null,
         signingKey: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): JWTTemplate {
         return dev.octri.showcase.clerk.methods.JwtTemplates.createJwtTemplate(
             clientConfig,
@@ -91,24 +92,28 @@ class JwtTemplatesNamespace(private val clientConfig: ClientConfig) {
             customSigningKey,
             signingAlgorithm,
             signingKey,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves the details of a JWT template by its identifier. Use `template_id` to select the template whose claims,
-     * lifetime, and signing configuration you need.
+     * Retrieves the details of a JWT template by its identifier. Use `template_id` to select the
+     * template whose claims, lifetime, and signing configuration you need.
      *
      * Retrieve the details of a given JWT template
      */
     suspend fun get(templateId: String, options: RequestOptions? = null): JWTTemplate {
-        return dev.octri.showcase.clerk.methods.JwtTemplates.getJwtTemplate(clientConfig, templateId, options)
+        return dev.octri.showcase.clerk.methods.JwtTemplates.getJwtTemplate(
+            clientConfig,
+            templateId,
+            options,
+        )
     }
 
     /**
      * Updates an existing JWT template's configuration. Include `name` and `claims`; `lifetime` and
-     * `allowed_clock_skew` must fall within their permitted ranges, and custom signing details are required when
-     * `custom_signing_key` is true. The response returns the updated template.
+     * `allowed_clock_skew` must fall within their permitted ranges, and custom signing details are
+     * required when `custom_signing_key` is true. The response returns the updated template.
      *
      * Updates an existing JWT template
      */
@@ -121,7 +126,7 @@ class JwtTemplatesNamespace(private val clientConfig: ClientConfig) {
         customSigningKey: Boolean? = null,
         signingAlgorithm: String? = null,
         signingKey: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): JWTTemplate {
         return dev.octri.showcase.clerk.methods.JwtTemplates.updateJwtTemplate(
             clientConfig,
@@ -133,46 +138,58 @@ class JwtTemplatesNamespace(private val clientConfig: ClientConfig) {
             customSigningKey,
             signingAlgorithm,
             signingKey,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a JWT template by its identifier. Use `template_id` to select the template to remove. The response
-     * indicates whether the template was deleted.
+     * Deletes a JWT template by its identifier. Use `template_id` to select the template to remove.
+     * The response indicates whether the template was deleted.
      */
     suspend fun delete(templateId: String, options: RequestOptions? = null): DeletedObject {
-        return dev.octri.showcase.clerk.methods.JwtTemplates.deleteJwtTemplate(clientConfig, templateId, options)
+        return dev.octri.showcase.clerk.methods.JwtTemplates.deleteJwtTemplate(
+            clientConfig,
+            templateId,
+            options,
+        )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [JwtTemplatesNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [JwtTemplatesNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists JWT templates, with an option to return paginated or unpaginated results. Use `limit` and `offset` to
-         * control the number of templates returned and the starting position.
+         * Lists JWT templates, with an option to return paginated or unpaginated results. Use
+         * `limit` and `offset` to control the number of templates returned and the starting
+         * position.
          */
         suspend fun list(
             paginated: Boolean? = null,
             limit: Long? = null,
             offset: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<JWTTemplate>> {
             return dev.octri.showcase.clerk.methods.JwtTemplates.listJwtTemplatesWithRawResponse(
                 clientConfig,
                 paginated,
                 limit,
                 offset,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a JWT template with the supplied name and claims. Include `name` and `claims`; set `lifetime` and
-         * `allowed_clock_skew` within their permitted ranges, and provide a signing algorithm and key when
-         * `custom_signing_key` is true. The response returns the created template.
+         * Creates a JWT template with the supplied name and claims. Include `name` and `claims`;
+         * set `lifetime` and `allowed_clock_skew` within their permitted ranges, and provide a
+         * signing algorithm and key when `custom_signing_key` is true. The response returns the
+         * created template.
          *
          * Create a new JWT template
          */
@@ -184,7 +201,7 @@ class JwtTemplatesNamespace(private val clientConfig: ClientConfig) {
             customSigningKey: Boolean? = null,
             signingAlgorithm: String? = null,
             signingKey: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<JWTTemplate> {
             return dev.octri.showcase.clerk.methods.JwtTemplates.createJwtTemplateWithRawResponse(
                 clientConfig,
@@ -195,28 +212,32 @@ class JwtTemplatesNamespace(private val clientConfig: ClientConfig) {
                 customSigningKey,
                 signingAlgorithm,
                 signingKey,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves the details of a JWT template by its identifier. Use `template_id` to select the template whose
-         * claims, lifetime, and signing configuration you need.
+         * Retrieves the details of a JWT template by its identifier. Use `template_id` to select
+         * the template whose claims, lifetime, and signing configuration you need.
          *
          * Retrieve the details of a given JWT template
          */
-        suspend fun get(templateId: String, options: RequestOptions? = null): SdkResponse<JWTTemplate> {
+        suspend fun get(
+            templateId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<JWTTemplate> {
             return dev.octri.showcase.clerk.methods.JwtTemplates.getJwtTemplateWithRawResponse(
                 clientConfig,
                 templateId,
-                options
+                options,
             )
         }
 
         /**
-         * Updates an existing JWT template's configuration. Include `name` and `claims`; `lifetime` and
-         * `allowed_clock_skew` must fall within their permitted ranges, and custom signing details are required when
-         * `custom_signing_key` is true. The response returns the updated template.
+         * Updates an existing JWT template's configuration. Include `name` and `claims`; `lifetime`
+         * and `allowed_clock_skew` must fall within their permitted ranges, and custom signing
+         * details are required when `custom_signing_key` is true. The response returns the updated
+         * template.
          *
          * Updates an existing JWT template
          */
@@ -229,7 +250,7 @@ class JwtTemplatesNamespace(private val clientConfig: ClientConfig) {
             customSigningKey: Boolean? = null,
             signingAlgorithm: String? = null,
             signingKey: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<JWTTemplate> {
             return dev.octri.showcase.clerk.methods.JwtTemplates.updateJwtTemplateWithRawResponse(
                 clientConfig,
@@ -241,21 +262,23 @@ class JwtTemplatesNamespace(private val clientConfig: ClientConfig) {
                 customSigningKey,
                 signingAlgorithm,
                 signingKey,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a JWT template by its identifier. Use `template_id` to select the template to remove. The response
-         * indicates whether the template was deleted.
+         * Deletes a JWT template by its identifier. Use `template_id` to select the template to
+         * remove. The response indicates whether the template was deleted.
          */
-        suspend fun delete(templateId: String, options: RequestOptions? = null): SdkResponse<DeletedObject> {
+        suspend fun delete(
+            templateId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<DeletedObject> {
             return dev.octri.showcase.clerk.methods.JwtTemplates.deleteJwtTemplateWithRawResponse(
                 clientConfig,
                 templateId,
-                options
+                options,
             )
         }
-
     }
 }

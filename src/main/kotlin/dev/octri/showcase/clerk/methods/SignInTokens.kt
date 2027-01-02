@@ -15,23 +15,22 @@ import dev.octri.showcase.clerk.models.SignInToken
 object SignInTokens {
 
     /**
-     * Creates a new sign-in token and associates it with the given user. By default, sign-in tokens expire in 30 days.
-     * You can optionally supply a different duration in seconds using the `expires_in_seconds` property.
+     * Creates a new sign-in token and associates it with the given user. By default, sign-in tokens
+     * expire in 30 days. You can optionally supply a different duration in seconds using the
+     * `expires_in_seconds` property.
      *
      * @param userId The ID of the user that can use the newly created sign in token
-     * @param orgId The ID of the organization to activate when the user signs in.
-     *   Organizations must be enabled for the instance, and the user must be a member
-     *   of the organization.
-     * @param expiresInSeconds Optional parameter to specify the life duration of the
-     *   sign in token in seconds. By default, the duration is 30 days, or 10 minutes
-     *   when `second_factor_verification` is set.
-     * @param secondFactorVerification Optional parameter that lets a user with a
-     *   second factor enabled complete the sign in without being prompted for it. When
-     *   omitted, redeeming the token completes only the first factor, and the user
-     *   must still complete their second factor. `fresh`: the second factor is treated
-     *   as verified at sign in. The session token's `fva` claim reports a second
-     *   factor age of 0. `stale`: the second factor is treated as unverified. The
-     *   session token's `fva` claim reports the maximum second…
+     * @param orgId The ID of the organization to activate when the user signs in. Organizations
+     *   must be enabled for the instance, and the user must be a member of the organization.
+     * @param expiresInSeconds Optional parameter to specify the life duration of the sign in token
+     *   in seconds. By default, the duration is 30 days, or 10 minutes when
+     *   `second_factor_verification` is set.
+     * @param secondFactorVerification Optional parameter that lets a user with a second factor
+     *   enabled complete the sign in without being prompted for it. When omitted, redeeming the
+     *   token completes only the first factor, and the user must still complete their second
+     *   factor. `fresh`: the second factor is treated as verified at sign in. The session token's
+     *   `fva` claim reports a second factor age of 0. `stale`: the second factor is treated as
+     *   unverified. The session token's `fva` claim reports the maximum second…
      */
     suspend fun createSignInToken(
         clientConfig: ClientConfig,
@@ -39,29 +38,37 @@ object SignInTokens {
         orgId: String? = null,
         expiresInSeconds: Long? = null,
         secondFactorVerification: CreateSignInTokenSecondFactorVerificationEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SignInToken {
         return createSignInTokenWithRawResponse(
-            clientConfig,
-            userId,
-            orgId,
-            expiresInSeconds,
-            secondFactorVerification,
-            options
-        ).data
+                clientConfig,
+                userId,
+                orgId,
+                expiresInSeconds,
+                secondFactorVerification,
+                options,
+            )
+            .data
     }
 
-    /** [createSignInToken], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createSignInToken], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun createSignInTokenWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
         orgId: String? = null,
         expiresInSeconds: Long? = null,
         secondFactorVerification: CreateSignInTokenSecondFactorVerificationEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SignInToken> {
         if (expiresInSeconds != null) {
-            Validation.validateRange("expires_in_seconds", expiresInSeconds, Validation.RangeOpts(min = 1.0))
+            Validation.validateRange(
+                "expires_in_seconds",
+                expiresInSeconds,
+                Validation.RangeOpts(min = 1.0),
+            )
         }
 
         return SdkClient.request<SignInToken>(
@@ -69,26 +76,29 @@ object SignInTokens {
                 "POST",
                 "/sign_in_tokens",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "user_id" to userId,
-                    "org_id" to SdkClient.omitIfNull(orgId),
-                    "expires_in_seconds" to
-                            SdkClient.omitIfNull(expiresInSeconds), "second_factor_verification" to
-                            SdkClient.omitIfNull(secondFactorVerification)),
+                body =
+                    SdkClient.bodyMap(
+                        "user_id" to userId,
+                        "org_id" to SdkClient.omitIfNull(orgId),
+                        "expires_in_seconds" to SdkClient.omitIfNull(expiresInSeconds),
+                        "second_factor_verification" to
+                            SdkClient.omitIfNull(secondFactorVerification),
+                    ),
                 operationId = "createSignInToken",
                 options = options,
-                errors = mapOf(
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Revokes a pending sign-in token. Use the `sign_in_token_id` path parameter to identify the token; a successful
-     * response returns the token with its updated status.
+     * Revokes a pending sign-in token. Use the `sign_in_token_id` path parameter to identify the
+     * token; a successful response returns the token with its updated status.
      *
      * Revokes a pending sign-in token
      *
@@ -97,16 +107,19 @@ object SignInTokens {
     suspend fun revokeSignInToken(
         clientConfig: ClientConfig,
         signInTokenId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SignInToken {
         return revokeSignInTokenWithRawResponse(clientConfig, signInTokenId, options).data
     }
 
-    /** [revokeSignInToken], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [revokeSignInToken], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun revokeSignInTokenWithRawResponse(
         clientConfig: ClientConfig,
         signInTokenId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SignInToken> {
         return SdkClient.request<SignInToken>(
             SdkClient.RequestSpec(
@@ -116,9 +129,8 @@ object SignInTokens {
                 config = clientConfig,
                 operationId = "revokeSignInToken",
                 options = options,
-                errors = mapOf("400" to ClerkErrors::class.java, "404" to ClerkErrors::class.java)
+                errors = mapOf("400" to ClerkErrors::class.java, "404" to ClerkErrors::class.java),
             )
         )
     }
-
 }

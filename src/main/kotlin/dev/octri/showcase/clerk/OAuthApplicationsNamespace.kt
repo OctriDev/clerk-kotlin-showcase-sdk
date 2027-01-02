@@ -11,16 +11,16 @@ import kotlinx.coroutines.flow.Flow
 
 class OAuthApplicationsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * This request returns the list of OAuth applications for an instance. Results can be paginated using the optional
-     * `limit` and `offset` query parameters. The OAuth applications are ordered by descending creation date. Most
-     * recent OAuth applications will be returned first.
+     * This request returns the list of OAuth applications for an instance. Results can be paginated
+     * using the optional `limit` and `offset` query parameters. The OAuth applications are ordered
+     * by descending creation date. Most recent OAuth applications will be returned first.
      */
     suspend fun list(
         limit: Long? = null,
         offset: Long? = null,
         orderBy: String? = null,
         nameQuery: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OAuthApplications {
         return dev.octri.showcase.clerk.methods.OAuthApplicationsMethods.listOAuthApplications(
             clientConfig,
@@ -28,43 +28,44 @@ class OAuthApplicationsNamespace(private val clientConfig: ClientConfig) {
             offset,
             orderBy,
             nameQuery,
-            options
+            options,
         )
     }
 
     /**
-     * This request returns the list of OAuth applications for an instance. Results can be paginated using the optional
-     * `limit` and `offset` query parameters. The OAuth applications are ordered by descending creation date. Most
-     * recent OAuth applications will be returned first.
+     * This request returns the list of OAuth applications for an instance. Results can be paginated
+     * using the optional `limit` and `offset` query parameters. The OAuth applications are ordered
+     * by descending creation date. Most recent OAuth applications will be returned first.
      */
     fun listPaginated(
         limit: Long? = null,
         offset: Long? = null,
         orderBy: String? = null,
         nameQuery: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OAuthApplication> {
-        return dev.octri.showcase.clerk.methods.OAuthApplicationsMethods.listOAuthApplicationsPaginated(
-            clientConfig,
-            limit,
-            offset,
-            orderBy,
-            nameQuery,
-            options
-        )
+        return dev.octri.showcase.clerk.methods.OAuthApplicationsMethods
+            .listOAuthApplicationsPaginated(
+                clientConfig,
+                limit,
+                offset,
+                orderBy,
+                nameQuery,
+                options,
+            )
     }
 
     /**
-     * This request returns the list of OAuth applications for an instance. Results can be paginated using the optional
-     * `limit` and `offset` query parameters. The OAuth applications are ordered by descending creation date. Most
-     * recent OAuth applications will be returned first.
+     * This request returns the list of OAuth applications for an instance. Results can be paginated
+     * using the optional `limit` and `offset` query parameters. The OAuth applications are ordered
+     * by descending creation date. Most recent OAuth applications will be returned first.
      */
     fun listPages(
         limit: Long? = null,
         offset: Long? = null,
         orderBy: String? = null,
         nameQuery: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<OAuthApplications, OAuthApplication>> {
         return dev.octri.showcase.clerk.methods.OAuthApplicationsMethods.listOAuthApplicationsPages(
             clientConfig,
@@ -72,13 +73,14 @@ class OAuthApplicationsNamespace(private val clientConfig: ClientConfig) {
             offset,
             orderBy,
             nameQuery,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a new OAuth application with the given name and callback URL for an instance. The callback URL must be a
-     * valid URL. All URL schemes are allowed such as ``, ``, `myapp://`, etc...
+     * Creates a new OAuth application with the given name and callback URL for an instance. The
+     * callback URL must be a valid URL. All URL schemes are allowed such as ``, ``, `myapp://`,
+     * etc...
      */
     suspend fun create(
         name: String,
@@ -92,7 +94,7 @@ class OAuthApplicationsNamespace(private val clientConfig: ClientConfig) {
         adoptAudienceResource: Boolean? = null,
         deviceAuthorizationGrantEnabled: Boolean? = null,
         public: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OAuthApplicationWithSecret {
         return dev.octri.showcase.clerk.methods.OAuthApplicationsMethods.createOAuthApplication(
             clientConfig,
@@ -107,25 +109,24 @@ class OAuthApplicationsNamespace(private val clientConfig: ClientConfig) {
             adoptAudienceResource,
             deviceAuthorizationGrantEnabled,
             public,
-            options
+            options,
         )
     }
 
-    /**
-     * Fetches the OAuth application whose ID matches the provided `id` in the path.
-     */
+    /** Fetches the OAuth application whose ID matches the provided `id` in the path. */
     suspend fun get(oauthApplicationId: String, options: RequestOptions? = null): OAuthApplication {
         return dev.octri.showcase.clerk.methods.OAuthApplicationsMethods.getOAuthApplication(
             clientConfig,
             oauthApplicationId,
-            options
+            options,
         )
     }
 
     /**
-     * Updates an existing OAuth application with the properties you provide. Use `scopes` to replace the application's
-     * complete built-in and custom scope ceiling, rather than adding individual scopes. Include required built-in
-     * scopes and use custom scope keys from the instance OAuth scope catalog.
+     * Updates an existing OAuth application with the properties you provide. Use `scopes` to
+     * replace the application's complete built-in and custom scope ceiling, rather than adding
+     * individual scopes. Include required built-in scopes and use custom scope keys from the
+     * instance OAuth scope catalog.
      *
      * Updates an existing OAuth application
      */
@@ -142,7 +143,7 @@ class OAuthApplicationsNamespace(private val clientConfig: ClientConfig) {
         adoptAudienceResource: Boolean? = null,
         deviceAuthorizationGrantEnabled: Boolean? = null,
         public: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OAuthApplication {
         return dev.octri.showcase.clerk.methods.OAuthApplicationsMethods.updateOAuthApplication(
             clientConfig,
@@ -158,100 +159,118 @@ class OAuthApplicationsNamespace(private val clientConfig: ClientConfig) {
             adoptAudienceResource,
             deviceAuthorizationGrantEnabled,
             public,
-            options
+            options,
         )
     }
 
-    /**
-     * Deletes the given OAuth application. This is not reversible.
-     */
+    /** Deletes the given OAuth application. This is not reversible. */
     suspend fun delete(oauthApplicationId: String, options: RequestOptions? = null): DeletedObject {
         return dev.octri.showcase.clerk.methods.OAuthApplicationsMethods.deleteOAuthApplication(
             clientConfig,
             oauthApplicationId,
-            options
+            options,
         )
     }
 
     /**
-     * Uploads an image to set or replace an OAuth application's logo. Send the request as `multipart/form-data` with
-     * the image in the `file` field; supported types are JPEG, PNG, GIF, and WebP, and the file must not exceed 10 MB.
-     * You can provide `uploader_user_id` to credit a user with the upload.
+     * Uploads an image to set or replace an OAuth application's logo. Send the request as
+     * `multipart/form-data` with the image in the `file` field; supported types are JPEG, PNG, GIF,
+     * and WebP, and the file must not exceed 10 MB. You can provide `uploader_user_id` to credit a
+     * user with the upload.
      *
      * Set or replace an OAuth application's logo by uploading an image file. This endpoint uses the
-     * `multipart/form-data` request content type and accepts a file of image type. The file size cannot exceed 10MB.
-     * Only the following file content types are supported: `image/jpeg`, `image/png`, `image/gif`, `image/webp`.
+     * `multipart/form-data` request content type and accepts a file of image type. The file size
+     * cannot exceed 10MB. Only the following file content types are supported: `image/jpeg`,
+     * `image/png`, `image/gif`, `image/webp`.
      */
     suspend fun uploadLogo(
         oauthApplicationId: String,
         file: SdkClient.UploadFile,
         uploaderUserId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OAuthApplication {
         return dev.octri.showcase.clerk.methods.OAuthApplicationsMethods.uploadOAuthApplicationLogo(
             clientConfig,
             oauthApplicationId,
             file,
             uploaderUserId,
-            options
+            options,
         )
     }
 
     /**
-     * Rotates the OAuth application's client secret. When the client secret is rotated, make sure to update it in
-     * authorized OAuth clients.
+     * Rotates the OAuth application's client secret. When the client secret is rotated, make sure
+     * to update it in authorized OAuth clients.
      */
-    suspend fun rotateSecret(oauthApplicationId: String, options: RequestOptions? = null): OAuthApplicationWithSecret {
-        return dev.octri.showcase.clerk.methods.OAuthApplicationsMethods.rotateOAuthApplicationSecret(
-            clientConfig,
-            oauthApplicationId,
-            options
-        )
+    suspend fun rotateSecret(
+        oauthApplicationId: String,
+        options: RequestOptions? = null,
+    ): OAuthApplicationWithSecret {
+        return dev.octri.showcase.clerk.methods.OAuthApplicationsMethods
+            .rotateOAuthApplicationSecret(
+                clientConfig,
+                oauthApplicationId,
+                options,
+            )
     }
 
     /**
-     * Revoke both OAuth access token and refresh token for the associated grant for the given OAuth application. The
-     * request may specify either token. JWT access tokens cannot be revoked.
+     * Revoke both OAuth access token and refresh token for the associated grant for the given OAuth
+     * application. The request may specify either token. JWT access tokens cannot be revoked.
      */
-    suspend fun revokeToken(oauthApplicationId: String, token: String, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.clerk.methods.OAuthApplicationsMethods.revokeOAuthApplicationToken(
-            clientConfig,
-            oauthApplicationId,
-            token,
-            options
-        )
+    suspend fun revokeToken(
+        oauthApplicationId: String,
+        token: String,
+        options: RequestOptions? = null,
+    ): Unit {
+        return dev.octri.showcase.clerk.methods.OAuthApplicationsMethods
+            .revokeOAuthApplicationToken(
+                clientConfig,
+                oauthApplicationId,
+                token,
+                options,
+            )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [OAuthApplicationsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [OAuthApplicationsNamespace], returning the [SdkResponse] envelope around
+     * each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * This request returns the list of OAuth applications for an instance. Results can be paginated using the
-         * optional `limit` and `offset` query parameters. The OAuth applications are ordered by descending creation
-         * date. Most recent OAuth applications will be returned first.
+         * This request returns the list of OAuth applications for an instance. Results can be
+         * paginated using the optional `limit` and `offset` query parameters. The OAuth
+         * applications are ordered by descending creation date. Most recent OAuth applications will
+         * be returned first.
          */
         suspend fun list(
             limit: Long? = null,
             offset: Long? = null,
             orderBy: String? = null,
             nameQuery: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OAuthApplications> {
-            return dev.octri.showcase.clerk.methods.OAuthApplicationsMethods.listOAuthApplicationsWithRawResponse(
-                clientConfig,
-                limit,
-                offset,
-                orderBy,
-                nameQuery,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.OAuthApplicationsMethods
+                .listOAuthApplicationsWithRawResponse(
+                    clientConfig,
+                    limit,
+                    offset,
+                    orderBy,
+                    nameQuery,
+                    options,
+                )
         }
 
         /**
-         * Creates a new OAuth application with the given name and callback URL for an instance. The callback URL must
-         * be a valid URL. All URL schemes are allowed such as ``, ``, `myapp://`, etc...
+         * Creates a new OAuth application with the given name and callback URL for an instance. The
+         * callback URL must be a valid URL. All URL schemes are allowed such as ``, ``, `myapp://`,
+         * etc...
          */
         suspend fun create(
             name: String,
@@ -265,40 +284,44 @@ class OAuthApplicationsNamespace(private val clientConfig: ClientConfig) {
             adoptAudienceResource: Boolean? = null,
             deviceAuthorizationGrantEnabled: Boolean? = null,
             public: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OAuthApplicationWithSecret> {
-            return dev.octri.showcase.clerk.methods.OAuthApplicationsMethods.createOAuthApplicationWithRawResponse(
-                clientConfig,
-                name,
-                redirectUris,
-                callbackUrl,
-                scopes,
-                consentScreenEnabled,
-                pkceRequired,
-                audienceUri,
-                tokenExchangeEnabled,
-                adoptAudienceResource,
-                deviceAuthorizationGrantEnabled,
-                public,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.OAuthApplicationsMethods
+                .createOAuthApplicationWithRawResponse(
+                    clientConfig,
+                    name,
+                    redirectUris,
+                    callbackUrl,
+                    scopes,
+                    consentScreenEnabled,
+                    pkceRequired,
+                    audienceUri,
+                    tokenExchangeEnabled,
+                    adoptAudienceResource,
+                    deviceAuthorizationGrantEnabled,
+                    public,
+                    options,
+                )
+        }
+
+        /** Fetches the OAuth application whose ID matches the provided `id` in the path. */
+        suspend fun get(
+            oauthApplicationId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<OAuthApplication> {
+            return dev.octri.showcase.clerk.methods.OAuthApplicationsMethods
+                .getOAuthApplicationWithRawResponse(
+                    clientConfig,
+                    oauthApplicationId,
+                    options,
+                )
         }
 
         /**
-         * Fetches the OAuth application whose ID matches the provided `id` in the path.
-         */
-        suspend fun get(oauthApplicationId: String, options: RequestOptions? = null): SdkResponse<OAuthApplication> {
-            return dev.octri.showcase.clerk.methods.OAuthApplicationsMethods.getOAuthApplicationWithRawResponse(
-                clientConfig,
-                oauthApplicationId,
-                options
-            )
-        }
-
-        /**
-         * Updates an existing OAuth application with the properties you provide. Use `scopes` to replace the
-         * application's complete built-in and custom scope ceiling, rather than adding individual scopes. Include
-         * required built-in scopes and use custom scope keys from the instance OAuth scope catalog.
+         * Updates an existing OAuth application with the properties you provide. Use `scopes` to
+         * replace the application's complete built-in and custom scope ceiling, rather than adding
+         * individual scopes. Include required built-in scopes and use custom scope keys from the
+         * instance OAuth scope catalog.
          *
          * Updates an existing OAuth application
          */
@@ -315,93 +338,100 @@ class OAuthApplicationsNamespace(private val clientConfig: ClientConfig) {
             adoptAudienceResource: Boolean? = null,
             deviceAuthorizationGrantEnabled: Boolean? = null,
             public: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OAuthApplication> {
-            return dev.octri.showcase.clerk.methods.OAuthApplicationsMethods.updateOAuthApplicationWithRawResponse(
-                clientConfig,
-                oauthApplicationId,
-                name,
-                redirectUris,
-                callbackUrl,
-                scopes,
-                consentScreenEnabled,
-                pkceRequired,
-                audienceUri,
-                tokenExchangeEnabled,
-                adoptAudienceResource,
-                deviceAuthorizationGrantEnabled,
-                public,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.OAuthApplicationsMethods
+                .updateOAuthApplicationWithRawResponse(
+                    clientConfig,
+                    oauthApplicationId,
+                    name,
+                    redirectUris,
+                    callbackUrl,
+                    scopes,
+                    consentScreenEnabled,
+                    pkceRequired,
+                    audienceUri,
+                    tokenExchangeEnabled,
+                    adoptAudienceResource,
+                    deviceAuthorizationGrantEnabled,
+                    public,
+                    options,
+                )
+        }
+
+        /** Deletes the given OAuth application. This is not reversible. */
+        suspend fun delete(
+            oauthApplicationId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<DeletedObject> {
+            return dev.octri.showcase.clerk.methods.OAuthApplicationsMethods
+                .deleteOAuthApplicationWithRawResponse(
+                    clientConfig,
+                    oauthApplicationId,
+                    options,
+                )
         }
 
         /**
-         * Deletes the given OAuth application. This is not reversible.
-         */
-        suspend fun delete(oauthApplicationId: String, options: RequestOptions? = null): SdkResponse<DeletedObject> {
-            return dev.octri.showcase.clerk.methods.OAuthApplicationsMethods.deleteOAuthApplicationWithRawResponse(
-                clientConfig,
-                oauthApplicationId,
-                options
-            )
-        }
-
-        /**
-         * Uploads an image to set or replace an OAuth application's logo. Send the request as `multipart/form-data`
-         * with the image in the `file` field; supported types are JPEG, PNG, GIF, and WebP, and the file must not
-         * exceed 10 MB. You can provide `uploader_user_id` to credit a user with the upload.
+         * Uploads an image to set or replace an OAuth application's logo. Send the request as
+         * `multipart/form-data` with the image in the `file` field; supported types are JPEG, PNG,
+         * GIF, and WebP, and the file must not exceed 10 MB. You can provide `uploader_user_id` to
+         * credit a user with the upload.
          *
-         * Set or replace an OAuth application's logo by uploading an image file. This endpoint uses the
-         * `multipart/form-data` request content type and accepts a file of image type. The file size cannot exceed
-         * 10MB. Only the following file content types are supported: `image/jpeg`, `image/png`, `image/gif`,
-         * `image/webp`.
+         * Set or replace an OAuth application's logo by uploading an image file. This endpoint uses
+         * the `multipart/form-data` request content type and accepts a file of image type. The file
+         * size cannot exceed 10MB. Only the following file content types are supported:
+         * `image/jpeg`, `image/png`, `image/gif`, `image/webp`.
          */
         suspend fun uploadLogo(
             oauthApplicationId: String,
             file: SdkClient.UploadFile,
             uploaderUserId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OAuthApplication> {
-            return dev.octri.showcase.clerk.methods.OAuthApplicationsMethods.uploadOAuthApplicationLogoWithRawResponse(
-                clientConfig,
-                oauthApplicationId,
-                file,
-                uploaderUserId,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.OAuthApplicationsMethods
+                .uploadOAuthApplicationLogoWithRawResponse(
+                    clientConfig,
+                    oauthApplicationId,
+                    file,
+                    uploaderUserId,
+                    options,
+                )
         }
 
         /**
-         * Rotates the OAuth application's client secret. When the client secret is rotated, make sure to update it in
-         * authorized OAuth clients.
+         * Rotates the OAuth application's client secret. When the client secret is rotated, make
+         * sure to update it in authorized OAuth clients.
          */
         suspend fun rotateSecret(
             oauthApplicationId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OAuthApplicationWithSecret> {
-            return dev.octri.showcase.clerk.methods.OAuthApplicationsMethods.rotateOAuthApplicationSecretWithRawResponse(
-                clientConfig,
-                oauthApplicationId,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.OAuthApplicationsMethods
+                .rotateOAuthApplicationSecretWithRawResponse(
+                    clientConfig,
+                    oauthApplicationId,
+                    options,
+                )
         }
 
         /**
-         * Revoke both OAuth access token and refresh token for the associated grant for the given OAuth application.
-         * The request may specify either token. JWT access tokens cannot be revoked.
+         * Revoke both OAuth access token and refresh token for the associated grant for the given
+         * OAuth application. The request may specify either token. JWT access tokens cannot be
+         * revoked.
          */
         suspend fun revokeToken(
             oauthApplicationId: String,
             token: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.clerk.methods.OAuthApplicationsMethods.revokeOAuthApplicationTokenWithRawResponse(
-                clientConfig,
-                oauthApplicationId,
-                token,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.OAuthApplicationsMethods
+                .revokeOAuthApplicationTokenWithRawResponse(
+                    clientConfig,
+                    oauthApplicationId,
+                    token,
+                    options,
+                )
         }
-
     }
 }

@@ -12,13 +12,12 @@ import kotlinx.coroutines.flow.Flow
 
 class SamlConnectionsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Returns the list of SAML Connections for an instance. Results can be paginated using the optional `limit` and
-     * `offset` query parameters. The SAML Connections are ordered by descending creation date and the most recent will
-     * be returned first. Deprecated: Use the Enterprise Connections API instead. This endpoint will be removed in
-     * future versions.
+     * Returns the list of SAML Connections for an instance. Results can be paginated using the
+     * optional `limit` and `offset` query parameters. The SAML Connections are ordered by
+     * descending creation date and the most recent will be returned first. Deprecated: Use the
+     * Enterprise Connections API instead. This endpoint will be removed in future versions.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -28,7 +27,7 @@ class SamlConnectionsNamespace(private val clientConfig: ClientConfig) {
         query: String? = null,
         orderBy: String? = null,
         organizationId: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SAMLConnections {
         return dev.octri.showcase.clerk.methods.SamlConnectionsMethods.listSamlConnections(
             clientConfig,
@@ -37,18 +36,17 @@ class SamlConnectionsNamespace(private val clientConfig: ClientConfig) {
             query,
             orderBy,
             organizationId,
-            options
+            options,
         )
     }
 
     /**
-     * Returns the list of SAML Connections for an instance. Results can be paginated using the optional `limit` and
-     * `offset` query parameters. The SAML Connections are ordered by descending creation date and the most recent will
-     * be returned first. Deprecated: Use the Enterprise Connections API instead. This endpoint will be removed in
-     * future versions.
+     * Returns the list of SAML Connections for an instance. Results can be paginated using the
+     * optional `limit` and `offset` query parameters. The SAML Connections are ordered by
+     * descending creation date and the most recent will be returned first. Deprecated: Use the
+     * Enterprise Connections API instead. This endpoint will be removed in future versions.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -58,7 +56,7 @@ class SamlConnectionsNamespace(private val clientConfig: ClientConfig) {
         query: String? = null,
         orderBy: String? = null,
         organizationId: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SAMLConnection> {
         return dev.octri.showcase.clerk.methods.SamlConnectionsMethods.listSamlConnectionsPaginated(
             clientConfig,
@@ -67,18 +65,17 @@ class SamlConnectionsNamespace(private val clientConfig: ClientConfig) {
             query,
             orderBy,
             organizationId,
-            options
+            options,
         )
     }
 
     /**
-     * Returns the list of SAML Connections for an instance. Results can be paginated using the optional `limit` and
-     * `offset` query parameters. The SAML Connections are ordered by descending creation date and the most recent will
-     * be returned first. Deprecated: Use the Enterprise Connections API instead. This endpoint will be removed in
-     * future versions.
+     * Returns the list of SAML Connections for an instance. Results can be paginated using the
+     * optional `limit` and `offset` query parameters. The SAML Connections are ordered by
+     * descending creation date and the most recent will be returned first. Deprecated: Use the
+     * Enterprise Connections API instead. This endpoint will be removed in future versions.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -88,7 +85,7 @@ class SamlConnectionsNamespace(private val clientConfig: ClientConfig) {
         query: String? = null,
         orderBy: String? = null,
         organizationId: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<SAMLConnections, SAMLConnection>> {
         return dev.octri.showcase.clerk.methods.SamlConnectionsMethods.listSamlConnectionsPages(
             clientConfig,
@@ -97,16 +94,15 @@ class SamlConnectionsNamespace(private val clientConfig: ClientConfig) {
             query,
             orderBy,
             organizationId,
-            options
+            options,
         )
     }
 
     /**
-     * Create a new SAML Connection. Deprecated: Use the Enterprise Connections API instead. This endpoint will be
-     * removed in future versions.
+     * Create a new SAML Connection. Deprecated: Use the Enterprise Connections API instead. This
+     * endpoint will be removed in future versions.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -122,11 +118,14 @@ class SamlConnectionsNamespace(private val clientConfig: ClientConfig) {
         idpMetadataUrl: String? = null,
         idpMetadata: String? = null,
         organizationId: String? = null,
-        attributeMapping: dev.octri.showcase.clerk.methods.SamlConnectionsMethods.CreateSAMLConnectionAttributeMapping? =
+        attributeMapping:
+            dev.octri.showcase.clerk.methods.SamlConnectionsMethods.CreateSAMLConnectionAttributeMapping? =
             null,
         forceAuthn: Boolean? = null,
-        loginHint: dev.octri.showcase.clerk.methods.SamlConnectionsMethods.CreateSAMLConnectionLoginHint? = null,
-        options: RequestOptions? = null
+        loginHint:
+            dev.octri.showcase.clerk.methods.SamlConnectionsMethods.CreateSAMLConnectionLoginHint? =
+            null,
+        options: RequestOptions? = null,
     ): SAMLConnection {
         return dev.octri.showcase.clerk.methods.SamlConnectionsMethods.createSamlConnection(
             clientConfig,
@@ -144,16 +143,16 @@ class SamlConnectionsNamespace(private val clientConfig: ClientConfig) {
             attributeMapping,
             forceAuthn,
             loginHint,
-            options
+            options,
         )
     }
 
     /**
-     * Fetches the SAML Connection whose ID matches the provided `saml_connection_id` in the path. Deprecated: Use the
-     * Enterprise Connections API instead. This endpoint will be removed in future versions.
+     * Fetches the SAML Connection whose ID matches the provided `saml_connection_id` in the path.
+     * Deprecated: Use the Enterprise Connections API instead. This endpoint will be removed in
+     * future versions.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -161,16 +160,15 @@ class SamlConnectionsNamespace(private val clientConfig: ClientConfig) {
         return dev.octri.showcase.clerk.methods.SamlConnectionsMethods.getSamlConnection(
             clientConfig,
             samlConnectionId,
-            options
+            options,
         )
     }
 
     /**
-     * Updates the SAML Connection whose ID matches the provided `id` in the path. Deprecated: Use the Enterprise
-     * Connections API instead. This endpoint will be removed in future versions.
+     * Updates the SAML Connection whose ID matches the provided `id` in the path. Deprecated: Use
+     * the Enterprise Connections API instead. This endpoint will be removed in future versions.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -186,7 +184,8 @@ class SamlConnectionsNamespace(private val clientConfig: ClientConfig) {
         idpMetadataUrl: String? = null,
         idpMetadata: String? = null,
         organizationId: String? = null,
-        attributeMapping: dev.octri.showcase.clerk.methods.SamlConnectionsMethods.UpdateSAMLConnectionAttributeMapping? =
+        attributeMapping:
+            dev.octri.showcase.clerk.methods.SamlConnectionsMethods.UpdateSAMLConnectionAttributeMapping? =
             null,
         active: Boolean? = null,
         syncUserAttributes: Boolean? = null,
@@ -195,9 +194,11 @@ class SamlConnectionsNamespace(private val clientConfig: ClientConfig) {
         disableAdditionalIdentifications: Boolean? = null,
         allowOrganizationAccountLinking: Boolean? = null,
         forceAuthn: Boolean? = null,
-        loginHint: dev.octri.showcase.clerk.methods.SamlConnectionsMethods.UpdateSAMLConnectionLoginHint? = null,
+        loginHint:
+            dev.octri.showcase.clerk.methods.SamlConnectionsMethods.UpdateSAMLConnectionLoginHint? =
+            null,
         consentVerifiedDomainsDeletion: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SAMLConnection {
         return dev.octri.showcase.clerk.methods.SamlConnectionsMethods.updateSamlConnection(
             clientConfig,
@@ -222,16 +223,15 @@ class SamlConnectionsNamespace(private val clientConfig: ClientConfig) {
             forceAuthn,
             loginHint,
             consentVerifiedDomainsDeletion,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes the SAML Connection whose ID matches the provided `id` in the path. Deprecated: Use the Enterprise
-     * Connections API instead. This endpoint will be removed in future versions.
+     * Deletes the SAML Connection whose ID matches the provided `id` in the path. Deprecated: Use
+     * the Enterprise Connections API instead. This endpoint will be removed in future versions.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -239,23 +239,28 @@ class SamlConnectionsNamespace(private val clientConfig: ClientConfig) {
         return dev.octri.showcase.clerk.methods.SamlConnectionsMethods.deleteSamlConnection(
             clientConfig,
             samlConnectionId,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [SamlConnectionsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [SamlConnectionsNamespace], returning the [SdkResponse] envelope around
+     * each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Returns the list of SAML Connections for an instance. Results can be paginated using the optional `limit` and
-         * `offset` query parameters. The SAML Connections are ordered by descending creation date and the most recent
-         * will be returned first. Deprecated: Use the Enterprise Connections API instead. This endpoint will be removed
-         * in future versions.
+         * Returns the list of SAML Connections for an instance. Results can be paginated using the
+         * optional `limit` and `offset` query parameters. The SAML Connections are ordered by
+         * descending creation date and the most recent will be returned first. Deprecated: Use the
+         * Enterprise Connections API instead. This endpoint will be removed in future versions.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
@@ -265,25 +270,25 @@ class SamlConnectionsNamespace(private val clientConfig: ClientConfig) {
             query: String? = null,
             orderBy: String? = null,
             organizationId: List<String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<SAMLConnections> {
-            return dev.octri.showcase.clerk.methods.SamlConnectionsMethods.listSamlConnectionsWithRawResponse(
-                clientConfig,
-                limit,
-                offset,
-                query,
-                orderBy,
-                organizationId,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.SamlConnectionsMethods
+                .listSamlConnectionsWithRawResponse(
+                    clientConfig,
+                    limit,
+                    offset,
+                    query,
+                    orderBy,
+                    organizationId,
+                    options,
+                )
         }
 
         /**
-         * Create a new SAML Connection. Deprecated: Use the Enterprise Connections API instead. This endpoint will be
-         * removed in future versions.
+         * Create a new SAML Connection. Deprecated: Use the Enterprise Connections API instead.
+         * This endpoint will be removed in future versions.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
@@ -299,55 +304,63 @@ class SamlConnectionsNamespace(private val clientConfig: ClientConfig) {
             idpMetadataUrl: String? = null,
             idpMetadata: String? = null,
             organizationId: String? = null,
-            attributeMapping: dev.octri.showcase.clerk.methods.SamlConnectionsMethods.CreateSAMLConnectionAttributeMapping? =
+            attributeMapping:
+                dev.octri.showcase.clerk.methods.SamlConnectionsMethods.CreateSAMLConnectionAttributeMapping? =
                 null,
             forceAuthn: Boolean? = null,
-            loginHint: dev.octri.showcase.clerk.methods.SamlConnectionsMethods.CreateSAMLConnectionLoginHint? = null,
-            options: RequestOptions? = null
+            loginHint:
+                dev.octri.showcase.clerk.methods.SamlConnectionsMethods.CreateSAMLConnectionLoginHint? =
+                null,
+            options: RequestOptions? = null,
         ): SdkResponse<SAMLConnection> {
-            return dev.octri.showcase.clerk.methods.SamlConnectionsMethods.createSamlConnectionWithRawResponse(
-                clientConfig,
-                name,
-                provider,
-                domain,
-                domains,
-                idpEntityId,
-                idpSsoUrl,
-                idpCertificate,
-                idpCertificates,
-                idpMetadataUrl,
-                idpMetadata,
-                organizationId,
-                attributeMapping,
-                forceAuthn,
-                loginHint,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.SamlConnectionsMethods
+                .createSamlConnectionWithRawResponse(
+                    clientConfig,
+                    name,
+                    provider,
+                    domain,
+                    domains,
+                    idpEntityId,
+                    idpSsoUrl,
+                    idpCertificate,
+                    idpCertificates,
+                    idpMetadataUrl,
+                    idpMetadata,
+                    organizationId,
+                    attributeMapping,
+                    forceAuthn,
+                    loginHint,
+                    options,
+                )
         }
 
         /**
-         * Fetches the SAML Connection whose ID matches the provided `saml_connection_id` in the path. Deprecated: Use
-         * the Enterprise Connections API instead. This endpoint will be removed in future versions.
+         * Fetches the SAML Connection whose ID matches the provided `saml_connection_id` in the
+         * path. Deprecated: Use the Enterprise Connections API instead. This endpoint will be
+         * removed in future versions.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
-        suspend fun get(samlConnectionId: String, options: RequestOptions? = null): SdkResponse<SAMLConnection> {
-            return dev.octri.showcase.clerk.methods.SamlConnectionsMethods.getSamlConnectionWithRawResponse(
-                clientConfig,
-                samlConnectionId,
-                options
-            )
+        suspend fun get(
+            samlConnectionId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<SAMLConnection> {
+            return dev.octri.showcase.clerk.methods.SamlConnectionsMethods
+                .getSamlConnectionWithRawResponse(
+                    clientConfig,
+                    samlConnectionId,
+                    options,
+                )
         }
 
         /**
-         * Updates the SAML Connection whose ID matches the provided `id` in the path. Deprecated: Use the Enterprise
-         * Connections API instead. This endpoint will be removed in future versions.
+         * Updates the SAML Connection whose ID matches the provided `id` in the path. Deprecated:
+         * Use the Enterprise Connections API instead. This endpoint will be removed in future
+         * versions.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
@@ -363,7 +376,8 @@ class SamlConnectionsNamespace(private val clientConfig: ClientConfig) {
             idpMetadataUrl: String? = null,
             idpMetadata: String? = null,
             organizationId: String? = null,
-            attributeMapping: dev.octri.showcase.clerk.methods.SamlConnectionsMethods.UpdateSAMLConnectionAttributeMapping? =
+            attributeMapping:
+                dev.octri.showcase.clerk.methods.SamlConnectionsMethods.UpdateSAMLConnectionAttributeMapping? =
                 null,
             active: Boolean? = null,
             syncUserAttributes: Boolean? = null,
@@ -372,53 +386,59 @@ class SamlConnectionsNamespace(private val clientConfig: ClientConfig) {
             disableAdditionalIdentifications: Boolean? = null,
             allowOrganizationAccountLinking: Boolean? = null,
             forceAuthn: Boolean? = null,
-            loginHint: dev.octri.showcase.clerk.methods.SamlConnectionsMethods.UpdateSAMLConnectionLoginHint? = null,
+            loginHint:
+                dev.octri.showcase.clerk.methods.SamlConnectionsMethods.UpdateSAMLConnectionLoginHint? =
+                null,
             consentVerifiedDomainsDeletion: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<SAMLConnection> {
-            return dev.octri.showcase.clerk.methods.SamlConnectionsMethods.updateSamlConnectionWithRawResponse(
-                clientConfig,
-                samlConnectionId,
-                name,
-                domain,
-                domains,
-                idpEntityId,
-                idpSsoUrl,
-                idpCertificate,
-                idpCertificates,
-                idpMetadataUrl,
-                idpMetadata,
-                organizationId,
-                attributeMapping,
-                active,
-                syncUserAttributes,
-                allowSubdomains,
-                allowIdpInitiated,
-                disableAdditionalIdentifications,
-                allowOrganizationAccountLinking,
-                forceAuthn,
-                loginHint,
-                consentVerifiedDomainsDeletion,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.SamlConnectionsMethods
+                .updateSamlConnectionWithRawResponse(
+                    clientConfig,
+                    samlConnectionId,
+                    name,
+                    domain,
+                    domains,
+                    idpEntityId,
+                    idpSsoUrl,
+                    idpCertificate,
+                    idpCertificates,
+                    idpMetadataUrl,
+                    idpMetadata,
+                    organizationId,
+                    attributeMapping,
+                    active,
+                    syncUserAttributes,
+                    allowSubdomains,
+                    allowIdpInitiated,
+                    disableAdditionalIdentifications,
+                    allowOrganizationAccountLinking,
+                    forceAuthn,
+                    loginHint,
+                    consentVerifiedDomainsDeletion,
+                    options,
+                )
         }
 
         /**
-         * Deletes the SAML Connection whose ID matches the provided `id` in the path. Deprecated: Use the Enterprise
-         * Connections API instead. This endpoint will be removed in future versions.
+         * Deletes the SAML Connection whose ID matches the provided `id` in the path. Deprecated:
+         * Use the Enterprise Connections API instead. This endpoint will be removed in future
+         * versions.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
-        suspend fun delete(samlConnectionId: String, options: RequestOptions? = null): SdkResponse<DeletedObject> {
-            return dev.octri.showcase.clerk.methods.SamlConnectionsMethods.deleteSamlConnectionWithRawResponse(
-                clientConfig,
-                samlConnectionId,
-                options
-            )
+        suspend fun delete(
+            samlConnectionId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<DeletedObject> {
+            return dev.octri.showcase.clerk.methods.SamlConnectionsMethods
+                .deleteSamlConnectionWithRawResponse(
+                    clientConfig,
+                    samlConnectionId,
+                    options,
+                )
         }
-
     }
 }

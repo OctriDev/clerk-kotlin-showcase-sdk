@@ -10,37 +10,28 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.clerk.SdkResource
 
 data class AdjustCreditBalanceRequest(
-    /**
-     * The credit amount in cents. Must be greater than zero.
-     */
+    /** The credit amount in cents. Must be greater than zero. */
     val amount: Long,
-    /**
-     * Whether to increase or decrease the credit balance.
-     */
+    /** Whether to increase or decrease the credit balance. */
     val action: AdjustCreditBalanceRequestActionEnum,
     /**
-     * A unique key to ensure the adjustment is applied only once. Repeated requests with the same key return the
-     * original ledger entry.
+     * A unique key to ensure the adjustment is applied only once. Repeated requests with the same
+     * key return the original ledger entry.
      */
     @JsonProperty("idempotency_key") val idempotencyKey: String,
-    /**
-     * The currency code (e.g. "USD"). Defaults to USD if not provided.
-     */
+    /** The currency code (e.g. "USD"). Defaults to USD if not provided. */
     val currency: String? = null,
-    /**
-     * An optional note to attach to the ledger entry.
-     */
-    val note: String? = null
+    /** An optional note to attach to the ledger entry. */
+    val note: String? = null,
 ) : SdkResource()
 
-/**
- * Whether to increase or decrease the credit balance.
- */
-class AdjustCreditBalanceRequestActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AdjustCreditBalanceRequestActionEnum && value == other.value
+/** Whether to increase or decrease the credit balance. */
+class AdjustCreditBalanceRequestActionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AdjustCreditBalanceRequestActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -49,7 +40,8 @@ class AdjustCreditBalanceRequestActionEnum private constructor(
         @JvmField val DECREASE = AdjustCreditBalanceRequestActionEnum("decrease")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AdjustCreditBalanceRequestActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AdjustCreditBalanceRequestActionEnum(value)
     }
 }
 
@@ -58,44 +50,31 @@ data class DeletedObject(
     val deleted: Boolean,
     val id: String? = null,
     val slug: String? = null,
-    @JsonProperty("external_id") val externalId: String? = null
+    @JsonProperty("external_id") val externalId: String? = null,
 ) : SdkResource()
 
 data class FeatureResponse(
-    /**
-     * String representing the object's type. Objects of the same type share the same value.
-     */
+    /** String representing the object's type. Objects of the same type share the same value. */
     @JsonProperty("object") val `object`: FeatureResponseObjectEnum,
-    /**
-     * Unique identifier for the feature.
-     */
+    /** Unique identifier for the feature. */
     val id: String,
-    /**
-     * The name of the feature.
-     */
+    /** The name of the feature. */
     val name: String,
-    /**
-     * The description of the feature.
-     */
+    /** The description of the feature. */
     @get:JsonInclude val description: String?,
-    /**
-     * The URL-friendly slug for the feature.
-     */
+    /** The URL-friendly slug for the feature. */
     val slug: String,
-    /**
-     * The URL of the feature's avatar image.
-     */
-    @get:JsonInclude @JsonProperty("avatar_url") val avatarUrl: String?
+    /** The URL of the feature's avatar image. */
+    @get:JsonInclude @JsonProperty("avatar_url") val avatarUrl: String?,
 ) : SdkResource()
 
-/**
- * String representing the object's type. Objects of the same type share the same value.
- */
-class FeatureResponseObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is FeatureResponseObjectEnum && value == other.value
+/** String representing the object's type. Objects of the same type share the same value. */
+class FeatureResponseObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is FeatureResponseObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -103,13 +82,14 @@ class FeatureResponseObjectEnum private constructor(
         @JvmField val FEATURE = FeatureResponseObjectEnum("feature")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = FeatureResponseObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = FeatureResponseObjectEnum(value)
     }
 }
 
 data class IdentificationLink(
     val type: String,
-    val id: String
+    val id: String,
 ) : SdkResource()
 
 data class Invitation(
@@ -118,27 +98,22 @@ data class Invitation(
     @JsonProperty("email_address") val emailAddress: String,
     @JsonProperty("public_metadata") val publicMetadata: Map<String, Any>,
     val status: InvitationStatusEnum,
-    /**
-     * Unix timestamp of creation.
-     */
+    /** Unix timestamp of creation. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Unix timestamp of last update.
-     */
+    /** Unix timestamp of last update. */
     @JsonProperty("updated_at") val updatedAt: Long,
     val revoked: Boolean? = null,
     val url: String? = null,
-    /**
-     * Unix timestamp of expiration.
-     */
-    @JsonProperty("expires_at") val expiresAt: Long? = null
+    /** Unix timestamp of expiration. */
+    @JsonProperty("expires_at") val expiresAt: Long? = null,
 ) : SdkResource()
 
-class InvitationStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is InvitationStatusEnum && value == other.value
+class InvitationStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is InvitationStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -149,7 +124,8 @@ class InvitationStatusEnum private constructor(
         @JvmField val EXPIRED = InvitationStatusEnum("expired")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = InvitationStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = InvitationStatusEnum(value)
     }
 }
 
@@ -160,21 +136,18 @@ data class Permission(
     val key: String,
     val description: String,
     val type: String,
-    /**
-     * Unix timestamp of creation.
-     */
+    /** Unix timestamp of creation. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Unix timestamp of last update.
-     */
-    @JsonProperty("updated_at") val updatedAt: Long
+    /** Unix timestamp of last update. */
+    @JsonProperty("updated_at") val updatedAt: Long,
 ) : SdkResource()
 
-class PermissionObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PermissionObjectEnum && value == other.value
+class PermissionObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PermissionObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -182,7 +155,8 @@ class PermissionObjectEnum private constructor(
         @JvmField val PERMISSION = PermissionObjectEnum("permission")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PermissionObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PermissionObjectEnum(value)
     }
 }
 
@@ -194,26 +168,20 @@ data class Role(
     val name: String,
     val key: String,
     @get:JsonInclude val description: String?,
-    /**
-     * Whether this role is eligible to be an organization creator role
-     */
+    /** Whether this role is eligible to be an organization creator role */
     @JsonProperty("is_creator_eligible") val isCreatorEligible: Boolean,
     val permissions: List<Permission>,
-    /**
-     * Unix timestamp of creation.
-     */
+    /** Unix timestamp of creation. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Unix timestamp of last update.
-     */
-    @JsonProperty("updated_at") val updatedAt: Long
+    /** Unix timestamp of last update. */
+    @JsonProperty("updated_at") val updatedAt: Long,
 ) : SdkResource()
 
-class RoleObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class RoleObjectEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is RoleObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -221,6 +189,7 @@ class RoleObjectEnum private constructor(
         @JvmField val ROLE = RoleObjectEnum("role")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RoleObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RoleObjectEnum(value)
     }
 }

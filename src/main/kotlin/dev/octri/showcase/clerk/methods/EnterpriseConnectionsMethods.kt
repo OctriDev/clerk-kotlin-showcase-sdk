@@ -32,336 +32,260 @@ import kotlinx.coroutines.flow.Flow
 
 object EnterpriseConnectionsMethods {
 
-    /**
-     * Attribute mapping for SAML attributes
-     */
+    /** Attribute mapping for SAML attributes */
     data class CreateEnterpriseConnectionSamlAttributeMapping(
         @JsonProperty("user_id") val userId: String? = null,
         @JsonProperty("email_address") val emailAddress: String? = null,
         @JsonProperty("first_name") val firstName: String? = null,
         @JsonProperty("last_name") val lastName: String? = null,
         /**
-         * The fields to send as null, such as `CreateEnterpriseConnectionSamlAttributeMapping::userId`. Any other null
-         * is left out.
+         * The fields to send as null, such as
+         * `CreateEnterpriseConnectionSamlAttributeMapping::userId`. Any other null is left out.
          */
         @get:JsonIgnore
-        val clear: Set<KProperty1<CreateEnterpriseConnectionSamlAttributeMapping, Any?>> = emptySet()
+        val clear: Set<KProperty1<CreateEnterpriseConnectionSamlAttributeMapping, Any?>> =
+            emptySet(),
     ) : SdkResource() {
-        @JsonAnyGetter
-        internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+        @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
     }
 
-    /**
-     * Configuration for the login_hint sent to the IdP on SSO sign-in
-     */
+    /** Configuration for the login_hint sent to the IdP on SSO sign-in */
     data class CreateEnterpriseConnectionSamlLoginHint(
-        /**
-         * Controls the login_hint sent to the IdP on SSO sign-in
-         */
+        /** Controls the login_hint sent to the IdP on SSO sign-in */
         val mode: CreateEnterpriseConnectionSamlLoginHintModeEnum,
         /**
-         * The user public_metadata key whose value is sent as the login_hint when mode is custom_attribute
+         * The user public_metadata key whose value is sent as the login_hint when mode is
+         * custom_attribute
          */
-        val source: String? = null
+        val source: String? = null,
     ) : SdkResource()
 
     /**
-     * SAML connection-specific properties. Only applied when the enterprise connection uses SAML (e.g. provider is
-     * saml_custom). Use this to set IdP configuration, attribute mapping, and other SAML-specific settings at creation
-     * time.
+     * SAML connection-specific properties. Only applied when the enterprise connection uses SAML
+     * (e.g. provider is saml_custom). Use this to set IdP configuration, attribute mapping, and
+     * other SAML-specific settings at creation time.
      */
     data class CreateEnterpriseConnectionSaml(
-        /**
-         * IdP entity ID
-         */
+        /** IdP entity ID */
         @JsonProperty("idp_entity_id") val idpEntityId: String? = null,
-        /**
-         * IdP SSO URL
-         */
+        /** IdP SSO URL */
         @JsonProperty("idp_sso_url") val idpSsoUrl: String? = null,
         /**
-         * Deprecated, use idp_certificates. One X.509 certificate, PEM or bare base64, or several concatenated PEM
-         * certificates; replaces the connection's whole certificate set
+         * Deprecated, use idp_certificates. One X.509 certificate, PEM or bare base64, or several
+         * concatenated PEM certificates; replaces the connection's whole certificate set
          */
         @JsonProperty("idp_certificate") val idpCertificate: String? = null,
         /**
-         * The IdP X.509 signing certificates the connection trusts, one per entry, in PEM or bare base64. Replaces the
-         * connection's whole certificate set and takes precedence over idp_certificate
+         * The IdP X.509 signing certificates the connection trusts, one per entry, in PEM or bare
+         * base64. Replaces the connection's whole certificate set and takes precedence over
+         * idp_certificate
          */
         @JsonProperty("idp_certificates") val idpCertificates: List<String>? = null,
-        /**
-         * URL to IdP metadata
-         */
+        /** URL to IdP metadata */
         @JsonProperty("idp_metadata_url") val idpMetadataUrl: String? = null,
-        /**
-         * Raw IdP metadata XML
-         */
+        /** Raw IdP metadata XML */
         @JsonProperty("idp_metadata") val idpMetadata: String? = null,
-        /**
-         * Attribute mapping for SAML attributes
-         */
-        @JsonProperty("attribute_mapping") val attributeMapping: CreateEnterpriseConnectionSamlAttributeMapping? = null,
+        /** Attribute mapping for SAML attributes */
+        @JsonProperty("attribute_mapping")
+        val attributeMapping: CreateEnterpriseConnectionSamlAttributeMapping? = null,
         @JsonProperty("allow_subdomains") val allowSubdomains: Boolean? = null,
         @JsonProperty("allow_idp_initiated") val allowIdpInitiated: Boolean? = null,
         @JsonProperty("force_authn") val forceAuthn: Boolean? = null,
-        /**
-         * Configuration for the login_hint sent to the IdP on SSO sign-in
-         */
+        /** Configuration for the login_hint sent to the IdP on SSO sign-in */
         @JsonProperty("login_hint") val loginHint: CreateEnterpriseConnectionSamlLoginHint? = null,
         /**
-         * The fields to send as null, such as `CreateEnterpriseConnectionSaml::idpEntityId`. Any other null is left
-         * out.
+         * The fields to send as null, such as `CreateEnterpriseConnectionSaml::idpEntityId`. Any
+         * other null is left out.
          */
         @get:JsonIgnore
-        val clear: Set<KProperty1<CreateEnterpriseConnectionSaml, Any?>> = emptySet()
+        val clear: Set<KProperty1<CreateEnterpriseConnectionSaml, Any?>> = emptySet(),
     ) : SdkResource() {
-        @JsonAnyGetter
-        internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+        @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
     }
 
     /**
-     * OIDC connection-specific properties. Only applied when the enterprise connection uses OIDC (e.g. provider is
-     * oidc_custom, oidc_github_enterprise, or oidc_gitlab).
+     * OIDC connection-specific properties. Only applied when the enterprise connection uses OIDC
+     * (e.g. provider is oidc_custom, oidc_github_enterprise, or oidc_gitlab).
      */
     data class CreateEnterpriseConnectionOidc(
-        /**
-         * OIDC client ID
-         */
+        /** OIDC client ID */
         @JsonProperty("client_id") val clientId: String? = null,
-        /**
-         * OIDC client secret
-         */
+        /** OIDC client secret */
         @JsonProperty("client_secret") val clientSecret: String? = null,
-        /**
-         * OIDC discovery URL
-         */
+        /** OIDC discovery URL */
         @JsonProperty("discovery_url") val discoveryUrl: String? = null,
-        /**
-         * OIDC authorization URL
-         */
+        /** OIDC authorization URL */
         @JsonProperty("auth_url") val authUrl: String? = null,
-        /**
-         * OIDC token URL
-         */
+        /** OIDC token URL */
         @JsonProperty("token_url") val tokenUrl: String? = null,
-        /**
-         * OIDC userinfo URL
-         */
+        /** OIDC userinfo URL */
         @JsonProperty("user_info_url") val userInfoUrl: String? = null,
-        /**
-         * Whether PKCE is required (must be true for public clients with no client secret)
-         */
+        /** Whether PKCE is required (must be true for public clients with no client secret) */
         @JsonProperty("requires_pkce") val requiresPkce: Boolean? = null,
         /**
-         * The fields to send as null, such as `CreateEnterpriseConnectionOidc::clientId`. Any other null is left out.
+         * The fields to send as null, such as `CreateEnterpriseConnectionOidc::clientId`. Any other
+         * null is left out.
          */
         @get:JsonIgnore
-        val clear: Set<KProperty1<CreateEnterpriseConnectionOidc, Any?>> = emptySet()
+        val clear: Set<KProperty1<CreateEnterpriseConnectionOidc, Any?>> = emptySet(),
     ) : SdkResource() {
-        @JsonAnyGetter
-        internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+        @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
     }
 
     data class CreateEnterpriseConnectionCustomAttributesItem(
-        /**
-         * Display name for the custom attribute
-         */
+        /** Display name for the custom attribute */
         val name: String,
-        /**
-         * Key used to store the attribute in the user's metadata
-         */
+        /** Key used to store the attribute in the user's metadata */
         val key: String,
-        /**
-         * Path to extract the attribute value from SSO claims
-         */
+        /** Path to extract the attribute value from SSO claims */
         @JsonProperty("sso_path") val ssoPath: String? = null,
-        /**
-         * GJSON path to extract the attribute value from SCIM user resources
-         */
+        /** GJSON path to extract the attribute value from SCIM user resources */
         @JsonProperty("scim_path") val scimPath: String? = null,
         /**
-         * The new name for `scim_path`. Send either one, or both with the same value; sending both with different
-         * values is rejected.
+         * The new name for `scim_path`. Send either one, or both with the same value; sending both
+         * with different values is rejected.
          */
         @JsonProperty("directory_path") val directoryPath: String? = null,
         /**
-         * When true, the attribute supports multiple values; values from the IdP are written to public_metadata as an
-         * array. Defaults to false.
+         * When true, the attribute supports multiple values; values from the IdP are written to
+         * public_metadata as an array. Defaults to false.
          */
-        @JsonProperty("multi_valued") val multiValued: Boolean? = null
+        @JsonProperty("multi_valued") val multiValued: Boolean? = null,
     ) : SdkResource()
 
-    /**
-     * Attribute mapping for SAML attributes
-     */
+    /** Attribute mapping for SAML attributes */
     data class UpdateEnterpriseConnectionSamlAttributeMapping(
         @JsonProperty("user_id") val userId: String? = null,
         @JsonProperty("email_address") val emailAddress: String? = null,
         @JsonProperty("first_name") val firstName: String? = null,
         @JsonProperty("last_name") val lastName: String? = null,
         /**
-         * The fields to send as null, such as `UpdateEnterpriseConnectionSamlAttributeMapping::userId`. Any other null
-         * is left out.
+         * The fields to send as null, such as
+         * `UpdateEnterpriseConnectionSamlAttributeMapping::userId`. Any other null is left out.
          */
         @get:JsonIgnore
-        val clear: Set<KProperty1<UpdateEnterpriseConnectionSamlAttributeMapping, Any?>> = emptySet()
+        val clear: Set<KProperty1<UpdateEnterpriseConnectionSamlAttributeMapping, Any?>> =
+            emptySet(),
     ) : SdkResource() {
-        @JsonAnyGetter
-        internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+        @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
     }
 
-    /**
-     * Configuration for the login_hint sent to the IdP on SSO sign-in
-     */
+    /** Configuration for the login_hint sent to the IdP on SSO sign-in */
     data class UpdateEnterpriseConnectionSamlLoginHint(
-        /**
-         * Controls the login_hint sent to the IdP on SSO sign-in
-         */
+        /** Controls the login_hint sent to the IdP on SSO sign-in */
         val mode: UpdateEnterpriseConnectionSamlLoginHintModeEnum,
         /**
-         * The user public_metadata key whose value is sent as the login_hint when mode is custom_attribute
+         * The user public_metadata key whose value is sent as the login_hint when mode is
+         * custom_attribute
          */
-        val source: String? = null
+        val source: String? = null,
     ) : SdkResource()
 
     /**
-     * SAML connection-specific properties. Only applied when the enterprise connection uses SAML. Use this to update
-     * IdP configuration, attribute mapping, and other SAML-specific settings.
+     * SAML connection-specific properties. Only applied when the enterprise connection uses SAML.
+     * Use this to update IdP configuration, attribute mapping, and other SAML-specific settings.
      */
     data class UpdateEnterpriseConnectionSaml(
-        /**
-         * Display name of the SAML connection
-         */
+        /** Display name of the SAML connection */
         val name: String? = null,
-        /**
-         * IdP entity ID
-         */
+        /** IdP entity ID */
         @JsonProperty("idp_entity_id") val idpEntityId: String? = null,
-        /**
-         * IdP SSO URL
-         */
+        /** IdP SSO URL */
         @JsonProperty("idp_sso_url") val idpSsoUrl: String? = null,
         /**
-         * Deprecated, use idp_certificates. One X.509 certificate, PEM or bare base64, or several concatenated PEM
-         * certificates; replaces the connection's whole certificate set
+         * Deprecated, use idp_certificates. One X.509 certificate, PEM or bare base64, or several
+         * concatenated PEM certificates; replaces the connection's whole certificate set
          */
         @JsonProperty("idp_certificate") val idpCertificate: String? = null,
         /**
-         * The IdP X.509 signing certificates the connection trusts, one per entry, in PEM or bare base64. Replaces the
-         * connection's whole certificate set and takes precedence over idp_certificate
+         * The IdP X.509 signing certificates the connection trusts, one per entry, in PEM or bare
+         * base64. Replaces the connection's whole certificate set and takes precedence over
+         * idp_certificate
          */
         @JsonProperty("idp_certificates") val idpCertificates: List<String>? = null,
-        /**
-         * URL to IdP metadata
-         */
+        /** URL to IdP metadata */
         @JsonProperty("idp_metadata_url") val idpMetadataUrl: String? = null,
-        /**
-         * Raw IdP metadata XML
-         */
+        /** Raw IdP metadata XML */
         @JsonProperty("idp_metadata") val idpMetadata: String? = null,
-        /**
-         * Attribute mapping for SAML attributes
-         */
-        @JsonProperty("attribute_mapping") val attributeMapping: UpdateEnterpriseConnectionSamlAttributeMapping? = null,
+        /** Attribute mapping for SAML attributes */
+        @JsonProperty("attribute_mapping")
+        val attributeMapping: UpdateEnterpriseConnectionSamlAttributeMapping? = null,
         @JsonProperty("allow_subdomains") val allowSubdomains: Boolean? = null,
         @JsonProperty("allow_idp_initiated") val allowIdpInitiated: Boolean? = null,
         @JsonProperty("force_authn") val forceAuthn: Boolean? = null,
-        /**
-         * Configuration for the login_hint sent to the IdP on SSO sign-in
-         */
+        /** Configuration for the login_hint sent to the IdP on SSO sign-in */
         @JsonProperty("login_hint") val loginHint: UpdateEnterpriseConnectionSamlLoginHint? = null,
-        /** The fields to send as null, such as `UpdateEnterpriseConnectionSaml::name`. Any other null is left out. */
+        /**
+         * The fields to send as null, such as `UpdateEnterpriseConnectionSaml::name`. Any other
+         * null is left out.
+         */
         @get:JsonIgnore
-        val clear: Set<KProperty1<UpdateEnterpriseConnectionSaml, Any?>> = emptySet()
+        val clear: Set<KProperty1<UpdateEnterpriseConnectionSaml, Any?>> = emptySet(),
     ) : SdkResource() {
-        @JsonAnyGetter
-        internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+        @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
     }
 
     /**
-     * OIDC connection-specific properties. Only applied when the enterprise connection uses OIDC (e.g. oidc_custom,
-     * oidc_github_enterprise, or oidc_gitlab).
+     * OIDC connection-specific properties. Only applied when the enterprise connection uses OIDC
+     * (e.g. oidc_custom, oidc_github_enterprise, or oidc_gitlab).
      */
     data class UpdateEnterpriseConnectionOidc(
-        /**
-         * OIDC client ID
-         */
+        /** OIDC client ID */
         @JsonProperty("client_id") val clientId: String? = null,
-        /**
-         * OIDC client secret
-         */
+        /** OIDC client secret */
         @JsonProperty("client_secret") val clientSecret: String? = null,
-        /**
-         * OIDC discovery URL
-         */
+        /** OIDC discovery URL */
         @JsonProperty("discovery_url") val discoveryUrl: String? = null,
-        /**
-         * OIDC authorization URL
-         */
+        /** OIDC authorization URL */
         @JsonProperty("auth_url") val authUrl: String? = null,
-        /**
-         * OIDC token URL
-         */
+        /** OIDC token URL */
         @JsonProperty("token_url") val tokenUrl: String? = null,
-        /**
-         * OIDC userinfo URL
-         */
+        /** OIDC userinfo URL */
         @JsonProperty("user_info_url") val userInfoUrl: String? = null,
-        /**
-         * Whether PKCE is required (must be true for public clients with no client secret)
-         */
+        /** Whether PKCE is required (must be true for public clients with no client secret) */
         @JsonProperty("requires_pkce") val requiresPkce: Boolean? = null,
         /**
-         * The fields to send as null, such as `UpdateEnterpriseConnectionOidc::clientId`. Any other null is left out.
+         * The fields to send as null, such as `UpdateEnterpriseConnectionOidc::clientId`. Any other
+         * null is left out.
          */
         @get:JsonIgnore
-        val clear: Set<KProperty1<UpdateEnterpriseConnectionOidc, Any?>> = emptySet()
+        val clear: Set<KProperty1<UpdateEnterpriseConnectionOidc, Any?>> = emptySet(),
     ) : SdkResource() {
-        @JsonAnyGetter
-        internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+        @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
     }
 
     data class UpdateEnterpriseConnectionCustomAttributesItem(
-        /**
-         * Display name for the custom attribute
-         */
+        /** Display name for the custom attribute */
         val name: String,
-        /**
-         * Key used to store the attribute in the user's metadata
-         */
+        /** Key used to store the attribute in the user's metadata */
         val key: String,
-        /**
-         * Path to extract the attribute value from SSO claims
-         */
+        /** Path to extract the attribute value from SSO claims */
         @JsonProperty("sso_path") val ssoPath: String? = null,
-        /**
-         * GJSON path to extract the attribute value from SCIM user resources
-         */
+        /** GJSON path to extract the attribute value from SCIM user resources */
         @JsonProperty("scim_path") val scimPath: String? = null,
         /**
-         * The new name for `scim_path`. Send either one, or both with the same value; sending both with different
-         * values is rejected.
+         * The new name for `scim_path`. Send either one, or both with the same value; sending both
+         * with different values is rejected.
          */
         @JsonProperty("directory_path") val directoryPath: String? = null,
         /**
-         * When true, the attribute supports multiple values; values from the IdP are written to public_metadata as an
-         * array. Defaults to false.
+         * When true, the attribute supports multiple values; values from the IdP are written to
+         * public_metadata as an array. Defaults to false.
          */
-        @JsonProperty("multi_valued") val multiValued: Boolean? = null
+        @JsonProperty("multi_valued") val multiValued: Boolean? = null,
     ) : SdkResource()
 
     /**
-     * Returns the list of enterprise connections for the instance. Results can be paginated using the optional `limit`
-     * and `offset` query parameters.
+     * Returns the list of enterprise connections for the instance. Results can be paginated using
+     * the optional `limit` and `offset` query parameters.
      *
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
      * @param organizationId Filter enterprise connections by organization ID
-     * @param active Filter by active status. If true, only active connections are
-     *   returned. If false, only inactive connections are returned. If omitted, all
-     *   connections are returned.
+     * @param active Filter by active status. If true, only active connections are returned. If
+     *   false, only inactive connections are returned. If omitted, all connections are returned.
      */
     suspend fun listEnterpriseConnections(
         clientConfig: ClientConfig,
@@ -369,20 +293,22 @@ object EnterpriseConnectionsMethods {
         offset: Long? = null,
         organizationId: String? = null,
         active: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EnterpriseConnections {
         return listEnterpriseConnectionsWithRawResponse(
-            clientConfig,
-            limit,
-            offset,
-            organizationId,
-            active,
-            options
-        ).data
+                clientConfig,
+                limit,
+                offset,
+                organizationId,
+                active,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listEnterpriseConnections], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [listEnterpriseConnections], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listEnterpriseConnectionsWithRawResponse(
         clientConfig: ClientConfig,
@@ -390,7 +316,7 @@ object EnterpriseConnectionsMethods {
         offset: Long? = null,
         organizationId: String? = null,
         active: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EnterpriseConnections> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 500.0))
@@ -405,35 +331,36 @@ object EnterpriseConnectionsMethods {
                 "GET",
                 "/enterprise_connections",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "offset" to SdkClient.queryValue(offset),
-                    "organization_id" to SdkClient.queryValue(organizationId),
-                    "active" to SdkClient.queryValue(active)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "offset" to SdkClient.queryValue(offset),
+                        "organization_id" to SdkClient.queryValue(organizationId),
+                        "active" to SdkClient.queryValue(active),
+                    ),
                 operationId = "listEnterpriseConnections",
                 options = options,
-                errors = mapOf(
-                    "402" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "402" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Returns the list of enterprise connections for the instance. Results can be paginated using the optional `limit`
-     * and `offset` query parameters.
+     * Returns the list of enterprise connections for the instance. Results can be paginated using
+     * the optional `limit` and `offset` query parameters.
      *
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
      * @param organizationId Filter enterprise connections by organization ID
-     * @param active Filter by active status. If true, only active connections are
-     *   returned. If false, only inactive connections are returned. If omitted, all
-     *   connections are returned.
+     * @param active Filter by active status. If true, only active connections are returned. If
+     *   false, only inactive connections are returned. If omitted, all connections are returned.
      */
     fun listEnterpriseConnectionsPaginated(
         clientConfig: ClientConfig,
@@ -441,9 +368,18 @@ object EnterpriseConnectionsMethods {
         offset: Long? = null,
         organizationId: String? = null,
         active: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<EnterpriseConnection> =
-        sdkItems(listEnterpriseConnectionsPages(clientConfig, limit, offset, organizationId, active, options))
+        sdkItems(
+            listEnterpriseConnectionsPages(
+                clientConfig,
+                limit,
+                offset,
+                organizationId,
+                active,
+                options,
+            )
+        )
 
     /** The pages of [listEnterpriseConnectionsPaginated], each with the answer it came in. */
     fun listEnterpriseConnectionsPages(
@@ -452,46 +388,52 @@ object EnterpriseConnectionsMethods {
         offset: Long? = null,
         organizationId: String? = null,
         active: Boolean? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<EnterpriseConnections, EnterpriseConnection>> = sdkPages(offset) { position ->
-        val count = position ?: 0L
-        val answer = listEnterpriseConnections(clientConfig, limit, count, organizationId, active, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + found.size).takeIf { it < answer.totalCount }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<EnterpriseConnections, EnterpriseConnection>> =
+        sdkPages(offset) { position ->
+            val count = position ?: 0L
+            val answer =
+                listEnterpriseConnections(
+                    clientConfig,
+                    limit,
+                    count,
+                    organizationId,
+                    active,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + found.size).takeIf { it < answer.totalCount }
+            Triple(answer, found, next)
+        }
 
     /**
-     * Creates a new enterprise connection for an identity provider and associates it with one or more domains. Supply
-     * `name`, `provider`, and at least one valid fully qualified domain name in `domains`; choose `saml` or `oidc`
-     * settings to configure the connection for the selected provider. When `active` is true, provide IdP metadata in
-     * `saml` for SAML connections.
+     * Creates a new enterprise connection for an identity provider and associates it with one or
+     * more domains. Supply `name`, `provider`, and at least one valid fully qualified domain name
+     * in `domains`; choose `saml` or `oidc` settings to configure the connection for the selected
+     * provider. When `active` is true, provide IdP metadata in `saml` for SAML connections.
      *
      * Create a new enterprise connection.
      *
      * @param name The display name of the connection
-     * @param provider The identity provider (e.g. saml_custom, oidc_custom,
-     *   oidc_github_enterprise, oidc_gitlab)
-     * @param domains Domains associated with the enterprise connection (required; at
-     *   least one). Values are normalized to lowercase. Each domain must be a valid
-     *   fully qualified domain name.
-     * @param organizationId Organization ID when the connection is linked to an
-     *   organization
-     * @param allowOrganizationAccountLinking Whether this connection supports
-     *   account linking via organization membership
-     * @param active Whether the enterprise connection is active. When true, IdP
-     *   metadata must be provided via the `saml` object.
-     * @param saml SAML connection-specific properties. Only applied when the
-     *   enterprise connection uses SAML (e.g. provider is saml_custom). Use this to
-     *   set IdP configuration, attribute mapping, and other SAML-specific settings at
-     *   creation time.
-     * @param oidc OIDC connection-specific properties. Only applied when the
-     *   enterprise connection uses OIDC (e.g. provider is oidc_custom,
-     *   oidc_github_enterprise, or oidc_gitlab).
-     * @param customAttributes Custom attributes to map from the IdP to the user's
-     *   profile via SSO or SCIM provisioning. Requires the custom attributes feature
-     *   to be enabled for the instance.
+     * @param provider The identity provider (e.g. saml_custom, oidc_custom, oidc_github_enterprise,
+     *   oidc_gitlab)
+     * @param domains Domains associated with the enterprise connection (required; at least one).
+     *   Values are normalized to lowercase. Each domain must be a valid fully qualified domain
+     *   name.
+     * @param organizationId Organization ID when the connection is linked to an organization
+     * @param allowOrganizationAccountLinking Whether this connection supports account linking via
+     *   organization membership
+     * @param active Whether the enterprise connection is active. When true, IdP metadata must be
+     *   provided via the `saml` object.
+     * @param saml SAML connection-specific properties. Only applied when the enterprise connection
+     *   uses SAML (e.g. provider is saml_custom). Use this to set IdP configuration, attribute
+     *   mapping, and other SAML-specific settings at creation time.
+     * @param oidc OIDC connection-specific properties. Only applied when the enterprise connection
+     *   uses OIDC (e.g. provider is oidc_custom, oidc_github_enterprise, or oidc_gitlab).
+     * @param customAttributes Custom attributes to map from the IdP to the user's profile via SSO
+     *   or SCIM provisioning. Requires the custom attributes feature to be enabled for the
+     *   instance.
      */
     suspend fun createEnterpriseConnection(
         clientConfig: ClientConfig,
@@ -504,25 +446,27 @@ object EnterpriseConnectionsMethods {
         saml: CreateEnterpriseConnectionSaml? = null,
         oidc: CreateEnterpriseConnectionOidc? = null,
         customAttributes: List<CreateEnterpriseConnectionCustomAttributesItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EnterpriseConnection {
         return createEnterpriseConnectionWithRawResponse(
-            clientConfig,
-            name,
-            provider,
-            domains,
-            organizationId,
-            allowOrganizationAccountLinking,
-            active,
-            saml,
-            oidc,
-            customAttributes,
-            options
-        ).data
+                clientConfig,
+                name,
+                provider,
+                domains,
+                organizationId,
+                allowOrganizationAccountLinking,
+                active,
+                saml,
+                oidc,
+                customAttributes,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createEnterpriseConnection], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [createEnterpriseConnection], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun createEnterpriseConnectionWithRawResponse(
         clientConfig: ClientConfig,
@@ -535,7 +479,7 @@ object EnterpriseConnectionsMethods {
         saml: CreateEnterpriseConnectionSaml? = null,
         oidc: CreateEnterpriseConnectionOidc? = null,
         customAttributes: List<CreateEnterpriseConnectionCustomAttributesItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EnterpriseConnection> {
         Validation.validateItems("domains", domains, Validation.LengthOpts(min = 1))
 
@@ -544,51 +488,56 @@ object EnterpriseConnectionsMethods {
                 "POST",
                 "/enterprise_connections",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "provider" to provider,
-                    "domains" to domains,
-                    "organization_id" to SdkClient.omitIfNull(organizationId),
-                    "allow_organization_account_linking" to
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "provider" to provider,
+                        "domains" to domains,
+                        "organization_id" to SdkClient.omitIfNull(organizationId),
+                        "allow_organization_account_linking" to
                             SdkClient.omitIfNull(allowOrganizationAccountLinking),
-                            "active" to SdkClient.omitIfNull(active),
-                            "saml" to SdkClient.omitIfNull(saml),
-                            "oidc" to SdkClient.omitIfNull(oidc),
-                            "custom_attributes" to
-                            SdkClient.omitIfNull(customAttributes)),
+                        "active" to SdkClient.omitIfNull(active),
+                        "saml" to SdkClient.omitIfNull(saml),
+                        "oidc" to SdkClient.omitIfNull(oidc),
+                        "custom_attributes" to SdkClient.omitIfNull(customAttributes),
+                    ),
                 operationId = "createEnterpriseConnection",
                 options = options,
-                errors = mapOf(
-                    "402" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "409" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "402" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "409" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Fetches the enterprise connection whose ID matches the provided `enterprise_connection_id` in the path.
+     * Fetches the enterprise connection whose ID matches the provided `enterprise_connection_id` in
+     * the path.
      *
      * @param enterpriseConnectionId The ID of the enterprise connection
      */
     suspend fun getEnterpriseConnection(
         clientConfig: ClientConfig,
         enterpriseConnectionId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EnterpriseConnection {
-        return getEnterpriseConnectionWithRawResponse(clientConfig, enterpriseConnectionId, options).data
+        return getEnterpriseConnectionWithRawResponse(clientConfig, enterpriseConnectionId, options)
+            .data
     }
 
     /**
-     * [getEnterpriseConnection], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [getEnterpriseConnection], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun getEnterpriseConnectionWithRawResponse(
         clientConfig: ClientConfig,
         enterpriseConnectionId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EnterpriseConnection> {
         return SdkClient.request<EnterpriseConnection>(
             SdkClient.RequestSpec(
@@ -598,46 +547,45 @@ object EnterpriseConnectionsMethods {
                 config = clientConfig,
                 operationId = "getEnterpriseConnection",
                 options = options,
-                errors = mapOf(
-                    "402" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "402" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Updates the enterprise connection whose ID matches the provided `enterprise_connection_id` in the path. When
-     * enabling the connection (setting `active` to true), any existing verified organization domains that match the
-     * connection's domains (e.g. used for enrollment modes like automatic invitation) may be deleted so the connection
-     * can be enabled.
+     * Updates the enterprise connection whose ID matches the provided `enterprise_connection_id` in
+     * the path. When enabling the connection (setting `active` to true), any existing verified
+     * organization domains that match the connection's domains (e.g. used for enrollment modes like
+     * automatic invitation) may be deleted so the connection can be enabled.
      *
      * @param enterpriseConnectionId The ID of the enterprise connection to update
      * @param name The display name of the enterprise connection
-     * @param domains Domains associated with the enterprise connection. Values are
-     *   normalized to lowercase. Empty array means ignored (no change); non-empty
-     *   array means set domains to the given list (replaces existing).
-     * @param active Whether the enterprise connection is active. When set to true
-     *   (enabling), any existing verified organization domains for the same domain(s)
-     *   will be removed so the connection can be enabled.
+     * @param domains Domains associated with the enterprise connection. Values are normalized to
+     *   lowercase. Empty array means ignored (no change); non-empty array means set domains to the
+     *   given list (replaces existing).
+     * @param active Whether the enterprise connection is active. When set to true (enabling), any
+     *   existing verified organization domains for the same domain(s) will be removed so the
+     *   connection can be enabled.
      * @param syncUserAttributes Whether to sync user attributes on sign-in
-     * @param disableAdditionalIdentifications Whether to disable additional
-     *   identifications
-     * @param allowOrganizationAccountLinking Whether this connection supports
-     *   account linking via organization membership
-     * @param organizationId Organization ID to link to this enterprise connection.
-     *   Only linking is supported; sending this field sets or changes the linked
-     *   organization. There is no way to unlink an organization once linked.
-     * @param saml SAML connection-specific properties. Only applied when the
-     *   enterprise connection uses SAML. Use this to update IdP configuration,
-     *   attribute mapping, and other SAML-specific settings.
-     * @param oidc OIDC connection-specific properties. Only applied when the
-     *   enterprise connection uses OIDC (e.g. oidc_custom, oidc_github_enterprise, or
-     *   oidc_gitlab).
-     * @param customAttributes Custom attributes to map from the IdP to the user's
-     *   profile via SSO or SCIM provisioning. Requires the custom attributes feature
-     *   to be enabled for the instance.
+     * @param disableAdditionalIdentifications Whether to disable additional identifications
+     * @param allowOrganizationAccountLinking Whether this connection supports account linking via
+     *   organization membership
+     * @param organizationId Organization ID to link to this enterprise connection. Only linking is
+     *   supported; sending this field sets or changes the linked organization. There is no way to
+     *   unlink an organization once linked.
+     * @param saml SAML connection-specific properties. Only applied when the enterprise connection
+     *   uses SAML. Use this to update IdP configuration, attribute mapping, and other SAML-specific
+     *   settings.
+     * @param oidc OIDC connection-specific properties. Only applied when the enterprise connection
+     *   uses OIDC (e.g. oidc_custom, oidc_github_enterprise, or oidc_gitlab).
+     * @param customAttributes Custom attributes to map from the IdP to the user's profile via SSO
+     *   or SCIM provisioning. Requires the custom attributes feature to be enabled for the
+     *   instance.
      */
     suspend fun updateEnterpriseConnection(
         clientConfig: ClientConfig,
@@ -652,27 +600,29 @@ object EnterpriseConnectionsMethods {
         saml: UpdateEnterpriseConnectionSaml? = null,
         oidc: UpdateEnterpriseConnectionOidc? = null,
         customAttributes: List<UpdateEnterpriseConnectionCustomAttributesItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EnterpriseConnection {
         return updateEnterpriseConnectionWithRawResponse(
-            clientConfig,
-            enterpriseConnectionId,
-            name,
-            domains,
-            active,
-            syncUserAttributes,
-            disableAdditionalIdentifications,
-            allowOrganizationAccountLinking,
-            organizationId,
-            saml,
-            oidc,
-            customAttributes,
-            options
-        ).data
+                clientConfig,
+                enterpriseConnectionId,
+                name,
+                domains,
+                active,
+                syncUserAttributes,
+                disableAdditionalIdentifications,
+                allowOrganizationAccountLinking,
+                organizationId,
+                saml,
+                oidc,
+                customAttributes,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateEnterpriseConnection], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [updateEnterpriseConnection], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun updateEnterpriseConnectionWithRawResponse(
         clientConfig: ClientConfig,
@@ -687,7 +637,7 @@ object EnterpriseConnectionsMethods {
         saml: UpdateEnterpriseConnectionSaml? = null,
         oidc: UpdateEnterpriseConnectionOidc? = null,
         customAttributes: List<UpdateEnterpriseConnectionCustomAttributesItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EnterpriseConnection> {
         return SdkClient.request<EnterpriseConnection>(
             SdkClient.RequestSpec(
@@ -695,53 +645,62 @@ object EnterpriseConnectionsMethods {
                 "/enterprise_connections" +
                     "/${SdkClient.encodePathSegment(enterpriseConnectionId, name = "enterprise_connection_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "domains" to SdkClient.omitIfNull(domains),
-                    "active" to SdkClient.omitIfNull(active),
-                    "sync_user_attributes" to
-                            SdkClient.omitIfNull(syncUserAttributes), "disable_additional_identifications" to
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "domains" to SdkClient.omitIfNull(domains),
+                        "active" to SdkClient.omitIfNull(active),
+                        "sync_user_attributes" to SdkClient.omitIfNull(syncUserAttributes),
+                        "disable_additional_identifications" to
                             SdkClient.omitIfNull(disableAdditionalIdentifications),
-                            "allow_organization_account_linking" to
+                        "allow_organization_account_linking" to
                             SdkClient.omitIfNull(allowOrganizationAccountLinking),
-                            "organization_id" to SdkClient.omitIfNull(organizationId),
-                            "saml" to SdkClient.omitIfNull(saml),
-                            "oidc" to SdkClient.omitIfNull(oidc),
-                            "custom_attributes" to
-                            SdkClient.omitIfNull(customAttributes)),
+                        "organization_id" to SdkClient.omitIfNull(organizationId),
+                        "saml" to SdkClient.omitIfNull(saml),
+                        "oidc" to SdkClient.omitIfNull(oidc),
+                        "custom_attributes" to SdkClient.omitIfNull(customAttributes),
+                    ),
                 operationId = "updateEnterpriseConnection",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "402" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "402" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Deletes the enterprise connection whose ID matches the provided `enterprise_connection_id` in the path.
+     * Deletes the enterprise connection whose ID matches the provided `enterprise_connection_id` in
+     * the path.
      *
      * @param enterpriseConnectionId The ID of the enterprise connection to delete
      */
     suspend fun deleteEnterpriseConnection(
         clientConfig: ClientConfig,
         enterpriseConnectionId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedObject {
-        return deleteEnterpriseConnectionWithRawResponse(clientConfig, enterpriseConnectionId, options).data
+        return deleteEnterpriseConnectionWithRawResponse(
+                clientConfig,
+                enterpriseConnectionId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [deleteEnterpriseConnection], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [deleteEnterpriseConnection], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun deleteEnterpriseConnectionWithRawResponse(
         clientConfig: ClientConfig,
         enterpriseConnectionId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedObject> {
         return SdkClient.request<DeletedObject>(
             SdkClient.RequestSpec(
@@ -751,11 +710,12 @@ object EnterpriseConnectionsMethods {
                 config = clientConfig,
                 operationId = "deleteEnterpriseConnection",
                 options = options,
-                errors = mapOf(
-                    "402" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "402" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
@@ -765,10 +725,10 @@ object EnterpriseConnectionsMethods {
      *
      * @param enterpriseConnectionId The ID of the enterprise connection
      * @param status Filter test runs by status (may be repeated)
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
      */
     suspend fun listEnterpriseConnectionTestRuns(
         clientConfig: ClientConfig,
@@ -776,21 +736,22 @@ object EnterpriseConnectionsMethods {
         status: List<ListEnterpriseConnectionTestRunsStatu>? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EnterpriseConnectionTestRuns {
         return listEnterpriseConnectionTestRunsWithRawResponse(
-            clientConfig,
-            enterpriseConnectionId,
-            status,
-            limit,
-            offset,
-            options
-        ).data
+                clientConfig,
+                enterpriseConnectionId,
+                status,
+                limit,
+                offset,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listEnterpriseConnectionTestRuns], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [listEnterpriseConnectionTestRuns], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun listEnterpriseConnectionTestRunsWithRawResponse(
         clientConfig: ClientConfig,
@@ -798,7 +759,7 @@ object EnterpriseConnectionsMethods {
         status: List<ListEnterpriseConnectionTestRunsStatu>? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EnterpriseConnectionTestRuns> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 500.0))
@@ -815,19 +776,21 @@ object EnterpriseConnectionsMethods {
                     "/${SdkClient.encodePathSegment(enterpriseConnectionId, name = "enterprise_connection_id")}" +
                     "/test_runs",
                 config = clientConfig,
-                query = mapOf(
-                    "status" to SdkClient.queryValue(status),
-                    "limit" to SdkClient.queryValue(limit),
-                    "offset" to SdkClient.queryValue(offset)
-                ),
+                query =
+                    mapOf(
+                        "status" to SdkClient.queryValue(status),
+                        "limit" to SdkClient.queryValue(limit),
+                        "offset" to SdkClient.queryValue(offset),
+                    ),
                 operationId = "listEnterpriseConnectionTestRuns",
                 options = options,
-                errors = mapOf(
-                    "402" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "402" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
@@ -837,10 +800,10 @@ object EnterpriseConnectionsMethods {
      *
      * @param enterpriseConnectionId The ID of the enterprise connection
      * @param status Filter test runs by status (may be repeated)
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
      */
     fun listEnterpriseConnectionTestRunsPaginated(
         clientConfig: ClientConfig,
@@ -848,35 +811,46 @@ object EnterpriseConnectionsMethods {
         status: List<ListEnterpriseConnectionTestRunsStatu>? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<EnterpriseConnectionTestRun> =
         sdkItems(
-            listEnterpriseConnectionTestRunsPages(clientConfig, enterpriseConnectionId, status, limit, offset, options)
+            listEnterpriseConnectionTestRunsPages(
+                clientConfig,
+                enterpriseConnectionId,
+                status,
+                limit,
+                offset,
+                options,
+            )
         )
 
-    /** The pages of [listEnterpriseConnectionTestRunsPaginated], each with the answer it came in. */
+    /**
+     * The pages of [listEnterpriseConnectionTestRunsPaginated], each with the answer it came in.
+     */
     fun listEnterpriseConnectionTestRunsPages(
         clientConfig: ClientConfig,
         enterpriseConnectionId: String,
         status: List<ListEnterpriseConnectionTestRunsStatu>? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<EnterpriseConnectionTestRuns, EnterpriseConnectionTestRun>> = sdkPages(offset) { position ->
-        val count = position ?: 0L
-        val answer = listEnterpriseConnectionTestRuns(
-            clientConfig,
-            enterpriseConnectionId,
-            status,
-            limit,
-            count,
-            options
-        )
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + found.size).takeIf { it < answer.totalCount }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<EnterpriseConnectionTestRuns, EnterpriseConnectionTestRun>> =
+        sdkPages(offset) { position ->
+            val count = position ?: 0L
+            val answer =
+                listEnterpriseConnectionTestRuns(
+                    clientConfig,
+                    enterpriseConnectionId,
+                    status,
+                    limit,
+                    count,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + found.size).takeIf { it < answer.totalCount }
+            Triple(answer, found, next)
+        }
 
     /**
      * Returns a short-lived URL that starts the IdP test flow for this connection.
@@ -886,19 +860,24 @@ object EnterpriseConnectionsMethods {
     suspend fun createEnterpriseConnectionTestRun(
         clientConfig: ClientConfig,
         enterpriseConnectionId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EnterpriseConnectionTestRunResponse {
-        return createEnterpriseConnectionTestRunWithRawResponse(clientConfig, enterpriseConnectionId, options).data
+        return createEnterpriseConnectionTestRunWithRawResponse(
+                clientConfig,
+                enterpriseConnectionId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createEnterpriseConnectionTestRun], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [createEnterpriseConnectionTestRun], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun createEnterpriseConnectionTestRunWithRawResponse(
         clientConfig: ClientConfig,
         enterpriseConnectionId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EnterpriseConnectionTestRunResponse> {
         return SdkClient.request<EnterpriseConnectionTestRunResponse>(
             SdkClient.RequestSpec(
@@ -909,13 +888,13 @@ object EnterpriseConnectionsMethods {
                 config = clientConfig,
                 operationId = "createEnterpriseConnectionTestRun",
                 options = options,
-                errors = mapOf(
-                    "402" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "402" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
-
 }

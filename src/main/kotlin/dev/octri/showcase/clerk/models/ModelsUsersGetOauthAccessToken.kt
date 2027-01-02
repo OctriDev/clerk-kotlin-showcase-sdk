@@ -11,48 +11,35 @@ import dev.octri.showcase.clerk.SdkResource
 
 data class OAuthAccessTokenItem(
     @JsonProperty("object") val `object`: OAuthAccessTokenItemObjectEnum,
-    /**
-     * External account ID
-     */
+    /** External account ID */
     @JsonProperty("external_account_id") val externalAccountId: String,
-    /**
-     * The unique ID of the user in the external provider's system
-     */
+    /** The unique ID of the user in the external provider's system */
     @JsonProperty("provider_user_id") val providerUserId: String,
-    /**
-     * The access token
-     */
+    /** The access token */
     val token: String,
-    /**
-     * Unix timestamp of the access token expiration.
-     */
+    /** Unix timestamp of the access token expiration. */
     @get:JsonInclude @JsonProperty("expires_at") val expiresAt: Long?,
-    /**
-     * The ID of the provider
-     */
+    /** The ID of the provider */
     val provider: String,
     @JsonProperty("public_metadata") val publicMetadata: Map<String, Any>,
     @get:JsonInclude val label: String?,
-    /**
-     * The list of scopes that the token is valid for. Only present for OAuth 2.0 tokens.
-     */
+    /** The list of scopes that the token is valid for. Only present for OAuth 2.0 tokens. */
     val scopes: List<String>? = null,
     /**
-     * The ID token retrieved from the OIDC provider. Only present for OIDC-compliant OAuth 2.0 providers when
-     * available.
+     * The ID token retrieved from the OIDC provider. Only present for OIDC-compliant OAuth 2.0
+     * providers when available.
      */
     @JsonProperty("id_token") val idToken: String? = null,
-    /**
-     * The token secret. Only present for OAuth 1.0 tokens.
-     */
-    @JsonProperty("token_secret") val tokenSecret: String? = null
+    /** The token secret. Only present for OAuth 1.0 tokens. */
+    @JsonProperty("token_secret") val tokenSecret: String? = null,
 ) : SdkResource()
 
-class OAuthAccessTokenItemObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is OAuthAccessTokenItemObjectEnum && value == other.value
+class OAuthAccessTokenItemObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is OAuthAccessTokenItemObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -60,7 +47,8 @@ class OAuthAccessTokenItemObjectEnum private constructor(
         @JvmField val OAUTH_ACCESS_TOKEN = OAuthAccessTokenItemObjectEnum("oauth_access_token")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OAuthAccessTokenItemObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = OAuthAccessTokenItemObjectEnum(value)
     }
 }
 

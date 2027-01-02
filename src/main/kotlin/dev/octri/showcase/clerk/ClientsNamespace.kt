@@ -9,11 +9,11 @@ import kotlinx.coroutines.flow.Flow
 
 class ClientsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Returns a list of all clients. The clients are returned sorted by creation date, with the newest clients
-     * appearing first. Warning: the endpoint is being deprecated and will be removed in future versions.
+     * Returns a list of all clients. The clients are returned sorted by creation date, with the
+     * newest clients appearing first. Warning: the endpoint is being deprecated and will be removed
+     * in future versions.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -21,17 +21,23 @@ class ClientsNamespace(private val clientConfig: ClientConfig) {
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Client> {
-        return dev.octri.showcase.clerk.methods.Clients.listClients(clientConfig, paginated, limit, offset, options)
+        return dev.octri.showcase.clerk.methods.Clients.listClients(
+            clientConfig,
+            paginated,
+            limit,
+            offset,
+            options,
+        )
     }
 
     /**
-     * Returns a list of all clients. The clients are returned sorted by creation date, with the newest clients
-     * appearing first. Warning: the endpoint is being deprecated and will be removed in future versions.
+     * Returns a list of all clients. The clients are returned sorted by creation date, with the
+     * newest clients appearing first. Warning: the endpoint is being deprecated and will be removed
+     * in future versions.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -39,23 +45,23 @@ class ClientsNamespace(private val clientConfig: ClientConfig) {
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Client> {
         return dev.octri.showcase.clerk.methods.Clients.listClientsPaginated(
             clientConfig,
             paginated,
             limit,
             offset,
-            options
+            options,
         )
     }
 
     /**
-     * Returns a list of all clients. The clients are returned sorted by creation date, with the newest clients
-     * appearing first. Warning: the endpoint is being deprecated and will be removed in future versions.
+     * Returns a list of all clients. The clients are returned sorted by creation date, with the
+     * newest clients appearing first. Warning: the endpoint is being deprecated and will be removed
+     * in future versions.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -63,20 +69,20 @@ class ClientsNamespace(private val clientConfig: ClientConfig) {
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<List<Client>, Client>> {
         return dev.octri.showcase.clerk.methods.Clients.listClientsPages(
             clientConfig,
             paginated,
             limit,
             offset,
-            options
+            options,
         )
     }
 
     /**
-     * Verifies a client by validating the JWT supplied in the request body. Send the token for the active client to
-     * retrieve the associated client and session details.
+     * Verifies a client by validating the JWT supplied in the request body. Send the token for the
+     * active client to retrieve the associated client and session details.
      *
      * Verifies the client in the provided token
      */
@@ -85,8 +91,8 @@ class ClientsNamespace(private val clientConfig: ClientConfig) {
     }
 
     /**
-     * Retrieves the details of a client and its associated session information. Use `client_id` to look up the client
-     * whose sessions and authentication state you need to inspect.
+     * Retrieves the details of a client and its associated session information. Use `client_id` to
+     * look up the client whose sessions and authentication state you need to inspect.
      *
      * Returns the details of a client.
      */
@@ -94,17 +100,23 @@ class ClientsNamespace(private val clientConfig: ClientConfig) {
         return dev.octri.showcase.clerk.methods.Clients.getClient(clientConfig, clientId, options)
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [ClientsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [ClientsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Returns a list of all clients. The clients are returned sorted by creation date, with the newest clients
-         * appearing first. Warning: the endpoint is being deprecated and will be removed in future versions.
+         * Returns a list of all clients. The clients are returned sorted by creation date, with the
+         * newest clients appearing first. Warning: the endpoint is being deprecated and will be
+         * removed in future versions.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
@@ -112,36 +124,43 @@ class ClientsNamespace(private val clientConfig: ClientConfig) {
             paginated: Boolean? = null,
             limit: Long? = null,
             offset: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<List<Client>> {
             return dev.octri.showcase.clerk.methods.Clients.listClientsWithRawResponse(
                 clientConfig,
                 paginated,
                 limit,
                 offset,
-                options
+                options,
             )
         }
 
         /**
-         * Verifies a client by validating the JWT supplied in the request body. Send the token for the active client to
-         * retrieve the associated client and session details.
+         * Verifies a client by validating the JWT supplied in the request body. Send the token for
+         * the active client to retrieve the associated client and session details.
          *
          * Verifies the client in the provided token
          */
         suspend fun verify(token: String, options: RequestOptions? = null): SdkResponse<Client> {
-            return dev.octri.showcase.clerk.methods.Clients.verifyClientWithRawResponse(clientConfig, token, options)
+            return dev.octri.showcase.clerk.methods.Clients.verifyClientWithRawResponse(
+                clientConfig,
+                token,
+                options,
+            )
         }
 
         /**
-         * Retrieves the details of a client and its associated session information. Use `client_id` to look up the
-         * client whose sessions and authentication state you need to inspect.
+         * Retrieves the details of a client and its associated session information. Use `client_id`
+         * to look up the client whose sessions and authentication state you need to inspect.
          *
          * Returns the details of a client.
          */
         suspend fun get(clientId: String, options: RequestOptions? = null): SdkResponse<Client> {
-            return dev.octri.showcase.clerk.methods.Clients.getClientWithRawResponse(clientConfig, clientId, options)
+            return dev.octri.showcase.clerk.methods.Clients.getClientWithRawResponse(
+                clientConfig,
+                clientId,
+                options,
+            )
         }
-
     }
 }

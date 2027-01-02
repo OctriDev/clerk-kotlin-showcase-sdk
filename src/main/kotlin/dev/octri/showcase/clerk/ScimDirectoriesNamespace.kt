@@ -12,50 +12,53 @@ import dev.octri.showcase.clerk.models.SCIMGroupRoleMappingList
 import kotlinx.coroutines.flow.Flow
 
 class ScimDirectoriesNamespace(private val clientConfig: ClientConfig) {
-    /**
-     * Returns a list of all directories for the instance.
-     */
-    suspend fun list(limit: Long? = null, offset: Long? = null, options: RequestOptions? = null): SCIMDirectoryList {
+    /** Returns a list of all directories for the instance. */
+    suspend fun list(
+        limit: Long? = null,
+        offset: Long? = null,
+        options: RequestOptions? = null,
+    ): SCIMDirectoryList {
         return dev.octri.showcase.clerk.methods.ScimDirectoriesMethods.listScimDirectories(
             clientConfig,
             limit,
             offset,
-            options
+            options,
         )
     }
 
-    /**
-     * Returns a list of all directories for the instance.
-     */
-    fun listPaginated(limit: Long? = null, offset: Long? = null, options: RequestOptions? = null): Flow<SCIMDirectory> {
+    /** Returns a list of all directories for the instance. */
+    fun listPaginated(
+        limit: Long? = null,
+        offset: Long? = null,
+        options: RequestOptions? = null,
+    ): Flow<SCIMDirectory> {
         return dev.octri.showcase.clerk.methods.ScimDirectoriesMethods.listScimDirectoriesPaginated(
             clientConfig,
             limit,
             offset,
-            options
+            options,
         )
     }
 
-    /**
-     * Returns a list of all directories for the instance.
-     */
+    /** Returns a list of all directories for the instance. */
     fun listPages(
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<SCIMDirectoryList, SCIMDirectory>> {
         return dev.octri.showcase.clerk.methods.ScimDirectoriesMethods.listScimDirectoriesPages(
             clientConfig,
             limit,
             offset,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a SCIM directory for the instance and associates it with an enterprise connection. Supply
-     * `enterprise_connection_id` and `provider`; you can also include group-to-role mappings to create with the
-     * directory. The created directory response includes its SCIM endpoint URL and API key.
+     * Creates a SCIM directory for the instance and associates it with an enterprise connection.
+     * Supply `enterprise_connection_id` and `provider`; you can also include group-to-role mappings
+     * to create with the directory. The created directory response includes its SCIM endpoint URL
+     * and API key.
      *
      * Create a new directory for the instance.
      */
@@ -63,9 +66,12 @@ class ScimDirectoriesNamespace(private val clientConfig: ClientConfig) {
         enterpriseConnectionId: String,
         provider: String,
         name: String? = null,
-        groupRoleMappings: List<dev.octri.showcase.clerk.methods.ScimDirectoriesMethods.CreateSCIMDirectoryGroupRoleMappingsItem>? =
+        groupRoleMappings:
+            List<
+                dev.octri.showcase.clerk.methods.ScimDirectoriesMethods.CreateSCIMDirectoryGroupRoleMappingsItem
+            >? =
             null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SCIMDirectory {
         return dev.octri.showcase.clerk.methods.ScimDirectoriesMethods.createScimDirectory(
             clientConfig,
@@ -73,13 +79,13 @@ class ScimDirectoriesNamespace(private val clientConfig: ClientConfig) {
             provider,
             name,
             groupRoleMappings,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves the configuration for a SCIM directory. Use its identifier to look up details such as its provider,
-     * endpoint URL, enabled state, and attribute mappings.
+     * Retrieves the configuration for a SCIM directory. Use its identifier to look up details such
+     * as its provider, endpoint URL, enabled state, and attribute mappings.
      *
      * Returns the details of a directory.
      */
@@ -87,13 +93,14 @@ class ScimDirectoriesNamespace(private val clientConfig: ClientConfig) {
         return dev.octri.showcase.clerk.methods.ScimDirectoriesMethods.getScimDirectory(
             clientConfig,
             scimDirectoryId,
-            options
+            options,
         )
     }
 
     /**
-     * Updates the configuration of a SCIM directory. Supply only the settings you want to change; `attribute_mapping`
-     * entries are merged, and setting a key to `null` removes it from the mapping.
+     * Updates the configuration of a SCIM directory. Supply only the settings you want to change;
+     * `attribute_mapping` entries are merged, and setting a key to `null` removes it from the
+     * mapping.
      *
      * Updates a directory.
      */
@@ -104,7 +111,7 @@ class ScimDirectoriesNamespace(private val clientConfig: ClientConfig) {
         provider: String? = null,
         attributeMapping: Map<String, String?>? = null,
         groupRoleMappingEnabled: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SCIMDirectory {
         return dev.octri.showcase.clerk.methods.ScimDirectoriesMethods.updateScimDirectory(
             clientConfig,
@@ -114,59 +121,64 @@ class ScimDirectoriesNamespace(private val clientConfig: ClientConfig) {
             provider,
             attributeMapping,
             groupRoleMappingEnabled,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a directory and stops provisioning for it. SCIM requests authenticated with the directory's API key are
-     * rejected afterwards.
+     * Deletes a directory and stops provisioning for it. SCIM requests authenticated with the
+     * directory's API key are rejected afterwards.
      */
     suspend fun delete(scimDirectoryId: String, options: RequestOptions? = null): DeletedObject {
         return dev.octri.showcase.clerk.methods.ScimDirectoriesMethods.deleteScimDirectory(
             clientConfig,
             scimDirectoryId,
-            options
+            options,
         )
     }
 
     /**
-     * Generates a new API key for the directory and returns it in the `api_key` field. This is the only way to obtain
-     * the key after creation, so make sure to update it in your identity provider. The previous key remains valid for a
-     * short grace period before it expires.
+     * Generates a new API key for the directory and returns it in the `api_key` field. This is the
+     * only way to obtain the key after creation, so make sure to update it in your identity
+     * provider. The previous key remains valid for a short grace period before it expires.
      */
-    suspend fun rotateApiKey(scimDirectoryId: String, options: RequestOptions? = null): SCIMDirectory {
+    suspend fun rotateApiKey(
+        scimDirectoryId: String,
+        options: RequestOptions? = null,
+    ): SCIMDirectory {
         return dev.octri.showcase.clerk.methods.ScimDirectoriesMethods.rotateScimDirectoryApiKey(
             clientConfig,
             scimDirectoryId,
-            options
+            options,
         )
     }
 
     /**
-     * Returns the list of SCIM group to organization role mappings for a directory, ordered by precedence.
+     * Returns the list of SCIM group to organization role mappings for a directory, ordered by
+     * precedence.
      */
     suspend fun listScimGroupRoleMappings(
         scimDirectoryId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SCIMGroupRoleMappingList {
         return dev.octri.showcase.clerk.methods.ScimDirectoriesMethods.listScimGroupRoleMappings(
             clientConfig,
             scimDirectoryId,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a new SCIM group to organization role mapping for a directory. Mappings can be created while group role
-     * mapping is disabled on the directory, but they only take effect once it is enabled.
+     * Creates a new SCIM group to organization role mapping for a directory. Mappings can be
+     * created while group role mapping is disabled on the directory, but they only take effect once
+     * it is enabled.
      */
     suspend fun createScimGroupRoleMapping(
         scimDirectoryId: String,
         scimGroupId: String,
         roleId: String,
         precedence: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SCIMGroupRoleMapping {
         return dev.octri.showcase.clerk.methods.ScimDirectoriesMethods.createScimGroupRoleMapping(
             clientConfig,
@@ -174,71 +186,80 @@ class ScimDirectoriesNamespace(private val clientConfig: ClientConfig) {
             scimGroupId,
             roleId,
             precedence,
-            options
+            options,
         )
     }
 
     /**
-     * Replaces the entire set of SCIM group role mappings for a directory. The position of each item in the `mappings`
-     * array determines its precedence (the first item gets precedence 1). Passing an empty array removes all mappings.
-     * Mappings can be replaced while group role mapping is disabled on the directory, but they only take effect once it
-     * is enabled.
+     * Replaces the entire set of SCIM group role mappings for a directory. The position of each
+     * item in the `mappings` array determines its precedence (the first item gets precedence 1).
+     * Passing an empty array removes all mappings. Mappings can be replaced while group role
+     * mapping is disabled on the directory, but they only take effect once it is enabled.
      */
     suspend fun replaceScimGroupRoleMappings(
         scimDirectoryId: String,
-        mappings: List<dev.octri.showcase.clerk.methods.ScimDirectoriesMethods.ReplaceSCIMGroupRoleMappingsMappingsItem>,
-        options: RequestOptions? = null
+        mappings:
+            List<
+                dev.octri.showcase.clerk.methods.ScimDirectoriesMethods.ReplaceSCIMGroupRoleMappingsMappingsItem
+            >,
+        options: RequestOptions? = null,
     ): SCIMGroupRoleMappingList {
         return dev.octri.showcase.clerk.methods.ScimDirectoriesMethods.replaceScimGroupRoleMappings(
             clientConfig,
             scimDirectoryId,
             mappings,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a single SCIM group role mapping. Mappings can be deleted while group role mapping is disabled on the
-     * directory, but the change only takes effect once it is enabled.
+     * Deletes a single SCIM group role mapping. Mappings can be deleted while group role mapping is
+     * disabled on the directory, but the change only takes effect once it is enabled.
      */
     suspend fun deleteScimGroupRoleMapping(
         scimDirectoryId: String,
         mappingId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SCIMGroupRoleMappingDeleted {
         return dev.octri.showcase.clerk.methods.ScimDirectoriesMethods.deleteScimGroupRoleMapping(
             clientConfig,
             scimDirectoryId,
             mappingId,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [ScimDirectoriesNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [ScimDirectoriesNamespace], returning the [SdkResponse] envelope around
+     * each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
-        /**
-         * Returns a list of all directories for the instance.
-         */
+        /** Returns a list of all directories for the instance. */
         suspend fun list(
             limit: Long? = null,
             offset: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<SCIMDirectoryList> {
-            return dev.octri.showcase.clerk.methods.ScimDirectoriesMethods.listScimDirectoriesWithRawResponse(
-                clientConfig,
-                limit,
-                offset,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.ScimDirectoriesMethods
+                .listScimDirectoriesWithRawResponse(
+                    clientConfig,
+                    limit,
+                    offset,
+                    options,
+                )
         }
 
         /**
-         * Creates a SCIM directory for the instance and associates it with an enterprise connection. Supply
-         * `enterprise_connection_id` and `provider`; you can also include group-to-role mappings to create with the
-         * directory. The created directory response includes its SCIM endpoint URL and API key.
+         * Creates a SCIM directory for the instance and associates it with an enterprise
+         * connection. Supply `enterprise_connection_id` and `provider`; you can also include
+         * group-to-role mappings to create with the directory. The created directory response
+         * includes its SCIM endpoint URL and API key.
          *
          * Create a new directory for the instance.
          */
@@ -246,37 +267,46 @@ class ScimDirectoriesNamespace(private val clientConfig: ClientConfig) {
             enterpriseConnectionId: String,
             provider: String,
             name: String? = null,
-            groupRoleMappings: List<dev.octri.showcase.clerk.methods.ScimDirectoriesMethods.CreateSCIMDirectoryGroupRoleMappingsItem>? =
+            groupRoleMappings:
+                List<
+                    dev.octri.showcase.clerk.methods.ScimDirectoriesMethods.CreateSCIMDirectoryGroupRoleMappingsItem
+                >? =
                 null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<SCIMDirectory> {
-            return dev.octri.showcase.clerk.methods.ScimDirectoriesMethods.createScimDirectoryWithRawResponse(
-                clientConfig,
-                enterpriseConnectionId,
-                provider,
-                name,
-                groupRoleMappings,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.ScimDirectoriesMethods
+                .createScimDirectoryWithRawResponse(
+                    clientConfig,
+                    enterpriseConnectionId,
+                    provider,
+                    name,
+                    groupRoleMappings,
+                    options,
+                )
         }
 
         /**
-         * Retrieves the configuration for a SCIM directory. Use its identifier to look up details such as its provider,
-         * endpoint URL, enabled state, and attribute mappings.
+         * Retrieves the configuration for a SCIM directory. Use its identifier to look up details
+         * such as its provider, endpoint URL, enabled state, and attribute mappings.
          *
          * Returns the details of a directory.
          */
-        suspend fun get(scimDirectoryId: String, options: RequestOptions? = null): SdkResponse<SCIMDirectory> {
-            return dev.octri.showcase.clerk.methods.ScimDirectoriesMethods.getScimDirectoryWithRawResponse(
-                clientConfig,
-                scimDirectoryId,
-                options
-            )
+        suspend fun get(
+            scimDirectoryId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<SCIMDirectory> {
+            return dev.octri.showcase.clerk.methods.ScimDirectoriesMethods
+                .getScimDirectoryWithRawResponse(
+                    clientConfig,
+                    scimDirectoryId,
+                    options,
+                )
         }
 
         /**
-         * Updates the configuration of a SCIM directory. Supply only the settings you want to change;
-         * `attribute_mapping` entries are merged, and setting a key to `null` removes it from the mapping.
+         * Updates the configuration of a SCIM directory. Supply only the settings you want to
+         * change; `attribute_mapping` entries are merged, and setting a key to `null` removes it
+         * from the mapping.
          *
          * Updates a directory.
          */
@@ -287,115 +317,133 @@ class ScimDirectoriesNamespace(private val clientConfig: ClientConfig) {
             provider: String? = null,
             attributeMapping: Map<String, String?>? = null,
             groupRoleMappingEnabled: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<SCIMDirectory> {
-            return dev.octri.showcase.clerk.methods.ScimDirectoriesMethods.updateScimDirectoryWithRawResponse(
-                clientConfig,
-                scimDirectoryId,
-                name,
-                enabled,
-                provider,
-                attributeMapping,
-                groupRoleMappingEnabled,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.ScimDirectoriesMethods
+                .updateScimDirectoryWithRawResponse(
+                    clientConfig,
+                    scimDirectoryId,
+                    name,
+                    enabled,
+                    provider,
+                    attributeMapping,
+                    groupRoleMappingEnabled,
+                    options,
+                )
         }
 
         /**
-         * Deletes a directory and stops provisioning for it. SCIM requests authenticated with the directory's API key
-         * are rejected afterwards.
+         * Deletes a directory and stops provisioning for it. SCIM requests authenticated with the
+         * directory's API key are rejected afterwards.
          */
-        suspend fun delete(scimDirectoryId: String, options: RequestOptions? = null): SdkResponse<DeletedObject> {
-            return dev.octri.showcase.clerk.methods.ScimDirectoriesMethods.deleteScimDirectoryWithRawResponse(
-                clientConfig,
-                scimDirectoryId,
-                options
-            )
+        suspend fun delete(
+            scimDirectoryId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<DeletedObject> {
+            return dev.octri.showcase.clerk.methods.ScimDirectoriesMethods
+                .deleteScimDirectoryWithRawResponse(
+                    clientConfig,
+                    scimDirectoryId,
+                    options,
+                )
         }
 
         /**
-         * Generates a new API key for the directory and returns it in the `api_key` field. This is the only way to
-         * obtain the key after creation, so make sure to update it in your identity provider. The previous key remains
-         * valid for a short grace period before it expires.
+         * Generates a new API key for the directory and returns it in the `api_key` field. This is
+         * the only way to obtain the key after creation, so make sure to update it in your identity
+         * provider. The previous key remains valid for a short grace period before it expires.
          */
-        suspend fun rotateApiKey(scimDirectoryId: String, options: RequestOptions? = null): SdkResponse<SCIMDirectory> {
-            return dev.octri.showcase.clerk.methods.ScimDirectoriesMethods.rotateScimDirectoryApiKeyWithRawResponse(
-                clientConfig,
-                scimDirectoryId,
-                options
-            )
+        suspend fun rotateApiKey(
+            scimDirectoryId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<SCIMDirectory> {
+            return dev.octri.showcase.clerk.methods.ScimDirectoriesMethods
+                .rotateScimDirectoryApiKeyWithRawResponse(
+                    clientConfig,
+                    scimDirectoryId,
+                    options,
+                )
         }
 
         /**
-         * Returns the list of SCIM group to organization role mappings for a directory, ordered by precedence.
+         * Returns the list of SCIM group to organization role mappings for a directory, ordered by
+         * precedence.
          */
         suspend fun listScimGroupRoleMappings(
             scimDirectoryId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<SCIMGroupRoleMappingList> {
-            return dev.octri.showcase.clerk.methods.ScimDirectoriesMethods.listScimGroupRoleMappingsWithRawResponse(
-                clientConfig,
-                scimDirectoryId,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.ScimDirectoriesMethods
+                .listScimGroupRoleMappingsWithRawResponse(
+                    clientConfig,
+                    scimDirectoryId,
+                    options,
+                )
         }
 
         /**
-         * Creates a new SCIM group to organization role mapping for a directory. Mappings can be created while group
-         * role mapping is disabled on the directory, but they only take effect once it is enabled.
+         * Creates a new SCIM group to organization role mapping for a directory. Mappings can be
+         * created while group role mapping is disabled on the directory, but they only take effect
+         * once it is enabled.
          */
         suspend fun createScimGroupRoleMapping(
             scimDirectoryId: String,
             scimGroupId: String,
             roleId: String,
             precedence: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<SCIMGroupRoleMapping> {
-            return dev.octri.showcase.clerk.methods.ScimDirectoriesMethods.createScimGroupRoleMappingWithRawResponse(
-                clientConfig,
-                scimDirectoryId,
-                scimGroupId,
-                roleId,
-                precedence,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.ScimDirectoriesMethods
+                .createScimGroupRoleMappingWithRawResponse(
+                    clientConfig,
+                    scimDirectoryId,
+                    scimGroupId,
+                    roleId,
+                    precedence,
+                    options,
+                )
         }
 
         /**
-         * Replaces the entire set of SCIM group role mappings for a directory. The position of each item in the
-         * `mappings` array determines its precedence (the first item gets precedence 1). Passing an empty array removes
-         * all mappings. Mappings can be replaced while group role mapping is disabled on the directory, but they only
-         * take effect once it is enabled.
+         * Replaces the entire set of SCIM group role mappings for a directory. The position of each
+         * item in the `mappings` array determines its precedence (the first item gets precedence
+         * 1). Passing an empty array removes all mappings. Mappings can be replaced while group
+         * role mapping is disabled on the directory, but they only take effect once it is enabled.
          */
         suspend fun replaceScimGroupRoleMappings(
             scimDirectoryId: String,
-            mappings: List<dev.octri.showcase.clerk.methods.ScimDirectoriesMethods.ReplaceSCIMGroupRoleMappingsMappingsItem>,
-            options: RequestOptions? = null
+            mappings:
+                List<
+                    dev.octri.showcase.clerk.methods.ScimDirectoriesMethods.ReplaceSCIMGroupRoleMappingsMappingsItem
+                >,
+            options: RequestOptions? = null,
         ): SdkResponse<SCIMGroupRoleMappingList> {
-            return dev.octri.showcase.clerk.methods.ScimDirectoriesMethods.replaceScimGroupRoleMappingsWithRawResponse(
-                clientConfig,
-                scimDirectoryId,
-                mappings,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.ScimDirectoriesMethods
+                .replaceScimGroupRoleMappingsWithRawResponse(
+                    clientConfig,
+                    scimDirectoryId,
+                    mappings,
+                    options,
+                )
         }
 
         /**
-         * Deletes a single SCIM group role mapping. Mappings can be deleted while group role mapping is disabled on the
-         * directory, but the change only takes effect once it is enabled.
+         * Deletes a single SCIM group role mapping. Mappings can be deleted while group role
+         * mapping is disabled on the directory, but the change only takes effect once it is
+         * enabled.
          */
         suspend fun deleteScimGroupRoleMapping(
             scimDirectoryId: String,
             mappingId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<SCIMGroupRoleMappingDeleted> {
-            return dev.octri.showcase.clerk.methods.ScimDirectoriesMethods.deleteScimGroupRoleMappingWithRawResponse(
-                clientConfig,
-                scimDirectoryId,
-                mappingId,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.ScimDirectoriesMethods
+                .deleteScimGroupRoleMappingWithRawResponse(
+                    clientConfig,
+                    scimDirectoryId,
+                    mappingId,
+                    options,
+                )
         }
-
     }
 }

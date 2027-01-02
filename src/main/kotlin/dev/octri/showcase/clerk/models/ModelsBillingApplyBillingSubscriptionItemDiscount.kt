@@ -7,8 +7,6 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.clerk.SdkResource
 
 data class ApplyCommerceDiscountRequest(
-    /**
-     * The ID of the discount to apply to the subscription item.
-     */
+    /** The ID of the discount to apply to the subscription item. */
     @JsonProperty("discount_id") val discountId: String
 ) : SdkResource()

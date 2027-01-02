@@ -11,8 +11,8 @@ import dev.octri.showcase.clerk.models.ClerkErrors
 
 internal object UsersDeleteTOTPOperation {
     /**
-     * Deletes all TOTP credentials associated with a user. Supply the `user_id` of the user whose TOTPs you want to
-     * delete; the operation removes all of that user's TOTPs.
+     * Deletes all TOTP credentials associated with a user. Supply the `user_id` of the user whose
+     * TOTPs you want to delete; the operation removes all of that user's TOTPs.
      *
      * Deletes all of the user's TOTPs.
      *
@@ -21,16 +21,19 @@ internal object UsersDeleteTOTPOperation {
     suspend fun deleteTotp(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Users.DeleteTOTPResponse {
         return deleteTotpWithRawResponse(clientConfig, userId, options).data
     }
 
-    /** [deleteTotp], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteTotp], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun deleteTotpWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Users.DeleteTOTPResponse> {
         return SdkClient.request<Users.DeleteTOTPResponse>(
             SdkClient.RequestSpec(
@@ -39,7 +42,7 @@ internal object UsersDeleteTOTPOperation {
                 config = clientConfig,
                 operationId = "deleteTotp",
                 options = options,
-                errors = mapOf("404" to ClerkErrors::class.java, "500" to ClerkErrors::class.java)
+                errors = mapOf("404" to ClerkErrors::class.java, "500" to ClerkErrors::class.java),
             )
         )
     }

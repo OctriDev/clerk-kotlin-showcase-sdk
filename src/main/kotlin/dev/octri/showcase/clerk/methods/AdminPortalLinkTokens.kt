@@ -27,85 +27,59 @@ object AdminPortalLinkTokens {
     data class CreateAdminPortalLinkTokenResponse(
         @JsonProperty("object") val `object`: CreateAdminPortalLinkTokenResponseObjectEnum,
         val id: String,
-        /**
-         * The origin-level admin_portal_link this token was issued for.
-         */
+        /** The origin-level admin_portal_link this token was issued for. */
         @JsonProperty("admin_portal_link_id") val adminPortalLinkId: String,
         @JsonProperty("instance_id") val instanceId: String,
-        /**
-         * Optional. Present only when the link is scoped to an existing org.
-         */
+        /** Optional. Present only when the link is scoped to an existing org. */
         @get:JsonInclude @JsonProperty("organization_id") val organizationId: String?,
-        /**
-         * Optional opaque reference to the IT contact associated with this link.
-         */
+        /** Optional opaque reference to the IT contact associated with this link. */
         @get:JsonInclude @JsonProperty("it_contact_id") val itContactId: String?,
-        /**
-         * Caller-provided scopes for this token.
-         */
+        /** Caller-provided scopes for this token. */
         @get:JsonInclude val scopes: List<String>?,
         /**
-         * The single-use admin portal link token. Returned only on creation. URL-borne; treat as a secret.
+         * The single-use admin portal link token. Returned only on creation. URL-borne; treat as a
+         * secret.
          */
         val token: String,
         val revoked: Boolean,
         @get:JsonInclude @JsonProperty("revocation_reason") val revocationReason: String?,
         val expired: Boolean,
-        /**
-         * The timestamp for when the token will expire, in milliseconds.
-         */
+        /** The timestamp for when the token will expire, in milliseconds. */
         @get:JsonInclude val expiration: Double?,
-        /**
-         * The timestamp for when the token was created, in milliseconds.
-         */
+        /** The timestamp for when the token was created, in milliseconds. */
         @JsonProperty("created_at") val createdAt: Double,
-        /**
-         * The timestamp for when the token was last updated, in milliseconds.
-         */
-        @JsonProperty("updated_at") val updatedAt: Double
+        /** The timestamp for when the token was last updated, in milliseconds. */
+        @JsonProperty("updated_at") val updatedAt: Double,
     ) : SdkResource()
 
     data class RevokeAdminPortalLinkTokenResponse(
         @JsonProperty("object") val `object`: RevokeAdminPortalLinkTokenResponseObjectEnum,
         val id: String,
-        /**
-         * The origin-level admin_portal_link this token was issued for.
-         */
+        /** The origin-level admin_portal_link this token was issued for. */
         @JsonProperty("admin_portal_link_id") val adminPortalLinkId: String,
         @JsonProperty("instance_id") val instanceId: String,
-        /**
-         * Optional. Present only when the link is scoped to an existing org.
-         */
+        /** Optional. Present only when the link is scoped to an existing org. */
         @get:JsonInclude @JsonProperty("organization_id") val organizationId: String?,
-        /**
-         * Optional opaque reference to the IT contact associated with this link.
-         */
+        /** Optional opaque reference to the IT contact associated with this link. */
         @get:JsonInclude @JsonProperty("it_contact_id") val itContactId: String?,
-        /**
-         * Caller-provided scopes for this token.
-         */
+        /** Caller-provided scopes for this token. */
         @get:JsonInclude val scopes: List<String>?,
         val revoked: Boolean,
         @get:JsonInclude @JsonProperty("revocation_reason") val revocationReason: String?,
         val expired: Boolean,
-        /**
-         * The timestamp for when the token will expire, in milliseconds.
-         */
+        /** The timestamp for when the token will expire, in milliseconds. */
         @get:JsonInclude val expiration: Double?,
-        /**
-         * The timestamp for when the token was created, in milliseconds.
-         */
+        /** The timestamp for when the token was created, in milliseconds. */
         @JsonProperty("created_at") val createdAt: Double,
-        /**
-         * The timestamp for when the token was last updated, in milliseconds.
-         */
-        @JsonProperty("updated_at") val updatedAt: Double
+        /** The timestamp for when the token was last updated, in milliseconds. */
+        @JsonProperty("updated_at") val updatedAt: Double,
     ) : SdkResource()
 
     /**
-     * Creates a single-use admin portal link token, optionally scoped to an organization and IT contact. Supply
-     * `organization_id`, `it_contact_id`, `scopes`, and `seconds_until_expiration` as needed; the expiration defaults
-     * to 3600 seconds. Treat the returned token as a secret because it is URL-borne.
+     * Creates a single-use admin portal link token, optionally scoped to an organization and IT
+     * contact. Supply `organization_id`, `it_contact_id`, `scopes`, and `seconds_until_expiration`
+     * as needed; the expiration defaults to 3600 seconds. Treat the returned token as a secret
+     * because it is URL-borne.
      */
     suspend fun createAdminPortalLinkToken(
         clientConfig: ClientConfig,
@@ -113,20 +87,22 @@ object AdminPortalLinkTokens {
         itContactId: String? = null,
         scopes: List<String>? = null,
         secondsUntilExpiration: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateAdminPortalLinkTokenResponse {
         return createAdminPortalLinkTokenWithRawResponse(
-            clientConfig,
-            organizationId,
-            itContactId,
-            scopes,
-            secondsUntilExpiration,
-            options
-        ).data
+                clientConfig,
+                organizationId,
+                itContactId,
+                scopes,
+                secondsUntilExpiration,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createAdminPortalLinkToken], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [createAdminPortalLinkToken], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun createAdminPortalLinkTokenWithRawResponse(
         clientConfig: ClientConfig,
@@ -134,7 +110,7 @@ object AdminPortalLinkTokens {
         itContactId: String? = null,
         scopes: List<String>? = null,
         secondsUntilExpiration: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateAdminPortalLinkTokenResponse> {
         if (organizationId != null) {
             Validation.validatePattern("organization_id", organizationId, "^org_\\w{27}$")
@@ -148,7 +124,7 @@ object AdminPortalLinkTokens {
             Validation.validateRange(
                 "seconds_until_expiration",
                 secondsUntilExpiration,
-                Validation.RangeOpts(max = 86400.0, exclusiveMin = 0.0)
+                Validation.RangeOpts(max = 86400.0, exclusiveMin = 0.0),
             )
         }
 
@@ -157,52 +133,61 @@ object AdminPortalLinkTokens {
                 "POST",
                 "/admin_portal_link_tokens",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "organization_id" to SdkClient.omitIfNull(organizationId),
-                    "it_contact_id" to SdkClient.omitIfNull(itContactId),
-                    "scopes" to SdkClient.omitIfNull(scopes),
-                    "seconds_until_expiration" to
-                            SdkClient.omitIfNull(secondsUntilExpiration)),
+                body =
+                    SdkClient.bodyMap(
+                        "organization_id" to SdkClient.omitIfNull(organizationId),
+                        "it_contact_id" to SdkClient.omitIfNull(itContactId),
+                        "scopes" to SdkClient.omitIfNull(scopes),
+                        "seconds_until_expiration" to SdkClient.omitIfNull(secondsUntilExpiration),
+                    ),
                 operationId = "createAdminPortalLinkToken",
                 options = options,
-                errors = mapOf(
-                    "400" to CreateAdminPortalLinkTokenBadRequestError::class.java,
-                    "401" to CreateAdminPortalLinkTokenUnauthorizedError::class.java,
-                    "403" to CreateAdminPortalLinkTokenPermissionDeniedError::class.java,
-                    "409" to CreateAdminPortalLinkTokenConflictError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to CreateAdminPortalLinkTokenBadRequestError::class.java,
+                        "401" to CreateAdminPortalLinkTokenUnauthorizedError::class.java,
+                        "403" to CreateAdminPortalLinkTokenPermissionDeniedError::class.java,
+                        "409" to CreateAdminPortalLinkTokenConflictError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Revokes an admin portal link token identified by its token ID. You can include `revocation_reason` to record why
-     * the token was revoked. The response contains the token's updated revocation state.
+     * Revokes an admin portal link token identified by its token ID. You can include
+     * `revocation_reason` to record why the token was revoked. The response contains the token's
+     * updated revocation state.
      */
     suspend fun revokeAdminPortalLinkToken(
         clientConfig: ClientConfig,
         adminPortalLinkTokenId: String,
         revocationReason: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RevokeAdminPortalLinkTokenResponse {
         return revokeAdminPortalLinkTokenWithRawResponse(
-            clientConfig,
-            adminPortalLinkTokenId,
-            revocationReason,
-            options
-        ).data
+                clientConfig,
+                adminPortalLinkTokenId,
+                revocationReason,
+                options,
+            )
+            .data
     }
 
     /**
-     * [revokeAdminPortalLinkToken], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [revokeAdminPortalLinkToken], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun revokeAdminPortalLinkTokenWithRawResponse(
         clientConfig: ClientConfig,
         adminPortalLinkTokenId: String,
         revocationReason: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RevokeAdminPortalLinkTokenResponse> {
-        Validation.validatePattern("adminPortalLinkTokenID", adminPortalLinkTokenId, "^aplt_[0-9A-Fa-f]{32}$")
+        Validation.validatePattern(
+            "adminPortalLinkTokenID",
+            adminPortalLinkTokenId,
+            "^aplt_[0-9A-Fa-f]{32}$",
+        )
 
         return SdkClient.request<RevokeAdminPortalLinkTokenResponse>(
             SdkClient.RequestSpec(
@@ -211,18 +196,20 @@ object AdminPortalLinkTokens {
                     "/${SdkClient.encodePathSegment(adminPortalLinkTokenId, name = "adminPortalLinkTokenID")}" +
                     "/revoke",
                 config = clientConfig,
-                body = SdkClient.bodyMap("revocation_reason" to
-                        SdkClient.omitIfNull(revocationReason)),
+                body =
+                    SdkClient.bodyMap(
+                        "revocation_reason" to SdkClient.omitIfNull(revocationReason)
+                    ),
                 operationId = "revokeAdminPortalLinkToken",
                 options = options,
-                errors = mapOf(
-                    "400" to RevokeAdminPortalLinkTokenBadRequestError::class.java,
-                    "401" to RevokeAdminPortalLinkTokenUnauthorizedError::class.java,
-                    "403" to RevokeAdminPortalLinkTokenPermissionDeniedError::class.java,
-                    "404" to RevokeAdminPortalLinkTokenNotFoundError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to RevokeAdminPortalLinkTokenBadRequestError::class.java,
+                        "401" to RevokeAdminPortalLinkTokenUnauthorizedError::class.java,
+                        "403" to RevokeAdminPortalLinkTokenPermissionDeniedError::class.java,
+                        "404" to RevokeAdminPortalLinkTokenNotFoundError::class.java,
+                    ),
             )
         )
     }
-
 }

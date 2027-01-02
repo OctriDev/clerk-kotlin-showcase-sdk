@@ -11,21 +11,20 @@ import dev.octri.showcase.clerk.SdkResource
 data class TestingToken(
     @JsonProperty("object") val `object`: TestingTokenObjectEnum,
     /**
-     * The actual token. This value is meant to be passed in the `__clerk_testing_token` query parameter with requests
-     * to the Frontend API.
+     * The actual token. This value is meant to be passed in the `__clerk_testing_token` query
+     * parameter with requests to the Frontend API.
      */
     val token: String,
-    /**
-     * Unix timestamp of the token's expiration time.
-     */
-    @JsonProperty("expires_at") val expiresAt: Long
+    /** Unix timestamp of the token's expiration time. */
+    @JsonProperty("expires_at") val expiresAt: Long,
 ) : SdkResource()
 
-class TestingTokenObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TestingTokenObjectEnum && value == other.value
+class TestingTokenObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TestingTokenObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -33,6 +32,7 @@ class TestingTokenObjectEnum private constructor(
         @JvmField val TESTING_TOKEN = TestingTokenObjectEnum("testing_token")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TestingTokenObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TestingTokenObjectEnum(value)
     }
 }

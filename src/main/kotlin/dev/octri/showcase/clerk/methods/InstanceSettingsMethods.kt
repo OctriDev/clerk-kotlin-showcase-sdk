@@ -20,9 +20,9 @@ import dev.octri.showcase.clerk.models.UpdateInstancePreferredSignInStrategyWhen
 object InstanceSettingsMethods {
 
     /**
-     * Retrieves the current instance configuration, including its environment, allowed origins, and subdomain access
-     * settings. Use the returned `allowed_subdomains` and `subdomain_allowlist_enabled` values to understand which
-     * subdomains may originate requests.
+     * Retrieves the current instance configuration, including its environment, allowed origins, and
+     * subdomain access settings. Use the returned `allowed_subdomains` and
+     * `subdomain_allowlist_enabled` values to understand which subdomains may originate requests.
      *
      * Fetches the current instance
      */
@@ -30,10 +30,13 @@ object InstanceSettingsMethods {
         return getInstanceWithRawResponse(clientConfig, options).data
     }
 
-    /** [getInstance], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getInstance], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getInstanceWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Instance> {
         return SdkClient.request<Instance>(
             SdkClient.RequestSpec(
@@ -41,49 +44,46 @@ object InstanceSettingsMethods {
                 "/instance",
                 config = clientConfig,
                 operationId = "getInstance",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Updates configurable settings for an instance, including browser origins, password breach checks, and sign-in
-     * preferences. Supply only the settings you want to change; `preferred_sign_in_strategy_when_password_required`
-     * accepts `password`, `otp`, or an empty string.
+     * Updates configurable settings for an instance, including browser origins, password breach
+     * checks, and sign-in preferences. Supply only the settings you want to change;
+     * `preferred_sign_in_strategy_when_password_required` accepts `password`, `otp`, or an empty
+     * string.
      *
      * Updates the settings of an instance
      *
-     * @param testMode Toggles test mode for this instance, allowing the use of test
-     *   email addresses and phone numbers. Defaults to true for development instances.
-     * @param hibp Whether the instance should be using the HIBP service to check
-     *   passwords for breaches
-     * @param allowedOrigins For browser-like stacks such as browser extensions,
-     *   Electron, or Capacitor.js (not officially supported), the instance allowed
-     *   origins need to be updated with the request origin value. For Chrome
-     *   extensions popup, background, or service worker pages, the origin is
-     *   chrome-extension://extension_uuid. For Electron apps using `@clerk/electron`,
-     *   the origins are the custom renderer scheme registered with
+     * @param testMode Toggles test mode for this instance, allowing the use of test email addresses
+     *   and phone numbers. Defaults to true for development instances.
+     * @param hibp Whether the instance should be using the HIBP service to check passwords for
+     *   breaches
+     * @param allowedOrigins For browser-like stacks such as browser extensions, Electron, or
+     *   Capacitor.js (not officially supported), the instance allowed origins need to be updated
+     *   with the request origin value. For Chrome extensions popup, background, or service worker
+     *   pages, the origin is chrome-extension://extension_uuid. For Electron apps using
+     *   `@clerk/electron`, the origins are the custom renderer scheme registered with
      *   `createClerkBridge()`, for example `my-app://renderer`, and, during…
-     * @param allowedSubdomains Subdomains of the instance's own domains that may
-     *   originate requests while `subdomain_allowlist_enabled` is true. Each entry is
-     *   either an exact host (`app.example.com`) or a wildcard anchored on a host
-     *   beneath one of the instance's domains (`*.preview.example.com`), which covers
-     *   every host under that anchor but not the anchor itself. Entries are stored
-     *   folded to lower case with any trailing dot removed, the form the origin check
-     *   compares against, so entries differing only in…
-     * @param subdomainAllowlistEnabled Whether requests from subdomains of the
-     *   instance's own domains are restricted to `allowed_subdomains`. When false,
-     *   every subdomain of the instance's domain is accepted. Production instances
-     *   only.
-     * @param cookielessDev Whether the instance should operate in cookieless
-     *   development mode (i.e. without third-party cookies). Deprecated: Please use
-     *   `url_based_session_syncing` instead.
-     * @param urlBasedSessionSyncing Whether the instance should use URL-based
-     *   session syncing in development mode (i.e. without third-party cookies).
-     * @param preferredSignInStrategyWhenPasswordRequired When password is required
-     *   at the instance level, sets the preferred sign-in strategy surfaced to Clerk
-     *   components. Has no effect when password is not required. Defaults to
-     *   `password`. Set to an empty string to clear the override.
+     * @param allowedSubdomains Subdomains of the instance's own domains that may originate requests
+     *   while `subdomain_allowlist_enabled` is true. Each entry is either an exact host
+     *   (`app.example.com`) or a wildcard anchored on a host beneath one of the instance's domains
+     *   (`*.preview.example.com`), which covers every host under that anchor but not the anchor
+     *   itself. Entries are stored folded to lower case with any trailing dot removed, the form the
+     *   origin check compares against, so entries differing only in…
+     * @param subdomainAllowlistEnabled Whether requests from subdomains of the instance's own
+     *   domains are restricted to `allowed_subdomains`. When false, every subdomain of the
+     *   instance's domain is accepted. Production instances only.
+     * @param cookielessDev Whether the instance should operate in cookieless development mode (i.e.
+     *   without third-party cookies). Deprecated: Please use `url_based_session_syncing` instead.
+     * @param urlBasedSessionSyncing Whether the instance should use URL-based session syncing in
+     *   development mode (i.e. without third-party cookies).
+     * @param preferredSignInStrategyWhenPasswordRequired When password is required at the instance
+     *   level, sets the preferred sign-in strategy surfaced to Clerk components. Has no effect when
+     *   password is not required. Defaults to `password`. Set to an empty string to clear the
+     *   override.
      */
     suspend fun updateInstance(
         clientConfig: ClientConfig,
@@ -97,28 +97,33 @@ object InstanceSettingsMethods {
         subdomainAllowlistEnabled: Boolean? = null,
         cookielessDev: Boolean? = null,
         urlBasedSessionSyncing: Boolean? = null,
-        preferredSignInStrategyWhenPasswordRequired: UpdateInstancePreferredSignInStrategyWhenPasswordRequiredEnum? =
+        preferredSignInStrategyWhenPasswordRequired:
+            UpdateInstancePreferredSignInStrategyWhenPasswordRequiredEnum? =
             null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return updateInstanceWithRawResponse(
-            clientConfig,
-            testMode,
-            hibp,
-            supportEmail,
-            clerkJsVersion,
-            developmentOrigin,
-            allowedOrigins,
-            allowedSubdomains,
-            subdomainAllowlistEnabled,
-            cookielessDev,
-            urlBasedSessionSyncing,
-            preferredSignInStrategyWhenPasswordRequired,
-            options
-        ).data
+                clientConfig,
+                testMode,
+                hibp,
+                supportEmail,
+                clerkJsVersion,
+                developmentOrigin,
+                allowedOrigins,
+                allowedSubdomains,
+                subdomainAllowlistEnabled,
+                cookielessDev,
+                urlBasedSessionSyncing,
+                preferredSignInStrategyWhenPasswordRequired,
+                options,
+            )
+            .data
     }
 
-    /** [updateInstance], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateInstance], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun updateInstanceWithRawResponse(
         clientConfig: ClientConfig,
         testMode: Boolean? = null,
@@ -131,43 +136,44 @@ object InstanceSettingsMethods {
         subdomainAllowlistEnabled: Boolean? = null,
         cookielessDev: Boolean? = null,
         urlBasedSessionSyncing: Boolean? = null,
-        preferredSignInStrategyWhenPasswordRequired: UpdateInstancePreferredSignInStrategyWhenPasswordRequiredEnum? =
+        preferredSignInStrategyWhenPasswordRequired:
+            UpdateInstancePreferredSignInStrategyWhenPasswordRequiredEnum? =
             null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
                 "PATCH",
                 "/instance",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "test_mode" to SdkClient.omitIfNull(testMode),
-                    "hibp" to SdkClient.omitIfNull(hibp),
-                    "support_email" to SdkClient.omitIfNull(supportEmail),
-                    "clerk_js_version" to SdkClient.omitIfNull(clerkJsVersion),
-                    "development_origin" to
-                            SdkClient.omitIfNull(developmentOrigin),
-                            "allowed_origins" to SdkClient.omitIfNull(allowedOrigins),
-                            "allowed_subdomains" to
-                            SdkClient.omitIfNull(allowedSubdomains), "subdomain_allowlist_enabled" to
+                body =
+                    SdkClient.bodyMap(
+                        "test_mode" to SdkClient.omitIfNull(testMode),
+                        "hibp" to SdkClient.omitIfNull(hibp),
+                        "support_email" to SdkClient.omitIfNull(supportEmail),
+                        "clerk_js_version" to SdkClient.omitIfNull(clerkJsVersion),
+                        "development_origin" to SdkClient.omitIfNull(developmentOrigin),
+                        "allowed_origins" to SdkClient.omitIfNull(allowedOrigins),
+                        "allowed_subdomains" to SdkClient.omitIfNull(allowedSubdomains),
+                        "subdomain_allowlist_enabled" to
                             SdkClient.omitIfNull(subdomainAllowlistEnabled),
-                            "cookieless_dev" to SdkClient.omitIfNull(cookielessDev),
-                            "url_based_session_syncing" to
-                            SdkClient.omitIfNull(urlBasedSessionSyncing),
-                            "preferred_sign_in_strategy_when_password_required" to
-                            SdkClient.omitIfNull(preferredSignInStrategyWhenPasswordRequired)),
+                        "cookieless_dev" to SdkClient.omitIfNull(cookielessDev),
+                        "url_based_session_syncing" to SdkClient.omitIfNull(urlBasedSessionSyncing),
+                        "preferred_sign_in_strategy_when_password_required" to
+                            SdkClient.omitIfNull(preferredSignInStrategyWhenPasswordRequired),
+                    ),
                 operationId = "updateInstance",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("422" to ClerkErrors::class.java)
+                errors = mapOf("422" to ClerkErrors::class.java),
             )
         )
     }
 
     /**
-     * Updates the restriction settings that control allowlisting, blocklisting, and email address checks for an
-     * instance. Supply the boolean settings you want to change; the response contains the resulting restriction
-     * configuration.
+     * Updates the restriction settings that control allowlisting, blocklisting, and email address
+     * checks for an instance. Supply the boolean settings you want to change; the response contains
+     * the resulting restriction configuration.
      *
      * Updates the restriction settings of an instance
      */
@@ -178,21 +184,23 @@ object InstanceSettingsMethods {
         allowlistBlocklistDisabledOnSignIn: Boolean? = null,
         blockEmailSubaddresses: Boolean? = null,
         blockDisposableEmailDomains: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): InstanceRestrictions {
         return updateInstanceRestrictionsWithRawResponse(
-            clientConfig,
-            allowlist,
-            blocklist,
-            allowlistBlocklistDisabledOnSignIn,
-            blockEmailSubaddresses,
-            blockDisposableEmailDomains,
-            options
-        ).data
+                clientConfig,
+                allowlist,
+                blocklist,
+                allowlistBlocklistDisabledOnSignIn,
+                blockEmailSubaddresses,
+                blockDisposableEmailDomains,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateInstanceRestrictions], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [updateInstanceRestrictions], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun updateInstanceRestrictionsWithRawResponse(
         clientConfig: ClientConfig,
@@ -201,40 +209,49 @@ object InstanceSettingsMethods {
         allowlistBlocklistDisabledOnSignIn: Boolean? = null,
         blockEmailSubaddresses: Boolean? = null,
         blockDisposableEmailDomains: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<InstanceRestrictions> {
         return SdkClient.request<InstanceRestrictions>(
             SdkClient.RequestSpec(
                 "PATCH",
                 "/instance/restrictions",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "allowlist" to SdkClient.omitIfNull(allowlist),
-                    "blocklist" to SdkClient.omitIfNull(blocklist),
-                    "allowlist_blocklist_disabled_on_sign_in" to
-                            SdkClient.omitIfNull(allowlistBlocklistDisabledOnSignIn), "block_email_subaddresses" to
-                            SdkClient.omitIfNull(blockEmailSubaddresses), "block_disposable_email_domains" to
-                            SdkClient.omitIfNull(blockDisposableEmailDomains)),
+                body =
+                    SdkClient.bodyMap(
+                        "allowlist" to SdkClient.omitIfNull(allowlist),
+                        "blocklist" to SdkClient.omitIfNull(blocklist),
+                        "allowlist_blocklist_disabled_on_sign_in" to
+                            SdkClient.omitIfNull(allowlistBlocklistDisabledOnSignIn),
+                        "block_email_subaddresses" to SdkClient.omitIfNull(blockEmailSubaddresses),
+                        "block_disposable_email_domains" to
+                            SdkClient.omitIfNull(blockDisposableEmailDomains),
+                    ),
                 operationId = "updateInstanceRestrictions",
                 options = options,
-                errors = mapOf("402" to ClerkErrors::class.java, "422" to ClerkErrors::class.java)
+                errors = mapOf("402" to ClerkErrors::class.java, "422" to ClerkErrors::class.java),
             )
         )
     }
 
     /**
-     * Retrieves the Protect settings for the instance, including rule enforcement and prerequisite check status. Use
-     * `rules_enabled` to distinguish active enforcement from shadow evaluation, where rules are scored and recorded
-     * without blocking traffic.
+     * Retrieves the Protect settings for the instance, including rule enforcement and prerequisite
+     * check status. Use `rules_enabled` to distinguish active enforcement from shadow evaluation,
+     * where rules are scored and recorded without blocking traffic.
      */
-    suspend fun getInstanceProtect(clientConfig: ClientConfig, options: RequestOptions? = null): InstanceProtect {
+    suspend fun getInstanceProtect(
+        clientConfig: ClientConfig,
+        options: RequestOptions? = null,
+    ): InstanceProtect {
         return getInstanceProtectWithRawResponse(clientConfig, options).data
     }
 
-    /** [getInstanceProtect], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getInstanceProtect], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun getInstanceProtectWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<InstanceProtect> {
         return SdkClient.request<InstanceProtect>(
             SdkClient.RequestSpec(
@@ -242,33 +259,36 @@ object InstanceSettingsMethods {
                 "/instance/protect",
                 config = clientConfig,
                 operationId = "getInstanceProtect",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Updates whether Protect rules are enforced for the instance. Set `rules_enabled` to true to enforce rules or
-     * false to return to shadow evaluation, which continues scoring and recording rules without blocking traffic.
+     * Updates whether Protect rules are enforced for the instance. Set `rules_enabled` to true to
+     * enforce rules or false to return to shadow evaluation, which continues scoring and recording
+     * rules without blocking traffic.
      *
-     * @param rulesEnabled Set true to enforce Protect rules on this instance. Set
-     *   false to stop enforcing and return the instance to its default posture, where
-     *   traffic is still evaluated in shadow but nothing is blocked. This does not
-     *   remove the instance from Protect.
+     * @param rulesEnabled Set true to enforce Protect rules on this instance. Set false to stop
+     *   enforcing and return the instance to its default posture, where traffic is still evaluated
+     *   in shadow but nothing is blocked. This does not remove the instance from Protect.
      */
     suspend fun updateInstanceProtect(
         clientConfig: ClientConfig,
         rulesEnabled: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): InstanceProtect {
         return updateInstanceProtectWithRawResponse(clientConfig, rulesEnabled, options).data
     }
 
-    /** [updateInstanceProtect], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateInstanceProtect], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun updateInstanceProtectWithRawResponse(
         clientConfig: ClientConfig,
         rulesEnabled: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<InstanceProtect> {
         return SdkClient.request<InstanceProtect>(
             SdkClient.RequestSpec(
@@ -278,7 +298,7 @@ object InstanceSettingsMethods {
                 body = SdkClient.bodyMap("rules_enabled" to SdkClient.omitIfNull(rulesEnabled)),
                 operationId = "updateInstanceProtect",
                 options = options,
-                errors = mapOf("422" to ClerkErrors::class.java)
+                errors = mapOf("422" to ClerkErrors::class.java),
             )
         )
     }
@@ -288,17 +308,18 @@ object InstanceSettingsMethods {
      */
     suspend fun getInstanceCommunication(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): InstanceCommunication {
         return getInstanceCommunicationWithRawResponse(clientConfig, options).data
     }
 
     /**
-     * [getInstanceCommunication], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [getInstanceCommunication], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun getInstanceCommunicationWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<InstanceCommunication> {
         return SdkClient.request<InstanceCommunication>(
             SdkClient.RequestSpec(
@@ -306,39 +327,47 @@ object InstanceSettingsMethods {
                 "/instance/communication",
                 config = clientConfig,
                 operationId = "getInstanceCommunication",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Replaces the SMS country blocklist for this instance. Pass the full set of ISO 3166-1 alpha-2 country codes that
-     * should be blocked; codes that aren't recognized as SMS-tier countries are silently dropped from the persisted
-     * list. Omitting `blocked_country_codes` is a no-op.
+     * Replaces the SMS country blocklist for this instance. Pass the full set of ISO 3166-1 alpha-2
+     * country codes that should be blocked; codes that aren't recognized as SMS-tier countries are
+     * silently dropped from the persisted list. Omitting `blocked_country_codes` is a no-op.
      *
-     * @param blockedCountryCodes ISO 3166-1 alpha-2 country codes to block for SMS
-     *   delivery. Whole-list replacement. Codes must be uppercase, 2-letter, and
-     *   unique within the array.
+     * @param blockedCountryCodes ISO 3166-1 alpha-2 country codes to block for SMS delivery.
+     *   Whole-list replacement. Codes must be uppercase, 2-letter, and unique within the array.
      */
     suspend fun updateInstanceCommunication(
         clientConfig: ClientConfig,
         blockedCountryCodes: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): InstanceCommunication {
-        return updateInstanceCommunicationWithRawResponse(clientConfig, blockedCountryCodes, options).data
+        return updateInstanceCommunicationWithRawResponse(
+                clientConfig,
+                blockedCountryCodes,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateInstanceCommunication], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [updateInstanceCommunication], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun updateInstanceCommunicationWithRawResponse(
         clientConfig: ClientConfig,
         blockedCountryCodes: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<InstanceCommunication> {
         if (blockedCountryCodes != null) {
-            Validation.validateItems("blocked_country_codes", blockedCountryCodes, Validation.LengthOpts(max = 250))
+            Validation.validateItems(
+                "blocked_country_codes",
+                blockedCountryCodes,
+                Validation.LengthOpts(max = 250),
+            )
         }
 
         return SdkClient.request<InstanceCommunication>(
@@ -346,33 +375,35 @@ object InstanceSettingsMethods {
                 "PATCH",
                 "/instance/communication",
                 config = clientConfig,
-                body = SdkClient.bodyMap("blocked_country_codes" to
-                        SdkClient.omitIfNull(blockedCountryCodes)),
+                body =
+                    SdkClient.bodyMap(
+                        "blocked_country_codes" to SdkClient.omitIfNull(blockedCountryCodes)
+                    ),
                 operationId = "updateInstanceCommunication",
                 options = options,
-                errors = mapOf("422" to ClerkErrors::class.java)
+                errors = mapOf("422" to ClerkErrors::class.java),
             )
         )
     }
 
     /**
-     * Retrieves the settings for OAuth applications for the instance (dynamic client registration, JWT access tokens,
-     * etc.).
+     * Retrieves the settings for OAuth applications for the instance (dynamic client registration,
+     * JWT access tokens, etc.).
      */
     suspend fun getInstanceOAuthApplicationSettings(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OAuthApplicationSettings {
         return getInstanceOAuthApplicationSettingsWithRawResponse(clientConfig, options).data
     }
 
     /**
-     * [getInstanceOAuthApplicationSettings], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [getInstanceOAuthApplicationSettings], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun getInstanceOAuthApplicationSettingsWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OAuthApplicationSettings> {
         return SdkClient.request<OAuthApplicationSettings>(
             SdkClient.RequestSpec(
@@ -380,7 +411,7 @@ object InstanceSettingsMethods {
                 "/instance/oauth_application_settings",
                 config = clientConfig,
                 operationId = "getInstanceOAuthApplicationSettings",
-                options = options
+                options = options,
             )
         )
     }
@@ -388,36 +419,31 @@ object InstanceSettingsMethods {
     /**
      * Updates the OAuth application settings for the instance.
      *
-     * @param dynamicOauthClientRegistration Whether dynamic OAuth client
-     *   registration is enabled for the instance (RFC 7591).
-     * @param dynamicClientAllowedScopes Administrator-selected scope ceiling for
-     *   dynamically registered and automatically admitted CIMD clients. Null preserves
-     *   registered client limits; defaults must be a subset. Fresh user consent is
-     *   required for expansion.
-     * @param defaultScopes Default scopes assigned when a dynamically registered or
-     *   first-contact CIMD client omits `scope`. Accepts built-in keys and current
-     *   custom catalog keys. `advertised` does not affect eligibility. Duplicate keys,
-     *   unknown keys, and `offline_access` are rejected. An empty array or null resets
-     *   to Clerk-provided defaults.
-     * @param oauthJwtAccessTokens Whether OAuth JWT access tokens are enabled for
-     *   the instance (disabled indicates opaque access tokens).
-     * @param audClaimEnabled Whether OAuth access tokens can include an aud claim
-     *   derived from the RFC 8707 resource parameter.
-     * @param audClaimRefreshBackfillEnabled Whether refresh grants without a
-     *   resource can adopt the requested resource when audience claims are enabled.
-     * @param pkceRequired Whether all new OAuth authorization-code requests must use
-     *   PKCE with the S256 challenge method.
-     * @param clientIdMetadataDocumentsAdvertised Whether the instance advertises
-     *   support for Client ID Metadata Documents in its OAuth authorization server
-     *   metadata.
-     * @param clientIdMetadataDocumentsOnlyAllowPreRegisteredClients When true, new
-     *   unknown CIMD clients are rejected. Previously auto-connected and
-     *   pre-registered clients remain admitted; deleting a client makes it unknown
-     *   again.
-     * @param clientIdMetadataDocumentsBlockImplicitlyAllowedClients When true,
-     *   recorded implicitly allowed CIMD clients are rejected on future client
-     *   lookups. Explicitly allowed clients remain accepted. This does not revoke
-     *   previously issued access tokens.
+     * @param dynamicOauthClientRegistration Whether dynamic OAuth client registration is enabled
+     *   for the instance (RFC 7591).
+     * @param dynamicClientAllowedScopes Administrator-selected scope ceiling for dynamically
+     *   registered and automatically admitted CIMD clients. Null preserves registered client
+     *   limits; defaults must be a subset. Fresh user consent is required for expansion.
+     * @param defaultScopes Default scopes assigned when a dynamically registered or first-contact
+     *   CIMD client omits `scope`. Accepts built-in keys and current custom catalog keys.
+     *   `advertised` does not affect eligibility. Duplicate keys, unknown keys, and
+     *   `offline_access` are rejected. An empty array or null resets to Clerk-provided defaults.
+     * @param oauthJwtAccessTokens Whether OAuth JWT access tokens are enabled for the instance
+     *   (disabled indicates opaque access tokens).
+     * @param audClaimEnabled Whether OAuth access tokens can include an aud claim derived from the
+     *   RFC 8707 resource parameter.
+     * @param audClaimRefreshBackfillEnabled Whether refresh grants without a resource can adopt the
+     *   requested resource when audience claims are enabled.
+     * @param pkceRequired Whether all new OAuth authorization-code requests must use PKCE with the
+     *   S256 challenge method.
+     * @param clientIdMetadataDocumentsAdvertised Whether the instance advertises support for Client
+     *   ID Metadata Documents in its OAuth authorization server metadata.
+     * @param clientIdMetadataDocumentsOnlyAllowPreRegisteredClients When true, new unknown CIMD
+     *   clients are rejected. Previously auto-connected and pre-registered clients remain admitted;
+     *   deleting a client makes it unknown again.
+     * @param clientIdMetadataDocumentsBlockImplicitlyAllowedClients When true, recorded implicitly
+     *   allowed CIMD clients are rejected on future client lookups. Explicitly allowed clients
+     *   remain accepted. This does not revoke previously issued access tokens.
      */
     suspend fun updateInstanceOAuthApplicationSettings(
         clientConfig: ClientConfig,
@@ -431,27 +457,28 @@ object InstanceSettingsMethods {
         clientIdMetadataDocumentsAdvertised: Boolean? = null,
         clientIdMetadataDocumentsOnlyAllowPreRegisteredClients: Boolean? = null,
         clientIdMetadataDocumentsBlockImplicitlyAllowedClients: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OAuthApplicationSettings {
         return updateInstanceOAuthApplicationSettingsWithRawResponse(
-            clientConfig,
-            dynamicOauthClientRegistration,
-            dynamicClientAllowedScopes,
-            defaultScopes,
-            oauthJwtAccessTokens,
-            audClaimEnabled,
-            audClaimRefreshBackfillEnabled,
-            pkceRequired,
-            clientIdMetadataDocumentsAdvertised,
-            clientIdMetadataDocumentsOnlyAllowPreRegisteredClients,
-            clientIdMetadataDocumentsBlockImplicitlyAllowedClients,
-            options
-        ).data
+                clientConfig,
+                dynamicOauthClientRegistration,
+                dynamicClientAllowedScopes,
+                defaultScopes,
+                oauthJwtAccessTokens,
+                audClaimEnabled,
+                audClaimRefreshBackfillEnabled,
+                pkceRequired,
+                clientIdMetadataDocumentsAdvertised,
+                clientIdMetadataDocumentsOnlyAllowPreRegisteredClients,
+                clientIdMetadataDocumentsBlockImplicitlyAllowedClients,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateInstanceOAuthApplicationSettings], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [updateInstanceOAuthApplicationSettings], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun updateInstanceOAuthApplicationSettingsWithRawResponse(
         clientConfig: ClientConfig,
@@ -465,53 +492,58 @@ object InstanceSettingsMethods {
         clientIdMetadataDocumentsAdvertised: Boolean? = null,
         clientIdMetadataDocumentsOnlyAllowPreRegisteredClients: Boolean? = null,
         clientIdMetadataDocumentsBlockImplicitlyAllowedClients: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OAuthApplicationSettings> {
         return SdkClient.request<OAuthApplicationSettings>(
             SdkClient.RequestSpec(
                 "PATCH",
                 "/instance/oauth_application_settings",
                 config = clientConfig,
-                body = SdkClient.bodyMap("dynamic_oauth_client_registration" to
-                        SdkClient.omitIfNull(dynamicOauthClientRegistration), "dynamic_client_allowed_scopes" to
-                        SdkClient.omitIfNull(dynamicClientAllowedScopes),
+                body =
+                    SdkClient.bodyMap(
+                        "dynamic_oauth_client_registration" to
+                            SdkClient.omitIfNull(dynamicOauthClientRegistration),
+                        "dynamic_client_allowed_scopes" to
+                            SdkClient.omitIfNull(dynamicClientAllowedScopes),
                         "default_scopes" to SdkClient.omitIfNull(defaultScopes),
-                        "oauth_jwt_access_tokens" to
-                        SdkClient.omitIfNull(oauthJwtAccessTokens),
+                        "oauth_jwt_access_tokens" to SdkClient.omitIfNull(oauthJwtAccessTokens),
                         "aud_claim_enabled" to SdkClient.omitIfNull(audClaimEnabled),
                         "aud_claim_refresh_backfill_enabled" to
-                        SdkClient.omitIfNull(audClaimRefreshBackfillEnabled),
+                            SdkClient.omitIfNull(audClaimRefreshBackfillEnabled),
                         "pkce_required" to SdkClient.omitIfNull(pkceRequired),
                         "client_id_metadata_documents_advertised" to
-                        SdkClient.omitIfNull(clientIdMetadataDocumentsAdvertised),
+                            SdkClient.omitIfNull(clientIdMetadataDocumentsAdvertised),
                         "client_id_metadata_documents_only_allow_pre_registered_clients" to
-                        SdkClient.omitIfNull(clientIdMetadataDocumentsOnlyAllowPreRegisteredClients),
+                            SdkClient.omitIfNull(
+                                clientIdMetadataDocumentsOnlyAllowPreRegisteredClients
+                            ),
                         "client_id_metadata_documents_block_implicitly_allowed_clients" to
-                        SdkClient.omitIfNull(clientIdMetadataDocumentsBlockImplicitlyAllowedClients)),
+                            SdkClient.omitIfNull(
+                                clientIdMetadataDocumentsBlockImplicitlyAllowedClients
+                            ),
+                    ),
                 operationId = "updateInstanceOAuthApplicationSettings",
                 options = options,
-                errors = mapOf("422" to ClerkErrors::class.java)
+                errors = mapOf("422" to ClerkErrors::class.java),
             )
         )
     }
 
-    /**
-     * Retrieves the organization settings of the instance
-     */
+    /** Retrieves the organization settings of the instance */
     suspend fun getInstanceOrganizationSettings(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationSettings {
         return getInstanceOrganizationSettingsWithRawResponse(clientConfig, options).data
     }
 
     /**
-     * [getInstanceOrganizationSettings], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [getInstanceOrganizationSettings], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun getInstanceOrganizationSettingsWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationSettings> {
         return SdkClient.request<OrganizationSettings>(
             SdkClient.RequestSpec(
@@ -520,29 +552,30 @@ object InstanceSettingsMethods {
                 config = clientConfig,
                 operationId = "getInstanceOrganizationSettings",
                 options = options,
-                errors = mapOf(
-                    "402" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "402" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Updates the organization settings for the instance. Use the available fields to configure organization creation,
-     * membership limits, deletion, and domain enrollment; `domains_enrollment_modes` supports automatic invitations and
-     * suggestions. The response returns the updated organization settings.
+     * Updates the organization settings for the instance. Use the available fields to configure
+     * organization creation, membership limits, deletion, and domain enrollment;
+     * `domains_enrollment_modes` supports automatic invitations and suggestions. The response
+     * returns the updated organization settings.
      *
      * Updates the organization settings of the instance
      *
-     * @param domainsEnrollmentModes Specify which enrollment modes to enable for
-     *   your Organization Domains. Supported modes are 'automatic_invitation' &
-     *   'automatic_suggestion'.
-     * @param creatorRoleId Specify what the default organization role is for an
-     *   organization creator.
-     * @param domainsDefaultRoleId Specify what the default organization role is for
-     *   the organization domains.
+     * @param domainsEnrollmentModes Specify which enrollment modes to enable for your Organization
+     *   Domains. Supported modes are 'automatic_invitation' & 'automatic_suggestion'.
+     * @param creatorRoleId Specify what the default organization role is for an organization
+     *   creator.
+     * @param domainsDefaultRoleId Specify what the default organization role is for the
+     *   organization domains.
      */
     suspend fun updateInstanceOrganizationSettings(
         clientConfig: ClientConfig,
@@ -554,25 +587,26 @@ object InstanceSettingsMethods {
         domainsEnrollmentModes: List<String>? = null,
         creatorRoleId: String? = null,
         domainsDefaultRoleId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationSettings {
         return updateInstanceOrganizationSettingsWithRawResponse(
-            clientConfig,
-            enabled,
-            maxAllowedMemberships,
-            adminDeleteEnabled,
-            domainsEnabled,
-            slugDisabled,
-            domainsEnrollmentModes,
-            creatorRoleId,
-            domainsDefaultRoleId,
-            options
-        ).data
+                clientConfig,
+                enabled,
+                maxAllowedMemberships,
+                adminDeleteEnabled,
+                domainsEnabled,
+                slugDisabled,
+                domainsEnrollmentModes,
+                creatorRoleId,
+                domainsDefaultRoleId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateInstanceOrganizationSettings], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [updateInstanceOrganizationSettings], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun updateInstanceOrganizationSettingsWithRawResponse(
         clientConfig: ClientConfig,
@@ -584,34 +618,35 @@ object InstanceSettingsMethods {
         domainsEnrollmentModes: List<String>? = null,
         creatorRoleId: String? = null,
         domainsDefaultRoleId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationSettings> {
         return SdkClient.request<OrganizationSettings>(
             SdkClient.RequestSpec(
                 "PATCH",
                 "/instance/organization_settings",
                 config = clientConfig,
-                body = SdkClient.bodyMap("enabled" to SdkClient.omitIfNull(enabled), "max_allowed_memberships" to
-                        SdkClient.omitIfNull(maxAllowedMemberships), "admin_delete_enabled" to
-                        SdkClient.omitIfNull(adminDeleteEnabled),
+                body =
+                    SdkClient.bodyMap(
+                        "enabled" to SdkClient.omitIfNull(enabled),
+                        "max_allowed_memberships" to SdkClient.omitIfNull(maxAllowedMemberships),
+                        "admin_delete_enabled" to SdkClient.omitIfNull(adminDeleteEnabled),
                         "domains_enabled" to SdkClient.omitIfNull(domainsEnabled),
                         "slug_disabled" to SdkClient.omitIfNull(slugDisabled),
-                        "domains_enrollment_modes" to
-                        SdkClient.omitIfNull(domainsEnrollmentModes),
+                        "domains_enrollment_modes" to SdkClient.omitIfNull(domainsEnrollmentModes),
                         "creator_role_id" to SdkClient.omitIfNull(creatorRoleId),
-                        "domains_default_role_id" to
-                        SdkClient.omitIfNull(domainsDefaultRoleId)),
+                        "domains_default_role_id" to SdkClient.omitIfNull(domainsDefaultRoleId),
+                    ),
                 operationId = "updateInstanceOrganizationSettings",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "402" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "402" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
-
 }

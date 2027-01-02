@@ -9,36 +9,28 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.clerk.SdkResource
 
 data class AllowlistIdentifier(
-    /**
-     * String representing the object's type. Objects of the same type share the same value.
-     */
+    /** String representing the object's type. Objects of the same type share the same value. */
     @JsonProperty("object") val `object`: AllowlistIdentifierObjectEnum? = null,
     val id: String? = null,
     @JsonProperty("invitation_id") val invitationId: String? = null,
-    /**
-     * An email address or a phone number.
-     */
+    /** An email address or a phone number. */
     val identifier: String? = null,
-    @JsonProperty("identifier_type") val identifierType: AllowlistIdentifierIdentifierTypeEnum? = null,
+    @JsonProperty("identifier_type")
+    val identifierType: AllowlistIdentifierIdentifierTypeEnum? = null,
     @JsonProperty("instance_id") val instanceId: String? = null,
-    /**
-     * Unix timestamp of creation
-     */
+    /** Unix timestamp of creation */
     @JsonProperty("created_at") val createdAt: Long? = null,
-    /**
-     * Unix timestamp of last update.
-     */
-    @JsonProperty("updated_at") val updatedAt: Long? = null
+    /** Unix timestamp of last update. */
+    @JsonProperty("updated_at") val updatedAt: Long? = null,
 ) : SdkResource()
 
-/**
- * String representing the object's type. Objects of the same type share the same value.
- */
-class AllowlistIdentifierObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AllowlistIdentifierObjectEnum && value == other.value
+/** String representing the object's type. Objects of the same type share the same value. */
+class AllowlistIdentifierObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AllowlistIdentifierObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -46,15 +38,17 @@ class AllowlistIdentifierObjectEnum private constructor(
         @JvmField val ALLOWLIST_IDENTIFIER = AllowlistIdentifierObjectEnum("allowlist_identifier")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AllowlistIdentifierObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AllowlistIdentifierObjectEnum(value)
     }
 }
 
-class AllowlistIdentifierIdentifierTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AllowlistIdentifierIdentifierTypeEnum && value == other.value
+class AllowlistIdentifierIdentifierTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AllowlistIdentifierIdentifierTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -64,40 +58,33 @@ class AllowlistIdentifierIdentifierTypeEnum private constructor(
         @JvmField val WEB3_WALLET = AllowlistIdentifierIdentifierTypeEnum("web3_wallet")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AllowlistIdentifierIdentifierTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AllowlistIdentifierIdentifierTypeEnum(value)
     }
 }
 
 data class BlocklistIdentifier(
-    /**
-     * String representing the object's type. Objects of the same type share the same value.
-     */
+    /** String representing the object's type. Objects of the same type share the same value. */
     @JsonProperty("object") val `object`: BlocklistIdentifierObjectEnum? = null,
     val id: String? = null,
-    /**
-     * An email address, email domain, phone number or web3 wallet.
-     */
+    /** An email address, email domain, phone number or web3 wallet. */
     val identifier: String? = null,
-    @JsonProperty("identifier_type") val identifierType: BlocklistIdentifierIdentifierTypeEnum? = null,
+    @JsonProperty("identifier_type")
+    val identifierType: BlocklistIdentifierIdentifierTypeEnum? = null,
     @JsonProperty("instance_id") val instanceId: String? = null,
-    /**
-     * Unix timestamp of creation
-     */
+    /** Unix timestamp of creation */
     @JsonProperty("created_at") val createdAt: Long? = null,
-    /**
-     * Unix timestamp of last update.
-     */
-    @JsonProperty("updated_at") val updatedAt: Long? = null
+    /** Unix timestamp of last update. */
+    @JsonProperty("updated_at") val updatedAt: Long? = null,
 ) : SdkResource()
 
-/**
- * String representing the object's type. Objects of the same type share the same value.
- */
-class BlocklistIdentifierObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BlocklistIdentifierObjectEnum && value == other.value
+/** String representing the object's type. Objects of the same type share the same value. */
+class BlocklistIdentifierObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BlocklistIdentifierObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -105,15 +92,17 @@ class BlocklistIdentifierObjectEnum private constructor(
         @JvmField val BLOCKLIST_IDENTIFIER = BlocklistIdentifierObjectEnum("blocklist_identifier")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BlocklistIdentifierObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BlocklistIdentifierObjectEnum(value)
     }
 }
 
-class BlocklistIdentifierIdentifierTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BlocklistIdentifierIdentifierTypeEnum && value == other.value
+class BlocklistIdentifierIdentifierTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BlocklistIdentifierIdentifierTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -123,14 +112,13 @@ class BlocklistIdentifierIdentifierTypeEnum private constructor(
         @JvmField val WEB3_WALLET = BlocklistIdentifierIdentifierTypeEnum("web3_wallet")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BlocklistIdentifierIdentifierTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BlocklistIdentifierIdentifierTypeEnum(value)
     }
 }
 
 data class BlocklistIdentifiers(
     val data: List<BlocklistIdentifier>,
-    /**
-     * Total number of blocklist identifiers
-     */
-    @JsonProperty("total_count") val totalCount: Long
+    /** Total number of blocklist identifiers */
+    @JsonProperty("total_count") val totalCount: Long,
 ) : SdkResource()

@@ -8,8 +8,9 @@ import kotlinx.coroutines.flow.Flow
 
 class ApiKeysNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Creates an API key for the specified subject. Supply `name` and `subject`, and provide optional claims, scopes,
-     * creator, and expiration settings as needed. The response includes the key secret, so handle it as a credential.
+     * Creates an API key for the specified subject. Supply `name` and `subject`, and provide
+     * optional claims, scopes, creator, and expiration settings as needed. The response includes
+     * the key secret, so handle it as a credential.
      */
     suspend fun create(
         name: String,
@@ -20,7 +21,7 @@ class ApiKeysNamespace(private val clientConfig: ClientConfig) {
         scopes: List<String>? = null,
         createdBy: String? = null,
         secondsUntilExpiration: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.clerk.methods.ApiKeys.CreateApiKeyResponse {
         return dev.octri.showcase.clerk.methods.ApiKeys.createApiKey(
             clientConfig,
@@ -32,13 +33,14 @@ class ApiKeysNamespace(private val clientConfig: ClientConfig) {
             scopes,
             createdBy,
             secondsUntilExpiration,
-            options
+            options,
         )
     }
 
     /**
-     * Lists API keys associated with a specified subject. Use `include_invalid` to control whether invalid keys are
-     * included, and use `query` to filter the results. Use `limit` and `offset` to paginate the results.
+     * Lists API keys associated with a specified subject. Use `include_invalid` to control whether
+     * invalid keys are included, and use `query` to filter the results. Use `limit` and `offset` to
+     * paginate the results.
      */
     suspend fun list(
         subject: String,
@@ -47,7 +49,7 @@ class ApiKeysNamespace(private val clientConfig: ClientConfig) {
         limit: Double? = null,
         offset: Double? = null,
         query: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.clerk.methods.ApiKeys.ListApiKeysResponse {
         return dev.octri.showcase.clerk.methods.ApiKeys.listApiKeys(
             clientConfig,
@@ -57,13 +59,14 @@ class ApiKeysNamespace(private val clientConfig: ClientConfig) {
             limit,
             offset,
             query,
-            options
+            options,
         )
     }
 
     /**
-     * Lists API keys associated with a specified subject. Use `include_invalid` to control whether invalid keys are
-     * included, and use `query` to filter the results. Use `limit` and `offset` to paginate the results.
+     * Lists API keys associated with a specified subject. Use `include_invalid` to control whether
+     * invalid keys are included, and use `query` to filter the results. Use `limit` and `offset` to
+     * paginate the results.
      */
     fun listPaginated(
         subject: String,
@@ -72,7 +75,7 @@ class ApiKeysNamespace(private val clientConfig: ClientConfig) {
         limit: Double? = null,
         offset: Double? = null,
         query: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<dev.octri.showcase.clerk.methods.ApiKeys.ListApiKeysResponseDataItem> {
         return dev.octri.showcase.clerk.methods.ApiKeys.listApiKeysPaginated(
             clientConfig,
@@ -82,13 +85,14 @@ class ApiKeysNamespace(private val clientConfig: ClientConfig) {
             limit,
             offset,
             query,
-            options
+            options,
         )
     }
 
     /**
-     * Lists API keys associated with a specified subject. Use `include_invalid` to control whether invalid keys are
-     * included, and use `query` to filter the results. Use `limit` and `offset` to paginate the results.
+     * Lists API keys associated with a specified subject. Use `include_invalid` to control whether
+     * invalid keys are included, and use `query` to filter the results. Use `limit` and `offset` to
+     * paginate the results.
      */
     fun listPages(
         subject: String,
@@ -97,8 +101,13 @@ class ApiKeysNamespace(private val clientConfig: ClientConfig) {
         limit: Double? = null,
         offset: Double? = null,
         query: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.clerk.methods.ApiKeys.ListApiKeysResponse, dev.octri.showcase.clerk.methods.ApiKeys.ListApiKeysResponseDataItem>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.clerk.methods.ApiKeys.ListApiKeysResponse,
+            dev.octri.showcase.clerk.methods.ApiKeys.ListApiKeysResponseDataItem,
+        >
+    > {
         return dev.octri.showcase.clerk.methods.ApiKeys.listApiKeysPages(
             clientConfig,
             subject,
@@ -107,24 +116,26 @@ class ApiKeysNamespace(private val clientConfig: ClientConfig) {
             limit,
             offset,
             query,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves an API key by its identifier. Supply the key ID in the path using either the `ak_` or `api_key_` prefix
-     * followed by 32 hexadecimal characters. The response contains the key's configuration and status.
+     * Retrieves an API key by its identifier. Supply the key ID in the path using either the `ak_`
+     * or `api_key_` prefix followed by 32 hexadecimal characters. The response contains the key's
+     * configuration and status.
      */
     suspend fun get(
         apiKeyId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.clerk.methods.ApiKeys.GetApiKeyResponse {
         return dev.octri.showcase.clerk.methods.ApiKeys.getApiKey(clientConfig, apiKeyId, options)
     }
 
     /**
-     * Updates configurable properties of an API key. Include only the fields you want to change, such as `scopes`,
-     * `description`, `subject`, or `seconds_until_expiration`. The response contains the updated API key object.
+     * Updates configurable properties of an API key. Include only the fields you want to change,
+     * such as `scopes`, `description`, `subject`, or `seconds_until_expiration`. The response
+     * contains the updated API key object.
      */
     suspend fun update(
         apiKeyId: String,
@@ -133,7 +144,7 @@ class ApiKeysNamespace(private val clientConfig: ClientConfig) {
         description: String? = null,
         subject: String? = null,
         secondsUntilExpiration: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.clerk.methods.ApiKeys.UpdateApiKeyResponse {
         return dev.octri.showcase.clerk.methods.ApiKeys.updateApiKey(
             clientConfig,
@@ -143,64 +154,85 @@ class ApiKeysNamespace(private val clientConfig: ClientConfig) {
             description,
             subject,
             secondsUntilExpiration,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes an API key identified by its ID. Supply the identifier using the `ak_` or `api_key_` prefix followed by
-     * 32 hexadecimal characters. The response confirms that the key was deleted.
+     * Deletes an API key identified by its ID. Supply the identifier using the `ak_` or `api_key_`
+     * prefix followed by 32 hexadecimal characters. The response confirms that the key was deleted.
      */
     suspend fun delete(
         apiKeyId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.clerk.methods.ApiKeys.DeleteApiKeyResponse {
-        return dev.octri.showcase.clerk.methods.ApiKeys.deleteApiKey(clientConfig, apiKeyId, options)
+        return dev.octri.showcase.clerk.methods.ApiKeys.deleteApiKey(
+            clientConfig,
+            apiKeyId,
+            options,
+        )
     }
 
     /**
-     * Retrieves the secret for an API key by its identifier. Supply the key ID using the `ak_` or `api_key_` prefix
-     * followed by 32 hexadecimal characters. Treat the returned secret as a credential.
+     * Retrieves the secret for an API key by its identifier. Supply the key ID using the `ak_` or
+     * `api_key_` prefix followed by 32 hexadecimal characters. Treat the returned secret as a
+     * credential.
      */
     suspend fun getSecret(
         apiKeyId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.clerk.methods.ApiKeys.GetApiKeySecretResponse {
-        return dev.octri.showcase.clerk.methods.ApiKeys.getApiKeySecret(clientConfig, apiKeyId, options)
+        return dev.octri.showcase.clerk.methods.ApiKeys.getApiKeySecret(
+            clientConfig,
+            apiKeyId,
+            options,
+        )
     }
 
     /**
-     * Revokes an API key identified by its ID. You can include `revocation_reason` to record why the key was revoked.
-     * The response contains the API key's updated revocation state.
+     * Revokes an API key identified by its ID. You can include `revocation_reason` to record why
+     * the key was revoked. The response contains the API key's updated revocation state.
      */
     suspend fun revoke(
         apiKeyId: String,
         revocationReason: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.clerk.methods.ApiKeys.RevokeApiKeyResponse {
-        return dev.octri.showcase.clerk.methods.ApiKeys.revokeApiKey(clientConfig, apiKeyId, revocationReason, options)
+        return dev.octri.showcase.clerk.methods.ApiKeys.revokeApiKey(
+            clientConfig,
+            apiKeyId,
+            revocationReason,
+            options,
+        )
     }
 
     /**
-     * Verifies an API key using its secret. Supply the key in the `secret` field to retrieve its metadata and status.
-     * The response includes whether the key is revoked or expired and its associated subject and scopes.
+     * Verifies an API key using its secret. Supply the key in the `secret` field to retrieve its
+     * metadata and status. The response includes whether the key is revoked or expired and its
+     * associated subject and scopes.
      */
     suspend fun verify(
         secret: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.clerk.methods.ApiKeys.VerifyApiKeyResponse {
         return dev.octri.showcase.clerk.methods.ApiKeys.verifyApiKey(clientConfig, secret, options)
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [ApiKeysNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [ApiKeysNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates an API key for the specified subject. Supply `name` and `subject`, and provide optional claims,
-         * scopes, creator, and expiration settings as needed. The response includes the key secret, so handle it as a
-         * credential.
+         * Creates an API key for the specified subject. Supply `name` and `subject`, and provide
+         * optional claims, scopes, creator, and expiration settings as needed. The response
+         * includes the key secret, so handle it as a credential.
          */
         suspend fun create(
             name: String,
@@ -211,7 +243,7 @@ class ApiKeysNamespace(private val clientConfig: ClientConfig) {
             scopes: List<String>? = null,
             createdBy: String? = null,
             secondsUntilExpiration: Double? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.clerk.methods.ApiKeys.CreateApiKeyResponse> {
             return dev.octri.showcase.clerk.methods.ApiKeys.createApiKeyWithRawResponse(
                 clientConfig,
@@ -223,13 +255,14 @@ class ApiKeysNamespace(private val clientConfig: ClientConfig) {
                 scopes,
                 createdBy,
                 secondsUntilExpiration,
-                options
+                options,
             )
         }
 
         /**
-         * Lists API keys associated with a specified subject. Use `include_invalid` to control whether invalid keys are
-         * included, and use `query` to filter the results. Use `limit` and `offset` to paginate the results.
+         * Lists API keys associated with a specified subject. Use `include_invalid` to control
+         * whether invalid keys are included, and use `query` to filter the results. Use `limit` and
+         * `offset` to paginate the results.
          */
         suspend fun list(
             subject: String,
@@ -238,7 +271,7 @@ class ApiKeysNamespace(private val clientConfig: ClientConfig) {
             limit: Double? = null,
             offset: Double? = null,
             query: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.clerk.methods.ApiKeys.ListApiKeysResponse> {
             return dev.octri.showcase.clerk.methods.ApiKeys.listApiKeysWithRawResponse(
                 clientConfig,
@@ -248,24 +281,30 @@ class ApiKeysNamespace(private val clientConfig: ClientConfig) {
                 limit,
                 offset,
                 query,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves an API key by its identifier. Supply the key ID in the path using either the `ak_` or `api_key_`
-         * prefix followed by 32 hexadecimal characters. The response contains the key's configuration and status.
+         * Retrieves an API key by its identifier. Supply the key ID in the path using either the
+         * `ak_` or `api_key_` prefix followed by 32 hexadecimal characters. The response contains
+         * the key's configuration and status.
          */
         suspend fun get(
             apiKeyId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.clerk.methods.ApiKeys.GetApiKeyResponse> {
-            return dev.octri.showcase.clerk.methods.ApiKeys.getApiKeyWithRawResponse(clientConfig, apiKeyId, options)
+            return dev.octri.showcase.clerk.methods.ApiKeys.getApiKeyWithRawResponse(
+                clientConfig,
+                apiKeyId,
+                options,
+            )
         }
 
         /**
-         * Updates configurable properties of an API key. Include only the fields you want to change, such as `scopes`,
-         * `description`, `subject`, or `seconds_until_expiration`. The response contains the updated API key object.
+         * Updates configurable properties of an API key. Include only the fields you want to
+         * change, such as `scopes`, `description`, `subject`, or `seconds_until_expiration`. The
+         * response contains the updated API key object.
          */
         suspend fun update(
             apiKeyId: String,
@@ -274,7 +313,7 @@ class ApiKeysNamespace(private val clientConfig: ClientConfig) {
             description: String? = null,
             subject: String? = null,
             secondsUntilExpiration: Double? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.clerk.methods.ApiKeys.UpdateApiKeyResponse> {
             return dev.octri.showcase.clerk.methods.ApiKeys.updateApiKeyWithRawResponse(
                 clientConfig,
@@ -284,63 +323,73 @@ class ApiKeysNamespace(private val clientConfig: ClientConfig) {
                 description,
                 subject,
                 secondsUntilExpiration,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes an API key identified by its ID. Supply the identifier using the `ak_` or `api_key_` prefix followed
-         * by 32 hexadecimal characters. The response confirms that the key was deleted.
+         * Deletes an API key identified by its ID. Supply the identifier using the `ak_` or
+         * `api_key_` prefix followed by 32 hexadecimal characters. The response confirms that the
+         * key was deleted.
          */
         suspend fun delete(
             apiKeyId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.clerk.methods.ApiKeys.DeleteApiKeyResponse> {
-            return dev.octri.showcase.clerk.methods.ApiKeys.deleteApiKeyWithRawResponse(clientConfig, apiKeyId, options)
+            return dev.octri.showcase.clerk.methods.ApiKeys.deleteApiKeyWithRawResponse(
+                clientConfig,
+                apiKeyId,
+                options,
+            )
         }
 
         /**
-         * Retrieves the secret for an API key by its identifier. Supply the key ID using the `ak_` or `api_key_` prefix
-         * followed by 32 hexadecimal characters. Treat the returned secret as a credential.
+         * Retrieves the secret for an API key by its identifier. Supply the key ID using the `ak_`
+         * or `api_key_` prefix followed by 32 hexadecimal characters. Treat the returned secret as
+         * a credential.
          */
         suspend fun getSecret(
             apiKeyId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.clerk.methods.ApiKeys.GetApiKeySecretResponse> {
             return dev.octri.showcase.clerk.methods.ApiKeys.getApiKeySecretWithRawResponse(
                 clientConfig,
                 apiKeyId,
-                options
+                options,
             )
         }
 
         /**
-         * Revokes an API key identified by its ID. You can include `revocation_reason` to record why the key was
-         * revoked. The response contains the API key's updated revocation state.
+         * Revokes an API key identified by its ID. You can include `revocation_reason` to record
+         * why the key was revoked. The response contains the API key's updated revocation state.
          */
         suspend fun revoke(
             apiKeyId: String,
             revocationReason: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.clerk.methods.ApiKeys.RevokeApiKeyResponse> {
             return dev.octri.showcase.clerk.methods.ApiKeys.revokeApiKeyWithRawResponse(
                 clientConfig,
                 apiKeyId,
                 revocationReason,
-                options
+                options,
             )
         }
 
         /**
-         * Verifies an API key using its secret. Supply the key in the `secret` field to retrieve its metadata and
-         * status. The response includes whether the key is revoked or expired and its associated subject and scopes.
+         * Verifies an API key using its secret. Supply the key in the `secret` field to retrieve
+         * its metadata and status. The response includes whether the key is revoked or expired and
+         * its associated subject and scopes.
          */
         suspend fun verify(
             secret: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.clerk.methods.ApiKeys.VerifyApiKeyResponse> {
-            return dev.octri.showcase.clerk.methods.ApiKeys.verifyApiKeyWithRawResponse(clientConfig, secret, options)
+            return dev.octri.showcase.clerk.methods.ApiKeys.verifyApiKeyWithRawResponse(
+                clientConfig,
+                secret,
+                options,
+            )
         }
-
     }
 }

@@ -10,10 +10,8 @@ import dev.octri.showcase.clerk.SdkResource
 
 data class WaitlistEntries(
     val data: List<WaitlistEntry>,
-    /**
-     * Total number of waitlist entries
-     */
-    @JsonProperty("total_count") val totalCount: Long
+    /** Total number of waitlist entries */
+    @JsonProperty("total_count") val totalCount: Long,
 ) : SdkResource()
 
 data class WaitlistEntry(
@@ -21,27 +19,24 @@ data class WaitlistEntry(
     val id: String,
     @JsonProperty("email_address") val emailAddress: String,
     val status: WaitlistEntryStatusEnum,
-    /**
-     * Unix timestamp of creation.
-     */
+    /** Unix timestamp of creation. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Unix timestamp of last update.
-     */
+    /** Unix timestamp of last update. */
     @JsonProperty("updated_at") val updatedAt: Long,
     /**
-     * Indicates if the waitlist entry is locked. Locked entries are being processed in a batch action and are
-     * unavailable for other actions.
+     * Indicates if the waitlist entry is locked. Locked entries are being processed in a batch
+     * action and are unavailable for other actions.
      */
     @JsonProperty("is_locked") val isLocked: Boolean? = null,
-    val invitation: Invitation? = null
+    val invitation: Invitation? = null,
 ) : SdkResource()
 
-class WaitlistEntryObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WaitlistEntryObjectEnum && value == other.value
+class WaitlistEntryObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WaitlistEntryObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -49,15 +44,17 @@ class WaitlistEntryObjectEnum private constructor(
         @JvmField val WAITLIST_ENTRY = WaitlistEntryObjectEnum("waitlist_entry")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WaitlistEntryObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WaitlistEntryObjectEnum(value)
     }
 }
 
-class WaitlistEntryStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WaitlistEntryStatusEnum && value == other.value
+class WaitlistEntryStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WaitlistEntryStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -68,6 +65,7 @@ class WaitlistEntryStatusEnum private constructor(
         @JvmField val COMPLETED = WaitlistEntryStatusEnum("completed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WaitlistEntryStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WaitlistEntryStatusEnum(value)
     }
 }

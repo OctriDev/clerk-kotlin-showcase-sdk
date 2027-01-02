@@ -29,72 +29,67 @@ import kotlinx.coroutines.flow.Flow
 object Invitations {
 
     data class CreateBulkInvitationsItem(
-        /**
-         * The email address the invitation will be sent to
-         */
+        /** The email address the invitation will be sent to */
         @JsonProperty("email_address") val emailAddress: String,
         /**
-         * Metadata that will be attached to the newly created invitation. The value of this property should be a
-         * well-formed JSON object. Once the user accepts the invitation and signs up, these metadata will end up in the
-         * user's public metadata.
+         * Metadata that will be attached to the newly created invitation. The value of this
+         * property should be a well-formed JSON object. Once the user accepts the invitation and
+         * signs up, these metadata will end up in the user's public metadata.
          */
         @JsonProperty("public_metadata") val publicMetadata: Map<String, Any>? = null,
         /**
-         * The URL where the user is redirected upon visiting the invitation link, where they can accept the invitation.
-         * Required if you have implemented a custom flow for handling application invitations.
+         * The URL where the user is redirected upon visiting the invitation link, where they can
+         * accept the invitation. Required if you have implemented a custom flow for handling
+         * application invitations.
          */
         @JsonProperty("redirect_url") val redirectUrl: String? = null,
         /**
-         * Optional flag which denotes whether an email invitation should be sent to the given email address. Defaults
-         * to true.
+         * Optional flag which denotes whether an email invitation should be sent to the given email
+         * address. Defaults to true.
          */
         val notify: Boolean? = null,
         /**
-         * Whether an invitation should be created if there is already an existing invitation for this email address, or
-         * it's claimed by another user.
+         * Whether an invitation should be created if there is already an existing invitation for
+         * this email address, or it's claimed by another user.
          */
         @JsonProperty("ignore_existing") val ignoreExisting: Boolean? = null,
         /**
-         * The number of days the invitation will be valid for. By default, the invitation expires after 30 days.
+         * The number of days the invitation will be valid for. By default, the invitation expires
+         * after 30 days.
          */
         @JsonProperty("expires_in_days") val expiresInDays: Long? = null,
+        /** The slug of the email template to use for the invitation email. */
+        @JsonProperty("template_slug")
+        val templateSlug: CreateBulkInvitationsItemTemplateSlugEnum? = null,
         /**
-         * The slug of the email template to use for the invitation email.
+         * The fields to send as null, such as `CreateBulkInvitationsItem::publicMetadata`. Any
+         * other null is left out.
          */
-        @JsonProperty("template_slug") val templateSlug: CreateBulkInvitationsItemTemplateSlugEnum? = null,
-        /**
-         * The fields to send as null, such as `CreateBulkInvitationsItem::publicMetadata`. Any other null is left out.
-         */
-        @get:JsonIgnore
-        val clear: Set<KProperty1<CreateBulkInvitationsItem, Any?>> = emptySet()
+        @get:JsonIgnore val clear: Set<KProperty1<CreateBulkInvitationsItem, Any?>> = emptySet(),
     ) : SdkResource() {
-        @JsonAnyGetter
-        internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+        @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
     }
 
     /**
-     * Creates a new invitation for the given email address and sends the invitation email. Keep in mind that you cannot
-     * create an invitation if there is already one for the given email address. Also, trying to create an invitation
-     * for an email address that already exists in your application will result to an error.
+     * Creates a new invitation for the given email address and sends the invitation email. Keep in
+     * mind that you cannot create an invitation if there is already one for the given email
+     * address. Also, trying to create an invitation for an email address that already exists in
+     * your application will result to an error.
      *
      * @param emailAddress The email address the invitation will be sent to
-     * @param publicMetadata Metadata that will be attached to the newly created
-     *   invitation. The value of this property should be a well-formed JSON object.
-     *   Once the user accepts the invitation and signs up, these metadata will end up
-     *   in the user's public metadata.
-     * @param redirectUrl Optional URL which specifies where to redirect the user
-     *   once they click the invitation link. This is only required if you have
-     *   implemented a custom flow and you're not using Clerk Hosted Pages or Clerk
-     *   Components.
-     * @param notify Optional flag which denotes whether an email invitation should
-     *   be sent to the given email address. Defaults to `true`.
-     * @param ignoreExisting Whether an invitation should be created if there is
-     *   already an existing invitation for this email address, or it's claimed by
-     *   another user.
-     * @param expiresInDays The number of days the invitation will be valid for. By
-     *   default, the invitation expires after 30 days.
-     * @param templateSlug The slug of the email template to use for the invitation
-     *   email.
+     * @param publicMetadata Metadata that will be attached to the newly created invitation. The
+     *   value of this property should be a well-formed JSON object. Once the user accepts the
+     *   invitation and signs up, these metadata will end up in the user's public metadata.
+     * @param redirectUrl Optional URL which specifies where to redirect the user once they click
+     *   the invitation link. This is only required if you have implemented a custom flow and you're
+     *   not using Clerk Hosted Pages or Clerk Components.
+     * @param notify Optional flag which denotes whether an email invitation should be sent to the
+     *   given email address. Defaults to `true`.
+     * @param ignoreExisting Whether an invitation should be created if there is already an existing
+     *   invitation for this email address, or it's claimed by another user.
+     * @param expiresInDays The number of days the invitation will be valid for. By default, the
+     *   invitation expires after 30 days.
+     * @param templateSlug The slug of the email template to use for the invitation email.
      */
     suspend fun createInvitation(
         clientConfig: ClientConfig,
@@ -105,22 +100,26 @@ object Invitations {
         ignoreExisting: Boolean? = null,
         expiresInDays: Long? = null,
         templateSlug: CreateInvitationTemplateSlugEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Invitation {
         return createInvitationWithRawResponse(
-            clientConfig,
-            emailAddress,
-            publicMetadata,
-            redirectUrl,
-            notify,
-            ignoreExisting,
-            expiresInDays,
-            templateSlug,
-            options
-        ).data
+                clientConfig,
+                emailAddress,
+                publicMetadata,
+                redirectUrl,
+                notify,
+                ignoreExisting,
+                expiresInDays,
+                templateSlug,
+                options,
+            )
+            .data
     }
 
-    /** [createInvitation], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createInvitation], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun createInvitationWithRawResponse(
         clientConfig: ClientConfig,
         emailAddress: String,
@@ -130,10 +129,14 @@ object Invitations {
         ignoreExisting: Boolean? = null,
         expiresInDays: Long? = null,
         templateSlug: CreateInvitationTemplateSlugEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Invitation> {
         if (expiresInDays != null) {
-            Validation.validateRange("expires_in_days", expiresInDays, Validation.RangeOpts(min = 1.0, max = 365.0))
+            Validation.validateRange(
+                "expires_in_days",
+                expiresInDays,
+                Validation.RangeOpts(min = 1.0, max = 365.0),
+            )
         }
 
         return SdkClient.request<Invitation>(
@@ -141,18 +144,19 @@ object Invitations {
                 "POST",
                 "/invitations",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "email_address" to emailAddress,
-                    "public_metadata" to SdkClient.omitIfNull(publicMetadata),
-                    "redirect_url" to SdkClient.omitIfNull(redirectUrl),
-                    "notify" to SdkClient.omitIfNull(notify),
-                    "ignore_existing" to SdkClient.omitIfNull(ignoreExisting),
-                    "expires_in_days" to SdkClient.omitIfNull(expiresInDays),
-                    "template_slug" to SdkClient.omitIfNull(templateSlug)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "email_address" to emailAddress,
+                        "public_metadata" to SdkClient.omitIfNull(publicMetadata),
+                        "redirect_url" to SdkClient.omitIfNull(redirectUrl),
+                        "notify" to SdkClient.omitIfNull(notify),
+                        "ignore_existing" to SdkClient.omitIfNull(ignoreExisting),
+                        "expires_in_days" to SdkClient.omitIfNull(expiresInDays),
+                        "template_slug" to SdkClient.omitIfNull(templateSlug),
+                    ),
                 operationId = "createInvitation",
                 options = options,
-                errors = mapOf("400" to ClerkErrors::class.java, "422" to ClerkErrors::class.java)
+                errors = mapOf("400" to ClerkErrors::class.java, "422" to ClerkErrors::class.java),
             )
         )
     }
@@ -162,19 +166,18 @@ object Invitations {
      *
      * @param status Filter invitations based on their status
      * @param query Filter invitations based on their `email_address` or `id`
-     * @param orderBy Allows to return invitations in a particular order. At the
-     *   moment, you can order the returned invitations either by their `created_at`,
-     *   `email_address` or `expires_at`. In order to specify the direction, you can
-     *   use the `+/-` symbols prepended in the property to order by. For example, if
-     *   you want invitations to be returned in descending order according to their
-     *   `created_at` property, you can use `-created_at`. If you don't use `+` or `-`,
-     *   then `+` is implied. Defaults to…
-     * @param paginated Whether to paginate the results. If true, the results will be
-     *   paginated. If false, the results will not be paginated.
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
+     * @param orderBy Allows to return invitations in a particular order. At the moment, you can
+     *   order the returned invitations either by their `created_at`, `email_address` or
+     *   `expires_at`. In order to specify the direction, you can use the `+/-` symbols prepended in
+     *   the property to order by. For example, if you want invitations to be returned in descending
+     *   order according to their `created_at` property, you can use `-created_at`. If you don't use
+     *   `+` or `-`, then `+` is implied. Defaults to…
+     * @param paginated Whether to paginate the results. If true, the results will be paginated. If
+     *   false, the results will not be paginated.
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
      */
     suspend fun listInvitations(
         clientConfig: ClientConfig,
@@ -184,21 +187,25 @@ object Invitations {
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Invitation> {
         return listInvitationsWithRawResponse(
-            clientConfig,
-            status,
-            query,
-            orderBy,
-            paginated,
-            limit,
-            offset,
-            options
-        ).data
+                clientConfig,
+                status,
+                query,
+                orderBy,
+                paginated,
+                limit,
+                offset,
+                options,
+            )
+            .data
     }
 
-    /** [listInvitations], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listInvitations], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listInvitationsWithRawResponse(
         clientConfig: ClientConfig,
         status: ListInvitationsStatus? = null,
@@ -207,7 +214,7 @@ object Invitations {
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Invitation>> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 500.0))
@@ -222,16 +229,17 @@ object Invitations {
                 "GET",
                 "/invitations",
                 config = clientConfig,
-                query = mapOf(
-                    "status" to SdkClient.queryValue(status),
-                    "query" to SdkClient.queryValue(query),
-                    "order_by" to SdkClient.queryValue(orderBy),
-                    "paginated" to SdkClient.queryValue(paginated),
-                    "limit" to SdkClient.queryValue(limit),
-                    "offset" to SdkClient.queryValue(offset)
-                ),
+                query =
+                    mapOf(
+                        "status" to SdkClient.queryValue(status),
+                        "query" to SdkClient.queryValue(query),
+                        "order_by" to SdkClient.queryValue(orderBy),
+                        "paginated" to SdkClient.queryValue(paginated),
+                        "limit" to SdkClient.queryValue(limit),
+                        "offset" to SdkClient.queryValue(offset),
+                    ),
                 operationId = "listInvitations",
-                options = options
+                options = options,
             )
         )
     }
@@ -241,19 +249,18 @@ object Invitations {
      *
      * @param status Filter invitations based on their status
      * @param query Filter invitations based on their `email_address` or `id`
-     * @param orderBy Allows to return invitations in a particular order. At the
-     *   moment, you can order the returned invitations either by their `created_at`,
-     *   `email_address` or `expires_at`. In order to specify the direction, you can
-     *   use the `+/-` symbols prepended in the property to order by. For example, if
-     *   you want invitations to be returned in descending order according to their
-     *   `created_at` property, you can use `-created_at`. If you don't use `+` or `-`,
-     *   then `+` is implied. Defaults to…
-     * @param paginated Whether to paginate the results. If true, the results will be
-     *   paginated. If false, the results will not be paginated.
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
+     * @param orderBy Allows to return invitations in a particular order. At the moment, you can
+     *   order the returned invitations either by their `created_at`, `email_address` or
+     *   `expires_at`. In order to specify the direction, you can use the `+/-` symbols prepended in
+     *   the property to order by. For example, if you want invitations to be returned in descending
+     *   order according to their `created_at` property, you can use `-created_at`. If you don't use
+     *   `+` or `-`, then `+` is implied. Defaults to…
+     * @param paginated Whether to paginate the results. If true, the results will be paginated. If
+     *   false, the results will not be paginated.
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
      */
     fun listInvitationsPaginated(
         clientConfig: ClientConfig,
@@ -263,9 +270,20 @@ object Invitations {
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Invitation> =
-        sdkItems(listInvitationsPages(clientConfig, status, query, orderBy, paginated, limit, offset, options))
+        sdkItems(
+            listInvitationsPages(
+                clientConfig,
+                status,
+                query,
+                orderBy,
+                paginated,
+                limit,
+                offset,
+                options,
+            )
+        )
 
     /** The pages of [listInvitationsPaginated], each with the answer it came in. */
     fun listInvitationsPages(
@@ -276,40 +294,56 @@ object Invitations {
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<Invitation>, Invitation>> = sdkPages(offset) { position ->
-        val count = position ?: 0L
-        val found = listInvitations(clientConfig, status, query, orderBy, paginated, limit, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val isLast = limit != null && limit <= 500 && found.size < limit
-        val next: Long? = if (isLast) null else count + found.size
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<Invitation>, Invitation>> =
+        sdkPages(offset) { position ->
+            val count = position ?: 0L
+            val found =
+                listInvitations(
+                    clientConfig,
+                    status,
+                    query,
+                    orderBy,
+                    paginated,
+                    limit,
+                    count,
+                    options,
+                )
+            if (found.isEmpty()) return@sdkPages null
+            val isLast = limit != null && limit <= 500 && found.size < limit
+            val next: Long? = if (isLast) null else count + found.size
+            Triple(found, found, next)
+        }
 
     /**
-     * Creates multiple invitations for the supplied email addresses. Include an `email_address` in each item; set
-     * `ignore_existing` to allow an existing invitation, but you cannot invite an address associated with an existing
-     * user. Send at most 10 invitations per request, and use `notify` to control whether invitation emails are sent.
+     * Creates multiple invitations for the supplied email addresses. Include an `email_address` in
+     * each item; set `ignore_existing` to allow an existing invitation, but you cannot invite an
+     * address associated with an existing user. Send at most 10 invitations per request, and use
+     * `notify` to control whether invitation emails are sent.
      *
-     * Use this API operation to create multiple invitations for the provided email addresses. You can choose to send
-     * the invitations as emails by setting the `notify` parameter to `true`. There cannot be an existing invitation for
-     * any of the email addresses you provide unless you set `ignore_existing` to `true` for specific email addresses.
-     * Please note that there must be no existing user for any of the email addresses you provide, and this rule cannot
-     * be bypassed. This endpoint is…
+     * Use this API operation to create multiple invitations for the provided email addresses. You
+     * can choose to send the invitations as emails by setting the `notify` parameter to `true`.
+     * There cannot be an existing invitation for any of the email addresses you provide unless you
+     * set `ignore_existing` to `true` for specific email addresses. Please note that there must be
+     * no existing user for any of the email addresses you provide, and this rule cannot be
+     * bypassed. This endpoint is…
      */
     suspend fun createBulkInvitations(
         clientConfig: ClientConfig,
         body: List<CreateBulkInvitationsItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Invitation> {
         return createBulkInvitationsWithRawResponse(clientConfig, body, options).data
     }
 
-    /** [createBulkInvitations], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createBulkInvitations], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun createBulkInvitationsWithRawResponse(
         clientConfig: ClientConfig,
         body: List<CreateBulkInvitationsItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Invitation>> {
         if (body != null) {
             Validation.validateItems("body", body, Validation.LengthOpts(min = 1, max = 10))
@@ -323,32 +357,36 @@ object Invitations {
                 body = body,
                 operationId = "createBulkInvitations",
                 options = options,
-                errors = mapOf("400" to ClerkErrors::class.java, "422" to ClerkErrors::class.java)
+                errors = mapOf("400" to ClerkErrors::class.java, "422" to ClerkErrors::class.java),
             )
         )
     }
 
     /**
-     * Permanently deletes the given invitation and the copies of the invitation email Clerk stored for its recipient.
-     * Unlike revoking, deleting removes the invitation record itself, which helps honor a data erasure request from
-     * someone who was invited but never signed up. Other records that contain the same email address, such as users or
-     * organization invitations, are not affected. Invitations of any status can be deleted.
+     * Permanently deletes the given invitation and the copies of the invitation email Clerk stored
+     * for its recipient. Unlike revoking, deleting removes the invitation record itself, which
+     * helps honor a data erasure request from someone who was invited but never signed up. Other
+     * records that contain the same email address, such as users or organization invitations, are
+     * not affected. Invitations of any status can be deleted.
      *
      * @param invitationId The ID of the invitation to delete
      */
     suspend fun deleteInvitation(
         clientConfig: ClientConfig,
         invitationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedObject {
         return deleteInvitationWithRawResponse(clientConfig, invitationId, options).data
     }
 
-    /** [deleteInvitation], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteInvitation], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun deleteInvitationWithRawResponse(
         clientConfig: ClientConfig,
         invitationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedObject> {
         return SdkClient.request<DeletedObject>(
             SdkClient.RequestSpec(
@@ -358,31 +396,34 @@ object Invitations {
                 config = clientConfig,
                 operationId = "deleteInvitation",
                 options = options,
-                errors = mapOf("404" to ClerkErrors::class.java)
+                errors = mapOf("404" to ClerkErrors::class.java),
             )
         )
     }
 
     /**
-     * Revokes the given invitation. Revoking an invitation will prevent the user from using the invitation link that
-     * was sent to them. However, it doesn't prevent the user from signing up if they follow the sign up flow. Only
-     * active (i.e. non-revoked) invitations can be revoked.
+     * Revokes the given invitation. Revoking an invitation will prevent the user from using the
+     * invitation link that was sent to them. However, it doesn't prevent the user from signing up
+     * if they follow the sign up flow. Only active (i.e. non-revoked) invitations can be revoked.
      *
      * @param invitationId The ID of the invitation to be revoked
      */
     suspend fun revokeInvitation(
         clientConfig: ClientConfig,
         invitationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): InvitationRevoked {
         return revokeInvitationWithRawResponse(clientConfig, invitationId, options).data
     }
 
-    /** [revokeInvitation], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [revokeInvitation], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun revokeInvitationWithRawResponse(
         clientConfig: ClientConfig,
         invitationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<InvitationRevoked> {
         return SdkClient.request<InvitationRevoked>(
             SdkClient.RequestSpec(
@@ -392,9 +433,8 @@ object Invitations {
                 config = clientConfig,
                 operationId = "revokeInvitation",
                 options = options,
-                errors = mapOf("400" to ClerkErrors::class.java, "404" to ClerkErrors::class.java)
+                errors = mapOf("400" to ClerkErrors::class.java, "404" to ClerkErrors::class.java),
             )
         )
     }
-
 }

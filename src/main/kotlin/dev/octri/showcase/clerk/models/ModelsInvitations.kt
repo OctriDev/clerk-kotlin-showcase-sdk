@@ -14,27 +14,22 @@ data class InvitationRevoked(
     @JsonProperty("email_address") val emailAddress: String,
     @JsonProperty("public_metadata") val publicMetadata: Map<String, Any>,
     val status: InvitationRevokedStatusEnum,
-    /**
-     * Unix timestamp of creation.
-     */
+    /** Unix timestamp of creation. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Unix timestamp of last update.
-     */
+    /** Unix timestamp of last update. */
     @JsonProperty("updated_at") val updatedAt: Long,
     val revoked: Boolean? = null,
     val url: String? = null,
-    /**
-     * Unix timestamp of expiration.
-     */
-    @JsonProperty("expires_at") val expiresAt: Long? = null
+    /** Unix timestamp of expiration. */
+    @JsonProperty("expires_at") val expiresAt: Long? = null,
 ) : SdkResource()
 
-class InvitationObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is InvitationObjectEnum && value == other.value
+class InvitationObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is InvitationObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -42,15 +37,17 @@ class InvitationObjectEnum private constructor(
         @JvmField val INVITATION = InvitationObjectEnum("invitation")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = InvitationObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = InvitationObjectEnum(value)
     }
 }
 
-class InvitationRevokedStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is InvitationRevokedStatusEnum && value == other.value
+class InvitationRevokedStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is InvitationRevokedStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -58,6 +55,7 @@ class InvitationRevokedStatusEnum private constructor(
         @JvmField val REVOKED = InvitationRevokedStatusEnum("revoked")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = InvitationRevokedStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = InvitationRevokedStatusEnum(value)
     }
 }

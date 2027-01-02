@@ -8,9 +8,10 @@ import kotlinx.coroutines.flow.Flow
 
 class M2mTokensNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Creates a new M2M token for the machine associated with the Machine Secret Key used to authenticate the request.
-     * Use `token_format` to choose opaque or JWT format and `seconds_until_expiration` to set the token lifetime. Set
-     * `min_remaining_ttl_seconds` to reuse an eligible existing opaque token instead of minting a new one.
+     * Creates a new M2M token for the machine associated with the Machine Secret Key used to
+     * authenticate the request. Use `token_format` to choose opaque or JWT format and
+     * `seconds_until_expiration` to set the token lifetime. Set `min_remaining_ttl_seconds` to
+     * reuse an eligible existing opaque token instead of minting a new one.
      *
      * Creates a new M2M Token. Must be authenticated via a Machine Secret Key.
      */
@@ -19,7 +20,7 @@ class M2mTokensNamespace(private val clientConfig: ClientConfig) {
         secondsUntilExpiration: Double? = null,
         claims: Any? = null,
         minRemainingTtlSeconds: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.clerk.methods.M2mTokens.CreateM2MTokenResponse {
         return dev.octri.showcase.clerk.methods.M2mTokens.createM2mToken(
             clientConfig,
@@ -27,21 +28,22 @@ class M2mTokensNamespace(private val clientConfig: ClientConfig) {
             secondsUntilExpiration,
             claims,
             minRemainingTtlSeconds,
-            options
+            options,
         )
     }
 
     /**
-     * Lists stored opaque-format M2M tokens for a specific machine; stateless JWT-format tokens are not included. Use
-     * `revoked` and `expired` to filter the results, and `limit` and `offset` to control pagination. Authenticate with
-     * a Machine Secret Key to retrieve tokens for its machine, or a Clerk Secret Key to retrieve tokens for any machine
-     * in the instance.
+     * Lists stored opaque-format M2M tokens for a specific machine; stateless JWT-format tokens are
+     * not included. Use `revoked` and `expired` to filter the results, and `limit` and `offset` to
+     * control pagination. Authenticate with a Machine Secret Key to retrieve tokens for its
+     * machine, or a Clerk Secret Key to retrieve tokens for any machine in the instance.
      *
-     * Fetches M2M tokens for a specific machine. Only tokens created with the opaque token format are returned by this
-     * endpoint. JWT-format M2M tokens are stateless and are not stored. This endpoint can be authenticated by either a
-     * Machine Secret Key or by a Clerk Secret Key. - When fetching M2M tokens with a Machine Secret Key, only tokens
-     * associated with the authenticated machine can be retrieved. - When fetching M2M tokens with a Clerk Secret Key,
-     * tokens for any machine in the…
+     * Fetches M2M tokens for a specific machine. Only tokens created with the opaque token format
+     * are returned by this endpoint. JWT-format M2M tokens are stateless and are not stored. This
+     * endpoint can be authenticated by either a Machine Secret Key or by a Clerk Secret Key. - When
+     * fetching M2M tokens with a Machine Secret Key, only tokens associated with the authenticated
+     * machine can be retrieved. - When fetching M2M tokens with a Clerk Secret Key, tokens for any
+     * machine in the…
      */
     suspend fun get(
         subject: String,
@@ -49,7 +51,7 @@ class M2mTokensNamespace(private val clientConfig: ClientConfig) {
         expired: Boolean? = null,
         limit: Double? = null,
         offset: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.clerk.methods.M2mTokens.GetM2MTokensResponse {
         return dev.octri.showcase.clerk.methods.M2mTokens.getM2mTokens(
             clientConfig,
@@ -58,21 +60,22 @@ class M2mTokensNamespace(private val clientConfig: ClientConfig) {
             expired,
             limit,
             offset,
-            options
+            options,
         )
     }
 
     /**
-     * Lists stored opaque-format M2M tokens for a specific machine; stateless JWT-format tokens are not included. Use
-     * `revoked` and `expired` to filter the results, and `limit` and `offset` to control pagination. Authenticate with
-     * a Machine Secret Key to retrieve tokens for its machine, or a Clerk Secret Key to retrieve tokens for any machine
-     * in the instance.
+     * Lists stored opaque-format M2M tokens for a specific machine; stateless JWT-format tokens are
+     * not included. Use `revoked` and `expired` to filter the results, and `limit` and `offset` to
+     * control pagination. Authenticate with a Machine Secret Key to retrieve tokens for its
+     * machine, or a Clerk Secret Key to retrieve tokens for any machine in the instance.
      *
-     * Fetches M2M tokens for a specific machine. Only tokens created with the opaque token format are returned by this
-     * endpoint. JWT-format M2M tokens are stateless and are not stored. This endpoint can be authenticated by either a
-     * Machine Secret Key or by a Clerk Secret Key. - When fetching M2M tokens with a Machine Secret Key, only tokens
-     * associated with the authenticated machine can be retrieved. - When fetching M2M tokens with a Clerk Secret Key,
-     * tokens for any machine in the…
+     * Fetches M2M tokens for a specific machine. Only tokens created with the opaque token format
+     * are returned by this endpoint. JWT-format M2M tokens are stateless and are not stored. This
+     * endpoint can be authenticated by either a Machine Secret Key or by a Clerk Secret Key. - When
+     * fetching M2M tokens with a Machine Secret Key, only tokens associated with the authenticated
+     * machine can be retrieved. - When fetching M2M tokens with a Clerk Secret Key, tokens for any
+     * machine in the…
      */
     fun getPaginated(
         subject: String,
@@ -80,7 +83,7 @@ class M2mTokensNamespace(private val clientConfig: ClientConfig) {
         expired: Boolean? = null,
         limit: Double? = null,
         offset: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<dev.octri.showcase.clerk.methods.M2mTokens.GetM2MTokensResponseM2mTokensItem> {
         return dev.octri.showcase.clerk.methods.M2mTokens.getM2mTokensPaginated(
             clientConfig,
@@ -89,21 +92,22 @@ class M2mTokensNamespace(private val clientConfig: ClientConfig) {
             expired,
             limit,
             offset,
-            options
+            options,
         )
     }
 
     /**
-     * Lists stored opaque-format M2M tokens for a specific machine; stateless JWT-format tokens are not included. Use
-     * `revoked` and `expired` to filter the results, and `limit` and `offset` to control pagination. Authenticate with
-     * a Machine Secret Key to retrieve tokens for its machine, or a Clerk Secret Key to retrieve tokens for any machine
-     * in the instance.
+     * Lists stored opaque-format M2M tokens for a specific machine; stateless JWT-format tokens are
+     * not included. Use `revoked` and `expired` to filter the results, and `limit` and `offset` to
+     * control pagination. Authenticate with a Machine Secret Key to retrieve tokens for its
+     * machine, or a Clerk Secret Key to retrieve tokens for any machine in the instance.
      *
-     * Fetches M2M tokens for a specific machine. Only tokens created with the opaque token format are returned by this
-     * endpoint. JWT-format M2M tokens are stateless and are not stored. This endpoint can be authenticated by either a
-     * Machine Secret Key or by a Clerk Secret Key. - When fetching M2M tokens with a Machine Secret Key, only tokens
-     * associated with the authenticated machine can be retrieved. - When fetching M2M tokens with a Clerk Secret Key,
-     * tokens for any machine in the…
+     * Fetches M2M tokens for a specific machine. Only tokens created with the opaque token format
+     * are returned by this endpoint. JWT-format M2M tokens are stateless and are not stored. This
+     * endpoint can be authenticated by either a Machine Secret Key or by a Clerk Secret Key. - When
+     * fetching M2M tokens with a Machine Secret Key, only tokens associated with the authenticated
+     * machine can be retrieved. - When fetching M2M tokens with a Clerk Secret Key, tokens for any
+     * machine in the…
      */
     fun getPages(
         subject: String,
@@ -111,8 +115,13 @@ class M2mTokensNamespace(private val clientConfig: ClientConfig) {
         expired: Boolean? = null,
         limit: Double? = null,
         offset: Double? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<dev.octri.showcase.clerk.methods.M2mTokens.GetM2MTokensResponse, dev.octri.showcase.clerk.methods.M2mTokens.GetM2MTokensResponseM2mTokensItem>> {
+        options: RequestOptions? = null,
+    ): Flow<
+        SdkPage<
+            dev.octri.showcase.clerk.methods.M2mTokens.GetM2MTokensResponse,
+            dev.octri.showcase.clerk.methods.M2mTokens.GetM2MTokensResponseM2mTokensItem,
+        >
+    > {
         return dev.octri.showcase.clerk.methods.M2mTokens.getM2mTokensPages(
             clientConfig,
             subject,
@@ -120,61 +129,72 @@ class M2mTokensNamespace(private val clientConfig: ClientConfig) {
             expired,
             limit,
             offset,
-            options
+            options,
         )
     }
 
     /**
-     * Revokes a stored opaque-format M2M token. Use `m2m_token_id` to identify the token and optionally provide a
-     * `revocation_reason`. JWT-format M2M tokens are stateless and cannot be revoked; a Machine Secret Key can revoke
-     * only tokens managed by its machine, while a Clerk Secret Key can revoke any token in the instance.
+     * Revokes a stored opaque-format M2M token. Use `m2m_token_id` to identify the token and
+     * optionally provide a `revocation_reason`. JWT-format M2M tokens are stateless and cannot be
+     * revoked; a Machine Secret Key can revoke only tokens managed by its machine, while a Clerk
+     * Secret Key can revoke any token in the instance.
      *
-     * Revokes a M2M Token. This endpoint only revokes stored opaque-format M2M tokens. JWT-format M2M tokens are
-     * stateless and cannot be revoked. This endpoint can be authenticated by either a Machine Secret Key or by a Clerk
-     * Secret Key. - When revoking a M2M Token with a Machine Secret Key, the token must managed by the Machine
-     * associated with the Machine Secret Key. - When revoking a M2M Token with a Clerk Secret Key, any token on the
-     * Instance can be revoked.
+     * Revokes a M2M Token. This endpoint only revokes stored opaque-format M2M tokens. JWT-format
+     * M2M tokens are stateless and cannot be revoked. This endpoint can be authenticated by either
+     * a Machine Secret Key or by a Clerk Secret Key. - When revoking a M2M Token with a Machine
+     * Secret Key, the token must managed by the Machine associated with the Machine Secret Key. -
+     * When revoking a M2M Token with a Clerk Secret Key, any token on the Instance can be revoked.
      */
     suspend fun revoke(
         m2mTokenId: String,
         revocationReason: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.clerk.methods.M2mTokens.RevokeM2MTokenResponse {
         return dev.octri.showcase.clerk.methods.M2mTokens.revokeM2mToken(
             clientConfig,
             m2mTokenId,
             revocationReason,
-            options
+            options,
         )
     }
 
     /**
-     * Verifies an M2M token and returns its token details when valid. Supply the token in the `token` field. A Machine
-     * Secret Key can verify a token only when it grants access to that machine, while a Clerk Secret Key can verify any
-     * token in the instance.
+     * Verifies an M2M token and returns its token details when valid. Supply the token in the
+     * `token` field. A Machine Secret Key can verify a token only when it grants access to that
+     * machine, while a Clerk Secret Key can verify any token in the instance.
      *
-     * Verifies a M2M Token. This endpoint can be authenticated by either a Machine Secret Key or by a Clerk Secret Key. -
-     * When verifying a M2M Token with a Machine Secret Key, the token must be granted access to the Machine associated
-     * with the Machine Secret Key. - When verifying a M2M Token with a Clerk Secret Key, any token on the Instance can
-     * be verified.
+     * Verifies a M2M Token. This endpoint can be authenticated by either a Machine Secret Key or by
+     * a Clerk Secret Key. - When verifying a M2M Token with a Machine Secret Key, the token must be
+     * granted access to the Machine associated with the Machine Secret Key. - When verifying a M2M
+     * Token with a Clerk Secret Key, any token on the Instance can be verified.
      */
     suspend fun verify(
         token: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.clerk.methods.M2mTokens.VerifyM2MTokenResponse {
-        return dev.octri.showcase.clerk.methods.M2mTokens.verifyM2mToken(clientConfig, token, options)
+        return dev.octri.showcase.clerk.methods.M2mTokens.verifyM2mToken(
+            clientConfig,
+            token,
+            options,
+        )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [M2mTokensNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [M2mTokensNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates a new M2M token for the machine associated with the Machine Secret Key used to authenticate the
-         * request. Use `token_format` to choose opaque or JWT format and `seconds_until_expiration` to set the token
-         * lifetime. Set `min_remaining_ttl_seconds` to reuse an eligible existing opaque token instead of minting a new
-         * one.
+         * Creates a new M2M token for the machine associated with the Machine Secret Key used to
+         * authenticate the request. Use `token_format` to choose opaque or JWT format and
+         * `seconds_until_expiration` to set the token lifetime. Set `min_remaining_ttl_seconds` to
+         * reuse an eligible existing opaque token instead of minting a new one.
          *
          * Creates a new M2M Token. Must be authenticated via a Machine Secret Key.
          */
@@ -183,7 +203,7 @@ class M2mTokensNamespace(private val clientConfig: ClientConfig) {
             secondsUntilExpiration: Double? = null,
             claims: Any? = null,
             minRemainingTtlSeconds: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.clerk.methods.M2mTokens.CreateM2MTokenResponse> {
             return dev.octri.showcase.clerk.methods.M2mTokens.createM2mTokenWithRawResponse(
                 clientConfig,
@@ -191,21 +211,23 @@ class M2mTokensNamespace(private val clientConfig: ClientConfig) {
                 secondsUntilExpiration,
                 claims,
                 minRemainingTtlSeconds,
-                options
+                options,
             )
         }
 
         /**
-         * Lists stored opaque-format M2M tokens for a specific machine; stateless JWT-format tokens are not included.
-         * Use `revoked` and `expired` to filter the results, and `limit` and `offset` to control pagination.
-         * Authenticate with a Machine Secret Key to retrieve tokens for its machine, or a Clerk Secret Key to retrieve
-         * tokens for any machine in the instance.
+         * Lists stored opaque-format M2M tokens for a specific machine; stateless JWT-format tokens
+         * are not included. Use `revoked` and `expired` to filter the results, and `limit` and
+         * `offset` to control pagination. Authenticate with a Machine Secret Key to retrieve tokens
+         * for its machine, or a Clerk Secret Key to retrieve tokens for any machine in the
+         * instance.
          *
-         * Fetches M2M tokens for a specific machine. Only tokens created with the opaque token format are returned by
-         * this endpoint. JWT-format M2M tokens are stateless and are not stored. This endpoint can be authenticated by
-         * either a Machine Secret Key or by a Clerk Secret Key. - When fetching M2M tokens with a Machine Secret Key,
-         * only tokens associated with the authenticated machine can be retrieved. - When fetching M2M tokens with a
-         * Clerk Secret Key, tokens for any machine in the…
+         * Fetches M2M tokens for a specific machine. Only tokens created with the opaque token
+         * format are returned by this endpoint. JWT-format M2M tokens are stateless and are not
+         * stored. This endpoint can be authenticated by either a Machine Secret Key or by a Clerk
+         * Secret Key. - When fetching M2M tokens with a Machine Secret Key, only tokens associated
+         * with the authenticated machine can be retrieved. - When fetching M2M tokens with a Clerk
+         * Secret Key, tokens for any machine in the…
          */
         suspend fun get(
             subject: String,
@@ -213,7 +235,7 @@ class M2mTokensNamespace(private val clientConfig: ClientConfig) {
             expired: Boolean? = null,
             limit: Double? = null,
             offset: Double? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.clerk.methods.M2mTokens.GetM2MTokensResponse> {
             return dev.octri.showcase.clerk.methods.M2mTokens.getM2mTokensWithRawResponse(
                 clientConfig,
@@ -222,54 +244,56 @@ class M2mTokensNamespace(private val clientConfig: ClientConfig) {
                 expired,
                 limit,
                 offset,
-                options
+                options,
             )
         }
 
         /**
-         * Revokes a stored opaque-format M2M token. Use `m2m_token_id` to identify the token and optionally provide a
-         * `revocation_reason`. JWT-format M2M tokens are stateless and cannot be revoked; a Machine Secret Key can
-         * revoke only tokens managed by its machine, while a Clerk Secret Key can revoke any token in the instance.
+         * Revokes a stored opaque-format M2M token. Use `m2m_token_id` to identify the token and
+         * optionally provide a `revocation_reason`. JWT-format M2M tokens are stateless and cannot
+         * be revoked; a Machine Secret Key can revoke only tokens managed by its machine, while a
+         * Clerk Secret Key can revoke any token in the instance.
          *
-         * Revokes a M2M Token. This endpoint only revokes stored opaque-format M2M tokens. JWT-format M2M tokens are
-         * stateless and cannot be revoked. This endpoint can be authenticated by either a Machine Secret Key or by a
-         * Clerk Secret Key. - When revoking a M2M Token with a Machine Secret Key, the token must managed by the
-         * Machine associated with the Machine Secret Key. - When revoking a M2M Token with a Clerk Secret Key, any
+         * Revokes a M2M Token. This endpoint only revokes stored opaque-format M2M tokens.
+         * JWT-format M2M tokens are stateless and cannot be revoked. This endpoint can be
+         * authenticated by either a Machine Secret Key or by a Clerk Secret Key. - When revoking a
+         * M2M Token with a Machine Secret Key, the token must managed by the Machine associated
+         * with the Machine Secret Key. - When revoking a M2M Token with a Clerk Secret Key, any
          * token on the Instance can be revoked.
          */
         suspend fun revoke(
             m2mTokenId: String,
             revocationReason: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.clerk.methods.M2mTokens.RevokeM2MTokenResponse> {
             return dev.octri.showcase.clerk.methods.M2mTokens.revokeM2mTokenWithRawResponse(
                 clientConfig,
                 m2mTokenId,
                 revocationReason,
-                options
+                options,
             )
         }
 
         /**
-         * Verifies an M2M token and returns its token details when valid. Supply the token in the `token` field. A
-         * Machine Secret Key can verify a token only when it grants access to that machine, while a Clerk Secret Key
-         * can verify any token in the instance.
+         * Verifies an M2M token and returns its token details when valid. Supply the token in the
+         * `token` field. A Machine Secret Key can verify a token only when it grants access to that
+         * machine, while a Clerk Secret Key can verify any token in the instance.
          *
-         * Verifies a M2M Token. This endpoint can be authenticated by either a Machine Secret Key or by a Clerk Secret
-         * Key. - When verifying a M2M Token with a Machine Secret Key, the token must be granted access to the Machine
-         * associated with the Machine Secret Key. - When verifying a M2M Token with a Clerk Secret Key, any token on
-         * the Instance can be verified.
+         * Verifies a M2M Token. This endpoint can be authenticated by either a Machine Secret Key
+         * or by a Clerk Secret Key. - When verifying a M2M Token with a Machine Secret Key, the
+         * token must be granted access to the Machine associated with the Machine Secret Key. -
+         * When verifying a M2M Token with a Clerk Secret Key, any token on the Instance can be
+         * verified.
          */
         suspend fun verify(
             token: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.clerk.methods.M2mTokens.VerifyM2MTokenResponse> {
             return dev.octri.showcase.clerk.methods.M2mTokens.verifyM2mTokenWithRawResponse(
                 clientConfig,
                 token,
-                options
+                options,
             )
         }
-
     }
 }

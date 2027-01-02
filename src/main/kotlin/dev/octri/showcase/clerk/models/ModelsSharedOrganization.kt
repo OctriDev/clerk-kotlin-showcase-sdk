@@ -18,36 +18,26 @@ data class Organization(
     @JsonProperty("max_allowed_memberships") val maxAllowedMemberships: Long,
     @JsonProperty("admin_delete_enabled") val adminDeleteEnabled: Boolean,
     @JsonProperty("public_metadata") val publicMetadata: Map<String, Any>,
-    /**
-     * Unix timestamp of creation.
-     */
+    /** Unix timestamp of creation. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Unix timestamp of last update.
-     */
+    /** Unix timestamp of last update. */
     @JsonProperty("updated_at") val updatedAt: Long,
     @JsonProperty("image_url") val imageUrl: String? = null,
     @JsonProperty("members_count") val membersCount: Long? = null,
-    @JsonProperty("missing_member_with_elevated_permissions") val missingMemberWithElevatedPermissions: Boolean? = null,
+    @JsonProperty("missing_member_with_elevated_permissions")
+    val missingMemberWithElevatedPermissions: Boolean? = null,
     @JsonProperty("pending_invitations_count") val pendingInvitationsCount: Long? = null,
-    /**
-     * Whether this organization can configure self-serve enterprise SSO.
-     */
+    /** Whether this organization can configure self-serve enterprise SSO. */
     @JsonProperty("self_serve_sso_enabled") val selfServeSsoEnabled: Boolean? = null,
-    /**
-     * Whether this organization can configure self-serve Directory Sync (SCIM).
-     */
-    @JsonProperty("self_serve_directory_sync_enabled") val selfServeDirectorySyncEnabled: Boolean? = null,
+    /** Whether this organization can configure self-serve Directory Sync (SCIM). */
+    @JsonProperty("self_serve_directory_sync_enabled")
+    val selfServeDirectorySyncEnabled: Boolean? = null,
     @JsonProperty("private_metadata") val privateMetadata: Map<String, Any>? = null,
     @JsonProperty("created_by") val createdBy: String? = null,
-    /**
-     * Unix timestamp of last activity.
-     */
+    /** Unix timestamp of last activity. */
     @JsonProperty("last_active_at") val lastActiveAt: Long? = null,
-    /**
-     * The key of the role set assigned to this organization.
-     */
-    @JsonProperty("role_set_key") val roleSetKey: String? = null
+    /** The key of the role set assigned to this organization. */
+    @JsonProperty("role_set_key") val roleSetKey: String? = null,
 ) : SdkResource()
 
 data class OrganizationInvitationPublicOrganizationData(
@@ -55,96 +45,81 @@ data class OrganizationInvitationPublicOrganizationData(
     val name: String,
     val slug: String,
     @JsonProperty("has_image") val hasImage: Boolean,
-    @JsonProperty("image_url") val imageUrl: String? = null
+    @JsonProperty("image_url") val imageUrl: String? = null,
 ) : SdkResource()
 
-/**
- * An organization inviter's public user data
- */
+/** An organization inviter's public user data */
 data class OrganizationInvitationPublicUserData(
     @JsonProperty("user_id") val userId: String,
     @get:JsonInclude @JsonProperty("first_name") val firstName: String?,
     @get:JsonInclude @JsonProperty("last_name") val lastName: String?,
     @JsonProperty("image_url") val imageUrl: String,
     @JsonProperty("has_image") val hasImage: Boolean,
-    val identifier: String
+    val identifier: String,
 ) : SdkResource()
 
 data class OrganizationInvitationsWithPublicOrganizationData(
     val data: List<OrganizationInvitationWithPublicOrganizationData>,
-    /**
-     * Total number of organization invitations
-     */
-    @JsonProperty("total_count") val totalCount: Long
+    /** Total number of organization invitations */
+    @JsonProperty("total_count") val totalCount: Long,
 ) : SdkResource()
 
-/**
- * An organization invitation with public organization data populated
- */
+/** An organization invitation with public organization data populated */
 data class OrganizationInvitationWithPublicOrganizationData(
-    /**
-     * String representing the object's type. Objects of the same type share the same value.
-     */
-    @JsonProperty("object") val `object`: OrganizationInvitationWithPublicOrganizationDataObjectEnum,
+    /** String representing the object's type. Objects of the same type share the same value. */
+    @JsonProperty("object")
+    val `object`: OrganizationInvitationWithPublicOrganizationDataObjectEnum,
     val id: String,
     @JsonProperty("email_address") val emailAddress: String,
     val role: String,
     @JsonProperty("role_name") val roleName: String,
     @get:JsonInclude @JsonProperty("inviter_id") val inviterId: String?,
-    /**
-     * An organization inviter's public user data
-     */
-    @get:JsonInclude @JsonProperty("public_inviter_data") val publicInviterData: OrganizationInvitationPublicUserData?,
+    /** An organization inviter's public user data */
+    @get:JsonInclude
+    @JsonProperty("public_inviter_data")
+    val publicInviterData: OrganizationInvitationPublicUserData?,
     @JsonProperty("public_metadata") val publicMetadata: Map<String, Any>,
     @get:JsonInclude val url: String?,
-    /**
-     * Unix timestamp of expiration.
-     */
+    /** Unix timestamp of expiration. */
     @get:JsonInclude @JsonProperty("expires_at") val expiresAt: Long?,
-    /**
-     * Unix timestamp of creation.
-     */
+    /** Unix timestamp of creation. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Unix timestamp of last update.
-     */
+    /** Unix timestamp of last update. */
     @JsonProperty("updated_at") val updatedAt: Long,
     @JsonProperty("organization_id") val organizationId: String? = null,
     val status: String? = null,
     @JsonProperty("private_metadata") val privateMetadata: Map<String, Any>? = null,
     @JsonProperty("public_organization_data")
-    val publicOrganizationData: OrganizationInvitationPublicOrganizationData? = null
+    val publicOrganizationData: OrganizationInvitationPublicOrganizationData? = null,
 ) : SdkResource()
 
-/**
- * String representing the object's type. Objects of the same type share the same value.
- */
-class OrganizationInvitationWithPublicOrganizationDataObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** String representing the object's type. Objects of the same type share the same value. */
+class OrganizationInvitationWithPublicOrganizationDataObjectEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is OrganizationInvitationWithPublicOrganizationDataObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val ORGANIZATION_INVITATION = OrganizationInvitationWithPublicOrganizationDataObjectEnum("organization_invitation")
+        val ORGANIZATION_INVITATION =
+            OrganizationInvitationWithPublicOrganizationDataObjectEnum("organization_invitation")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OrganizationInvitationWithPublicOrganizationDataObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            OrganizationInvitationWithPublicOrganizationDataObjectEnum(value)
     }
 }
 
-/**
- * A user's membership in an organization
- */
+/** A user's membership in an organization */
 data class OrganizationMembership(
     val id: String,
-    /**
-     * String representing the object's type. Objects of the same type share the same value.
-     */
+    /** String representing the object's type. Objects of the same type share the same value. */
     @JsonProperty("object") val `object`: OrganizationMembershipObjectEnum,
     val role: String,
     val permissions: List<String>,
@@ -153,47 +128,39 @@ data class OrganizationMembership(
      */
     @JsonProperty("public_metadata") val publicMetadata: Map<String, Any>,
     val organization: Organization,
-    /**
-     * Unix timestamp of creation.
-     */
+    /** Unix timestamp of creation. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Unix timestamp of last update.
-     */
+    /** Unix timestamp of last update. */
     @JsonProperty("updated_at") val updatedAt: Long,
     @JsonProperty("role_name") val roleName: String? = null,
-    /**
-     * Metadata saved on the organization membership, accessible only from the Backend API
-     */
+    /** Metadata saved on the organization membership, accessible only from the Backend API */
     @JsonProperty("private_metadata") val privateMetadata: Map<String, Any>? = null,
-    /**
-     * An organization membership with public user data populated
-     */
-    @JsonProperty("public_user_data") val publicUserData: OrganizationMembershipPublicUserData? = null
+    /** An organization membership with public user data populated */
+    @JsonProperty("public_user_data")
+    val publicUserData: OrganizationMembershipPublicUserData? = null,
 ) : SdkResource()
 
-/**
- * String representing the object's type. Objects of the same type share the same value.
- */
-class OrganizationMembershipObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is OrganizationMembershipObjectEnum && value == other.value
+/** String representing the object's type. Objects of the same type share the same value. */
+class OrganizationMembershipObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is OrganizationMembershipObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ORGANIZATION_MEMBERSHIP = OrganizationMembershipObjectEnum("organization_membership")
+        @JvmField
+        val ORGANIZATION_MEMBERSHIP = OrganizationMembershipObjectEnum("organization_membership")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OrganizationMembershipObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = OrganizationMembershipObjectEnum(value)
     }
 }
 
-/**
- * An organization membership with public user data populated
- */
+/** An organization membership with public user data populated */
 data class OrganizationMembershipPublicUserData(
     @JsonProperty("user_id") val userId: String,
     @get:JsonInclude @JsonProperty("first_name") val firstName: String?,
@@ -204,13 +171,11 @@ data class OrganizationMembershipPublicUserData(
     val identifier: String? = null,
     val username: String? = null,
     val banned: Boolean? = null,
-    val deprovisioned: Boolean? = null
+    val deprovisioned: Boolean? = null,
 ) : SdkResource()
 
 data class OrganizationMemberships(
     val data: List<OrganizationMembership>,
-    /**
-     * Total number of organization memberships
-     */
-    @JsonProperty("total_count") val totalCount: Long
+    /** Total number of organization memberships */
+    @JsonProperty("total_count") val totalCount: Long,
 ) : SdkResource()

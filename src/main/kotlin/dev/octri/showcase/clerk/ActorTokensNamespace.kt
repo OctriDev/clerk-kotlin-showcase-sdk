@@ -7,15 +7,16 @@ import dev.octri.showcase.clerk.models.ActorToken
 
 class ActorTokensNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Create an actor token that can be used to impersonate the given user. The `actor` parameter needs to include at
-     * least a "sub" key whose value is the ID of the actor (impersonating) user.
+     * Create an actor token that can be used to impersonate the given user. The `actor` parameter
+     * needs to include at least a "sub" key whose value is the ID of the actor (impersonating)
+     * user.
      */
     suspend fun create(
         userId: String,
         actor: dev.octri.showcase.clerk.methods.ActorTokens.CreateActorTokenActor,
         expiresInSeconds: Long? = null,
         sessionMaxDurationInSeconds: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActorToken {
         return dev.octri.showcase.clerk.methods.ActorTokens.createActorToken(
             clientConfig,
@@ -23,35 +24,47 @@ class ActorTokensNamespace(private val clientConfig: ClientConfig) {
             actor,
             expiresInSeconds,
             sessionMaxDurationInSeconds,
-            options
+            options,
         )
     }
 
     /**
-     * Revokes a pending actor token, changing its status to revoked. Use `actor_token_id` to identify the token; the
-     * response includes its resulting status and associated actor and user details.
+     * Revokes a pending actor token, changing its status to revoked. Use `actor_token_id` to
+     * identify the token; the response includes its resulting status and associated actor and user
+     * details.
      *
      * Revokes a pending actor token.
      */
     suspend fun revoke(actorTokenId: String, options: RequestOptions? = null): ActorToken {
-        return dev.octri.showcase.clerk.methods.ActorTokens.revokeActorToken(clientConfig, actorTokenId, options)
+        return dev.octri.showcase.clerk.methods.ActorTokens.revokeActorToken(
+            clientConfig,
+            actorTokenId,
+            options,
+        )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [ActorTokensNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [ActorTokensNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Create an actor token that can be used to impersonate the given user. The `actor` parameter needs to include
-         * at least a "sub" key whose value is the ID of the actor (impersonating) user.
+         * Create an actor token that can be used to impersonate the given user. The `actor`
+         * parameter needs to include at least a "sub" key whose value is the ID of the actor
+         * (impersonating) user.
          */
         suspend fun create(
             userId: String,
             actor: dev.octri.showcase.clerk.methods.ActorTokens.CreateActorTokenActor,
             expiresInSeconds: Long? = null,
             sessionMaxDurationInSeconds: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActorToken> {
             return dev.octri.showcase.clerk.methods.ActorTokens.createActorTokenWithRawResponse(
                 clientConfig,
@@ -59,23 +72,26 @@ class ActorTokensNamespace(private val clientConfig: ClientConfig) {
                 actor,
                 expiresInSeconds,
                 sessionMaxDurationInSeconds,
-                options
+                options,
             )
         }
 
         /**
-         * Revokes a pending actor token, changing its status to revoked. Use `actor_token_id` to identify the token;
-         * the response includes its resulting status and associated actor and user details.
+         * Revokes a pending actor token, changing its status to revoked. Use `actor_token_id` to
+         * identify the token; the response includes its resulting status and associated actor and
+         * user details.
          *
          * Revokes a pending actor token.
          */
-        suspend fun revoke(actorTokenId: String, options: RequestOptions? = null): SdkResponse<ActorToken> {
+        suspend fun revoke(
+            actorTokenId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<ActorToken> {
             return dev.octri.showcase.clerk.methods.ActorTokens.revokeActorTokenWithRawResponse(
                 clientConfig,
                 actorTokenId,
-                options
+                options,
             )
         }
-
     }
 }

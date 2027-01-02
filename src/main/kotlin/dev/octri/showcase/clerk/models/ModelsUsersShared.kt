@@ -17,42 +17,31 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.clerk.SdkResource
 
 data class BiometricCredential(
-    /**
-     * String representing the object's type.
-     */
+    /** String representing the object's type. */
     @JsonProperty("object") val `object`: BiometricCredentialObjectEnum,
     val id: String,
     val platform: BiometricCredentialPlatformEnum,
     @JsonProperty("app_identifier") val appIdentifier: String,
     val algorithm: BiometricCredentialAlgorithmEnum,
     val status: BiometricCredentialStatusEnum,
-    /**
-     * Unix timestamp of creation in milliseconds.
-     */
+    /** Unix timestamp of creation in milliseconds. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Unix timestamp of the last update in milliseconds.
-     */
+    /** Unix timestamp of the last update in milliseconds. */
     @JsonProperty("updated_at") val updatedAt: Long,
     val name: String? = null,
-    /**
-     * Unix timestamp of the last use in milliseconds.
-     */
+    /** Unix timestamp of the last use in milliseconds. */
     @JsonProperty("last_used_at") val lastUsedAt: Long? = null,
-    /**
-     * Unix timestamp of revocation in milliseconds.
-     */
-    @JsonProperty("revoked_at") val revokedAt: Long? = null
+    /** Unix timestamp of revocation in milliseconds. */
+    @JsonProperty("revoked_at") val revokedAt: Long? = null,
 ) : SdkResource()
 
-/**
- * String representing the object's type.
- */
-class BiometricCredentialObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BiometricCredentialObjectEnum && value == other.value
+/** String representing the object's type. */
+class BiometricCredentialObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BiometricCredentialObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -60,15 +49,17 @@ class BiometricCredentialObjectEnum private constructor(
         @JvmField val TRUSTED_DEVICE = BiometricCredentialObjectEnum("trusted_device")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BiometricCredentialObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BiometricCredentialObjectEnum(value)
     }
 }
 
-class BiometricCredentialPlatformEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BiometricCredentialPlatformEnum && value == other.value
+class BiometricCredentialPlatformEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BiometricCredentialPlatformEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -77,15 +68,17 @@ class BiometricCredentialPlatformEnum private constructor(
         @JvmField val ANDROID = BiometricCredentialPlatformEnum("android")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BiometricCredentialPlatformEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BiometricCredentialPlatformEnum(value)
     }
 }
 
-class BiometricCredentialAlgorithmEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BiometricCredentialAlgorithmEnum && value == other.value
+class BiometricCredentialAlgorithmEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BiometricCredentialAlgorithmEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -93,15 +86,17 @@ class BiometricCredentialAlgorithmEnum private constructor(
         @JvmField val ES256 = BiometricCredentialAlgorithmEnum("ES256")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BiometricCredentialAlgorithmEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BiometricCredentialAlgorithmEnum(value)
     }
 }
 
-class BiometricCredentialStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BiometricCredentialStatusEnum && value == other.value
+class BiometricCredentialStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BiometricCredentialStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -110,47 +105,40 @@ class BiometricCredentialStatusEnum private constructor(
         @JvmField val REVOKED = BiometricCredentialStatusEnum("revoked")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BiometricCredentialStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BiometricCredentialStatusEnum(value)
     }
 }
 
 data class EnterpriseAccount(
     val id: String,
-    /**
-     * String representing the object's type. Objects of the same type share the same value.
-     */
+    /** String representing the object's type. Objects of the same type share the same value. */
     @JsonProperty("object") val `object`: EnterpriseAccountObjectEnum,
     val provider: String,
     val active: Boolean,
     @JsonProperty("email_address") val emailAddress: String,
     @get:JsonInclude val verification: EnterpriseAccountVerification?,
-    /**
-     * The authentication protocol used to sign in.
-     */
+    /** The authentication protocol used to sign in. */
     val protocol: EnterpriseAccountProtocolEnum? = null,
     @JsonProperty("first_name") val firstName: String? = null,
     @JsonProperty("last_name") val lastName: String? = null,
-    /**
-     * The unique ID of the user in the external provider's system
-     */
+    /** The unique ID of the user in the external provider's system */
     @JsonProperty("provider_user_id") val providerUserId: String? = null,
     @JsonProperty("enterprise_connection_id") val enterpriseConnectionId: String? = null,
     @JsonProperty("public_metadata") val publicMetadata: Map<String, Any>? = null,
-    @JsonProperty("enterprise_connection") val enterpriseConnection: EnterpriseAccountConnection? = null,
-    /**
-     * Unix timestamp of last authentication.
-     */
-    @JsonProperty("last_authenticated_at") val lastAuthenticatedAt: Long? = null
+    @JsonProperty("enterprise_connection")
+    val enterpriseConnection: EnterpriseAccountConnection? = null,
+    /** Unix timestamp of last authentication. */
+    @JsonProperty("last_authenticated_at") val lastAuthenticatedAt: Long? = null,
 ) : SdkResource()
 
-/**
- * String representing the object's type. Objects of the same type share the same value.
- */
-class EnterpriseAccountObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is EnterpriseAccountObjectEnum && value == other.value
+/** String representing the object's type. Objects of the same type share the same value. */
+class EnterpriseAccountObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is EnterpriseAccountObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -158,18 +146,18 @@ class EnterpriseAccountObjectEnum private constructor(
         @JvmField val ENTERPRISE_ACCOUNT = EnterpriseAccountObjectEnum("enterprise_account")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = EnterpriseAccountObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = EnterpriseAccountObjectEnum(value)
     }
 }
 
-/**
- * The authentication protocol used to sign in.
- */
-class EnterpriseAccountProtocolEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is EnterpriseAccountProtocolEnum && value == other.value
+/** The authentication protocol used to sign in. */
+class EnterpriseAccountProtocolEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is EnterpriseAccountProtocolEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -178,7 +166,8 @@ class EnterpriseAccountProtocolEnum private constructor(
         @JvmField val SAML = EnterpriseAccountProtocolEnum("saml")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = EnterpriseAccountProtocolEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = EnterpriseAccountProtocolEnum(value)
     }
 }
 
@@ -192,106 +181,100 @@ data class EnterpriseAccountConnection(
     @JsonProperty("sync_user_attributes") val syncUserAttributes: Boolean,
     @JsonProperty("allow_subdomains") val allowSubdomains: Boolean,
     @JsonProperty("allow_idp_initiated") val allowIdpInitiated: Boolean,
-    @JsonProperty("disable_additional_identifications") val disableAdditionalIdentifications: Boolean,
-    /**
-     * Unix timestamp of creation.
-     */
+    @JsonProperty("disable_additional_identifications")
+    val disableAdditionalIdentifications: Boolean,
+    /** Unix timestamp of creation. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Unix timestamp of last update.
-     */
+    /** Unix timestamp of last update. */
     @JsonProperty("updated_at") val updatedAt: Long,
     val domain: String? = null,
-    val domains: List<String>? = null
+    val domains: List<String>? = null,
 ) : SdkResource()
 
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "object",
     visible = true,
-    defaultImpl = EnterpriseAccountVerification.Unknown::class
+    defaultImpl = EnterpriseAccountVerification.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = VerificationTicket::class, name = "verification_ticket"),
     JsonSubTypes.Type(value = VerificationSaml::class, name = "verification_saml"),
-    JsonSubTypes.Type(value = VerificationOauth::class, name = "verification_oauth")
+    JsonSubTypes.Type(value = VerificationOauth::class, name = "verification_oauth"),
 )
 sealed interface EnterpriseAccountVerification {
-    /** A [EnterpriseAccountVerification] whose `object` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : EnterpriseAccountVerification {
+    /**
+     * A [EnterpriseAccountVerification] whose `object` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : EnterpriseAccountVerification {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("object").asText()
+        val tag: String
+            get() = raw.path("object").asText()
     }
 }
 
 data class ExternalAccountWithVerification(
-    /**
-     * String representing the object's type. Objects of the same type share the same value.
-     */
+    /** String representing the object's type. Objects of the same type share the same value. */
     @JsonProperty("object") val `object`: ExternalAccountWithVerificationObjectEnum,
     val id: String,
     val provider: String,
     @JsonProperty("identification_id") val identificationId: String,
-    /**
-     * The unique ID of the user in the external provider's system
-     */
+    /** The unique ID of the user in the external provider's system */
     @JsonProperty("provider_user_id") val providerUserId: String,
     @JsonProperty("approved_scopes") val approvedScopes: String,
     @JsonProperty("email_address") val emailAddress: String,
     @JsonProperty("first_name") val firstName: String,
     @JsonProperty("last_name") val lastName: String,
     @JsonProperty("public_metadata") val publicMetadata: Map<String, Any>,
-    /**
-     * Unix timestamp of creation
-     */
+    /** Unix timestamp of creation */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Unix timestamp of creation
-     */
+    /** Unix timestamp of creation */
     @JsonProperty("updated_at") val updatedAt: Long,
     @get:JsonInclude val verification: ExternalAccountWithVerificationVerification?,
     /**
-     * Whether the email was verified by the OAuth provider at creation time. null = unknown (pre-migration data or
-     * custom OAuth providers), true = provider confirmed email was verified, false = provider confirmed email was NOT
-     * verified
+     * Whether the email was verified by the OAuth provider at creation time. null = unknown
+     * (pre-migration data or custom OAuth providers), true = provider confirmed email was verified,
+     * false = provider confirmed email was NOT verified
      */
     @JsonProperty("email_address_verified") val emailAddressVerified: Boolean? = null,
-    /**
-     * Please use `image_url` instead
-     */
+    /** Please use `image_url` instead */
     @JsonProperty("avatar_url") val avatarUrl: String? = null,
     @JsonProperty("image_url") val imageUrl: String? = null,
     val username: String? = null,
     @JsonProperty("phone_number") val phoneNumber: String? = null,
-    val label: String? = null
+    val label: String? = null,
 ) : SdkResource() {
     @field:JsonAnySetter
     @get:JsonAnyGetter
     val additionalProperties: MutableMap<String, Any?> = linkedMapOf()
 }
 
-/**
- * String representing the object's type. Objects of the same type share the same value.
- */
-class ExternalAccountWithVerificationObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** String representing the object's type. Objects of the same type share the same value. */
+class ExternalAccountWithVerificationObjectEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ExternalAccountWithVerificationObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val EXTERNAL_ACCOUNT = ExternalAccountWithVerificationObjectEnum("external_account")
-        @JvmField val FACEBOOK_ACCOUNT = ExternalAccountWithVerificationObjectEnum("facebook_account")
+        @JvmField
+        val EXTERNAL_ACCOUNT = ExternalAccountWithVerificationObjectEnum("external_account")
+        @JvmField
+        val FACEBOOK_ACCOUNT = ExternalAccountWithVerificationObjectEnum("facebook_account")
         @JvmField val GOOGLE_ACCOUNT = ExternalAccountWithVerificationObjectEnum("google_account")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ExternalAccountWithVerificationObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ExternalAccountWithVerificationObjectEnum(value)
     }
 }
 
@@ -299,47 +282,47 @@ class ExternalAccountWithVerificationObjectEnum private constructor(
     use = JsonTypeInfo.Id.NAME,
     property = "object",
     visible = true,
-    defaultImpl = ExternalAccountWithVerificationVerification.Unknown::class
+    defaultImpl = ExternalAccountWithVerificationVerification.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = VerificationOauth::class, name = "verification_oauth"),
-    JsonSubTypes.Type(value = VerificationGoogleOneTap::class, name = "verification_google_one_tap")
+    JsonSubTypes.Type(
+        value = VerificationGoogleOneTap::class,
+        name = "verification_google_one_tap",
+    ),
 )
 sealed interface ExternalAccountWithVerificationVerification {
     /**
-     * A [ExternalAccountWithVerificationVerification] whose `object` names no branch this SDK knows, kept as received.
+     * A [ExternalAccountWithVerificationVerification] whose `object` names no branch this SDK
+     * knows, kept as received.
      */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ExternalAccountWithVerificationVerification {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ExternalAccountWithVerificationVerification {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("object").asText()
+        val tag: String
+            get() = raw.path("object").asText()
     }
 }
 
 data class Passkey(
-    /**
-     * String representing the object's type. Objects of the same type share the same value.
-     */
+    /** String representing the object's type. Objects of the same type share the same value. */
     @JsonProperty("object") val `object`: PasskeyObjectEnum,
     val name: String,
-    /**
-     * Unix timestamp of when the passkey was last used.
-     */
+    /** Unix timestamp of when the passkey was last used. */
     @JsonProperty("last_used_at") val lastUsedAt: Long,
     @get:JsonInclude val verification: VerificationPasskey?,
-    val id: String? = null
+    val id: String? = null,
 ) : SdkResource()
 
-/**
- * String representing the object's type. Objects of the same type share the same value.
- */
-class PasskeyObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** String representing the object's type. Objects of the same type share the same value. */
+class PasskeyObjectEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is PasskeyObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -347,7 +330,8 @@ class PasskeyObjectEnum private constructor(
         @JvmField val PASSKEY = PasskeyObjectEnum("passkey")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PasskeyObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PasskeyObjectEnum(value)
     }
 }
 
@@ -355,9 +339,7 @@ typealias PasswordHasher = String
 
 data class SAMLAccount(
     val id: String,
-    /**
-     * String representing the object's type. Objects of the same type share the same value.
-     */
+    /** String representing the object's type. Objects of the same type share the same value. */
     @JsonProperty("object") val `object`: SAMLAccountObjectEnum,
     val provider: String,
     val active: Boolean,
@@ -366,22 +348,19 @@ data class SAMLAccount(
     @JsonProperty("first_name") val firstName: String? = null,
     @JsonProperty("last_name") val lastName: String? = null,
     @JsonProperty("provider_user_id") val providerUserId: String? = null,
-    /**
-     * Unix timestamp of last authentication.
-     */
+    /** Unix timestamp of last authentication. */
     @JsonProperty("last_authenticated_at") val lastAuthenticatedAt: Long? = null,
     @JsonProperty("public_metadata") val publicMetadata: Map<String, Any>? = null,
-    @JsonProperty("saml_connection") val samlConnection: SAMLAccountConnection? = null
+    @JsonProperty("saml_connection") val samlConnection: SAMLAccountConnection? = null,
 ) : SdkResource()
 
-/**
- * String representing the object's type. Objects of the same type share the same value.
- */
-class SAMLAccountObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SAMLAccountObjectEnum && value == other.value
+/** String representing the object's type. Objects of the same type share the same value. */
+class SAMLAccountObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SAMLAccountObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -389,7 +368,8 @@ class SAMLAccountObjectEnum private constructor(
         @JvmField val SAML_ACCOUNT = SAMLAccountObjectEnum("saml_account")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SAMLAccountObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SAMLAccountObjectEnum(value)
     }
 }
 
@@ -399,114 +379,95 @@ data class SAMLAccountConnection(
     val active: Boolean,
     val provider: String,
     @JsonProperty("sync_user_attributes") val syncUserAttributes: Boolean,
-    /**
-     * Unix timestamp of creation.
-     */
+    /** Unix timestamp of creation. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Unix timestamp of last update.
-     */
+    /** Unix timestamp of last update. */
     @JsonProperty("updated_at") val updatedAt: Long,
     val domain: String? = null,
     val domains: List<String>? = null,
     @JsonProperty("allow_subdomains") val allowSubdomains: Boolean? = null,
     @JsonProperty("allow_idp_initiated") val allowIdpInitiated: Boolean? = null,
-    @JsonProperty("disable_additional_identifications") val disableAdditionalIdentifications: Boolean? = null
+    @JsonProperty("disable_additional_identifications")
+    val disableAdditionalIdentifications: Boolean? = null,
 ) : SdkResource()
 
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "object",
     visible = true,
-    defaultImpl = SAMLAccountVerification.Unknown::class
+    defaultImpl = SAMLAccountVerification.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = VerificationSaml::class, name = "verification_saml"),
-    JsonSubTypes.Type(value = VerificationTicket::class, name = "verification_ticket")
+    JsonSubTypes.Type(value = VerificationTicket::class, name = "verification_ticket"),
 )
 sealed interface SAMLAccountVerification {
-    /** A [SAMLAccountVerification] whose `object` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : SAMLAccountVerification {
+    /**
+     * A [SAMLAccountVerification] whose `object` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : SAMLAccountVerification {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("object").asText()
+        val tag: String
+            get() = raw.path("object").asText()
     }
 }
 
 data class SCIMUserMetadataGroupsItem(
     val id: String,
-    @JsonProperty("display_name") val displayName: String
+    @JsonProperty("display_name") val displayName: String,
 ) : SdkResource()
 
 /**
- * Metadata describing a user's linkage to a directory. Included in user responses when directory data is requested, and
- * in directory-triggered user webhooks. Its absence does not necessarily mean the user is not managed by a directory.
+ * Metadata describing a user's linkage to a directory. Included in user responses when directory
+ * data is requested, and in directory-triggered user webhooks. Its absence does not necessarily
+ * mean the user is not managed by a directory.
  */
 data class SCIMUserMetadata(
-    /**
-     * The user's resource ID in this directory.
-     */
+    /** The user's resource ID in this directory. */
     val id: String,
     @JsonProperty("directory_name") val directoryName: String,
     val provider: String,
     @get:JsonInclude @JsonProperty("enterprise_connection_id") val enterpriseConnectionId: String?,
-    /**
-     * The ID of the directory the user is provisioned from.
-     */
+    /** The ID of the directory the user is provisioned from. */
     @JsonProperty("directory_id") val directoryId: String,
-    /**
-     * Whether the directory is currently enabled.
-     */
+    /** Whether the directory is currently enabled. */
     @JsonProperty("directory_enabled") val directoryEnabled: Boolean,
-    /**
-     * The user's external ID as reported by the directory, if any.
-     */
+    /** The user's external ID as reported by the directory, if any. */
     @get:JsonInclude @JsonProperty("external_id") val externalId: String?,
-    /**
-     * Omitted when groups were not loaded; an empty array means no group memberships.
-     */
-    val groups: List<SCIMUserMetadataGroupsItem>? = null
+    /** Omitted when groups were not loaded; an empty array means no group memberships. */
+    val groups: List<SCIMUserMetadataGroupsItem>? = null,
 ) : SdkResource()
 
 data class TrustedDevice(
-    /**
-     * String representing the object's type.
-     */
+    /** String representing the object's type. */
     @JsonProperty("object") val `object`: TrustedDeviceObjectEnum,
     val id: String,
     val platform: TrustedDevicePlatformEnum,
     @JsonProperty("app_identifier") val appIdentifier: String,
     val algorithm: TrustedDeviceAlgorithmEnum,
     val status: TrustedDeviceStatusEnum,
-    /**
-     * Unix timestamp of creation in milliseconds.
-     */
+    /** Unix timestamp of creation in milliseconds. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Unix timestamp of the last update in milliseconds.
-     */
+    /** Unix timestamp of the last update in milliseconds. */
     @JsonProperty("updated_at") val updatedAt: Long,
     val name: String? = null,
-    /**
-     * Unix timestamp of the last use in milliseconds.
-     */
+    /** Unix timestamp of the last use in milliseconds. */
     @JsonProperty("last_used_at") val lastUsedAt: Long? = null,
-    /**
-     * Unix timestamp of revocation in milliseconds.
-     */
-    @JsonProperty("revoked_at") val revokedAt: Long? = null
+    /** Unix timestamp of revocation in milliseconds. */
+    @JsonProperty("revoked_at") val revokedAt: Long? = null,
 ) : SdkResource()
 
-/**
- * String representing the object's type.
- */
-class TrustedDeviceObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TrustedDeviceObjectEnum && value == other.value
+/** String representing the object's type. */
+class TrustedDeviceObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TrustedDeviceObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -514,15 +475,17 @@ class TrustedDeviceObjectEnum private constructor(
         @JvmField val TRUSTED_DEVICE = TrustedDeviceObjectEnum("trusted_device")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TrustedDeviceObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TrustedDeviceObjectEnum(value)
     }
 }
 
-class TrustedDevicePlatformEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TrustedDevicePlatformEnum && value == other.value
+class TrustedDevicePlatformEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TrustedDevicePlatformEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -531,15 +494,17 @@ class TrustedDevicePlatformEnum private constructor(
         @JvmField val ANDROID = TrustedDevicePlatformEnum("android")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TrustedDevicePlatformEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TrustedDevicePlatformEnum(value)
     }
 }
 
-class TrustedDeviceAlgorithmEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TrustedDeviceAlgorithmEnum && value == other.value
+class TrustedDeviceAlgorithmEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TrustedDeviceAlgorithmEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -547,15 +512,17 @@ class TrustedDeviceAlgorithmEnum private constructor(
         @JvmField val ES256 = TrustedDeviceAlgorithmEnum("ES256")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TrustedDeviceAlgorithmEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TrustedDeviceAlgorithmEnum(value)
     }
 }
 
-class TrustedDeviceStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TrustedDeviceStatusEnum && value == other.value
+class TrustedDeviceStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TrustedDeviceStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -564,6 +531,7 @@ class TrustedDeviceStatusEnum private constructor(
         @JvmField val REVOKED = TrustedDeviceStatusEnum("revoked")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TrustedDeviceStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TrustedDeviceStatusEnum(value)
     }
 }

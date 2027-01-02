@@ -11,9 +11,9 @@ import dev.octri.showcase.clerk.SdkResponse
 object Miscellaneous {
 
     /**
-     * The Clerk interstitial endpoint serves an html page that loads clerk.js in order to check the user's
-     * authentication state. It is used by Clerk SDKs when the user's authentication state cannot be immediately
-     * determined.
+     * The Clerk interstitial endpoint serves an html page that loads clerk.js in order to check the
+     * user's authentication state. It is used by Clerk SDKs when the user's authentication state
+     * cannot be immediately determined.
      *
      * @param frontendApi Please use `frontend_api` instead
      * @param frontendApi2 The Frontend API key of your instance
@@ -32,22 +32,26 @@ object Miscellaneous {
         domain: String? = null,
         signInUrl: String? = null,
         useDomainForScript: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return getPublicInterstitialWithRawResponse(
-            clientConfig,
-            frontendApi,
-            frontendApi2,
-            publishableKey,
-            proxyUrl,
-            domain,
-            signInUrl,
-            useDomainForScript,
-            options
-        ).data
+                clientConfig,
+                frontendApi,
+                frontendApi2,
+                publishableKey,
+                proxyUrl,
+                domain,
+                signInUrl,
+                useDomainForScript,
+                options,
+            )
+            .data
     }
 
-    /** [getPublicInterstitial], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getPublicInterstitial], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun getPublicInterstitialWithRawResponse(
         clientConfig: ClientConfig,
         frontendApi: String? = null,
@@ -57,27 +61,27 @@ object Miscellaneous {
         domain: String? = null,
         signInUrl: String? = null,
         useDomainForScript: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
                 "GET",
                 "/public/interstitial",
                 config = clientConfig,
-                query = mapOf(
-                    "frontendApi" to SdkClient.queryValue(frontendApi),
-                    "frontend_api" to SdkClient.queryValue(frontendApi2),
-                    "publishable_key" to SdkClient.queryValue(publishableKey),
-                    "proxy_url" to SdkClient.queryValue(proxyUrl),
-                    "domain" to SdkClient.queryValue(domain),
-                    "sign_in_url" to SdkClient.queryValue(signInUrl),
-                    "use_domain_for_script" to
-                            SdkClient.queryValue(useDomainForScript)),
+                query =
+                    mapOf(
+                        "frontendApi" to SdkClient.queryValue(frontendApi),
+                        "frontend_api" to SdkClient.queryValue(frontendApi2),
+                        "publishable_key" to SdkClient.queryValue(publishableKey),
+                        "proxy_url" to SdkClient.queryValue(proxyUrl),
+                        "domain" to SdkClient.queryValue(domain),
+                        "sign_in_url" to SdkClient.queryValue(signInUrl),
+                        "use_domain_for_script" to SdkClient.queryValue(useDomainForScript),
+                    ),
                 operationId = "getPublicInterstitial",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                options = options
+                options = options,
             )
         )
     }
-
 }

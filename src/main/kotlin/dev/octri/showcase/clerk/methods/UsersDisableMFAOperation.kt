@@ -11,23 +11,27 @@ import dev.octri.showcase.clerk.models.ClerkErrors
 
 internal object UsersDisableMFAOperation {
     /**
-     * Disable all of a user's MFA methods (e.g. OTP sent via SMS, TOTP on their authenticator app) at once.
+     * Disable all of a user's MFA methods (e.g. OTP sent via SMS, TOTP on their authenticator app)
+     * at once.
      *
      * @param userId The ID of the user whose MFA methods are to be disabled
      */
     suspend fun disableMfa(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Users.DisableMFAResponse {
         return disableMfaWithRawResponse(clientConfig, userId, options).data
     }
 
-    /** [disableMfa], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [disableMfa], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun disableMfaWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Users.DisableMFAResponse> {
         return SdkClient.request<Users.DisableMFAResponse>(
             SdkClient.RequestSpec(
@@ -36,7 +40,7 @@ internal object UsersDisableMFAOperation {
                 config = clientConfig,
                 operationId = "disableMfa",
                 options = options,
-                errors = mapOf("404" to ClerkErrors::class.java, "500" to ClerkErrors::class.java)
+                errors = mapOf("404" to ClerkErrors::class.java, "500" to ClerkErrors::class.java),
             )
         )
     }

@@ -10,29 +10,24 @@ import dev.octri.showcase.clerk.SdkResource
 
 data class AgentTask(
     @JsonProperty("object") val `object`: AgentTaskObjectEnum,
-    /**
-     * A stable identifier for the agent, unique per agent_name within an instance.
-     */
+    /** A stable identifier for the agent, unique per agent_name within an instance. */
     @JsonProperty("agent_id") val agentId: String,
-    /**
-     * A unique identifier for this agent task.
-     */
+    /** A unique identifier for this agent task. */
     @JsonProperty("agent_task_id") val agentTaskId: String,
-    /**
-     * A unique identifier for this agent task. Deprecated: use agent_task_id instead.
-     */
+    /** A unique identifier for this agent task. Deprecated: use agent_task_id instead. */
     @JsonProperty("task_id") val taskId: String,
     /**
-     * The URL that, when visited, creates a session for the user. Only present in the response to a create request.
+     * The URL that, when visited, creates a session for the user. Only present in the response to a
+     * create request.
      */
-    val url: String? = null
+    val url: String? = null,
 ) : SdkResource()
 
-class AgentTaskObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AgentTaskObjectEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is AgentTaskObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -40,6 +35,7 @@ class AgentTaskObjectEnum private constructor(
         @JvmField val AGENT_TASK = AgentTaskObjectEnum("agent_task")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AgentTaskObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AgentTaskObjectEnum(value)
     }
 }

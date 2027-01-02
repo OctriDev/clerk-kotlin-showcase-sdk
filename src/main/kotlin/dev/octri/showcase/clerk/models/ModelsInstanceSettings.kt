@@ -10,38 +10,35 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.clerk.SdkResource
 
 data class Instance(
-    /**
-     * String representing the object's type. Objects of the same type share the same value.
-     */
+    /** String representing the object's type. Objects of the same type share the same value. */
     @JsonProperty("object") val `object`: InstanceObjectEnum,
     val id: String,
     @JsonProperty("environment_type") val environmentType: String,
     @get:JsonInclude @JsonProperty("allowed_origins") val allowedOrigins: List<String>?,
     /**
-     * Subdomains of the instance's own domains that may originate requests, when the subdomain allowlist is enabled.
-     * Production instances only; always empty on a development instance.
+     * Subdomains of the instance's own domains that may originate requests, when the subdomain
+     * allowlist is enabled. Production instances only; always empty on a development instance.
      */
     @JsonProperty("allowed_subdomains") val allowedSubdomains: List<String>,
     /**
-     * Whether requests from subdomains of the instance's own domains are restricted to `allowed_subdomains`. When
-     * false, every subdomain of the instance's domain is accepted. Production instances only; always false on a
-     * development instance.
+     * Whether requests from subdomains of the instance's own domains are restricted to
+     * `allowed_subdomains`. When false, every subdomain of the instance's domain is accepted.
+     * Production instances only; always false on a development instance.
      */
     @JsonProperty("subdomain_allowlist_enabled") val subdomainAllowlistEnabled: Boolean,
     /**
-     * The ID of the Clerk workspace that owns the instance's application. It is null when the application has no owner.
+     * The ID of the Clerk workspace that owns the instance's application. It is null when the
+     * application has no owner.
      */
-    @get:JsonInclude @JsonProperty("workspace_id") val workspaceId: String?
+    @get:JsonInclude @JsonProperty("workspace_id") val workspaceId: String?,
 ) : SdkResource()
 
-/**
- * String representing the object's type. Objects of the same type share the same value.
- */
-class InstanceObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** String representing the object's type. Objects of the same type share the same value. */
+class InstanceObjectEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is InstanceObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -49,70 +46,73 @@ class InstanceObjectEnum private constructor(
         @JvmField val INSTANCE = InstanceObjectEnum("instance")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = InstanceObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = InstanceObjectEnum(value)
     }
 }
 
-/**
- * Per-instance SMS communication settings, including the SMS country blocklist.
- */
+/** Per-instance SMS communication settings, including the SMS country blocklist. */
 data class InstanceCommunication(
     @JsonProperty("object") val `object`: InstanceCommunicationObjectEnum,
     /**
-     * ISO 3166-1 alpha-2 country codes that are blocked for SMS delivery on this instance. Codes that aren't recognized
-     * are silently dropped.
+     * ISO 3166-1 alpha-2 country codes that are blocked for SMS delivery on this instance. Codes
+     * that aren't recognized are silently dropped.
      */
-    @JsonProperty("blocked_country_codes") val blockedCountryCodes: List<String>
+    @JsonProperty("blocked_country_codes") val blockedCountryCodes: List<String>,
 ) : SdkResource()
 
-class InstanceCommunicationObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is InstanceCommunicationObjectEnum && value == other.value
+class InstanceCommunicationObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is InstanceCommunicationObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val INSTANCE_COMMUNICATION = InstanceCommunicationObjectEnum("instance_communication")
+        @JvmField
+        val INSTANCE_COMMUNICATION = InstanceCommunicationObjectEnum("instance_communication")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = InstanceCommunicationObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = InstanceCommunicationObjectEnum(value)
     }
 }
 
 data class InstanceProtect(
     @JsonProperty("object") val `object`: InstanceProtectObjectEnum,
     /**
-     * Whether Protect rules are enforced on this instance. False does not mean the instance is outside Protect — by
-     * default it is still evaluated in shadow, where rules are scored and recorded but never block.
+     * Whether Protect rules are enforced on this instance. False does not mean the instance is
+     * outside Protect — by default it is still evaluated in shadow, where rules are scored and
+     * recorded but never block.
      */
     @JsonProperty("rules_enabled") val rulesEnabled: Boolean,
-    /**
-     * Whether Device Intelligence is enabled. Managed automatically or by Clerk support.
-     */
+    /** Whether Device Intelligence is enabled. Managed automatically or by Clerk support. */
     @JsonProperty("specter_enabled") val specterEnabled: Boolean,
     /**
-     * Whether the instance has opted out of the Protect prerequisite checks, asserting its setup already meets the
-     * requirements.
+     * Whether the instance has opted out of the Protect prerequisite checks, asserting its setup
+     * already meets the requirements.
      */
     @JsonProperty("checks_bypassed") val checksBypassed: Boolean,
     /**
-     * Whether the Protect system has verified the instance's prerequisite checks. Protect rules are gated on checks
-     * being verified, bypassed or exempt.
+     * Whether the Protect system has verified the instance's prerequisite checks. Protect rules are
+     * gated on checks being verified, bypassed or exempt.
      */
     @JsonProperty("checks_verified") val checksVerified: Boolean,
     /**
-     * Whether the instance was created into Protect and so was never subject to the prerequisite checks at all.
+     * Whether the instance was created into Protect and so was never subject to the prerequisite
+     * checks at all.
      */
-    @JsonProperty("checks_exempt") val checksExempt: Boolean
+    @JsonProperty("checks_exempt") val checksExempt: Boolean,
 ) : SdkResource()
 
-class InstanceProtectObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is InstanceProtectObjectEnum && value == other.value
+class InstanceProtectObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is InstanceProtectObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -120,185 +120,193 @@ class InstanceProtectObjectEnum private constructor(
         @JvmField val INSTANCE_PROTECT = InstanceProtectObjectEnum("instance_protect")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = InstanceProtectObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = InstanceProtectObjectEnum(value)
     }
 }
 
 data class InstanceRestrictions(
-    /**
-     * String representing the object's type. Objects of the same type share the same value.
-     */
+    /** String representing the object's type. Objects of the same type share the same value. */
     @JsonProperty("object") val `object`: InstanceRestrictionsObjectEnum,
     val allowlist: Boolean,
     val blocklist: Boolean,
-    @JsonProperty("allowlist_blocklist_disabled_on_sign_in") val allowlistBlocklistDisabledOnSignIn: Boolean,
+    @JsonProperty("allowlist_blocklist_disabled_on_sign_in")
+    val allowlistBlocklistDisabledOnSignIn: Boolean,
     @JsonProperty("block_email_subaddresses") val blockEmailSubaddresses: Boolean,
-    @JsonProperty("block_disposable_email_domains") val blockDisposableEmailDomains: Boolean
+    @JsonProperty("block_disposable_email_domains") val blockDisposableEmailDomains: Boolean,
 ) : SdkResource()
 
-/**
- * String representing the object's type. Objects of the same type share the same value.
- */
-class InstanceRestrictionsObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is InstanceRestrictionsObjectEnum && value == other.value
+/** String representing the object's type. Objects of the same type share the same value. */
+class InstanceRestrictionsObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is InstanceRestrictionsObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val INSTANCE_RESTRICTIONS = InstanceRestrictionsObjectEnum("instance_restrictions")
+        @JvmField
+        val INSTANCE_RESTRICTIONS = InstanceRestrictionsObjectEnum("instance_restrictions")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = InstanceRestrictionsObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = InstanceRestrictionsObjectEnum(value)
     }
 }
 
 data class OAuthApplicationSettings(
-    /**
-     * String representing the object's type. Objects of the same type share the same value.
-     */
+    /** String representing the object's type. Objects of the same type share the same value. */
     @JsonProperty("object") val `object`: OAuthApplicationSettingsObjectEnum,
-    /**
-     * Whether dynamic OAuth client registration is enabled for the instance (RFC 7591).
-     */
+    /** Whether dynamic OAuth client registration is enabled for the instance (RFC 7591). */
     @JsonProperty("dynamic_oauth_client_registration") val dynamicOauthClientRegistration: Boolean,
     /**
-     * Default scopes assigned when a dynamically registered or first-contact CIMD client omits `scope`. Contains
-     * built-in keys and custom catalog keys. Null means Clerk-provided defaults. `advertised` does not affect
-     * eligibility. An empty input array is stored and returned as null.
+     * Default scopes assigned when a dynamically registered or first-contact CIMD client omits
+     * `scope`. Contains built-in keys and custom catalog keys. Null means Clerk-provided defaults.
+     * `advertised` does not affect eligibility. An empty input array is stored and returned as
+     * null.
      */
     @get:JsonInclude @JsonProperty("default_scopes") val defaultScopes: List<String>?,
     /**
-     * Whether OAuth JWT access tokens are enabled for the instance (disabled indicates opaque access tokens).
+     * Whether OAuth JWT access tokens are enabled for the instance (disabled indicates opaque
+     * access tokens).
      */
     @JsonProperty("oauth_jwt_access_tokens") val oauthJwtAccessTokens: Boolean,
     /**
-     * Whether OAuth access tokens can include an aud claim derived from the RFC 8707 resource parameter.
+     * Whether OAuth access tokens can include an aud claim derived from the RFC 8707 resource
+     * parameter.
      */
     @JsonProperty("aud_claim_enabled") val audClaimEnabled: Boolean,
     /**
-     * Whether refresh grants without a resource can adopt the requested resource when audience claims are enabled.
+     * Whether refresh grants without a resource can adopt the requested resource when audience
+     * claims are enabled.
      */
     @JsonProperty("aud_claim_refresh_backfill_enabled") val audClaimRefreshBackfillEnabled: Boolean,
     /**
-     * Whether all new OAuth authorization-code requests must use PKCE with the S256 challenge method.
+     * Whether all new OAuth authorization-code requests must use PKCE with the S256 challenge
+     * method.
      */
     @JsonProperty("pkce_required") val pkceRequired: Boolean,
     /**
-     * Whether the instance advertises support for Client ID Metadata Documents in its OAuth authorization server
-     * metadata.
+     * Whether the instance advertises support for Client ID Metadata Documents in its OAuth
+     * authorization server metadata.
      */
-    @JsonProperty("client_id_metadata_documents_advertised") val clientIdMetadataDocumentsAdvertised: Boolean,
+    @JsonProperty("client_id_metadata_documents_advertised")
+    val clientIdMetadataDocumentsAdvertised: Boolean,
     /**
-     * When true, new unknown CIMD clients are rejected. Previously auto-connected and pre-registered clients remain
-     * admitted; deleting a client makes it unknown again.
+     * When true, new unknown CIMD clients are rejected. Previously auto-connected and
+     * pre-registered clients remain admitted; deleting a client makes it unknown again.
      */
     @JsonProperty("client_id_metadata_documents_only_allow_pre_registered_clients")
     val clientIdMetadataDocumentsOnlyAllowPreRegisteredClients: Boolean,
     /**
-     * When true, recorded implicitly allowed CIMD clients are rejected on future client lookups. Explicitly allowed
-     * clients remain accepted. This does not revoke previously issued access tokens.
+     * When true, recorded implicitly allowed CIMD clients are rejected on future client lookups.
+     * Explicitly allowed clients remain accepted. This does not revoke previously issued access
+     * tokens.
      */
     @JsonProperty("client_id_metadata_documents_block_implicitly_allowed_clients")
     val clientIdMetadataDocumentsBlockImplicitlyAllowedClients: Boolean,
     /**
-     * Administrator-selected scope ceiling for dynamically registered and automatically admitted CIMD clients. Null
-     * preserves registered client limits; defaults must be a subset. Fresh user consent is required for expansion.
+     * Administrator-selected scope ceiling for dynamically registered and automatically admitted
+     * CIMD clients. Null preserves registered client limits; defaults must be a subset. Fresh user
+     * consent is required for expansion.
      */
-    @JsonProperty("dynamic_client_allowed_scopes") val dynamicClientAllowedScopes: List<String>? = null
+    @JsonProperty("dynamic_client_allowed_scopes")
+    val dynamicClientAllowedScopes: List<String>? = null,
 ) : SdkResource()
 
-/**
- * String representing the object's type. Objects of the same type share the same value.
- */
-class OAuthApplicationSettingsObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is OAuthApplicationSettingsObjectEnum && value == other.value
+/** String representing the object's type. Objects of the same type share the same value. */
+class OAuthApplicationSettingsObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is OAuthApplicationSettingsObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val OAUTH_APPLICATION_SETTINGS = OAuthApplicationSettingsObjectEnum("oauth_application_settings")
+        @JvmField
+        val OAUTH_APPLICATION_SETTINGS =
+            OAuthApplicationSettingsObjectEnum("oauth_application_settings")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OAuthApplicationSettingsObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = OAuthApplicationSettingsObjectEnum(value)
     }
 }
 
 data class OrganizationSettings(
-    /**
-     * String representing the object's type. Objects of the same type share the same value.
-     */
+    /** String representing the object's type. Objects of the same type share the same value. */
     @JsonProperty("object") val `object`: OrganizationSettingsObjectEnum,
     val enabled: Boolean,
     @JsonProperty("max_allowed_memberships") val maxAllowedMemberships: Long,
     @JsonProperty("max_allowed_roles") val maxAllowedRoles: Long,
     @JsonProperty("max_allowed_domains") val maxAllowedDomains: Long,
-    /**
-     * The role key that a user will be assigned after creating an organization.
-     */
+    /** The role key that a user will be assigned after creating an organization. */
     @JsonProperty("creator_role") val creatorRole: String,
-    /**
-     * The default for whether an admin can delete an organization with the Frontend API.
-     */
+    /** The default for whether an admin can delete an organization with the Frontend API. */
     @JsonProperty("admin_delete_enabled") val adminDeleteEnabled: Boolean,
     @JsonProperty("domains_enabled") val domainsEnabled: Boolean,
     @JsonProperty("domains_enrollment_modes")
     val domainsEnrollmentModes: List<OrganizationSettingsDomainsEnrollmentModesItemEnum>,
     /**
-     * The role key that it will be used in order to create an organization invitation or suggestion.
+     * The role key that it will be used in order to create an organization invitation or
+     * suggestion.
      */
     @JsonProperty("domains_default_role") val domainsDefaultRole: String,
     @JsonProperty("max_role_sets_allowed") val maxRoleSetsAllowed: Long? = null,
-    /**
-     * max_allowed_permissions is now a no-op, as permissions are now unlimited
-     */
+    /** max_allowed_permissions is now a no-op, as permissions are now unlimited */
     @JsonProperty("max_allowed_permissions") val maxAllowedPermissions: Long? = null,
     @JsonProperty("slug_disabled") val slugDisabled: Boolean? = null,
-    /**
-     * The role set key that it will be used to create new organizations.
-     */
-    @JsonProperty("initial_role_set_key") val initialRoleSetKey: String? = null
+    /** The role set key that it will be used to create new organizations. */
+    @JsonProperty("initial_role_set_key") val initialRoleSetKey: String? = null,
 ) : SdkResource()
 
-/**
- * String representing the object's type. Objects of the same type share the same value.
- */
-class OrganizationSettingsObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is OrganizationSettingsObjectEnum && value == other.value
+/** String representing the object's type. Objects of the same type share the same value. */
+class OrganizationSettingsObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is OrganizationSettingsObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ORGANIZATION_SETTINGS = OrganizationSettingsObjectEnum("organization_settings")
+        @JvmField
+        val ORGANIZATION_SETTINGS = OrganizationSettingsObjectEnum("organization_settings")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OrganizationSettingsObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = OrganizationSettingsObjectEnum(value)
     }
 }
 
-class OrganizationSettingsDomainsEnrollmentModesItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class OrganizationSettingsDomainsEnrollmentModesItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is OrganizationSettingsDomainsEnrollmentModesItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val MANUAL_INVITATION = OrganizationSettingsDomainsEnrollmentModesItemEnum("manual_invitation")
-        @JvmField val AUTOMATIC_INVITATION = OrganizationSettingsDomainsEnrollmentModesItemEnum("automatic_invitation")
-        @JvmField val AUTOMATIC_SUGGESTION = OrganizationSettingsDomainsEnrollmentModesItemEnum("automatic_suggestion")
+        @JvmField
+        val MANUAL_INVITATION =
+            OrganizationSettingsDomainsEnrollmentModesItemEnum("manual_invitation")
+        @JvmField
+        val AUTOMATIC_INVITATION =
+            OrganizationSettingsDomainsEnrollmentModesItemEnum("automatic_invitation")
+        @JvmField
+        val AUTOMATIC_SUGGESTION =
+            OrganizationSettingsDomainsEnrollmentModesItemEnum("automatic_suggestion")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OrganizationSettingsDomainsEnrollmentModesItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = OrganizationSettingsDomainsEnrollmentModesItemEnum(value)
     }
 }

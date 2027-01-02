@@ -9,67 +9,61 @@ import dev.octri.showcase.clerk.SdkResource
 data class CreateApiKeyBadRequestErrorErrorsItem(
     val message: String,
     @JsonProperty("long_message") val longMessage: String,
-    val code: String
+    val code: String,
 ) : SdkResource()
 
-data class CreateApiKeyBadRequestError(
-    val errors: List<CreateApiKeyBadRequestErrorErrorsItem>
-) : SdkResource(), dev.octri.showcase.clerk.ErrorBody
+data class CreateApiKeyBadRequestError(val errors: List<CreateApiKeyBadRequestErrorErrorsItem>) :
+    SdkResource(), dev.octri.showcase.clerk.ErrorBody
 
 data class CreateApiKeyConflictErrorErrorsItem(
     val message: String,
     @JsonProperty("long_message") val longMessage: String,
-    val code: String
+    val code: String,
 ) : SdkResource()
 
-data class CreateApiKeyConflictError(
-    val errors: List<CreateApiKeyConflictErrorErrorsItem>
-) : SdkResource(), dev.octri.showcase.clerk.ErrorBody
+data class CreateApiKeyConflictError(val errors: List<CreateApiKeyConflictErrorErrorsItem>) :
+    SdkResource(), dev.octri.showcase.clerk.ErrorBody
 
 data class DeleteApiKeyBadRequestErrorErrorsItem(
     val message: String,
     @JsonProperty("long_message") val longMessage: String,
-    val code: String
+    val code: String,
 ) : SdkResource()
 
-data class DeleteApiKeyBadRequestError(
-    val errors: List<DeleteApiKeyBadRequestErrorErrorsItem>
-) : SdkResource(), dev.octri.showcase.clerk.ErrorBody
+data class DeleteApiKeyBadRequestError(val errors: List<DeleteApiKeyBadRequestErrorErrorsItem>) :
+    SdkResource(), dev.octri.showcase.clerk.ErrorBody
 
 data class DeleteApiKeyNotFoundErrorErrorsItem(
     val message: String,
     @JsonProperty("long_message") val longMessage: String,
-    val code: String
+    val code: String,
 ) : SdkResource()
 
-data class DeleteApiKeyNotFoundError(
-    val errors: List<DeleteApiKeyNotFoundErrorErrorsItem>
-) : SdkResource(), dev.octri.showcase.clerk.ErrorBody
+data class DeleteApiKeyNotFoundError(val errors: List<DeleteApiKeyNotFoundErrorErrorsItem>) :
+    SdkResource(), dev.octri.showcase.clerk.ErrorBody
 
 data class GetApiKeyBadRequestErrorErrorsItem(
     val message: String,
     @JsonProperty("long_message") val longMessage: String,
-    val code: String
+    val code: String,
 ) : SdkResource()
 
-data class GetApiKeyBadRequestError(
-    val errors: List<GetApiKeyBadRequestErrorErrorsItem>
-) : SdkResource(), dev.octri.showcase.clerk.ErrorBody
+data class GetApiKeyBadRequestError(val errors: List<GetApiKeyBadRequestErrorErrorsItem>) :
+    SdkResource(), dev.octri.showcase.clerk.ErrorBody
 
 data class GetApiKeyNotFoundErrorErrorsItem(
     val message: String,
     @JsonProperty("long_message") val longMessage: String,
-    val code: String
+    val code: String,
 ) : SdkResource()
 
-data class GetApiKeyNotFoundError(
-    val errors: List<GetApiKeyNotFoundErrorErrorsItem>
-) : SdkResource(), dev.octri.showcase.clerk.ErrorBody
+data class GetApiKeyNotFoundError(val errors: List<GetApiKeyNotFoundErrorErrorsItem>) :
+    SdkResource(), dev.octri.showcase.clerk.ErrorBody
 
 data class GetApiKeySecretBadRequestErrorErrorsItem(
     val message: String,
     @JsonProperty("long_message") val longMessage: String,
-    val code: String
+    val code: String,
 ) : SdkResource()
 
 data class GetApiKeySecretBadRequestError(
@@ -79,89 +73,80 @@ data class GetApiKeySecretBadRequestError(
 data class GetApiKeySecretNotFoundErrorErrorsItem(
     val message: String,
     @JsonProperty("long_message") val longMessage: String,
-    val code: String
+    val code: String,
 ) : SdkResource()
 
-data class GetApiKeySecretNotFoundError(
-    val errors: List<GetApiKeySecretNotFoundErrorErrorsItem>
-) : SdkResource(), dev.octri.showcase.clerk.ErrorBody
+data class GetApiKeySecretNotFoundError(val errors: List<GetApiKeySecretNotFoundErrorErrorsItem>) :
+    SdkResource(), dev.octri.showcase.clerk.ErrorBody
 
 data class ListApiKeysBadRequestErrorErrorsItem(
     val message: String,
     @JsonProperty("long_message") val longMessage: String,
-    val code: String
+    val code: String,
 ) : SdkResource()
 
-data class ListApiKeysBadRequestError(
-    val errors: List<ListApiKeysBadRequestErrorErrorsItem>
-) : SdkResource(), dev.octri.showcase.clerk.ErrorBody
+data class ListApiKeysBadRequestError(val errors: List<ListApiKeysBadRequestErrorErrorsItem>) :
+    SdkResource(), dev.octri.showcase.clerk.ErrorBody
 
 data class ListApiKeysNotFoundErrorErrorsItem(
     val message: String,
     @JsonProperty("long_message") val longMessage: String,
-    val code: String
+    val code: String,
 ) : SdkResource()
 
-data class ListApiKeysNotFoundError(
-    val errors: List<ListApiKeysNotFoundErrorErrorsItem>
-) : SdkResource(), dev.octri.showcase.clerk.ErrorBody
+data class ListApiKeysNotFoundError(val errors: List<ListApiKeysNotFoundErrorErrorsItem>) :
+    SdkResource(), dev.octri.showcase.clerk.ErrorBody
 
 data class RevokeApiKeyBadRequestErrorErrorsItem(
     val message: String,
     @JsonProperty("long_message") val longMessage: String,
-    val code: String
+    val code: String,
 ) : SdkResource()
 
-data class RevokeApiKeyBadRequestError(
-    val errors: List<RevokeApiKeyBadRequestErrorErrorsItem>
-) : SdkResource(), dev.octri.showcase.clerk.ErrorBody
+data class RevokeApiKeyBadRequestError(val errors: List<RevokeApiKeyBadRequestErrorErrorsItem>) :
+    SdkResource(), dev.octri.showcase.clerk.ErrorBody
 
 data class RevokeApiKeyNotFoundErrorErrorsItem(
     val message: String,
     @JsonProperty("long_message") val longMessage: String,
-    val code: String
+    val code: String,
 ) : SdkResource()
 
-data class RevokeApiKeyNotFoundError(
-    val errors: List<RevokeApiKeyNotFoundErrorErrorsItem>
-) : SdkResource(), dev.octri.showcase.clerk.ErrorBody
+data class RevokeApiKeyNotFoundError(val errors: List<RevokeApiKeyNotFoundErrorErrorsItem>) :
+    SdkResource(), dev.octri.showcase.clerk.ErrorBody
 
 data class UpdateApiKeyBadRequestErrorErrorsItem(
     val message: String,
     @JsonProperty("long_message") val longMessage: String,
-    val code: String
+    val code: String,
 ) : SdkResource()
 
-data class UpdateApiKeyBadRequestError(
-    val errors: List<UpdateApiKeyBadRequestErrorErrorsItem>
-) : SdkResource(), dev.octri.showcase.clerk.ErrorBody
+data class UpdateApiKeyBadRequestError(val errors: List<UpdateApiKeyBadRequestErrorErrorsItem>) :
+    SdkResource(), dev.octri.showcase.clerk.ErrorBody
 
 data class UpdateApiKeyNotFoundErrorErrorsItem(
     val message: String,
     @JsonProperty("long_message") val longMessage: String,
-    val code: String
+    val code: String,
 ) : SdkResource()
 
-data class UpdateApiKeyNotFoundError(
-    val errors: List<UpdateApiKeyNotFoundErrorErrorsItem>
-) : SdkResource(), dev.octri.showcase.clerk.ErrorBody
+data class UpdateApiKeyNotFoundError(val errors: List<UpdateApiKeyNotFoundErrorErrorsItem>) :
+    SdkResource(), dev.octri.showcase.clerk.ErrorBody
 
 data class VerifyApiKeyBadRequestErrorErrorsItem(
     val message: String,
     @JsonProperty("long_message") val longMessage: String,
-    val code: String
+    val code: String,
 ) : SdkResource()
 
-data class VerifyApiKeyBadRequestError(
-    val errors: List<VerifyApiKeyBadRequestErrorErrorsItem>
-) : SdkResource(), dev.octri.showcase.clerk.ErrorBody
+data class VerifyApiKeyBadRequestError(val errors: List<VerifyApiKeyBadRequestErrorErrorsItem>) :
+    SdkResource(), dev.octri.showcase.clerk.ErrorBody
 
 data class VerifyApiKeyNotFoundErrorErrorsItem(
     val message: String,
     @JsonProperty("long_message") val longMessage: String,
-    val code: String
+    val code: String,
 ) : SdkResource()
 
-data class VerifyApiKeyNotFoundError(
-    val errors: List<VerifyApiKeyNotFoundErrorErrorsItem>
-) : SdkResource(), dev.octri.showcase.clerk.ErrorBody
+data class VerifyApiKeyNotFoundError(val errors: List<VerifyApiKeyNotFoundErrorErrorsItem>) :
+    SdkResource(), dev.octri.showcase.clerk.ErrorBody

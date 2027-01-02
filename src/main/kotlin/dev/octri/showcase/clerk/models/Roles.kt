@@ -8,8 +8,6 @@ import dev.octri.showcase.clerk.SdkResource
 
 data class Roles(
     val data: List<Role>,
-    /**
-     * Total number of roles
-     */
-    @JsonProperty("total_count") val totalCount: Long
+    /** Total number of roles */
+    @JsonProperty("total_count") val totalCount: Long,
 ) : SdkResource()

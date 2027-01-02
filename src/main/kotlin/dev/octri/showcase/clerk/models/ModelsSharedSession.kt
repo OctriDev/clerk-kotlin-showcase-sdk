@@ -9,45 +9,33 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.clerk.SdkResource
 
 data class Session(
-    /**
-     * String representing the object's type. Objects of the same type share the same value.
-     */
+    /** String representing the object's type. Objects of the same type share the same value. */
     @JsonProperty("object") val `object`: SessionObjectEnum,
     val id: String,
     @JsonProperty("user_id") val userId: String,
     @JsonProperty("client_id") val clientId: String,
     val status: SessionStatusEnum,
     @JsonProperty("last_active_at") val lastActiveAt: Long,
-    /**
-     * Unix timestamp of expiration.
-     */
+    /** Unix timestamp of expiration. */
     @JsonProperty("expire_at") val expireAt: Long,
-    /**
-     * Unix timestamp of abandonment.
-     */
+    /** Unix timestamp of abandonment. */
     @JsonProperty("abandon_at") val abandonAt: Long,
-    /**
-     * Unix timestamp of last update.
-     */
+    /** Unix timestamp of last update. */
     @JsonProperty("updated_at") val updatedAt: Long,
-    /**
-     * Unix timestamp of creation.
-     */
+    /** Unix timestamp of creation. */
     @JsonProperty("created_at") val createdAt: Long,
     val actor: Map<String, Any>? = null,
     @JsonProperty("last_active_organization_id") val lastActiveOrganizationId: String? = null,
     @JsonProperty("latest_activity") val latestActivity: SessionActivityResponse? = null,
-    val tasks: List<SessionTask>? = null
+    val tasks: List<SessionTask>? = null,
 ) : SdkResource()
 
-/**
- * String representing the object's type. Objects of the same type share the same value.
- */
-class SessionObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** String representing the object's type. Objects of the same type share the same value. */
+class SessionObjectEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is SessionObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -55,15 +43,16 @@ class SessionObjectEnum private constructor(
         @JvmField val SESSION = SessionObjectEnum("session")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SessionObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SessionObjectEnum(value)
     }
 }
 
-class SessionStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class SessionStatusEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is SessionStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -78,7 +67,8 @@ class SessionStatusEnum private constructor(
         @JvmField val PENDING = SessionStatusEnum("pending")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SessionStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SessionStatusEnum(value)
     }
 }
 
@@ -91,9 +81,7 @@ data class SessionActivityResponse(
     @JsonProperty("browser_version") val browserVersion: String? = null,
     @JsonProperty("ip_address") val ipAddress: String? = null,
     val city: String? = null,
-    val country: String? = null
+    val country: String? = null,
 ) : SdkResource()
 
-data class SessionTask(
-    val key: String
-) : SdkResource()
+data class SessionTask(val key: String) : SdkResource()

@@ -9,80 +9,103 @@ import dev.octri.showcase.clerk.models.SSOBypassAllowlistUsers
 
 class SsoBypassNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Returns the users who may verify an email code instead of reaching their identity provider when enterprise SSO is
-     * unreachable.
+     * Returns the users who may verify an email code instead of reaching their identity provider
+     * when enterprise SSO is unreachable.
      */
     suspend fun listAllowlistUsers(
         enterpriseConnectionId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SSOBypassAllowlistUsers {
         return dev.octri.showcase.clerk.methods.SsoBypass.listSsoBypassAllowlistUsers(
             clientConfig,
             enterpriseConnectionId,
-            options
+            options,
         )
     }
 
     /**
-     * Puts a user on the allowlist. The request is rejected unless the user holds a verified email address on a domain
-     * one of the instance's enterprise connections serves.
+     * Puts a user on the allowlist. The request is rejected unless the user holds a verified email
+     * address on a domain one of the instance's enterprise connections serves.
      */
-    suspend fun createAllowlistUser(userId: String, options: RequestOptions? = null): SSOBypassAllowlistUser {
-        return dev.octri.showcase.clerk.methods.SsoBypass.createSsoBypassAllowlistUser(clientConfig, userId, options)
+    suspend fun createAllowlistUser(
+        userId: String,
+        options: RequestOptions? = null,
+    ): SSOBypassAllowlistUser {
+        return dev.octri.showcase.clerk.methods.SsoBypass.createSsoBypassAllowlistUser(
+            clientConfig,
+            userId,
+            options,
+        )
+    }
+
+    /** Removes the user from the allowlist, across every enterprise connection that serves them. */
+    suspend fun deleteAllowlistUser(
+        userId: String,
+        options: RequestOptions? = null,
+    ): DeletedObject {
+        return dev.octri.showcase.clerk.methods.SsoBypass.deleteSsoBypassAllowlistUser(
+            clientConfig,
+            userId,
+            options,
+        )
     }
 
     /**
-     * Removes the user from the allowlist, across every enterprise connection that serves them.
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
      */
-    suspend fun deleteAllowlistUser(userId: String, options: RequestOptions? = null): DeletedObject {
-        return dev.octri.showcase.clerk.methods.SsoBypass.deleteSsoBypassAllowlistUser(clientConfig, userId, options)
-    }
-
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [SsoBypassNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [SsoBypassNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Returns the users who may verify an email code instead of reaching their identity provider when enterprise
-         * SSO is unreachable.
+         * Returns the users who may verify an email code instead of reaching their identity
+         * provider when enterprise SSO is unreachable.
          */
         suspend fun listAllowlistUsers(
             enterpriseConnectionId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<SSOBypassAllowlistUsers> {
-            return dev.octri.showcase.clerk.methods.SsoBypass.listSsoBypassAllowlistUsersWithRawResponse(
-                clientConfig,
-                enterpriseConnectionId,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.SsoBypass
+                .listSsoBypassAllowlistUsersWithRawResponse(
+                    clientConfig,
+                    enterpriseConnectionId,
+                    options,
+                )
         }
 
         /**
-         * Puts a user on the allowlist. The request is rejected unless the user holds a verified email address on a
-         * domain one of the instance's enterprise connections serves.
+         * Puts a user on the allowlist. The request is rejected unless the user holds a verified
+         * email address on a domain one of the instance's enterprise connections serves.
          */
         suspend fun createAllowlistUser(
             userId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<SSOBypassAllowlistUser> {
-            return dev.octri.showcase.clerk.methods.SsoBypass.createSsoBypassAllowlistUserWithRawResponse(
-                clientConfig,
-                userId,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.SsoBypass
+                .createSsoBypassAllowlistUserWithRawResponse(
+                    clientConfig,
+                    userId,
+                    options,
+                )
         }
 
         /**
          * Removes the user from the allowlist, across every enterprise connection that serves them.
          */
-        suspend fun deleteAllowlistUser(userId: String, options: RequestOptions? = null): SdkResponse<DeletedObject> {
-            return dev.octri.showcase.clerk.methods.SsoBypass.deleteSsoBypassAllowlistUserWithRawResponse(
-                clientConfig,
-                userId,
-                options
-            )
+        suspend fun deleteAllowlistUser(
+            userId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<DeletedObject> {
+            return dev.octri.showcase.clerk.methods.SsoBypass
+                .deleteSsoBypassAllowlistUserWithRawResponse(
+                    clientConfig,
+                    userId,
+                    options,
+                )
         }
-
     }
 }

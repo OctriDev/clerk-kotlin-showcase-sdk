@@ -10,16 +10,16 @@ import kotlinx.coroutines.flow.Flow
 
 class OrganizationRolesNamespace(private val clientConfig: ClientConfig) {
     /**
-     * This request returns the list of organization roles for the instance. Results can be paginated using the optional
-     * `limit` and `offset` query parameters. The organization roles are ordered by descending creation date. Most
-     * recent roles will be returned first.
+     * This request returns the list of organization roles for the instance. Results can be
+     * paginated using the optional `limit` and `offset` query parameters. The organization roles
+     * are ordered by descending creation date. Most recent roles will be returned first.
      */
     suspend fun list(
         query: String? = null,
         orderBy: String? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Roles {
         return dev.octri.showcase.clerk.methods.OrganizationRoles.listOrganizationRoles(
             clientConfig,
@@ -27,21 +27,21 @@ class OrganizationRolesNamespace(private val clientConfig: ClientConfig) {
             orderBy,
             limit,
             offset,
-            options
+            options,
         )
     }
 
     /**
-     * This request returns the list of organization roles for the instance. Results can be paginated using the optional
-     * `limit` and `offset` query parameters. The organization roles are ordered by descending creation date. Most
-     * recent roles will be returned first.
+     * This request returns the list of organization roles for the instance. Results can be
+     * paginated using the optional `limit` and `offset` query parameters. The organization roles
+     * are ordered by descending creation date. Most recent roles will be returned first.
      */
     fun listPaginated(
         query: String? = null,
         orderBy: String? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Role> {
         return dev.octri.showcase.clerk.methods.OrganizationRoles.listOrganizationRolesPaginated(
             clientConfig,
@@ -49,21 +49,21 @@ class OrganizationRolesNamespace(private val clientConfig: ClientConfig) {
             orderBy,
             limit,
             offset,
-            options
+            options,
         )
     }
 
     /**
-     * This request returns the list of organization roles for the instance. Results can be paginated using the optional
-     * `limit` and `offset` query parameters. The organization roles are ordered by descending creation date. Most
-     * recent roles will be returned first.
+     * This request returns the list of organization roles for the instance. Results can be
+     * paginated using the optional `limit` and `offset` query parameters. The organization roles
+     * are ordered by descending creation date. Most recent roles will be returned first.
      */
     fun listPages(
         query: String? = null,
         orderBy: String? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<Roles, Role>> {
         return dev.octri.showcase.clerk.methods.OrganizationRoles.listOrganizationRolesPages(
             clientConfig,
@@ -71,16 +71,16 @@ class OrganizationRolesNamespace(private val clientConfig: ClientConfig) {
             orderBy,
             limit,
             offset,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a new organization role with the given name and permissions for an instance. The key must be unique for
-     * the instance and start with the 'org:' prefix, followed by lowercase alphanumeric characters and underscores
-     * only. You can optionally provide a description for the role and specify whether it should be included in the
-     * initial role set. Organization roles support permissions that can be assigned to control access within the
-     * organization.
+     * Creates a new organization role with the given name and permissions for an instance. The key
+     * must be unique for the instance and start with the 'org:' prefix, followed by lowercase
+     * alphanumeric characters and underscores only. You can optionally provide a description for
+     * the role and specify whether it should be included in the initial role set. Organization
+     * roles support permissions that can be assigned to control access within the organization.
      */
     suspend fun create(
         name: String,
@@ -88,7 +88,7 @@ class OrganizationRolesNamespace(private val clientConfig: ClientConfig) {
         description: String? = null,
         permissions: List<String>? = null,
         includeInInitialRoleSet: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Role {
         return dev.octri.showcase.clerk.methods.OrganizationRoles.createOrganizationRole(
             clientConfig,
@@ -97,25 +97,24 @@ class OrganizationRolesNamespace(private val clientConfig: ClientConfig) {
             description,
             permissions,
             includeInInitialRoleSet,
-            options
+            options,
         )
     }
 
-    /**
-     * Use this request to retrieve an existing organization role by its ID.
-     */
+    /** Use this request to retrieve an existing organization role by its ID. */
     suspend fun get(organizationRoleId: String, options: RequestOptions? = null): Role {
         return dev.octri.showcase.clerk.methods.OrganizationRoles.getOrganizationRole(
             clientConfig,
             organizationRoleId,
-            options
+            options,
         )
     }
 
     /**
-     * Updates an existing organization role. You can update the name, key, description, and permissions of the role.
-     * All parameters are optional - you can update only the fields you want to change. If the role is used as a creator
-     * role or domain default role, updating the key will cascade the update to the organization settings.
+     * Updates an existing organization role. You can update the name, key, description, and
+     * permissions of the role. All parameters are optional - you can update only the fields you
+     * want to change. If the role is used as a creator role or domain default role, updating the
+     * key will cascade the update to the organization settings.
      */
     suspend fun update(
         organizationRoleId: String,
@@ -123,7 +122,7 @@ class OrganizationRolesNamespace(private val clientConfig: ClientConfig) {
         key: String? = null,
         description: String? = null,
         permissions: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Role {
         return dev.octri.showcase.clerk.methods.OrganizationRoles.updateOrganizationRole(
             clientConfig,
@@ -132,94 +131,106 @@ class OrganizationRolesNamespace(private val clientConfig: ClientConfig) {
             key,
             description,
             permissions,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes the organization role. The role cannot be deleted if it is currently used as the default creator role,
-     * domain default role, assigned to any members, or exists in any invitations.
+     * Deletes the organization role. The role cannot be deleted if it is currently used as the
+     * default creator role, domain default role, assigned to any members, or exists in any
+     * invitations.
      */
     suspend fun delete(organizationRoleId: String, options: RequestOptions? = null): DeletedObject {
         return dev.octri.showcase.clerk.methods.OrganizationRoles.deleteOrganizationRole(
             clientConfig,
             organizationRoleId,
-            options
+            options,
         )
     }
 
     /**
-     * Assigns a permission to an organization role. Use the `organization_role_id` and `permission_id` path parameters
-     * to identify the role and permission to link. The response contains the updated role and its permissions.
+     * Assigns a permission to an organization role. Use the `organization_role_id` and
+     * `permission_id` path parameters to identify the role and permission to link. The response
+     * contains the updated role and its permissions.
      *
      * Assigns a permission to an organization role
      */
     suspend fun assignPermissionTo(
         organizationRoleId: String,
         permissionId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Role {
-        return dev.octri.showcase.clerk.methods.OrganizationRoles.assignPermissionToOrganizationRole(
-            clientConfig,
-            organizationRoleId,
-            permissionId,
-            options
-        )
+        return dev.octri.showcase.clerk.methods.OrganizationRoles
+            .assignPermissionToOrganizationRole(
+                clientConfig,
+                organizationRoleId,
+                permissionId,
+                options,
+            )
     }
 
     /**
-     * Removes a permission from an organization role. Use the `organization_role_id` and `permission_id` path
-     * parameters to identify the role and permission to unlink. The response contains the updated role and its
-     * remaining permissions.
+     * Removes a permission from an organization role. Use the `organization_role_id` and
+     * `permission_id` path parameters to identify the role and permission to unlink. The response
+     * contains the updated role and its remaining permissions.
      *
      * Removes a permission from an organization role
      */
     suspend fun removePermissionFrom(
         organizationRoleId: String,
         permissionId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Role {
-        return dev.octri.showcase.clerk.methods.OrganizationRoles.removePermissionFromOrganizationRole(
-            clientConfig,
-            organizationRoleId,
-            permissionId,
-            options
-        )
+        return dev.octri.showcase.clerk.methods.OrganizationRoles
+            .removePermissionFromOrganizationRole(
+                clientConfig,
+                organizationRoleId,
+                permissionId,
+                options,
+            )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [OrganizationRolesNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [OrganizationRolesNamespace], returning the [SdkResponse] envelope around
+     * each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * This request returns the list of organization roles for the instance. Results can be paginated using the
-         * optional `limit` and `offset` query parameters. The organization roles are ordered by descending creation
-         * date. Most recent roles will be returned first.
+         * This request returns the list of organization roles for the instance. Results can be
+         * paginated using the optional `limit` and `offset` query parameters. The organization
+         * roles are ordered by descending creation date. Most recent roles will be returned first.
          */
         suspend fun list(
             query: String? = null,
             orderBy: String? = null,
             limit: Long? = null,
             offset: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Roles> {
-            return dev.octri.showcase.clerk.methods.OrganizationRoles.listOrganizationRolesWithRawResponse(
-                clientConfig,
-                query,
-                orderBy,
-                limit,
-                offset,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.OrganizationRoles
+                .listOrganizationRolesWithRawResponse(
+                    clientConfig,
+                    query,
+                    orderBy,
+                    limit,
+                    offset,
+                    options,
+                )
         }
 
         /**
-         * Creates a new organization role with the given name and permissions for an instance. The key must be unique
-         * for the instance and start with the 'org:' prefix, followed by lowercase alphanumeric characters and
-         * underscores only. You can optionally provide a description for the role and specify whether it should be
-         * included in the initial role set. Organization roles support permissions that can be assigned to control
-         * access within the organization.
+         * Creates a new organization role with the given name and permissions for an instance. The
+         * key must be unique for the instance and start with the 'org:' prefix, followed by
+         * lowercase alphanumeric characters and underscores only. You can optionally provide a
+         * description for the role and specify whether it should be included in the initial role
+         * set. Organization roles support permissions that can be assigned to control access within
+         * the organization.
          */
         suspend fun create(
             name: String,
@@ -227,34 +238,38 @@ class OrganizationRolesNamespace(private val clientConfig: ClientConfig) {
             description: String? = null,
             permissions: List<String>? = null,
             includeInInitialRoleSet: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Role> {
-            return dev.octri.showcase.clerk.methods.OrganizationRoles.createOrganizationRoleWithRawResponse(
-                clientConfig,
-                name,
-                key,
-                description,
-                permissions,
-                includeInInitialRoleSet,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.OrganizationRoles
+                .createOrganizationRoleWithRawResponse(
+                    clientConfig,
+                    name,
+                    key,
+                    description,
+                    permissions,
+                    includeInInitialRoleSet,
+                    options,
+                )
+        }
+
+        /** Use this request to retrieve an existing organization role by its ID. */
+        suspend fun get(
+            organizationRoleId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<Role> {
+            return dev.octri.showcase.clerk.methods.OrganizationRoles
+                .getOrganizationRoleWithRawResponse(
+                    clientConfig,
+                    organizationRoleId,
+                    options,
+                )
         }
 
         /**
-         * Use this request to retrieve an existing organization role by its ID.
-         */
-        suspend fun get(organizationRoleId: String, options: RequestOptions? = null): SdkResponse<Role> {
-            return dev.octri.showcase.clerk.methods.OrganizationRoles.getOrganizationRoleWithRawResponse(
-                clientConfig,
-                organizationRoleId,
-                options
-            )
-        }
-
-        /**
-         * Updates an existing organization role. You can update the name, key, description, and permissions of the
-         * role. All parameters are optional - you can update only the fields you want to change. If the role is used as
-         * a creator role or domain default role, updating the key will cascade the update to the organization settings.
+         * Updates an existing organization role. You can update the name, key, description, and
+         * permissions of the role. All parameters are optional - you can update only the fields you
+         * want to change. If the role is used as a creator role or domain default role, updating
+         * the key will cascade the update to the organization settings.
          */
         suspend fun update(
             organizationRoleId: String,
@@ -262,70 +277,77 @@ class OrganizationRolesNamespace(private val clientConfig: ClientConfig) {
             key: String? = null,
             description: String? = null,
             permissions: List<String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Role> {
-            return dev.octri.showcase.clerk.methods.OrganizationRoles.updateOrganizationRoleWithRawResponse(
-                clientConfig,
-                organizationRoleId,
-                name,
-                key,
-                description,
-                permissions,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.OrganizationRoles
+                .updateOrganizationRoleWithRawResponse(
+                    clientConfig,
+                    organizationRoleId,
+                    name,
+                    key,
+                    description,
+                    permissions,
+                    options,
+                )
         }
 
         /**
-         * Deletes the organization role. The role cannot be deleted if it is currently used as the default creator
-         * role, domain default role, assigned to any members, or exists in any invitations.
+         * Deletes the organization role. The role cannot be deleted if it is currently used as the
+         * default creator role, domain default role, assigned to any members, or exists in any
+         * invitations.
          */
-        suspend fun delete(organizationRoleId: String, options: RequestOptions? = null): SdkResponse<DeletedObject> {
-            return dev.octri.showcase.clerk.methods.OrganizationRoles.deleteOrganizationRoleWithRawResponse(
-                clientConfig,
-                organizationRoleId,
-                options
-            )
+        suspend fun delete(
+            organizationRoleId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<DeletedObject> {
+            return dev.octri.showcase.clerk.methods.OrganizationRoles
+                .deleteOrganizationRoleWithRawResponse(
+                    clientConfig,
+                    organizationRoleId,
+                    options,
+                )
         }
 
         /**
-         * Assigns a permission to an organization role. Use the `organization_role_id` and `permission_id` path
-         * parameters to identify the role and permission to link. The response contains the updated role and its
-         * permissions.
+         * Assigns a permission to an organization role. Use the `organization_role_id` and
+         * `permission_id` path parameters to identify the role and permission to link. The response
+         * contains the updated role and its permissions.
          *
          * Assigns a permission to an organization role
          */
         suspend fun assignPermissionTo(
             organizationRoleId: String,
             permissionId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Role> {
-            return dev.octri.showcase.clerk.methods.OrganizationRoles.assignPermissionToOrganizationRoleWithRawResponse(
-                clientConfig,
-                organizationRoleId,
-                permissionId,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.OrganizationRoles
+                .assignPermissionToOrganizationRoleWithRawResponse(
+                    clientConfig,
+                    organizationRoleId,
+                    permissionId,
+                    options,
+                )
         }
 
         /**
-         * Removes a permission from an organization role. Use the `organization_role_id` and `permission_id` path
-         * parameters to identify the role and permission to unlink. The response contains the updated role and its
-         * remaining permissions.
+         * Removes a permission from an organization role. Use the `organization_role_id` and
+         * `permission_id` path parameters to identify the role and permission to unlink. The
+         * response contains the updated role and its remaining permissions.
          *
          * Removes a permission from an organization role
          */
         suspend fun removePermissionFrom(
             organizationRoleId: String,
             permissionId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Role> {
-            return dev.octri.showcase.clerk.methods.OrganizationRoles.removePermissionFromOrganizationRoleWithRawResponse(
-                clientConfig,
-                organizationRoleId,
-                permissionId,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.OrganizationRoles
+                .removePermissionFromOrganizationRoleWithRawResponse(
+                    clientConfig,
+                    organizationRoleId,
+                    permissionId,
+                    options,
+                )
         }
-
     }
 }

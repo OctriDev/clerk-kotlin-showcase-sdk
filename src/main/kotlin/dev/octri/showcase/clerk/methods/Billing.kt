@@ -35,15 +35,16 @@ import kotlinx.coroutines.flow.Flow
 object Billing {
 
     /**
-     * Returns a list of all billing plans for the instance. The plans are returned sorted by creation date, with the
-     * newest plans appearing first. This includes both free and paid plans. Pagination is supported.
+     * Returns a list of all billing plans for the instance. The plans are returned sorted by
+     * creation date, with the newest plans appearing first. This includes both free and paid plans.
+     * Pagination is supported.
      *
-     * @param paginated Whether to paginate the results. If true, the results will be
-     *   paginated. If false, the results will not be paginated.
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
+     * @param paginated Whether to paginate the results. If true, the results will be paginated. If
+     *   false, the results will not be paginated.
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
      * @param payerType Filter plans by payer type
      */
     suspend fun getCommercePlanList(
@@ -52,19 +53,30 @@ object Billing {
         limit: Long? = null,
         offset: Long? = null,
         payerType: GetCommercePlanListPayerType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PaginatedCommercePlanResponse {
-        return getCommercePlanListWithRawResponse(clientConfig, paginated, limit, offset, payerType, options).data
+        return getCommercePlanListWithRawResponse(
+                clientConfig,
+                paginated,
+                limit,
+                offset,
+                payerType,
+                options,
+            )
+            .data
     }
 
-    /** [getCommercePlanList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getCommercePlanList], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun getCommercePlanListWithRawResponse(
         clientConfig: ClientConfig,
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
         payerType: GetCommercePlanListPayerType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PaginatedCommercePlanResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 500.0))
@@ -79,34 +91,37 @@ object Billing {
                 "GET",
                 "/billing/plans",
                 config = clientConfig,
-                query = mapOf(
-                    "paginated" to SdkClient.queryValue(paginated),
-                    "limit" to SdkClient.queryValue(limit),
-                    "offset" to SdkClient.queryValue(offset),
-                    "payer_type" to SdkClient.queryValue(payerType)
-                ),
+                query =
+                    mapOf(
+                        "paginated" to SdkClient.queryValue(paginated),
+                        "limit" to SdkClient.queryValue(limit),
+                        "offset" to SdkClient.queryValue(offset),
+                        "payer_type" to SdkClient.queryValue(payerType),
+                    ),
                 operationId = "getCommercePlanList",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java,
-                    "500" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                        "500" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Returns a list of all billing plans for the instance. The plans are returned sorted by creation date, with the
-     * newest plans appearing first. This includes both free and paid plans. Pagination is supported.
+     * Returns a list of all billing plans for the instance. The plans are returned sorted by
+     * creation date, with the newest plans appearing first. This includes both free and paid plans.
+     * Pagination is supported.
      *
-     * @param paginated Whether to paginate the results. If true, the results will be
-     *   paginated. If false, the results will not be paginated.
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
+     * @param paginated Whether to paginate the results. If true, the results will be paginated. If
+     *   false, the results will not be paginated.
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
      * @param payerType Filter plans by payer type
      */
     fun getCommercePlanListPaginated(
@@ -115,9 +130,11 @@ object Billing {
         limit: Long? = null,
         offset: Long? = null,
         payerType: GetCommercePlanListPayerType? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<CommercePlan> =
-        sdkItems(getCommercePlanListPages(clientConfig, paginated, limit, offset, payerType, options))
+        sdkItems(
+            getCommercePlanListPages(clientConfig, paginated, limit, offset, payerType, options)
+        )
 
     /** The pages of [getCommercePlanListPaginated], each with the answer it came in. */
     fun getCommercePlanListPages(
@@ -126,26 +143,29 @@ object Billing {
         limit: Long? = null,
         offset: Long? = null,
         payerType: GetCommercePlanListPayerType? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<PaginatedCommercePlanResponse, CommercePlan>> = sdkPages(offset) { position ->
-        val count = position ?: 0L
-        val answer = getCommercePlanList(clientConfig, paginated, limit, count, payerType, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + found.size).takeIf { it < answer.totalCount }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<PaginatedCommercePlanResponse, CommercePlan>> =
+        sdkPages(offset) { position ->
+            val count = position ?: 0L
+            val answer =
+                getCommercePlanList(clientConfig, paginated, limit, count, payerType, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + found.size).takeIf { it < answer.totalCount }
+            Triple(answer, found, next)
+        }
 
     /**
-     * Returns a list of all prices for the instance. The prices are returned sorted by amount ascending, then by
-     * creation date descending. This includes both default and custom prices. Pagination is supported.
+     * Returns a list of all prices for the instance. The prices are returned sorted by amount
+     * ascending, then by creation date descending. This includes both default and custom prices.
+     * Pagination is supported.
      *
-     * @param paginated Whether to paginate the results. If true, the results will be
-     *   paginated. If false, the results will not be paginated.
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
+     * @param paginated Whether to paginate the results. If true, the results will be paginated. If
+     *   false, the results will not be paginated.
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
      * @param planId Filter prices by plan ID
      */
     suspend fun getBillingPriceList(
@@ -154,19 +174,30 @@ object Billing {
         limit: Long? = null,
         offset: Long? = null,
         planId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PaginatedBillingPriceResponse {
-        return getBillingPriceListWithRawResponse(clientConfig, paginated, limit, offset, planId, options).data
+        return getBillingPriceListWithRawResponse(
+                clientConfig,
+                paginated,
+                limit,
+                offset,
+                planId,
+                options,
+            )
+            .data
     }
 
-    /** [getBillingPriceList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getBillingPriceList], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun getBillingPriceListWithRawResponse(
         clientConfig: ClientConfig,
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
         planId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PaginatedBillingPriceResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 500.0))
@@ -181,35 +212,38 @@ object Billing {
                 "GET",
                 "/billing/prices",
                 config = clientConfig,
-                query = mapOf(
-                    "paginated" to SdkClient.queryValue(paginated),
-                    "limit" to SdkClient.queryValue(limit),
-                    "offset" to SdkClient.queryValue(offset),
-                    "plan_id" to SdkClient.queryValue(planId)
-                ),
+                query =
+                    mapOf(
+                        "paginated" to SdkClient.queryValue(paginated),
+                        "limit" to SdkClient.queryValue(limit),
+                        "offset" to SdkClient.queryValue(offset),
+                        "plan_id" to SdkClient.queryValue(planId),
+                    ),
                 operationId = "getBillingPriceList",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java,
-                    "500" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                        "500" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Returns a list of all prices for the instance. The prices are returned sorted by amount ascending, then by
-     * creation date descending. This includes both default and custom prices. Pagination is supported.
+     * Returns a list of all prices for the instance. The prices are returned sorted by amount
+     * ascending, then by creation date descending. This includes both default and custom prices.
+     * Pagination is supported.
      *
-     * @param paginated Whether to paginate the results. If true, the results will be
-     *   paginated. If false, the results will not be paginated.
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
+     * @param paginated Whether to paginate the results. If true, the results will be paginated. If
+     *   false, the results will not be paginated.
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
      * @param planId Filter prices by plan ID
      */
     fun getBillingPriceListPaginated(
@@ -218,7 +252,7 @@ object Billing {
         limit: Long? = null,
         offset: Long? = null,
         planId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<BillingPriceResponse> =
         sdkItems(getBillingPriceListPages(clientConfig, paginated, limit, offset, planId, options))
 
@@ -229,30 +263,30 @@ object Billing {
         limit: Long? = null,
         offset: Long? = null,
         planId: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<PaginatedBillingPriceResponse, BillingPriceResponse>> = sdkPages(offset) { position ->
-        val count = position ?: 0L
-        val answer = getBillingPriceList(clientConfig, paginated, limit, count, planId, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + found.size).takeIf { it < answer.totalCount }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<PaginatedBillingPriceResponse, BillingPriceResponse>> =
+        sdkPages(offset) { position ->
+            val count = position ?: 0L
+            val answer = getBillingPriceList(clientConfig, paginated, limit, count, planId, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + found.size).takeIf { it < answer.totalCount }
+            Triple(answer, found, next)
+        }
 
     /**
-     * Creates a custom price for a billing plan. Custom prices allow you to offer different pricing to specific
-     * customers while maintaining the same plan structure.
+     * Creates a custom price for a billing plan. Custom prices allow you to offer different pricing
+     * to specific customers while maintaining the same plan structure.
      *
      * @param planId The ID of the plan this price belongs to.
-     * @param amount The monthly amount in cents. Use `0` for a complimentary price.
-     *   Positive amounts must be at least $1 (100 cents).
+     * @param amount The monthly amount in cents. Use `0` for a complimentary price. Positive
+     *   amounts must be at least $1 (100 cents).
      * @param currency The currency code (e.g., "USD"). Defaults to USD.
-     * @param annualMonthlyAmount The monthly amount in cents when billed annually.
-     *   Use `0` for a complimentary price. Positive amounts must be at least $1 (100
-     *   cents).
+     * @param annualMonthlyAmount The monthly amount in cents when billed annually. Use `0` for a
+     *   complimentary price. Positive amounts must be at least $1 (100 cents).
      * @param description An optional description for this custom price.
-     * @param supportedBillingPeriods Which billing periods this price supports.
-     *   Inferred from amounts if omitted.
+     * @param supportedBillingPeriods Which billing periods this price supports. Inferred from
+     *   amounts if omitted.
      */
     suspend fun createBillingPrice(
         clientConfig: ClientConfig,
@@ -262,21 +296,25 @@ object Billing {
         annualMonthlyAmount: Long? = null,
         description: String? = null,
         supportedBillingPeriods: CreateBillingPriceRequestSupportedBillingPeriodsEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BillingPriceResponse {
         return createBillingPriceWithRawResponse(
-            clientConfig,
-            planId,
-            amount,
-            currency,
-            annualMonthlyAmount,
-            description,
-            supportedBillingPeriods,
-            options
-        ).data
+                clientConfig,
+                planId,
+                amount,
+                currency,
+                annualMonthlyAmount,
+                description,
+                supportedBillingPeriods,
+                options,
+            )
+            .data
     }
 
-    /** [createBillingPrice], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createBillingPrice], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun createBillingPriceWithRawResponse(
         clientConfig: ClientConfig,
         planId: String,
@@ -285,46 +323,48 @@ object Billing {
         annualMonthlyAmount: Long? = null,
         description: String? = null,
         supportedBillingPeriods: CreateBillingPriceRequestSupportedBillingPeriodsEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BillingPriceResponse> {
         return SdkClient.request<BillingPriceResponse>(
             SdkClient.RequestSpec(
                 "POST",
                 "/billing/prices",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "plan_id" to planId,
-                    "amount" to amount,
-                    "currency" to SdkClient.omitIfNull(currency),
-                    "annual_monthly_amount" to
-                            SdkClient.omitIfNull(annualMonthlyAmount),
-                            "description" to SdkClient.omitIfNull(description),
-                            "supported_billing_periods" to
-                            SdkClient.omitIfNull(supportedBillingPeriods)),
+                body =
+                    SdkClient.bodyMap(
+                        "plan_id" to planId,
+                        "amount" to amount,
+                        "currency" to SdkClient.omitIfNull(currency),
+                        "annual_monthly_amount" to SdkClient.omitIfNull(annualMonthlyAmount),
+                        "description" to SdkClient.omitIfNull(description),
+                        "supported_billing_periods" to
+                            SdkClient.omitIfNull(supportedBillingPeriods),
+                    ),
                 operationId = "createBillingPrice",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java,
-                    "500" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                        "500" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Returns a list of all subscription items for the instance. The subscription items are returned sorted by creation
-     * date, with the newest appearing first. This includes subscriptions for both users and organizations. Pagination
-     * is supported.
+     * Returns a list of all subscription items for the instance. The subscription items are
+     * returned sorted by creation date, with the newest appearing first. This includes
+     * subscriptions for both users and organizations. Pagination is supported.
      *
-     * @param paginated Whether to paginate the results. If true, the results will be
-     *   paginated. If false, the results will not be paginated.
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
+     * @param paginated Whether to paginate the results. If true, the results will be paginated. If
+     *   false, the results will not be paginated.
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
      * @param status Filter subscription items by status
      * @param payerType Filter subscription items by payer type
      * @param planId Filter subscription items by plan ID
@@ -341,25 +381,26 @@ object Billing {
         planId: String? = null,
         includeFree: Boolean? = null,
         query: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PaginatedCommerceSubscriptionItemResponse {
         return getCommerceSubscriptionItemListWithRawResponse(
-            clientConfig,
-            paginated,
-            limit,
-            offset,
-            status,
-            payerType,
-            planId,
-            includeFree,
-            query,
-            options
-        ).data
+                clientConfig,
+                paginated,
+                limit,
+                offset,
+                status,
+                payerType,
+                planId,
+                includeFree,
+                query,
+                options,
+            )
+            .data
     }
 
     /**
-     * [getCommerceSubscriptionItemList], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [getCommerceSubscriptionItemList], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun getCommerceSubscriptionItemListWithRawResponse(
         clientConfig: ClientConfig,
@@ -371,7 +412,7 @@ object Billing {
         planId: String? = null,
         includeFree: Boolean? = null,
         query: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PaginatedCommerceSubscriptionItemResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 500.0))
@@ -386,39 +427,41 @@ object Billing {
                 "GET",
                 "/billing/subscription_items",
                 config = clientConfig,
-                query = mapOf(
-                    "paginated" to SdkClient.queryValue(paginated),
-                    "limit" to SdkClient.queryValue(limit),
-                    "offset" to SdkClient.queryValue(offset),
-                    "status" to SdkClient.queryValue(status),
-                    "payer_type" to SdkClient.queryValue(payerType),
-                    "plan_id" to SdkClient.queryValue(planId),
-                    "include_free" to SdkClient.queryValue(includeFree),
-                    "query" to SdkClient.queryValue(query)
-                ),
+                query =
+                    mapOf(
+                        "paginated" to SdkClient.queryValue(paginated),
+                        "limit" to SdkClient.queryValue(limit),
+                        "offset" to SdkClient.queryValue(offset),
+                        "status" to SdkClient.queryValue(status),
+                        "payer_type" to SdkClient.queryValue(payerType),
+                        "plan_id" to SdkClient.queryValue(planId),
+                        "include_free" to SdkClient.queryValue(includeFree),
+                        "query" to SdkClient.queryValue(query),
+                    ),
                 operationId = "getCommerceSubscriptionItemList",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java,
-                    "500" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                        "500" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Returns a list of all subscription items for the instance. The subscription items are returned sorted by creation
-     * date, with the newest appearing first. This includes subscriptions for both users and organizations. Pagination
-     * is supported.
+     * Returns a list of all subscription items for the instance. The subscription items are
+     * returned sorted by creation date, with the newest appearing first. This includes
+     * subscriptions for both users and organizations. Pagination is supported.
      *
-     * @param paginated Whether to paginate the results. If true, the results will be
-     *   paginated. If false, the results will not be paginated.
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
+     * @param paginated Whether to paginate the results. If true, the results will be paginated. If
+     *   false, the results will not be paginated.
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
      * @param status Filter subscription items by status
      * @param payerType Filter subscription items by payer type
      * @param planId Filter subscription items by plan ID
@@ -435,7 +478,7 @@ object Billing {
         planId: String? = null,
         includeFree: Boolean? = null,
         query: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<CommerceSubscriptionItem> =
         sdkItems(
             getCommerceSubscriptionItemListPages(
@@ -448,7 +491,7 @@ object Billing {
                 planId,
                 includeFree,
                 query,
-                options
+                options,
             )
         )
 
@@ -463,54 +506,61 @@ object Billing {
         planId: String? = null,
         includeFree: Boolean? = null,
         query: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<PaginatedCommerceSubscriptionItemResponse, CommerceSubscriptionItem>> =
         sdkPages(offset) { position ->
-        val count = position ?: 0L
-        val answer = getCommerceSubscriptionItemList(
-            clientConfig,
-            paginated,
-            limit,
-            count,
-            status,
-            payerType,
-            planId,
-            includeFree,
-            query,
-            options
-        )
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + found.size).takeIf { it < answer.totalCount }
-        Triple(answer, found, next)
-    }
+            val count = position ?: 0L
+            val answer =
+                getCommerceSubscriptionItemList(
+                    clientConfig,
+                    paginated,
+                    limit,
+                    count,
+                    status,
+                    payerType,
+                    planId,
+                    includeFree,
+                    query,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + found.size).takeIf { it < answer.totalCount }
+            Triple(answer, found, next)
+        }
 
     /**
-     * Cancel a specific subscription item. The subscription item can be canceled immediately or at the end of the
-     * current billing period.
+     * Cancel a specific subscription item. The subscription item can be canceled immediately or at
+     * the end of the current billing period.
      *
      * @param subscriptionItemId The ID of the subscription item to cancel
-     * @param endNow Whether to cancel the subscription immediately (true) or at the
-     *   end of the current billing period (false, default)
+     * @param endNow Whether to cancel the subscription immediately (true) or at the end of the
+     *   current billing period (false, default)
      */
     suspend fun cancelCommerceSubscriptionItem(
         clientConfig: ClientConfig,
         subscriptionItemId: String,
         endNow: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CommerceSubscriptionItem {
-        return cancelCommerceSubscriptionItemWithRawResponse(clientConfig, subscriptionItemId, endNow, options).data
+        return cancelCommerceSubscriptionItemWithRawResponse(
+                clientConfig,
+                subscriptionItemId,
+                endNow,
+                options,
+            )
+            .data
     }
 
     /**
-     * [cancelCommerceSubscriptionItem], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [cancelCommerceSubscriptionItem], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun cancelCommerceSubscriptionItemWithRawResponse(
         clientConfig: ClientConfig,
         subscriptionItemId: String,
         endNow: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CommerceSubscriptionItem> {
         return SdkClient.request<CommerceSubscriptionItem>(
             SdkClient.RequestSpec(
@@ -521,52 +571,54 @@ object Billing {
                 query = mapOf("end_now" to SdkClient.queryValue(endNow)),
                 operationId = "cancelCommerceSubscriptionItem",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java,
-                    "500" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                        "500" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Extends the free trial period for a specific subscription item to the specified timestamp. The subscription item
-     * must be currently in a free trial period, and the plan must support free trials. The timestamp must be in the
-     * future and not more than 365 days from the end of the current trial period This operation is idempotent -
-     * repeated requests with the same timestamp will not change the trial period.
+     * Extends the free trial period for a specific subscription item to the specified timestamp.
+     * The subscription item must be currently in a free trial period, and the plan must support
+     * free trials. The timestamp must be in the future and not more than 365 days from the end of
+     * the current trial period This operation is idempotent - repeated requests with the same
+     * timestamp will not change the trial period.
      *
-     * @param subscriptionItemId The ID of the subscription item to extend the free
-     *   trial for
-     * @param extendTo RFC3339 timestamp to extend the free trial to. Must be in the
-     *   future and not more than 365 days from now.
+     * @param subscriptionItemId The ID of the subscription item to extend the free trial for
+     * @param extendTo RFC3339 timestamp to extend the free trial to. Must be in the future and not
+     *   more than 365 days from now.
      */
     suspend fun extendBillingSubscriptionItemFreeTrial(
         clientConfig: ClientConfig,
         subscriptionItemId: String,
         extendTo: OffsetDateTime,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CommerceSubscriptionItem2 {
         return extendBillingSubscriptionItemFreeTrialWithRawResponse(
-            clientConfig,
-            subscriptionItemId,
-            extendTo,
-            options
-        ).data
+                clientConfig,
+                subscriptionItemId,
+                extendTo,
+                options,
+            )
+            .data
     }
 
     /**
-     * [extendBillingSubscriptionItemFreeTrial], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [extendBillingSubscriptionItemFreeTrial], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun extendBillingSubscriptionItemFreeTrialWithRawResponse(
         clientConfig: ClientConfig,
         subscriptionItemId: String,
         extendTo: OffsetDateTime,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CommerceSubscriptionItem2> {
         Validation.validateDateTime("extend_to", extendTo)
 
@@ -580,21 +632,22 @@ object Billing {
                 body = SdkClient.bodyMap("extend_to" to extendTo),
                 operationId = "extendBillingSubscriptionItemFreeTrial",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java,
-                    "500" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                        "500" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Creates a price transition for the specified subscription item. This may create an upcoming subscription item or
-     * activate immediately depending on plan and payer rules.
+     * Creates a price transition for the specified subscription item. This may create an upcoming
+     * subscription item or activate immediately depending on plan and payer rules.
      *
      * @param subscriptionItemId The ID of the subscription item to transition
      * @param fromPriceId The current price ID of the subscription item.
@@ -605,27 +658,28 @@ object Billing {
         subscriptionItemId: String,
         fromPriceId: String,
         toPriceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CommercePriceTransitionResponse {
         return createBillingPriceTransitionWithRawResponse(
-            clientConfig,
-            subscriptionItemId,
-            fromPriceId,
-            toPriceId,
-            options
-        ).data
+                clientConfig,
+                subscriptionItemId,
+                fromPriceId,
+                toPriceId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createBillingPriceTransition], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [createBillingPriceTransition], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun createBillingPriceTransitionWithRawResponse(
         clientConfig: ClientConfig,
         subscriptionItemId: String,
         fromPriceId: String,
         toPriceId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CommercePriceTransitionResponse> {
         return SdkClient.request<CommercePriceTransitionResponse>(
             SdkClient.RequestSpec(
@@ -634,54 +688,57 @@ object Billing {
                     "/${SdkClient.encodePathSegment(subscriptionItemId, name = "subscription_item_id")}" +
                     "/price_transition",
                 config = clientConfig,
-                body = SdkClient.bodyMap("from_price_id" to fromPriceId, "to_price_id" to toPriceId),
+                body =
+                    SdkClient.bodyMap("from_price_id" to fromPriceId, "to_price_id" to toPriceId),
                 operationId = "createBillingPriceTransition",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "409" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java,
-                    "500" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "409" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                        "500" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Applies an existing discount to a subscription item. Manual application is an override path: self-serve
-     * distribution rules are not enforced. At most one active discount is allowed per subscription item; applying a
-     * different discount replaces the currently active one. Re-applying the same active discount returns a conflict.
+     * Applies an existing discount to a subscription item. Manual application is an override path:
+     * self-serve distribution rules are not enforced. At most one active discount is allowed per
+     * subscription item; applying a different discount replaces the currently active one.
+     * Re-applying the same active discount returns a conflict.
      *
-     * @param subscriptionItemId The ID of the subscription item to apply the
-     *   discount to
+     * @param subscriptionItemId The ID of the subscription item to apply the discount to
      * @param discountId The ID of the discount to apply to the subscription item.
      */
     suspend fun applyBillingSubscriptionItemDiscount(
         clientConfig: ClientConfig,
         subscriptionItemId: String,
         discountId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CommerceDiscountRedemptionResponse {
         return applyBillingSubscriptionItemDiscountWithRawResponse(
-            clientConfig,
-            subscriptionItemId,
-            discountId,
-            options
-        ).data
+                clientConfig,
+                subscriptionItemId,
+                discountId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [applyBillingSubscriptionItemDiscount], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [applyBillingSubscriptionItemDiscount], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun applyBillingSubscriptionItemDiscountWithRawResponse(
         clientConfig: ClientConfig,
         subscriptionItemId: String,
         discountId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CommerceDiscountRedemptionResponse> {
         return SdkClient.request<CommerceDiscountRedemptionResponse>(
             SdkClient.RequestSpec(
@@ -693,50 +750,51 @@ object Billing {
                 body = SdkClient.bodyMap("discount_id" to discountId),
                 operationId = "applyBillingSubscriptionItemDiscount",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "409" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java,
-                    "500" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "409" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                        "500" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Removes the active discount from a subscription item. The discount_id must match the subscription item's
-     * currently active discount.
+     * Removes the active discount from a subscription item. The discount_id must match the
+     * subscription item's currently active discount.
      *
-     * @param subscriptionItemId The ID of the subscription item to remove the
-     *   discount from
+     * @param subscriptionItemId The ID of the subscription item to remove the discount from
      * @param discountId The ID of the discount to remove
      */
     suspend fun removeBillingSubscriptionItemDiscount(
         clientConfig: ClientConfig,
         subscriptionItemId: String,
         discountId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CommerceDiscountRedemptionResponse {
         return removeBillingSubscriptionItemDiscountWithRawResponse(
-            clientConfig,
-            subscriptionItemId,
-            discountId,
-            options
-        ).data
+                clientConfig,
+                subscriptionItemId,
+                discountId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [removeBillingSubscriptionItemDiscount], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [removeBillingSubscriptionItemDiscount], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun removeBillingSubscriptionItemDiscountWithRawResponse(
         clientConfig: ClientConfig,
         subscriptionItemId: String,
         discountId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CommerceDiscountRedemptionResponse> {
         return SdkClient.request<CommerceDiscountRedemptionResponse>(
             SdkClient.RequestSpec(
@@ -747,49 +805,58 @@ object Billing {
                 config = clientConfig,
                 operationId = "removeBillingSubscriptionItemDiscount",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "409" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java,
-                    "500" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "409" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                        "500" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Returns a list of all billing statements for the instance. The statements are returned sorted by creation date,
-     * with the newest statements appearing first. Pagination is supported.
+     * Returns a list of all billing statements for the instance. The statements are returned sorted
+     * by creation date, with the newest statements appearing first. Pagination is supported.
      *
-     * @param paginated Whether to paginate the results. If true, the results will be
-     *   paginated. If false, the results will not be paginated.
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
+     * @param paginated Whether to paginate the results. If true, the results will be paginated. If
+     *   false, the results will not be paginated.
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
      */
     suspend fun getBillingStatementList(
         clientConfig: ClientConfig,
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PaginatedBillingStatementResponse {
-        return getBillingStatementListWithRawResponse(clientConfig, paginated, limit, offset, options).data
+        return getBillingStatementListWithRawResponse(
+                clientConfig,
+                paginated,
+                limit,
+                offset,
+                options,
+            )
+            .data
     }
 
     /**
-     * [getBillingStatementList], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [getBillingStatementList], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun getBillingStatementListWithRawResponse(
         clientConfig: ClientConfig,
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PaginatedBillingStatementResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 500.0))
@@ -804,40 +871,42 @@ object Billing {
                 "GET",
                 "/billing/statements",
                 config = clientConfig,
-                query = mapOf(
-                    "paginated" to SdkClient.queryValue(paginated),
-                    "limit" to SdkClient.queryValue(limit),
-                    "offset" to SdkClient.queryValue(offset)
-                ),
+                query =
+                    mapOf(
+                        "paginated" to SdkClient.queryValue(paginated),
+                        "limit" to SdkClient.queryValue(limit),
+                        "offset" to SdkClient.queryValue(offset),
+                    ),
                 operationId = "getBillingStatementList",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java,
-                    "500" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                        "500" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Returns a list of all billing statements for the instance. The statements are returned sorted by creation date,
-     * with the newest statements appearing first. Pagination is supported.
+     * Returns a list of all billing statements for the instance. The statements are returned sorted
+     * by creation date, with the newest statements appearing first. Pagination is supported.
      *
-     * @param paginated Whether to paginate the results. If true, the results will be
-     *   paginated. If false, the results will not be paginated.
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
+     * @param paginated Whether to paginate the results. If true, the results will be paginated. If
+     *   false, the results will not be paginated.
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
      */
     fun getBillingStatementListPaginated(
         clientConfig: ClientConfig,
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<BillingStatement> =
         sdkItems(getBillingStatementListPages(clientConfig, paginated, limit, offset, options))
 
@@ -847,19 +916,20 @@ object Billing {
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<PaginatedBillingStatementResponse, BillingStatement>> = sdkPages(offset) { position ->
-        val count = position ?: 0L
-        val answer = getBillingStatementList(clientConfig, paginated, limit, count, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + found.size).takeIf { it < answer.totalCount }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<PaginatedBillingStatementResponse, BillingStatement>> =
+        sdkPages(offset) { position ->
+            val count = position ?: 0L
+            val answer = getBillingStatementList(clientConfig, paginated, limit, count, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + found.size).takeIf { it < answer.totalCount }
+            Triple(answer, found, next)
+        }
 
     /**
-     * Retrieves a billing statement by its unique identifier. Use `statementID` to inspect the statement’s payer,
-     * current status, totals, and grouped items.
+     * Retrieves a billing statement by its unique identifier. Use `statementID` to inspect the
+     * statement’s payer, current status, totals, and grouped items.
      *
      * Retrieves the details of a billing statement.
      *
@@ -868,16 +938,19 @@ object Billing {
     suspend fun getBillingStatement(
         clientConfig: ClientConfig,
         statementId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BillingStatement {
         return getBillingStatementWithRawResponse(clientConfig, statementId, options).data
     }
 
-    /** [getBillingStatement], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getBillingStatement], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun getBillingStatementWithRawResponse(
         clientConfig: ClientConfig,
         statementId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BillingStatement> {
         return SdkClient.request<BillingStatement>(
             SdkClient.RequestSpec(
@@ -887,28 +960,30 @@ object Billing {
                 config = clientConfig,
                 operationId = "getBillingStatement",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java,
-                    "500" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                        "500" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Returns a list of all payment attempts for a specific billing statement. The payment attempts are returned sorted
-     * by creation date, with the newest payment attempts appearing first. Pagination is supported.
+     * Returns a list of all payment attempts for a specific billing statement. The payment attempts
+     * are returned sorted by creation date, with the newest payment attempts appearing first.
+     * Pagination is supported.
      *
      * @param statementId The ID of the statement to retrieve payment attempts for.
-     * @param paginated Whether to paginate the results. If true, the results will be
-     *   paginated. If false, the results will not be paginated.
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
+     * @param paginated Whether to paginate the results. If true, the results will be paginated. If
+     *   false, the results will not be paginated.
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
      */
     suspend fun getBillingStatementPaymentAttempts(
         clientConfig: ClientConfig,
@@ -916,21 +991,22 @@ object Billing {
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PaginatedBillingPaymentAttemptResponse {
         return getBillingStatementPaymentAttemptsWithRawResponse(
-            clientConfig,
-            statementId,
-            paginated,
-            limit,
-            offset,
-            options
-        ).data
+                clientConfig,
+                statementId,
+                paginated,
+                limit,
+                offset,
+                options,
+            )
+            .data
     }
 
     /**
-     * [getBillingStatementPaymentAttempts], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [getBillingStatementPaymentAttempts], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun getBillingStatementPaymentAttemptsWithRawResponse(
         clientConfig: ClientConfig,
@@ -938,7 +1014,7 @@ object Billing {
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PaginatedBillingPaymentAttemptResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 500.0))
@@ -955,35 +1031,38 @@ object Billing {
                     "/${SdkClient.encodePathSegment(statementId, name = "statementID")}" +
                     "/payment_attempts",
                 config = clientConfig,
-                query = mapOf(
-                    "paginated" to SdkClient.queryValue(paginated),
-                    "limit" to SdkClient.queryValue(limit),
-                    "offset" to SdkClient.queryValue(offset)
-                ),
+                query =
+                    mapOf(
+                        "paginated" to SdkClient.queryValue(paginated),
+                        "limit" to SdkClient.queryValue(limit),
+                        "offset" to SdkClient.queryValue(offset),
+                    ),
                 operationId = "getBillingStatementPaymentAttempts",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java,
-                    "500" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                        "500" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Returns a list of all payment attempts for a specific billing statement. The payment attempts are returned sorted
-     * by creation date, with the newest payment attempts appearing first. Pagination is supported.
+     * Returns a list of all payment attempts for a specific billing statement. The payment attempts
+     * are returned sorted by creation date, with the newest payment attempts appearing first.
+     * Pagination is supported.
      *
      * @param statementId The ID of the statement to retrieve payment attempts for.
-     * @param paginated Whether to paginate the results. If true, the results will be
-     *   paginated. If false, the results will not be paginated.
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
+     * @param paginated Whether to paginate the results. If true, the results will be paginated. If
+     *   false, the results will not be paginated.
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
      */
     fun getBillingStatementPaymentAttemptsPaginated(
         clientConfig: ClientConfig,
@@ -991,25 +1070,44 @@ object Billing {
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<BillingPaymentAttempt> =
-        sdkItems(getBillingStatementPaymentAttemptsPages(clientConfig, statementId, paginated, limit, offset, options))
+        sdkItems(
+            getBillingStatementPaymentAttemptsPages(
+                clientConfig,
+                statementId,
+                paginated,
+                limit,
+                offset,
+                options,
+            )
+        )
 
-    /** The pages of [getBillingStatementPaymentAttemptsPaginated], each with the answer it came in. */
+    /**
+     * The pages of [getBillingStatementPaymentAttemptsPaginated], each with the answer it came in.
+     */
     fun getBillingStatementPaymentAttemptsPages(
         clientConfig: ClientConfig,
         statementId: String,
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<PaginatedBillingPaymentAttemptResponse, BillingPaymentAttempt>> = sdkPages(offset) { position ->
-        val count = position ?: 0L
-        val answer = getBillingStatementPaymentAttempts(clientConfig, statementId, paginated, limit, count, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + found.size).takeIf { it < answer.totalCount }
-        Triple(answer, found, next)
-    }
-
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<PaginatedBillingPaymentAttemptResponse, BillingPaymentAttempt>> =
+        sdkPages(offset) { position ->
+            val count = position ?: 0L
+            val answer =
+                getBillingStatementPaymentAttempts(
+                    clientConfig,
+                    statementId,
+                    paginated,
+                    limit,
+                    count,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + found.size).takeIf { it < answer.totalCount }
+            Triple(answer, found, next)
+        }
 }

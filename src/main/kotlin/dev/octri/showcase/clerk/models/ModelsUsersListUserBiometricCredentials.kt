@@ -8,8 +8,6 @@ import dev.octri.showcase.clerk.SdkResource
 
 data class BiometricCredentialList(
     val data: List<BiometricCredential>,
-    /**
-     * Total number of biometric credentials
-     */
-    @JsonProperty("total_count") val totalCount: Long
+    /** Total number of biometric credentials */
+    @JsonProperty("total_count") val totalCount: Long,
 ) : SdkResource()

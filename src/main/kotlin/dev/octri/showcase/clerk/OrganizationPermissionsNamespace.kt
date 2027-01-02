@@ -9,15 +9,13 @@ import dev.octri.showcase.clerk.models.Permissions
 import kotlinx.coroutines.flow.Flow
 
 class OrganizationPermissionsNamespace(private val clientConfig: ClientConfig) {
-    /**
-     * Retrieves all organization permissions for the given instance.
-     */
+    /** Retrieves all organization permissions for the given instance. */
     suspend fun list(
         query: String? = null,
         orderBy: String? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Permissions {
         return dev.octri.showcase.clerk.methods.OrganizationPermissions.listOrganizationPermissions(
             clientConfig,
@@ -25,196 +23,199 @@ class OrganizationPermissionsNamespace(private val clientConfig: ClientConfig) {
             orderBy,
             limit,
             offset,
-            options
+            options,
         )
     }
 
-    /**
-     * Retrieves all organization permissions for the given instance.
-     */
+    /** Retrieves all organization permissions for the given instance. */
     fun listPaginated(
         query: String? = null,
         orderBy: String? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Permission> {
-        return dev.octri.showcase.clerk.methods.OrganizationPermissions.listOrganizationPermissionsPaginated(
-            clientConfig,
-            query,
-            orderBy,
-            limit,
-            offset,
-            options
-        )
+        return dev.octri.showcase.clerk.methods.OrganizationPermissions
+            .listOrganizationPermissionsPaginated(
+                clientConfig,
+                query,
+                orderBy,
+                limit,
+                offset,
+                options,
+            )
     }
 
-    /**
-     * Retrieves all organization permissions for the given instance.
-     */
+    /** Retrieves all organization permissions for the given instance. */
     fun listPages(
         query: String? = null,
         orderBy: String? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<Permissions, Permission>> {
-        return dev.octri.showcase.clerk.methods.OrganizationPermissions.listOrganizationPermissionsPages(
-            clientConfig,
-            query,
-            orderBy,
-            limit,
-            offset,
-            options
-        )
+        return dev.octri.showcase.clerk.methods.OrganizationPermissions
+            .listOrganizationPermissionsPages(
+                clientConfig,
+                query,
+                orderBy,
+                limit,
+                offset,
+                options,
+            )
     }
 
-    /**
-     * Creates a new organization permission for the given instance.
-     */
+    /** Creates a new organization permission for the given instance. */
     suspend fun create(
         name: String,
         key: String,
         description: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Permission {
-        return dev.octri.showcase.clerk.methods.OrganizationPermissions.createOrganizationPermission(
-            clientConfig,
-            name,
-            key,
-            description,
-            options
-        )
+        return dev.octri.showcase.clerk.methods.OrganizationPermissions
+            .createOrganizationPermission(
+                clientConfig,
+                name,
+                key,
+                description,
+                options,
+            )
     }
 
-    /**
-     * Retrieves the details of an organization permission.
-     */
+    /** Retrieves the details of an organization permission. */
     suspend fun get(permissionId: String, options: RequestOptions? = null): Permission {
         return dev.octri.showcase.clerk.methods.OrganizationPermissions.getOrganizationPermission(
             clientConfig,
             permissionId,
-            options
+            options,
         )
     }
 
     /**
-     * Updates the properties of an existing organization permission. System permissions cannot be updated.
+     * Updates the properties of an existing organization permission. System permissions cannot be
+     * updated.
      */
     suspend fun update(
         permissionId: String,
         name: String? = null,
         key: String? = null,
         description: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Permission {
-        return dev.octri.showcase.clerk.methods.OrganizationPermissions.updateOrganizationPermission(
-            clientConfig,
-            permissionId,
-            name,
-            key,
-            description,
-            options
-        )
+        return dev.octri.showcase.clerk.methods.OrganizationPermissions
+            .updateOrganizationPermission(
+                clientConfig,
+                permissionId,
+                name,
+                key,
+                description,
+                options,
+            )
+    }
+
+    /** Deletes an organization permission. System permissions cannot be deleted. */
+    suspend fun delete(permissionId: String, options: RequestOptions? = null): DeletedObject {
+        return dev.octri.showcase.clerk.methods.OrganizationPermissions
+            .deleteOrganizationPermission(
+                clientConfig,
+                permissionId,
+                options,
+            )
     }
 
     /**
-     * Deletes an organization permission. System permissions cannot be deleted.
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
      */
-    suspend fun delete(permissionId: String, options: RequestOptions? = null): DeletedObject {
-        return dev.octri.showcase.clerk.methods.OrganizationPermissions.deleteOrganizationPermission(
-            clientConfig,
-            permissionId,
-            options
-        )
-    }
-
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
     /**
-     * The operations of [OrganizationPermissionsNamespace], returning the [SdkResponse] envelope around each result.
+     * The operations of [OrganizationPermissionsNamespace], returning the [SdkResponse] envelope
+     * around each result.
      */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
-        /**
-         * Retrieves all organization permissions for the given instance.
-         */
+        /** Retrieves all organization permissions for the given instance. */
         suspend fun list(
             query: String? = null,
             orderBy: String? = null,
             limit: Long? = null,
             offset: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Permissions> {
-            return dev.octri.showcase.clerk.methods.OrganizationPermissions.listOrganizationPermissionsWithRawResponse(
-                clientConfig,
-                query,
-                orderBy,
-                limit,
-                offset,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.OrganizationPermissions
+                .listOrganizationPermissionsWithRawResponse(
+                    clientConfig,
+                    query,
+                    orderBy,
+                    limit,
+                    offset,
+                    options,
+                )
         }
 
-        /**
-         * Creates a new organization permission for the given instance.
-         */
+        /** Creates a new organization permission for the given instance. */
         suspend fun create(
             name: String,
             key: String,
             description: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Permission> {
-            return dev.octri.showcase.clerk.methods.OrganizationPermissions.createOrganizationPermissionWithRawResponse(
-                clientConfig,
-                name,
-                key,
-                description,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.OrganizationPermissions
+                .createOrganizationPermissionWithRawResponse(
+                    clientConfig,
+                    name,
+                    key,
+                    description,
+                    options,
+                )
+        }
+
+        /** Retrieves the details of an organization permission. */
+        suspend fun get(
+            permissionId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<Permission> {
+            return dev.octri.showcase.clerk.methods.OrganizationPermissions
+                .getOrganizationPermissionWithRawResponse(
+                    clientConfig,
+                    permissionId,
+                    options,
+                )
         }
 
         /**
-         * Retrieves the details of an organization permission.
-         */
-        suspend fun get(permissionId: String, options: RequestOptions? = null): SdkResponse<Permission> {
-            return dev.octri.showcase.clerk.methods.OrganizationPermissions.getOrganizationPermissionWithRawResponse(
-                clientConfig,
-                permissionId,
-                options
-            )
-        }
-
-        /**
-         * Updates the properties of an existing organization permission. System permissions cannot be updated.
+         * Updates the properties of an existing organization permission. System permissions cannot
+         * be updated.
          */
         suspend fun update(
             permissionId: String,
             name: String? = null,
             key: String? = null,
             description: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Permission> {
-            return dev.octri.showcase.clerk.methods.OrganizationPermissions.updateOrganizationPermissionWithRawResponse(
-                clientConfig,
-                permissionId,
-                name,
-                key,
-                description,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.OrganizationPermissions
+                .updateOrganizationPermissionWithRawResponse(
+                    clientConfig,
+                    permissionId,
+                    name,
+                    key,
+                    description,
+                    options,
+                )
         }
 
-        /**
-         * Deletes an organization permission. System permissions cannot be deleted.
-         */
-        suspend fun delete(permissionId: String, options: RequestOptions? = null): SdkResponse<DeletedObject> {
-            return dev.octri.showcase.clerk.methods.OrganizationPermissions.deleteOrganizationPermissionWithRawResponse(
-                clientConfig,
-                permissionId,
-                options
-            )
+        /** Deletes an organization permission. System permissions cannot be deleted. */
+        suspend fun delete(
+            permissionId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<DeletedObject> {
+            return dev.octri.showcase.clerk.methods.OrganizationPermissions
+                .deleteOrganizationPermissionWithRawResponse(
+                    clientConfig,
+                    permissionId,
+                    options,
+                )
         }
-
     }
 }

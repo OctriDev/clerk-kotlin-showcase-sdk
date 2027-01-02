@@ -9,21 +9,18 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.clerk.SdkResource
 
 data class TotalCount(
-    /**
-     * String representing the object's type. Objects of the same type share the same value.
-     */
+    /** String representing the object's type. Objects of the same type share the same value. */
     @JsonProperty("object") val `object`: TotalCountObjectEnum,
-    @JsonProperty("total_count") val totalCount: Long
+    @JsonProperty("total_count") val totalCount: Long,
 ) : SdkResource()
 
-/**
- * String representing the object's type. Objects of the same type share the same value.
- */
-class TotalCountObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TotalCountObjectEnum && value == other.value
+/** String representing the object's type. Objects of the same type share the same value. */
+class TotalCountObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TotalCountObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -31,6 +28,7 @@ class TotalCountObjectEnum private constructor(
         @JvmField val TOTAL_COUNT = TotalCountObjectEnum("total_count")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TotalCountObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TotalCountObjectEnum(value)
     }
 }

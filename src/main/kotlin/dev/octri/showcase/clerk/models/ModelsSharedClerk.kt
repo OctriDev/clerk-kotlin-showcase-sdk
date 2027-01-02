@@ -10,11 +10,11 @@ data class ClerkError(
     val message: String,
     @JsonProperty("long_message") val longMessage: String,
     val code: String,
-    val meta: Map<String, Any>? = null
+    val meta: Map<String, Any>? = null,
 ) : SdkResource()
 
 data class ClerkErrors(
     val errors: List<ClerkError>,
     val meta: Map<String, Any>? = null,
-    @JsonProperty("clerk_trace_id") val clerkTraceId: String? = null
+    @JsonProperty("clerk_trace_id") val clerkTraceId: String? = null,
 ) : SdkResource(), dev.octri.showcase.clerk.ErrorBody

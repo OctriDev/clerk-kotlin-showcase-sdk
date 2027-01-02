@@ -6,14 +6,13 @@ package dev.octri.showcase.clerk.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * Controls the login_hint sent to the IdP on SSO sign-in
- */
-class CreateSAMLConnectionLoginHintModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateSAMLConnectionLoginHintModeEnum && value == other.value
+/** Controls the login_hint sent to the IdP on SSO sign-in */
+class CreateSAMLConnectionLoginHintModeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateSAMLConnectionLoginHintModeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -23,18 +22,18 @@ class CreateSAMLConnectionLoginHintModeEnum private constructor(
         @JvmField val OFF = CreateSAMLConnectionLoginHintModeEnum("off")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateSAMLConnectionLoginHintModeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateSAMLConnectionLoginHintModeEnum(value)
     }
 }
 
-/**
- * The IdP provider of the connection.
- */
-class CreateSAMLConnectionProviderEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateSAMLConnectionProviderEnum && value == other.value
+/** The IdP provider of the connection. */
+class CreateSAMLConnectionProviderEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateSAMLConnectionProviderEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -45,18 +44,18 @@ class CreateSAMLConnectionProviderEnum private constructor(
         @JvmField val SAML_MICROSOFT = CreateSAMLConnectionProviderEnum("saml_microsoft")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateSAMLConnectionProviderEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateSAMLConnectionProviderEnum(value)
     }
 }
 
-/**
- * Controls the login_hint sent to the IdP on SSO sign-in
- */
-class UpdateSAMLConnectionLoginHintModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateSAMLConnectionLoginHintModeEnum && value == other.value
+/** Controls the login_hint sent to the IdP on SSO sign-in */
+class UpdateSAMLConnectionLoginHintModeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateSAMLConnectionLoginHintModeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -66,6 +65,7 @@ class UpdateSAMLConnectionLoginHintModeEnum private constructor(
         @JvmField val OFF = UpdateSAMLConnectionLoginHintModeEnum("off")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateSAMLConnectionLoginHintModeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateSAMLConnectionLoginHintModeEnum(value)
     }
 }

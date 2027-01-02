@@ -10,18 +10,12 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.clerk.SdkResource
 
 data class SAMLConnectionIdpCertificatesItem(
-    /**
-     * The X.509 certificate, base64 DER without PEM armor
-     */
+    /** The X.509 certificate, base64 DER without PEM armor */
     val certificate: String,
-    /**
-     * Unix timestamp (milliseconds) of the X.509 NotBefore
-     */
+    /** Unix timestamp (milliseconds) of the X.509 NotBefore */
     @get:JsonInclude @JsonProperty("issued_at") val issuedAt: Long?,
-    /**
-     * Unix timestamp (milliseconds) of the X.509 NotAfter
-     */
-    @get:JsonInclude @JsonProperty("expires_at") val expiresAt: Long?
+    /** Unix timestamp (milliseconds) of the X.509 NotAfter */
+    @get:JsonInclude @JsonProperty("expires_at") val expiresAt: Long?,
 ) : SdkResource()
 
 data class SAMLConnection(
@@ -32,17 +26,18 @@ data class SAMLConnection(
     @get:JsonInclude @JsonProperty("idp_sso_url") val idpSsoUrl: String?,
     @get:JsonInclude @JsonProperty("idp_certificate") val idpCertificate: String?,
     /**
-     * Unix timestamp (milliseconds) of the start of the IdP certificate validity window (X.509 NotBefore). Null when no
-     * certificate is configured.
+     * Unix timestamp (milliseconds) of the start of the IdP certificate validity window (X.509
+     * NotBefore). Null when no certificate is configured.
      */
     @get:JsonInclude @JsonProperty("idp_certificate_issued_at") val idpCertificateIssuedAt: Long?,
     /**
-     * Unix timestamp (milliseconds) of the end of the IdP certificate validity window (X.509 NotAfter). Null when no
-     * certificate is configured.
+     * Unix timestamp (milliseconds) of the end of the IdP certificate validity window (X.509
+     * NotAfter). Null when no certificate is configured.
      */
     @get:JsonInclude @JsonProperty("idp_certificate_expires_at") val idpCertificateExpiresAt: Long?,
     /**
-     * Every IdP signing certificate the connection trusts, primary first. A SAML response verifies against any of them.
+     * Every IdP signing certificate the connection trusts, primary first. A SAML response verifies
+     * against any of them.
      */
     @JsonProperty("idp_certificates") val idpCertificates: List<SAMLConnectionIdpCertificatesItem>,
     @JsonProperty("acs_url") val acsUrl: String,
@@ -54,23 +49,17 @@ data class SAMLConnection(
     @JsonProperty("sync_user_attributes") val syncUserAttributes: Boolean,
     @JsonProperty("allow_subdomains") val allowSubdomains: Boolean,
     @JsonProperty("allow_idp_initiated") val allowIdpInitiated: Boolean,
-    @JsonProperty("disable_additional_identifications") val disableAdditionalIdentifications: Boolean,
-    @JsonProperty("allow_organization_account_linking") val allowOrganizationAccountLinking: Boolean,
-    /**
-     * Enable or deactivate ForceAuthn
-     */
+    @JsonProperty("disable_additional_identifications")
+    val disableAdditionalIdentifications: Boolean,
+    @JsonProperty("allow_organization_account_linking")
+    val allowOrganizationAccountLinking: Boolean,
+    /** Enable or deactivate ForceAuthn */
     @JsonProperty("force_authn") val forceAuthn: Boolean,
-    /**
-     * Configuration for the login_hint sent to the IdP on SSO sign-in
-     */
+    /** Configuration for the login_hint sent to the IdP on SSO sign-in */
     @JsonProperty("login_hint") val loginHint: SAMLConnectionLoginHint,
-    /**
-     * Unix timestamp of creation.
-     */
+    /** Unix timestamp of creation. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Unix timestamp of last update.
-     */
+    /** Unix timestamp of last update. */
     @JsonProperty("updated_at") val updatedAt: Long,
     val domain: String? = null,
     val domains: List<String>? = null,
@@ -78,14 +67,15 @@ data class SAMLConnection(
     @JsonProperty("idp_metadata") val idpMetadata: String? = null,
     @JsonProperty("organization_id") val organizationId: String? = null,
     @JsonProperty("attribute_mapping") val attributeMapping: SAMLConnectionAttributeMapping? = null,
-    @JsonProperty("enterprise_connection_id") val enterpriseConnectionId: String? = null
+    @JsonProperty("enterprise_connection_id") val enterpriseConnectionId: String? = null,
 ) : SdkResource()
 
-class SAMLConnectionObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SAMLConnectionObjectEnum && value == other.value
+class SAMLConnectionObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SAMLConnectionObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -93,7 +83,8 @@ class SAMLConnectionObjectEnum private constructor(
         @JvmField val SAML_CONNECTION = SAMLConnectionObjectEnum("saml_connection")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SAMLConnectionObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SAMLConnectionObjectEnum(value)
     }
 }
 
@@ -101,31 +92,27 @@ data class SAMLConnectionAttributeMapping(
     @JsonProperty("user_id") val userId: String,
     @JsonProperty("email_address") val emailAddress: String,
     @JsonProperty("first_name") val firstName: String,
-    @JsonProperty("last_name") val lastName: String
+    @JsonProperty("last_name") val lastName: String,
 ) : SdkResource()
 
-/**
- * Configuration for the login_hint sent to the IdP on SSO sign-in
- */
+/** Configuration for the login_hint sent to the IdP on SSO sign-in */
 data class SAMLConnectionLoginHint(
-    /**
-     * Controls the login_hint sent to the IdP on SSO sign-in
-     */
+    /** Controls the login_hint sent to the IdP on SSO sign-in */
     val mode: SAMLConnectionLoginHintModeEnum,
     /**
-     * The user public_metadata key whose value is sent as the login_hint when mode is custom_attribute
+     * The user public_metadata key whose value is sent as the login_hint when mode is
+     * custom_attribute
      */
-    val source: String? = null
+    val source: String? = null,
 ) : SdkResource()
 
-/**
- * Controls the login_hint sent to the IdP on SSO sign-in
- */
-class SAMLConnectionLoginHintModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SAMLConnectionLoginHintModeEnum && value == other.value
+/** Controls the login_hint sent to the IdP on SSO sign-in */
+class SAMLConnectionLoginHintModeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SAMLConnectionLoginHintModeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -135,14 +122,13 @@ class SAMLConnectionLoginHintModeEnum private constructor(
         @JvmField val OFF = SAMLConnectionLoginHintModeEnum("off")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SAMLConnectionLoginHintModeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SAMLConnectionLoginHintModeEnum(value)
     }
 }
 
 data class SAMLConnections(
     val data: List<SAMLConnection>,
-    /**
-     * Total number of SAML Connections
-     */
-    @JsonProperty("total_count") val totalCount: Long
+    /** Total number of SAML Connections */
+    @JsonProperty("total_count") val totalCount: Long,
 ) : SdkResource()

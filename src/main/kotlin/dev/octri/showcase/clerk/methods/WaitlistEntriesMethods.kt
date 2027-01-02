@@ -27,36 +27,37 @@ import kotlinx.coroutines.flow.Flow
 object WaitlistEntriesMethods {
 
     data class CreateBulkWaitlistEntriesItem(
-        /**
-         * The email address to add to the waitlist
-         */
+        /** The email address to add to the waitlist */
         @JsonProperty("email_address") val emailAddress: String,
         /**
-         * Optional flag which denotes whether a confirmation email should be sent to the given email address. Defaults
-         * to `true`.
+         * Optional flag which denotes whether a confirmation email should be sent to the given
+         * email address. Defaults to `true`.
          */
         val notify: Boolean? = null,
-        /** The fields to send as null, such as `CreateBulkWaitlistEntriesItem::notify`. Any other null is left out. */
+        /**
+         * The fields to send as null, such as `CreateBulkWaitlistEntriesItem::notify`. Any other
+         * null is left out.
+         */
         @get:JsonIgnore
-        val clear: Set<KProperty1<CreateBulkWaitlistEntriesItem, Any?>> = emptySet()
+        val clear: Set<KProperty1<CreateBulkWaitlistEntriesItem, Any?>> = emptySet(),
     ) : SdkResource() {
-        @JsonAnyGetter
-        internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+        @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
     }
 
     /**
-     * Retrieve a list of waitlist entries for the instance. Entries are ordered by creation date in descending order by
-     * default. Supports filtering by email address or status and pagination with limit and offset parameters.
+     * Retrieve a list of waitlist entries for the instance. Entries are ordered by creation date in
+     * descending order by default. Supports filtering by email address or status and pagination
+     * with limit and offset parameters.
      *
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
      * @param query Filter waitlist entries by `email_address` or `id`
      * @param status Filter waitlist entries by their status
-     * @param orderBy Specify the order of results. Supported values are: -
-     *   `created_at` - `email_address` - `invited_at` Use `+` for ascending or `-` for
-     *   descending order. Defaults to `-created_at`.
+     * @param orderBy Specify the order of results. Supported values are: - `created_at` -
+     *   `email_address` - `invited_at` Use `+` for ascending or `-` for descending order. Defaults
+     *   to `-created_at`.
      */
     suspend fun listWaitlistEntries(
         clientConfig: ClientConfig,
@@ -65,12 +66,24 @@ object WaitlistEntriesMethods {
         query: String? = null,
         status: ListWaitlistEntriesStatus? = null,
         orderBy: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): WaitlistEntries {
-        return listWaitlistEntriesWithRawResponse(clientConfig, limit, offset, query, status, orderBy, options).data
+        return listWaitlistEntriesWithRawResponse(
+                clientConfig,
+                limit,
+                offset,
+                query,
+                status,
+                orderBy,
+                options,
+            )
+            .data
     }
 
-    /** [listWaitlistEntries], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listWaitlistEntries], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun listWaitlistEntriesWithRawResponse(
         clientConfig: ClientConfig,
         limit: Long? = null,
@@ -78,7 +91,7 @@ object WaitlistEntriesMethods {
         query: String? = null,
         status: ListWaitlistEntriesStatus? = null,
         orderBy: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<WaitlistEntries> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 500.0))
@@ -93,32 +106,34 @@ object WaitlistEntriesMethods {
                 "GET",
                 "/waitlist_entries",
                 config = clientConfig,
-                query = mapOf(
-                    "limit" to SdkClient.queryValue(limit),
-                    "offset" to SdkClient.queryValue(offset),
-                    "query" to SdkClient.queryValue(query),
-                    "status" to SdkClient.queryValue(status),
-                    "order_by" to SdkClient.queryValue(orderBy)
-                ),
+                query =
+                    mapOf(
+                        "limit" to SdkClient.queryValue(limit),
+                        "offset" to SdkClient.queryValue(offset),
+                        "query" to SdkClient.queryValue(query),
+                        "status" to SdkClient.queryValue(status),
+                        "order_by" to SdkClient.queryValue(orderBy),
+                    ),
                 operationId = "listWaitlistEntries",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Retrieve a list of waitlist entries for the instance. Entries are ordered by creation date in descending order by
-     * default. Supports filtering by email address or status and pagination with limit and offset parameters.
+     * Retrieve a list of waitlist entries for the instance. Entries are ordered by creation date in
+     * descending order by default. Supports filtering by email address or status and pagination
+     * with limit and offset parameters.
      *
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
      * @param query Filter waitlist entries by `email_address` or `id`
      * @param status Filter waitlist entries by their status
-     * @param orderBy Specify the order of results. Supported values are: -
-     *   `created_at` - `email_address` - `invited_at` Use `+` for ascending or `-` for
-     *   descending order. Defaults to `-created_at`.
+     * @param orderBy Specify the order of results. Supported values are: - `created_at` -
+     *   `email_address` - `invited_at` Use `+` for ascending or `-` for descending order. Defaults
+     *   to `-created_at`.
      */
     fun listWaitlistEntriesPaginated(
         clientConfig: ClientConfig,
@@ -127,9 +142,11 @@ object WaitlistEntriesMethods {
         query: String? = null,
         status: ListWaitlistEntriesStatus? = null,
         orderBy: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<WaitlistEntry> =
-        sdkItems(listWaitlistEntriesPages(clientConfig, limit, offset, query, status, orderBy, options))
+        sdkItems(
+            listWaitlistEntriesPages(clientConfig, limit, offset, query, status, orderBy, options)
+        )
 
     /** The pages of [listWaitlistEntriesPaginated], each with the answer it came in. */
     fun listWaitlistEntriesPages(
@@ -139,79 +156,91 @@ object WaitlistEntriesMethods {
         query: String? = null,
         status: ListWaitlistEntriesStatus? = null,
         orderBy: String? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<WaitlistEntries, WaitlistEntry>> = sdkPages(offset) { position ->
-        val count = position ?: 0L
-        val answer = listWaitlistEntries(clientConfig, limit, count, query, status, orderBy, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + found.size).takeIf { it < answer.totalCount }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<WaitlistEntries, WaitlistEntry>> =
+        sdkPages(offset) { position ->
+            val count = position ?: 0L
+            val answer =
+                listWaitlistEntries(clientConfig, limit, count, query, status, orderBy, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + found.size).takeIf { it < answer.totalCount }
+            Triple(answer, found, next)
+        }
 
     /**
-     * Creates a new waitlist entry for the given email address. If the email address is already on the waitlist, no new
-     * entry will be created and the existing waitlist entry will be returned.
+     * Creates a new waitlist entry for the given email address. If the email address is already on
+     * the waitlist, no new entry will be created and the existing waitlist entry will be returned.
      *
      * @param emailAddress The email address to add to the waitlist
-     * @param notify Optional flag which denotes whether a confirmation email should
-     *   be sent to the given email address. Defaults to `true`.
+     * @param notify Optional flag which denotes whether a confirmation email should be sent to the
+     *   given email address. Defaults to `true`.
      */
     suspend fun createWaitlistEntry(
         clientConfig: ClientConfig,
         emailAddress: String,
         notify: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): WaitlistEntry {
         return createWaitlistEntryWithRawResponse(clientConfig, emailAddress, notify, options).data
     }
 
-    /** [createWaitlistEntry], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createWaitlistEntry], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun createWaitlistEntryWithRawResponse(
         clientConfig: ClientConfig,
         emailAddress: String,
         notify: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<WaitlistEntry> {
         return SdkClient.request<WaitlistEntry>(
             SdkClient.RequestSpec(
                 "POST",
                 "/waitlist_entries",
                 config = clientConfig,
-                body = SdkClient.bodyMap("email_address" to emailAddress, "notify" to SdkClient.omitIfNull(notify)),
+                body =
+                    SdkClient.bodyMap(
+                        "email_address" to emailAddress,
+                        "notify" to SdkClient.omitIfNull(notify),
+                    ),
                 operationId = "createWaitlistEntry",
                 options = options,
-                errors = mapOf("400" to ClerkErrors::class.java, "422" to ClerkErrors::class.java)
+                errors = mapOf("400" to ClerkErrors::class.java, "422" to ClerkErrors::class.java),
             )
         )
     }
 
     /**
-     * Creates multiple waitlist entries from email addresses in a single request. Each entry requires `email_address`;
-     * `notify` defaults to true when omitted. You can submit 1 to 50 entries per request, but duplicate email addresses
-     * within the request are not allowed, and existing waitlist entries are returned without creating new entries.
+     * Creates multiple waitlist entries from email addresses in a single request. Each entry
+     * requires `email_address`; `notify` defaults to true when omitted. You can submit 1 to 50
+     * entries per request, but duplicate email addresses within the request are not allowed, and
+     * existing waitlist entries are returned without creating new entries.
      *
-     * Creates multiple waitlist entries for the provided email addresses. You can choose whether to send confirmation
-     * emails by setting the `notify` parameter to `true` or `false` for each entry. If the `notify` parameter is
-     * omitted, it defaults to `true`. If an email address is already on the waitlist, no new entry will be created and
-     * the existing waitlist entry will be returned. Duplicate email addresses within the same request are not allowed.
-     * This endpoint is limited to a…
+     * Creates multiple waitlist entries for the provided email addresses. You can choose whether to
+     * send confirmation emails by setting the `notify` parameter to `true` or `false` for each
+     * entry. If the `notify` parameter is omitted, it defaults to `true`. If an email address is
+     * already on the waitlist, no new entry will be created and the existing waitlist entry will be
+     * returned. Duplicate email addresses within the same request are not allowed. This endpoint is
+     * limited to a…
      */
     suspend fun createBulkWaitlistEntries(
         clientConfig: ClientConfig,
         body: List<CreateBulkWaitlistEntriesItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<WaitlistEntry> {
         return createBulkWaitlistEntriesWithRawResponse(clientConfig, body, options).data
     }
 
     /**
-     * [createBulkWaitlistEntries], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [createBulkWaitlistEntries], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun createBulkWaitlistEntriesWithRawResponse(
         clientConfig: ClientConfig,
         body: List<CreateBulkWaitlistEntriesItem>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<WaitlistEntry>> {
         if (body != null) {
             Validation.validateItems("body", body, Validation.LengthOpts(min = 1, max = 50))
@@ -225,14 +254,15 @@ object WaitlistEntriesMethods {
                 body = body,
                 operationId = "createBulkWaitlistEntries",
                 options = options,
-                errors = mapOf("400" to ClerkErrors::class.java, "422" to ClerkErrors::class.java)
+                errors = mapOf("400" to ClerkErrors::class.java, "422" to ClerkErrors::class.java),
             )
         )
     }
 
     /**
-     * Deletes a pending waitlist entry. Use the `waitlist_entry_id` path parameter to identify the entry to delete.
-     * Entries locked while a batch action is processing are unavailable for other actions.
+     * Deletes a pending waitlist entry. Use the `waitlist_entry_id` path parameter to identify the
+     * entry to delete. Entries locked while a batch action is processing are unavailable for other
+     * actions.
      *
      * Delete a pending waitlist entry.
      *
@@ -241,16 +271,19 @@ object WaitlistEntriesMethods {
     suspend fun deleteWaitlistEntry(
         clientConfig: ClientConfig,
         waitlistEntryId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedObject {
         return deleteWaitlistEntryWithRawResponse(clientConfig, waitlistEntryId, options).data
     }
 
-    /** [deleteWaitlistEntry], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteWaitlistEntry], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun deleteWaitlistEntryWithRawResponse(
         clientConfig: ClientConfig,
         waitlistEntryId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedObject> {
         return SdkClient.request<DeletedObject>(
             SdkClient.RequestSpec(
@@ -260,12 +293,13 @@ object WaitlistEntriesMethods {
                 config = clientConfig,
                 operationId = "deleteWaitlistEntry",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "409" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "409" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
@@ -274,25 +308,33 @@ object WaitlistEntriesMethods {
      * Send an invite to the email address in a waitlist entry.
      *
      * @param waitlistEntryId The ID of the waitlist entry to invite
-     * @param ignoreExisting Whether an invitation should be created if there is
-     *   already an existing invitation for this email address, or it's claimed by
-     *   another user.
+     * @param ignoreExisting Whether an invitation should be created if there is already an existing
+     *   invitation for this email address, or it's claimed by another user.
      */
     suspend fun inviteWaitlistEntry(
         clientConfig: ClientConfig,
         waitlistEntryId: String,
         ignoreExisting: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): WaitlistEntry {
-        return inviteWaitlistEntryWithRawResponse(clientConfig, waitlistEntryId, ignoreExisting, options).data
+        return inviteWaitlistEntryWithRawResponse(
+                clientConfig,
+                waitlistEntryId,
+                ignoreExisting,
+                options,
+            )
+            .data
     }
 
-    /** [inviteWaitlistEntry], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [inviteWaitlistEntry], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun inviteWaitlistEntryWithRawResponse(
         clientConfig: ClientConfig,
         waitlistEntryId: String,
         ignoreExisting: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<WaitlistEntry> {
         return SdkClient.request<WaitlistEntry>(
             SdkClient.RequestSpec(
@@ -304,19 +346,21 @@ object WaitlistEntriesMethods {
                 body = SdkClient.bodyMap("ignore_existing" to SdkClient.omitIfNull(ignoreExisting)),
                 operationId = "inviteWaitlistEntry",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "409" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "409" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Rejects a waitlist entry and returns the resulting entry. Use the `waitlist_entry_id` path parameter to identify
-     * the entry to reject. Entries locked while a batch action is processing are unavailable for other actions.
+     * Rejects a waitlist entry and returns the resulting entry. Use the `waitlist_entry_id` path
+     * parameter to identify the entry to reject. Entries locked while a batch action is processing
+     * are unavailable for other actions.
      *
      * Reject a waitlist entry.
      *
@@ -325,16 +369,19 @@ object WaitlistEntriesMethods {
     suspend fun rejectWaitlistEntry(
         clientConfig: ClientConfig,
         waitlistEntryId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): WaitlistEntry {
         return rejectWaitlistEntryWithRawResponse(clientConfig, waitlistEntryId, options).data
     }
 
-    /** [rejectWaitlistEntry], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [rejectWaitlistEntry], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun rejectWaitlistEntryWithRawResponse(
         clientConfig: ClientConfig,
         waitlistEntryId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<WaitlistEntry> {
         return SdkClient.request<WaitlistEntry>(
             SdkClient.RequestSpec(
@@ -345,14 +392,14 @@ object WaitlistEntriesMethods {
                 config = clientConfig,
                 operationId = "rejectWaitlistEntry",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "409" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "409" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
-
 }

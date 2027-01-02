@@ -15,24 +15,32 @@ internal object UsersDeleteUsersWeb3WalletOperation {
      * Delete the web3 wallet identification for a given user.
      *
      * @param userId The ID of the user that owns the web3 wallet
-     * @param web3WalletIdentificationId The ID of the web3 wallet identity to be
-     *   deleted
+     * @param web3WalletIdentificationId The ID of the web3 wallet identity to be deleted
      */
     suspend fun deleteUsersWeb3Wallet(
         clientConfig: ClientConfig,
         userId: String,
         web3WalletIdentificationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedObject {
-        return deleteUsersWeb3WalletWithRawResponse(clientConfig, userId, web3WalletIdentificationId, options).data
+        return deleteUsersWeb3WalletWithRawResponse(
+                clientConfig,
+                userId,
+                web3WalletIdentificationId,
+                options,
+            )
+            .data
     }
 
-    /** [deleteUsersWeb3Wallet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteUsersWeb3Wallet], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun deleteUsersWeb3WalletWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
         web3WalletIdentificationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedObject> {
         return SdkClient.request<DeletedObject>(
             SdkClient.RequestSpec(
@@ -42,12 +50,13 @@ internal object UsersDeleteUsersWeb3WalletOperation {
                 config = clientConfig,
                 operationId = "deleteUsersWeb3Wallet",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "500" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "500" to ClerkErrors::class.java,
+                    ),
             )
         )
     }

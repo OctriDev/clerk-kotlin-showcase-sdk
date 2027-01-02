@@ -15,73 +15,76 @@ import kotlinx.coroutines.flow.Flow
 
 class EnterpriseConnectionsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Returns the list of enterprise connections for the instance. Results can be paginated using the optional `limit`
-     * and `offset` query parameters.
+     * Returns the list of enterprise connections for the instance. Results can be paginated using
+     * the optional `limit` and `offset` query parameters.
      */
     suspend fun list(
         limit: Long? = null,
         offset: Long? = null,
         organizationId: String? = null,
         active: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EnterpriseConnections {
-        return dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods.listEnterpriseConnections(
-            clientConfig,
-            limit,
-            offset,
-            organizationId,
-            active,
-            options
-        )
+        return dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods
+            .listEnterpriseConnections(
+                clientConfig,
+                limit,
+                offset,
+                organizationId,
+                active,
+                options,
+            )
     }
 
     /**
-     * Returns the list of enterprise connections for the instance. Results can be paginated using the optional `limit`
-     * and `offset` query parameters.
+     * Returns the list of enterprise connections for the instance. Results can be paginated using
+     * the optional `limit` and `offset` query parameters.
      */
     fun listPaginated(
         limit: Long? = null,
         offset: Long? = null,
         organizationId: String? = null,
         active: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<EnterpriseConnection> {
-        return dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods.listEnterpriseConnectionsPaginated(
-            clientConfig,
-            limit,
-            offset,
-            organizationId,
-            active,
-            options
-        )
+        return dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods
+            .listEnterpriseConnectionsPaginated(
+                clientConfig,
+                limit,
+                offset,
+                organizationId,
+                active,
+                options,
+            )
     }
 
     /**
-     * Returns the list of enterprise connections for the instance. Results can be paginated using the optional `limit`
-     * and `offset` query parameters.
+     * Returns the list of enterprise connections for the instance. Results can be paginated using
+     * the optional `limit` and `offset` query parameters.
      */
     fun listPages(
         limit: Long? = null,
         offset: Long? = null,
         organizationId: String? = null,
         active: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<EnterpriseConnections, EnterpriseConnection>> {
-        return dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods.listEnterpriseConnectionsPages(
-            clientConfig,
-            limit,
-            offset,
-            organizationId,
-            active,
-            options
-        )
+        return dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods
+            .listEnterpriseConnectionsPages(
+                clientConfig,
+                limit,
+                offset,
+                organizationId,
+                active,
+                options,
+            )
     }
 
     /**
-     * Creates a new enterprise connection for an identity provider and associates it with one or more domains. Supply
-     * `name`, `provider`, and at least one valid fully qualified domain name in `domains`; choose `saml` or `oidc`
-     * settings to configure the connection for the selected provider. When `active` is true, provide IdP metadata in
-     * `saml` for SAML connections.
+     * Creates a new enterprise connection for an identity provider and associates it with one or
+     * more domains. Supply `name`, `provider`, and at least one valid fully qualified domain name
+     * in `domains`; choose `saml` or `oidc` settings to configure the connection for the selected
+     * provider. When `active` is true, provide IdP metadata in `saml` for SAML connections.
      *
      * Create a new enterprise connection.
      */
@@ -92,209 +95,21 @@ class EnterpriseConnectionsNamespace(private val clientConfig: ClientConfig) {
         organizationId: String? = null,
         allowOrganizationAccountLinking: Boolean? = null,
         active: Boolean? = null,
-        saml: dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods.CreateEnterpriseConnectionSaml? = null,
-        oidc: dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods.CreateEnterpriseConnectionOidc? = null,
-        customAttributes: List<dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods.CreateEnterpriseConnectionCustomAttributesItem>? =
+        saml:
+            dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods.CreateEnterpriseConnectionSaml? =
             null,
-        options: RequestOptions? = null
-    ): EnterpriseConnection {
-        return dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods.createEnterpriseConnection(
-            clientConfig,
-            name,
-            provider,
-            domains,
-            organizationId,
-            allowOrganizationAccountLinking,
-            active,
-            saml,
-            oidc,
-            customAttributes,
-            options
-        )
-    }
-
-    /**
-     * Fetches the enterprise connection whose ID matches the provided `enterprise_connection_id` in the path.
-     */
-    suspend fun get(enterpriseConnectionId: String, options: RequestOptions? = null): EnterpriseConnection {
-        return dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods.getEnterpriseConnection(
-            clientConfig,
-            enterpriseConnectionId,
-            options
-        )
-    }
-
-    /**
-     * Updates the enterprise connection whose ID matches the provided `enterprise_connection_id` in the path. When
-     * enabling the connection (setting `active` to true), any existing verified organization domains that match the
-     * connection's domains (e.g. used for enrollment modes like automatic invitation) may be deleted so the connection
-     * can be enabled.
-     */
-    suspend fun update(
-        enterpriseConnectionId: String,
-        name: String? = null,
-        domains: List<String>? = null,
-        active: Boolean? = null,
-        syncUserAttributes: Boolean? = null,
-        disableAdditionalIdentifications: Boolean? = null,
-        allowOrganizationAccountLinking: Boolean? = null,
-        organizationId: String? = null,
-        saml: dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods.UpdateEnterpriseConnectionSaml? = null,
-        oidc: dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods.UpdateEnterpriseConnectionOidc? = null,
-        customAttributes: List<dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods.UpdateEnterpriseConnectionCustomAttributesItem>? =
+        oidc:
+            dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods.CreateEnterpriseConnectionOidc? =
             null,
-        options: RequestOptions? = null
+        customAttributes:
+            List<
+                dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods.CreateEnterpriseConnectionCustomAttributesItem
+            >? =
+            null,
+        options: RequestOptions? = null,
     ): EnterpriseConnection {
-        return dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods.updateEnterpriseConnection(
-            clientConfig,
-            enterpriseConnectionId,
-            name,
-            domains,
-            active,
-            syncUserAttributes,
-            disableAdditionalIdentifications,
-            allowOrganizationAccountLinking,
-            organizationId,
-            saml,
-            oidc,
-            customAttributes,
-            options
-        )
-    }
-
-    /**
-     * Deletes the enterprise connection whose ID matches the provided `enterprise_connection_id` in the path.
-     */
-    suspend fun delete(enterpriseConnectionId: String, options: RequestOptions? = null): DeletedObject {
-        return dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods.deleteEnterpriseConnection(
-            clientConfig,
-            enterpriseConnectionId,
-            options
-        )
-    }
-
-    /**
-     * Returns a paginated list of SAML or OIDC debug test runs for an enterprise connection.
-     */
-    suspend fun listTestRuns(
-        enterpriseConnectionId: String,
-        status: List<ListEnterpriseConnectionTestRunsStatu>? = null,
-        limit: Long? = null,
-        offset: Long? = null,
-        options: RequestOptions? = null
-    ): EnterpriseConnectionTestRuns {
-        return dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods.listEnterpriseConnectionTestRuns(
-            clientConfig,
-            enterpriseConnectionId,
-            status,
-            limit,
-            offset,
-            options
-        )
-    }
-
-    /**
-     * Returns a paginated list of SAML or OIDC debug test runs for an enterprise connection.
-     */
-    fun listTestRunsPaginated(
-        enterpriseConnectionId: String,
-        status: List<ListEnterpriseConnectionTestRunsStatu>? = null,
-        limit: Long? = null,
-        offset: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<EnterpriseConnectionTestRun> {
-        return dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods.listEnterpriseConnectionTestRunsPaginated(
-            clientConfig,
-            enterpriseConnectionId,
-            status,
-            limit,
-            offset,
-            options
-        )
-    }
-
-    /**
-     * Returns a paginated list of SAML or OIDC debug test runs for an enterprise connection.
-     */
-    fun listTestRunsPages(
-        enterpriseConnectionId: String,
-        status: List<ListEnterpriseConnectionTestRunsStatu>? = null,
-        limit: Long? = null,
-        offset: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<EnterpriseConnectionTestRuns, EnterpriseConnectionTestRun>> {
-        return dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods.listEnterpriseConnectionTestRunsPages(
-            clientConfig,
-            enterpriseConnectionId,
-            status,
-            limit,
-            offset,
-            options
-        )
-    }
-
-    /**
-     * Returns a short-lived URL that starts the IdP test flow for this connection.
-     */
-    suspend fun createTestRun(
-        enterpriseConnectionId: String,
-        options: RequestOptions? = null
-    ): EnterpriseConnectionTestRunResponse {
-        return dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods.createEnterpriseConnectionTestRun(
-            clientConfig,
-            enterpriseConnectionId,
-            options
-        )
-    }
-
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
-    fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
-
-    /** The operations of [EnterpriseConnectionsNamespace], returning the [SdkResponse] envelope around each result. */
-    class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
-        /**
-         * Returns the list of enterprise connections for the instance. Results can be paginated using the optional
-         * `limit` and `offset` query parameters.
-         */
-        suspend fun list(
-            limit: Long? = null,
-            offset: Long? = null,
-            organizationId: String? = null,
-            active: Boolean? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<EnterpriseConnections> {
-            return dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods.listEnterpriseConnectionsWithRawResponse(
-                clientConfig,
-                limit,
-                offset,
-                organizationId,
-                active,
-                options
-            )
-        }
-
-        /**
-         * Creates a new enterprise connection for an identity provider and associates it with one or more domains.
-         * Supply `name`, `provider`, and at least one valid fully qualified domain name in `domains`; choose `saml` or
-         * `oidc` settings to configure the connection for the selected provider. When `active` is true, provide IdP
-         * metadata in `saml` for SAML connections.
-         *
-         * Create a new enterprise connection.
-         */
-        suspend fun create(
-            name: String,
-            provider: CreateEnterpriseConnectionProviderEnum,
-            domains: List<String>,
-            organizationId: String? = null,
-            allowOrganizationAccountLinking: Boolean? = null,
-            active: Boolean? = null,
-            saml: dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods.CreateEnterpriseConnectionSaml? = null,
-            oidc: dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods.CreateEnterpriseConnectionOidc? = null,
-            customAttributes: List<dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods.CreateEnterpriseConnectionCustomAttributesItem>? =
-                null,
-            options: RequestOptions? = null
-        ): SdkResponse<EnterpriseConnection> {
-            return dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods.createEnterpriseConnectionWithRawResponse(
+        return dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods
+            .createEnterpriseConnection(
                 clientConfig,
                 name,
                 provider,
@@ -305,46 +120,56 @@ class EnterpriseConnectionsNamespace(private val clientConfig: ClientConfig) {
                 saml,
                 oidc,
                 customAttributes,
-                options
+                options,
             )
-        }
+    }
 
-        /**
-         * Fetches the enterprise connection whose ID matches the provided `enterprise_connection_id` in the path.
-         */
-        suspend fun get(
-            enterpriseConnectionId: String,
-            options: RequestOptions? = null
-        ): SdkResponse<EnterpriseConnection> {
-            return dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods.getEnterpriseConnectionWithRawResponse(
+    /**
+     * Fetches the enterprise connection whose ID matches the provided `enterprise_connection_id` in
+     * the path.
+     */
+    suspend fun get(
+        enterpriseConnectionId: String,
+        options: RequestOptions? = null,
+    ): EnterpriseConnection {
+        return dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods
+            .getEnterpriseConnection(
                 clientConfig,
                 enterpriseConnectionId,
-                options
+                options,
             )
-        }
+    }
 
-        /**
-         * Updates the enterprise connection whose ID matches the provided `enterprise_connection_id` in the path. When
-         * enabling the connection (setting `active` to true), any existing verified organization domains that match the
-         * connection's domains (e.g. used for enrollment modes like automatic invitation) may be deleted so the
-         * connection can be enabled.
-         */
-        suspend fun update(
-            enterpriseConnectionId: String,
-            name: String? = null,
-            domains: List<String>? = null,
-            active: Boolean? = null,
-            syncUserAttributes: Boolean? = null,
-            disableAdditionalIdentifications: Boolean? = null,
-            allowOrganizationAccountLinking: Boolean? = null,
-            organizationId: String? = null,
-            saml: dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods.UpdateEnterpriseConnectionSaml? = null,
-            oidc: dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods.UpdateEnterpriseConnectionOidc? = null,
-            customAttributes: List<dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods.UpdateEnterpriseConnectionCustomAttributesItem>? =
-                null,
-            options: RequestOptions? = null
-        ): SdkResponse<EnterpriseConnection> {
-            return dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods.updateEnterpriseConnectionWithRawResponse(
+    /**
+     * Updates the enterprise connection whose ID matches the provided `enterprise_connection_id` in
+     * the path. When enabling the connection (setting `active` to true), any existing verified
+     * organization domains that match the connection's domains (e.g. used for enrollment modes like
+     * automatic invitation) may be deleted so the connection can be enabled.
+     */
+    suspend fun update(
+        enterpriseConnectionId: String,
+        name: String? = null,
+        domains: List<String>? = null,
+        active: Boolean? = null,
+        syncUserAttributes: Boolean? = null,
+        disableAdditionalIdentifications: Boolean? = null,
+        allowOrganizationAccountLinking: Boolean? = null,
+        organizationId: String? = null,
+        saml:
+            dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods.UpdateEnterpriseConnectionSaml? =
+            null,
+        oidc:
+            dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods.UpdateEnterpriseConnectionOidc? =
+            null,
+        customAttributes:
+            List<
+                dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods.UpdateEnterpriseConnectionCustomAttributesItem
+            >? =
+            null,
+        options: RequestOptions? = null,
+    ): EnterpriseConnection {
+        return dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods
+            .updateEnterpriseConnection(
                 clientConfig,
                 enterpriseConnectionId,
                 name,
@@ -357,22 +182,251 @@ class EnterpriseConnectionsNamespace(private val clientConfig: ClientConfig) {
                 saml,
                 oidc,
                 customAttributes,
-                options
+                options,
             )
+    }
+
+    /**
+     * Deletes the enterprise connection whose ID matches the provided `enterprise_connection_id` in
+     * the path.
+     */
+    suspend fun delete(
+        enterpriseConnectionId: String,
+        options: RequestOptions? = null,
+    ): DeletedObject {
+        return dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods
+            .deleteEnterpriseConnection(
+                clientConfig,
+                enterpriseConnectionId,
+                options,
+            )
+    }
+
+    /** Returns a paginated list of SAML or OIDC debug test runs for an enterprise connection. */
+    suspend fun listTestRuns(
+        enterpriseConnectionId: String,
+        status: List<ListEnterpriseConnectionTestRunsStatu>? = null,
+        limit: Long? = null,
+        offset: Long? = null,
+        options: RequestOptions? = null,
+    ): EnterpriseConnectionTestRuns {
+        return dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods
+            .listEnterpriseConnectionTestRuns(
+                clientConfig,
+                enterpriseConnectionId,
+                status,
+                limit,
+                offset,
+                options,
+            )
+    }
+
+    /** Returns a paginated list of SAML or OIDC debug test runs for an enterprise connection. */
+    fun listTestRunsPaginated(
+        enterpriseConnectionId: String,
+        status: List<ListEnterpriseConnectionTestRunsStatu>? = null,
+        limit: Long? = null,
+        offset: Long? = null,
+        options: RequestOptions? = null,
+    ): Flow<EnterpriseConnectionTestRun> {
+        return dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods
+            .listEnterpriseConnectionTestRunsPaginated(
+                clientConfig,
+                enterpriseConnectionId,
+                status,
+                limit,
+                offset,
+                options,
+            )
+    }
+
+    /** Returns a paginated list of SAML or OIDC debug test runs for an enterprise connection. */
+    fun listTestRunsPages(
+        enterpriseConnectionId: String,
+        status: List<ListEnterpriseConnectionTestRunsStatu>? = null,
+        limit: Long? = null,
+        offset: Long? = null,
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<EnterpriseConnectionTestRuns, EnterpriseConnectionTestRun>> {
+        return dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods
+            .listEnterpriseConnectionTestRunsPages(
+                clientConfig,
+                enterpriseConnectionId,
+                status,
+                limit,
+                offset,
+                options,
+            )
+    }
+
+    /** Returns a short-lived URL that starts the IdP test flow for this connection. */
+    suspend fun createTestRun(
+        enterpriseConnectionId: String,
+        options: RequestOptions? = null,
+    ): EnterpriseConnectionTestRunResponse {
+        return dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods
+            .createEnterpriseConnectionTestRun(
+                clientConfig,
+                enterpriseConnectionId,
+                options,
+            )
+    }
+
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
+    fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
+
+    /**
+     * The operations of [EnterpriseConnectionsNamespace], returning the [SdkResponse] envelope
+     * around each result.
+     */
+    class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
+        /**
+         * Returns the list of enterprise connections for the instance. Results can be paginated
+         * using the optional `limit` and `offset` query parameters.
+         */
+        suspend fun list(
+            limit: Long? = null,
+            offset: Long? = null,
+            organizationId: String? = null,
+            active: Boolean? = null,
+            options: RequestOptions? = null,
+        ): SdkResponse<EnterpriseConnections> {
+            return dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods
+                .listEnterpriseConnectionsWithRawResponse(
+                    clientConfig,
+                    limit,
+                    offset,
+                    organizationId,
+                    active,
+                    options,
+                )
         }
 
         /**
-         * Deletes the enterprise connection whose ID matches the provided `enterprise_connection_id` in the path.
+         * Creates a new enterprise connection for an identity provider and associates it with one
+         * or more domains. Supply `name`, `provider`, and at least one valid fully qualified domain
+         * name in `domains`; choose `saml` or `oidc` settings to configure the connection for the
+         * selected provider. When `active` is true, provide IdP metadata in `saml` for SAML
+         * connections.
+         *
+         * Create a new enterprise connection.
+         */
+        suspend fun create(
+            name: String,
+            provider: CreateEnterpriseConnectionProviderEnum,
+            domains: List<String>,
+            organizationId: String? = null,
+            allowOrganizationAccountLinking: Boolean? = null,
+            active: Boolean? = null,
+            saml:
+                dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods.CreateEnterpriseConnectionSaml? =
+                null,
+            oidc:
+                dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods.CreateEnterpriseConnectionOidc? =
+                null,
+            customAttributes:
+                List<
+                    dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods.CreateEnterpriseConnectionCustomAttributesItem
+                >? =
+                null,
+            options: RequestOptions? = null,
+        ): SdkResponse<EnterpriseConnection> {
+            return dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods
+                .createEnterpriseConnectionWithRawResponse(
+                    clientConfig,
+                    name,
+                    provider,
+                    domains,
+                    organizationId,
+                    allowOrganizationAccountLinking,
+                    active,
+                    saml,
+                    oidc,
+                    customAttributes,
+                    options,
+                )
+        }
+
+        /**
+         * Fetches the enterprise connection whose ID matches the provided
+         * `enterprise_connection_id` in the path.
+         */
+        suspend fun get(
+            enterpriseConnectionId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<EnterpriseConnection> {
+            return dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods
+                .getEnterpriseConnectionWithRawResponse(
+                    clientConfig,
+                    enterpriseConnectionId,
+                    options,
+                )
+        }
+
+        /**
+         * Updates the enterprise connection whose ID matches the provided
+         * `enterprise_connection_id` in the path. When enabling the connection (setting `active` to
+         * true), any existing verified organization domains that match the connection's domains
+         * (e.g. used for enrollment modes like automatic invitation) may be deleted so the
+         * connection can be enabled.
+         */
+        suspend fun update(
+            enterpriseConnectionId: String,
+            name: String? = null,
+            domains: List<String>? = null,
+            active: Boolean? = null,
+            syncUserAttributes: Boolean? = null,
+            disableAdditionalIdentifications: Boolean? = null,
+            allowOrganizationAccountLinking: Boolean? = null,
+            organizationId: String? = null,
+            saml:
+                dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods.UpdateEnterpriseConnectionSaml? =
+                null,
+            oidc:
+                dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods.UpdateEnterpriseConnectionOidc? =
+                null,
+            customAttributes:
+                List<
+                    dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods.UpdateEnterpriseConnectionCustomAttributesItem
+                >? =
+                null,
+            options: RequestOptions? = null,
+        ): SdkResponse<EnterpriseConnection> {
+            return dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods
+                .updateEnterpriseConnectionWithRawResponse(
+                    clientConfig,
+                    enterpriseConnectionId,
+                    name,
+                    domains,
+                    active,
+                    syncUserAttributes,
+                    disableAdditionalIdentifications,
+                    allowOrganizationAccountLinking,
+                    organizationId,
+                    saml,
+                    oidc,
+                    customAttributes,
+                    options,
+                )
+        }
+
+        /**
+         * Deletes the enterprise connection whose ID matches the provided
+         * `enterprise_connection_id` in the path.
          */
         suspend fun delete(
             enterpriseConnectionId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DeletedObject> {
-            return dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods.deleteEnterpriseConnectionWithRawResponse(
-                clientConfig,
-                enterpriseConnectionId,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods
+                .deleteEnterpriseConnectionWithRawResponse(
+                    clientConfig,
+                    enterpriseConnectionId,
+                    options,
+                )
         }
 
         /**
@@ -383,31 +437,30 @@ class EnterpriseConnectionsNamespace(private val clientConfig: ClientConfig) {
             status: List<ListEnterpriseConnectionTestRunsStatu>? = null,
             limit: Long? = null,
             offset: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<EnterpriseConnectionTestRuns> {
-            return dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods.listEnterpriseConnectionTestRunsWithRawResponse(
-                clientConfig,
-                enterpriseConnectionId,
-                status,
-                limit,
-                offset,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods
+                .listEnterpriseConnectionTestRunsWithRawResponse(
+                    clientConfig,
+                    enterpriseConnectionId,
+                    status,
+                    limit,
+                    offset,
+                    options,
+                )
         }
 
-        /**
-         * Returns a short-lived URL that starts the IdP test flow for this connection.
-         */
+        /** Returns a short-lived URL that starts the IdP test flow for this connection. */
         suspend fun createTestRun(
             enterpriseConnectionId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<EnterpriseConnectionTestRunResponse> {
-            return dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods.createEnterpriseConnectionTestRunWithRawResponse(
-                clientConfig,
-                enterpriseConnectionId,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.EnterpriseConnectionsMethods
+                .createEnterpriseConnectionTestRunWithRawResponse(
+                    clientConfig,
+                    enterpriseConnectionId,
+                    options,
+                )
         }
-
     }
 }

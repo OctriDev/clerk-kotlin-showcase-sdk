@@ -40,24 +40,16 @@ object M2mTokens {
         val revoked: Boolean,
         @get:JsonInclude @JsonProperty("revocation_reason") val revocationReason: String?,
         val expired: Boolean,
-        /**
-         * The timestamp for when the token will expire, in milliseconds
-         */
+        /** The timestamp for when the token will expire, in milliseconds */
         @get:JsonInclude val expiration: Double?,
-        /**
-         * The timestamp for when the token was last used, in milliseconds
-         */
+        /** The timestamp for when the token was last used, in milliseconds */
         @get:JsonInclude @JsonProperty("last_used_at") val lastUsedAt: Double?,
-        /**
-         * The timestamp for when the token was created, in milliseconds
-         */
+        /** The timestamp for when the token was created, in milliseconds */
         @JsonProperty("created_at") val createdAt: Double,
-        /**
-         * The timestamp for when the token was last updated, in milliseconds
-         */
+        /** The timestamp for when the token was last updated, in milliseconds */
         @JsonProperty("updated_at") val updatedAt: Double,
         val claims: Any? = null,
-        val scopes: List<String>? = null
+        val scopes: List<String>? = null,
     ) : SdkResource()
 
     data class GetM2MTokensResponseM2mTokensItem(
@@ -67,29 +59,21 @@ object M2mTokens {
         val revoked: Boolean,
         @get:JsonInclude @JsonProperty("revocation_reason") val revocationReason: String?,
         val expired: Boolean,
-        /**
-         * The timestamp for when the token will expire, in milliseconds
-         */
+        /** The timestamp for when the token will expire, in milliseconds */
         @get:JsonInclude val expiration: Double?,
-        /**
-         * The timestamp for when the token was last used, in milliseconds
-         */
+        /** The timestamp for when the token was last used, in milliseconds */
         @get:JsonInclude @JsonProperty("last_used_at") val lastUsedAt: Double?,
-        /**
-         * The timestamp for when the token was created, in milliseconds
-         */
+        /** The timestamp for when the token was created, in milliseconds */
         @JsonProperty("created_at") val createdAt: Double,
-        /**
-         * The timestamp for when the token was last updated, in milliseconds
-         */
+        /** The timestamp for when the token was last updated, in milliseconds */
         @JsonProperty("updated_at") val updatedAt: Double,
         val claims: Any? = null,
-        val scopes: List<String>? = null
+        val scopes: List<String>? = null,
     ) : SdkResource()
 
     data class GetM2MTokensResponse(
         @JsonProperty("m2m_tokens") val m2mTokens: List<GetM2MTokensResponseM2mTokensItem>,
-        @JsonProperty("total_count") val totalCount: Double
+        @JsonProperty("total_count") val totalCount: Double,
     ) : SdkResource()
 
     data class RevokeM2MTokenResponse(
@@ -99,24 +83,16 @@ object M2mTokens {
         val revoked: Boolean,
         @get:JsonInclude @JsonProperty("revocation_reason") val revocationReason: String?,
         val expired: Boolean,
-        /**
-         * The timestamp for when the token will expire, in milliseconds
-         */
+        /** The timestamp for when the token will expire, in milliseconds */
         @get:JsonInclude val expiration: Double?,
-        /**
-         * The timestamp for when the token was last used, in milliseconds
-         */
+        /** The timestamp for when the token was last used, in milliseconds */
         @get:JsonInclude @JsonProperty("last_used_at") val lastUsedAt: Double?,
-        /**
-         * The timestamp for when the token was created, in milliseconds
-         */
+        /** The timestamp for when the token was created, in milliseconds */
         @JsonProperty("created_at") val createdAt: Double,
-        /**
-         * The timestamp for when the token was last updated, in milliseconds
-         */
+        /** The timestamp for when the token was last updated, in milliseconds */
         @JsonProperty("updated_at") val updatedAt: Double,
         val claims: Any? = null,
-        val scopes: List<String>? = null
+        val scopes: List<String>? = null,
     ) : SdkResource()
 
     data class VerifyM2MTokenResponse(
@@ -126,40 +102,32 @@ object M2mTokens {
         val revoked: Boolean,
         @get:JsonInclude @JsonProperty("revocation_reason") val revocationReason: String?,
         val expired: Boolean,
-        /**
-         * The timestamp for when the token will expire, in milliseconds
-         */
+        /** The timestamp for when the token will expire, in milliseconds */
         @get:JsonInclude val expiration: Double?,
-        /**
-         * The timestamp for when the token was last used, in milliseconds
-         */
+        /** The timestamp for when the token was last used, in milliseconds */
         @get:JsonInclude @JsonProperty("last_used_at") val lastUsedAt: Double?,
-        /**
-         * The timestamp for when the token was created, in milliseconds
-         */
+        /** The timestamp for when the token was created, in milliseconds */
         @JsonProperty("created_at") val createdAt: Double,
-        /**
-         * The timestamp for when the token was last updated, in milliseconds
-         */
+        /** The timestamp for when the token was last updated, in milliseconds */
         @JsonProperty("updated_at") val updatedAt: Double,
         val claims: Any? = null,
-        val scopes: List<String>? = null
+        val scopes: List<String>? = null,
     ) : SdkResource()
 
     /**
-     * Creates a new M2M token for the machine associated with the Machine Secret Key used to authenticate the request.
-     * Use `token_format` to choose opaque or JWT format and `seconds_until_expiration` to set the token lifetime. Set
-     * `min_remaining_ttl_seconds` to reuse an eligible existing opaque token instead of minting a new one.
+     * Creates a new M2M token for the machine associated with the Machine Secret Key used to
+     * authenticate the request. Use `token_format` to choose opaque or JWT format and
+     * `seconds_until_expiration` to set the token lifetime. Set `min_remaining_ttl_seconds` to
+     * reuse an eligible existing opaque token instead of minting a new one.
      *
      * Creates a new M2M Token. Must be authenticated via a Machine Secret Key.
      *
-     * @param minRemainingTtlSeconds Enables server-side token reuse for
-     *   opaque-format tokens. When set, if a non-revoked, non-expired M2M token
-     *   already exists for this machine with identical `claims` and `scopes` and at
-     *   least this many seconds of remaining lifetime, that existing token is returned
-     *   and no new token is minted. Use this when caching tokens in application memory
-     *   across requests is impractical — for example, in serverless functions,
-     *   short-lived job workers, or autoscaling containers that churn…
+     * @param minRemainingTtlSeconds Enables server-side token reuse for opaque-format tokens. When
+     *   set, if a non-revoked, non-expired M2M token already exists for this machine with identical
+     *   `claims` and `scopes` and at least this many seconds of remaining lifetime, that existing
+     *   token is returned and no new token is minted. Use this when caching tokens in application
+     *   memory across requests is impractical — for example, in serverless functions, short-lived
+     *   job workers, or autoscaling containers that churn…
      */
     suspend fun createM2mToken(
         clientConfig: ClientConfig,
@@ -167,32 +135,36 @@ object M2mTokens {
         secondsUntilExpiration: Double? = null,
         claims: Any? = null,
         minRemainingTtlSeconds: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateM2MTokenResponse {
         return createM2mTokenWithRawResponse(
-            clientConfig,
-            tokenFormat,
-            secondsUntilExpiration,
-            claims,
-            minRemainingTtlSeconds,
-            options
-        ).data
+                clientConfig,
+                tokenFormat,
+                secondsUntilExpiration,
+                claims,
+                minRemainingTtlSeconds,
+                options,
+            )
+            .data
     }
 
-    /** [createM2mToken], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createM2mToken], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun createM2mTokenWithRawResponse(
         clientConfig: ClientConfig,
         tokenFormat: CreateM2MTokenTokenFormatEnum? = null,
         secondsUntilExpiration: Double? = null,
         claims: Any? = null,
         minRemainingTtlSeconds: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateM2MTokenResponse> {
         if (secondsUntilExpiration != null) {
             Validation.validateRange(
                 "seconds_until_expiration",
                 secondsUntilExpiration,
-                Validation.RangeOpts(exclusiveMin = 0.0)
+                Validation.RangeOpts(exclusiveMin = 0.0),
             )
         }
 
@@ -200,7 +172,7 @@ object M2mTokens {
             Validation.validateRange(
                 "min_remaining_ttl_seconds",
                 minRemainingTtlSeconds,
-                Validation.RangeOpts(min = 0.0)
+                Validation.RangeOpts(min = 0.0),
             )
         }
 
@@ -209,34 +181,36 @@ object M2mTokens {
                 "POST",
                 "/m2m_tokens",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "token_format" to SdkClient.omitIfNull(tokenFormat),
-                    "seconds_until_expiration" to
-                            SdkClient.omitIfNull(secondsUntilExpiration),
-                            "claims" to SdkClient.omitIfNull(claims),
-                            "min_remaining_ttl_seconds" to
-                            SdkClient.omitIfNull(minRemainingTtlSeconds)),
+                body =
+                    SdkClient.bodyMap(
+                        "token_format" to SdkClient.omitIfNull(tokenFormat),
+                        "seconds_until_expiration" to SdkClient.omitIfNull(secondsUntilExpiration),
+                        "claims" to SdkClient.omitIfNull(claims),
+                        "min_remaining_ttl_seconds" to SdkClient.omitIfNull(minRemainingTtlSeconds),
+                    ),
                 operationId = "createM2mToken",
                 options = options,
-                errors = mapOf(
-                    "400" to CreateM2MTokenBadRequestError::class.java,
-                    "409" to CreateM2MTokenConflictError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to CreateM2MTokenBadRequestError::class.java,
+                        "409" to CreateM2MTokenConflictError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists stored opaque-format M2M tokens for a specific machine; stateless JWT-format tokens are not included. Use
-     * `revoked` and `expired` to filter the results, and `limit` and `offset` to control pagination. Authenticate with
-     * a Machine Secret Key to retrieve tokens for its machine, or a Clerk Secret Key to retrieve tokens for any machine
-     * in the instance.
+     * Lists stored opaque-format M2M tokens for a specific machine; stateless JWT-format tokens are
+     * not included. Use `revoked` and `expired` to filter the results, and `limit` and `offset` to
+     * control pagination. Authenticate with a Machine Secret Key to retrieve tokens for its
+     * machine, or a Clerk Secret Key to retrieve tokens for any machine in the instance.
      *
-     * Fetches M2M tokens for a specific machine. Only tokens created with the opaque token format are returned by this
-     * endpoint. JWT-format M2M tokens are stateless and are not stored. This endpoint can be authenticated by either a
-     * Machine Secret Key or by a Clerk Secret Key. - When fetching M2M tokens with a Machine Secret Key, only tokens
-     * associated with the authenticated machine can be retrieved. - When fetching M2M tokens with a Clerk Secret Key,
-     * tokens for any machine in the…
+     * Fetches M2M tokens for a specific machine. Only tokens created with the opaque token format
+     * are returned by this endpoint. JWT-format M2M tokens are stateless and are not stored. This
+     * endpoint can be authenticated by either a Machine Secret Key or by a Clerk Secret Key. - When
+     * fetching M2M tokens with a Machine Secret Key, only tokens associated with the authenticated
+     * machine can be retrieved. - When fetching M2M tokens with a Clerk Secret Key, tokens for any
+     * machine in the…
      */
     suspend fun getM2mTokens(
         clientConfig: ClientConfig,
@@ -245,12 +219,24 @@ object M2mTokens {
         expired: Boolean? = null,
         limit: Double? = null,
         offset: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetM2MTokensResponse {
-        return getM2mTokensWithRawResponse(clientConfig, subject, revoked, expired, limit, offset, options).data
+        return getM2mTokensWithRawResponse(
+                clientConfig,
+                subject,
+                revoked,
+                expired,
+                limit,
+                offset,
+                options,
+            )
+            .data
     }
 
-    /** [getM2mTokens], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getM2mTokens], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getM2mTokensWithRawResponse(
         clientConfig: ClientConfig,
         subject: String,
@@ -258,7 +244,7 @@ object M2mTokens {
         expired: Boolean? = null,
         limit: Double? = null,
         offset: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetM2MTokensResponse> {
         Validation.validatePattern("subject", subject, "^mch_\\w{27}$")
 
@@ -275,35 +261,38 @@ object M2mTokens {
                 "GET",
                 "/m2m_tokens",
                 config = clientConfig,
-                query = mapOf(
-                    "subject" to SdkClient.queryValue(subject),
-                    "revoked" to SdkClient.queryValue(revoked),
-                    "expired" to SdkClient.queryValue(expired),
-                    "limit" to SdkClient.queryValue(limit),
-                    "offset" to SdkClient.queryValue(offset)
-                ),
+                query =
+                    mapOf(
+                        "subject" to SdkClient.queryValue(subject),
+                        "revoked" to SdkClient.queryValue(revoked),
+                        "expired" to SdkClient.queryValue(expired),
+                        "limit" to SdkClient.queryValue(limit),
+                        "offset" to SdkClient.queryValue(offset),
+                    ),
                 operationId = "getM2mTokens",
                 options = options,
-                errors = mapOf(
-                    "400" to GetM2MTokensBadRequestError::class.java,
-                    "403" to GetM2MTokensPermissionDeniedError::class.java,
-                    "404" to GetM2MTokensNotFoundError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to GetM2MTokensBadRequestError::class.java,
+                        "403" to GetM2MTokensPermissionDeniedError::class.java,
+                        "404" to GetM2MTokensNotFoundError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists stored opaque-format M2M tokens for a specific machine; stateless JWT-format tokens are not included. Use
-     * `revoked` and `expired` to filter the results, and `limit` and `offset` to control pagination. Authenticate with
-     * a Machine Secret Key to retrieve tokens for its machine, or a Clerk Secret Key to retrieve tokens for any machine
-     * in the instance.
+     * Lists stored opaque-format M2M tokens for a specific machine; stateless JWT-format tokens are
+     * not included. Use `revoked` and `expired` to filter the results, and `limit` and `offset` to
+     * control pagination. Authenticate with a Machine Secret Key to retrieve tokens for its
+     * machine, or a Clerk Secret Key to retrieve tokens for any machine in the instance.
      *
-     * Fetches M2M tokens for a specific machine. Only tokens created with the opaque token format are returned by this
-     * endpoint. JWT-format M2M tokens are stateless and are not stored. This endpoint can be authenticated by either a
-     * Machine Secret Key or by a Clerk Secret Key. - When fetching M2M tokens with a Machine Secret Key, only tokens
-     * associated with the authenticated machine can be retrieved. - When fetching M2M tokens with a Clerk Secret Key,
-     * tokens for any machine in the…
+     * Fetches M2M tokens for a specific machine. Only tokens created with the opaque token format
+     * are returned by this endpoint. JWT-format M2M tokens are stateless and are not stored. This
+     * endpoint can be authenticated by either a Machine Secret Key or by a Clerk Secret Key. - When
+     * fetching M2M tokens with a Machine Secret Key, only tokens associated with the authenticated
+     * machine can be retrieved. - When fetching M2M tokens with a Clerk Secret Key, tokens for any
+     * machine in the…
      */
     fun getM2mTokensPaginated(
         clientConfig: ClientConfig,
@@ -312,7 +301,7 @@ object M2mTokens {
         expired: Boolean? = null,
         limit: Double? = null,
         offset: Double? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<GetM2MTokensResponseM2mTokensItem> =
         sdkItems(getM2mTokensPages(clientConfig, subject, revoked, expired, limit, offset, options))
 
@@ -324,42 +313,57 @@ object M2mTokens {
         expired: Boolean? = null,
         limit: Double? = null,
         offset: Double? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<GetM2MTokensResponse, GetM2MTokensResponseM2mTokensItem>> = sdkPages(offset?.toLong()) { position ->
-        val count = position ?: 0L
-        val answer = getM2mTokens(clientConfig, subject, revoked, expired, limit, count.toDouble(), options)
-        val found = answer.m2mTokens.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + found.size).takeIf { it < answer.totalCount.toLong() }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<GetM2MTokensResponse, GetM2MTokensResponseM2mTokensItem>> =
+        sdkPages(offset?.toLong()) { position ->
+            val count = position ?: 0L
+            val answer =
+                getM2mTokens(
+                    clientConfig,
+                    subject,
+                    revoked,
+                    expired,
+                    limit,
+                    count.toDouble(),
+                    options,
+                )
+            val found = answer.m2mTokens.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + found.size).takeIf { it < answer.totalCount.toLong() }
+            Triple(answer, found, next)
+        }
 
     /**
-     * Revokes a stored opaque-format M2M token. Use `m2m_token_id` to identify the token and optionally provide a
-     * `revocation_reason`. JWT-format M2M tokens are stateless and cannot be revoked; a Machine Secret Key can revoke
-     * only tokens managed by its machine, while a Clerk Secret Key can revoke any token in the instance.
+     * Revokes a stored opaque-format M2M token. Use `m2m_token_id` to identify the token and
+     * optionally provide a `revocation_reason`. JWT-format M2M tokens are stateless and cannot be
+     * revoked; a Machine Secret Key can revoke only tokens managed by its machine, while a Clerk
+     * Secret Key can revoke any token in the instance.
      *
-     * Revokes a M2M Token. This endpoint only revokes stored opaque-format M2M tokens. JWT-format M2M tokens are
-     * stateless and cannot be revoked. This endpoint can be authenticated by either a Machine Secret Key or by a Clerk
-     * Secret Key. - When revoking a M2M Token with a Machine Secret Key, the token must managed by the Machine
-     * associated with the Machine Secret Key. - When revoking a M2M Token with a Clerk Secret Key, any token on the
-     * Instance can be revoked.
+     * Revokes a M2M Token. This endpoint only revokes stored opaque-format M2M tokens. JWT-format
+     * M2M tokens are stateless and cannot be revoked. This endpoint can be authenticated by either
+     * a Machine Secret Key or by a Clerk Secret Key. - When revoking a M2M Token with a Machine
+     * Secret Key, the token must managed by the Machine associated with the Machine Secret Key. -
+     * When revoking a M2M Token with a Clerk Secret Key, any token on the Instance can be revoked.
      */
     suspend fun revokeM2mToken(
         clientConfig: ClientConfig,
         m2mTokenId: String,
         revocationReason: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RevokeM2MTokenResponse {
-        return revokeM2mTokenWithRawResponse(clientConfig, m2mTokenId, revocationReason, options).data
+        return revokeM2mTokenWithRawResponse(clientConfig, m2mTokenId, revocationReason, options)
+            .data
     }
 
-    /** [revokeM2mToken], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [revokeM2mToken], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun revokeM2mTokenWithRawResponse(
         clientConfig: ClientConfig,
         m2mTokenId: String,
         revocationReason: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RevokeM2MTokenResponse> {
         Validation.validatePattern("m2m_token_id", m2mTokenId, "^mt_[0-9A-Fa-f]{32}$")
 
@@ -369,41 +373,47 @@ object M2mTokens {
                 "/m2m_tokens/${SdkClient.encodePathSegment(m2mTokenId, name = "m2m_token_id")}" +
                     "/revoke",
                 config = clientConfig,
-                body = SdkClient.bodyMap("revocation_reason" to
-                        SdkClient.omitIfNull(revocationReason)),
+                body =
+                    SdkClient.bodyMap(
+                        "revocation_reason" to SdkClient.omitIfNull(revocationReason)
+                    ),
                 operationId = "revokeM2mToken",
                 options = options,
-                errors = mapOf(
-                    "400" to RevokeM2MTokenBadRequestError::class.java,
-                    "404" to RevokeM2MTokenNotFoundError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to RevokeM2MTokenBadRequestError::class.java,
+                        "404" to RevokeM2MTokenNotFoundError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Verifies an M2M token and returns its token details when valid. Supply the token in the `token` field. A Machine
-     * Secret Key can verify a token only when it grants access to that machine, while a Clerk Secret Key can verify any
-     * token in the instance.
+     * Verifies an M2M token and returns its token details when valid. Supply the token in the
+     * `token` field. A Machine Secret Key can verify a token only when it grants access to that
+     * machine, while a Clerk Secret Key can verify any token in the instance.
      *
-     * Verifies a M2M Token. This endpoint can be authenticated by either a Machine Secret Key or by a Clerk Secret Key. -
-     * When verifying a M2M Token with a Machine Secret Key, the token must be granted access to the Machine associated
-     * with the Machine Secret Key. - When verifying a M2M Token with a Clerk Secret Key, any token on the Instance can
-     * be verified.
+     * Verifies a M2M Token. This endpoint can be authenticated by either a Machine Secret Key or by
+     * a Clerk Secret Key. - When verifying a M2M Token with a Machine Secret Key, the token must be
+     * granted access to the Machine associated with the Machine Secret Key. - When verifying a M2M
+     * Token with a Clerk Secret Key, any token on the Instance can be verified.
      */
     suspend fun verifyM2mToken(
         clientConfig: ClientConfig,
         token: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VerifyM2MTokenResponse {
         return verifyM2mTokenWithRawResponse(clientConfig, token, options).data
     }
 
-    /** [verifyM2mToken], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [verifyM2mToken], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun verifyM2mTokenWithRawResponse(
         clientConfig: ClientConfig,
         token: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VerifyM2MTokenResponse> {
         return SdkClient.request<VerifyM2MTokenResponse>(
             SdkClient.RequestSpec(
@@ -413,12 +423,12 @@ object M2mTokens {
                 body = SdkClient.bodyMap("token" to token),
                 operationId = "verifyM2mToken",
                 options = options,
-                errors = mapOf(
-                    "400" to VerifyM2MTokenBadRequestError::class.java,
-                    "404" to VerifyM2MTokenNotFoundError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to VerifyM2MTokenBadRequestError::class.java,
+                        "404" to VerifyM2MTokenNotFoundError::class.java,
+                    ),
             )
         )
     }
-
 }

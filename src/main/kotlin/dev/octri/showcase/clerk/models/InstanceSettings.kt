@@ -9,30 +9,27 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.clerk.SdkResource
 
 data class InstanceSettings(
-    /**
-     * String representing the object's type. Objects of the same type share the same value.
-     */
+    /** String representing the object's type. Objects of the same type share the same value. */
     @JsonProperty("object") val `object`: InstanceSettingsObjectEnum? = null,
     val id: String? = null,
     @JsonProperty("restricted_to_allowlist") val restrictedToAllowlist: Boolean? = null,
     @JsonProperty("from_email_address") val fromEmailAddress: String? = null,
     @JsonProperty("progressive_sign_up") val progressiveSignUp: Boolean? = null,
     /**
-     * Deprecated. This setting is retired and no longer affects email delivery; all email is sent through the
-     * instance's configured email sending domain. The field is preserved for API compatibility only and will be removed
-     * in a future version.
+     * Deprecated. This setting is retired and no longer affects email delivery; all email is sent
+     * through the instance's configured email sending domain. The field is preserved for API
+     * compatibility only and will be removed in a future version.
      */
-    @JsonProperty("enhanced_email_deliverability") val enhancedEmailDeliverability: Boolean? = null
+    @JsonProperty("enhanced_email_deliverability") val enhancedEmailDeliverability: Boolean? = null,
 ) : SdkResource()
 
-/**
- * String representing the object's type. Objects of the same type share the same value.
- */
-class InstanceSettingsObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is InstanceSettingsObjectEnum && value == other.value
+/** String representing the object's type. Objects of the same type share the same value. */
+class InstanceSettingsObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is InstanceSettingsObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -40,6 +37,7 @@ class InstanceSettingsObjectEnum private constructor(
         @JvmField val INSTANCE_SETTINGS = InstanceSettingsObjectEnum("instance_settings")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = InstanceSettingsObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = InstanceSettingsObjectEnum(value)
     }
 }

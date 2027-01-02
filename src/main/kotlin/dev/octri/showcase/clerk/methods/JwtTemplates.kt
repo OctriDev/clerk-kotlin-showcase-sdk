@@ -19,33 +19,36 @@ import kotlinx.coroutines.flow.Flow
 object JwtTemplates {
 
     /**
-     * Lists JWT templates, with an option to return paginated or unpaginated results. Use `limit` and `offset` to
-     * control the number of templates returned and the starting position.
+     * Lists JWT templates, with an option to return paginated or unpaginated results. Use `limit`
+     * and `offset` to control the number of templates returned and the starting position.
      *
-     * @param paginated Whether to paginate the results. If true, the results will be
-     *   paginated. If false, the results will not be paginated.
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
+     * @param paginated Whether to paginate the results. If true, the results will be paginated. If
+     *   false, the results will not be paginated.
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
      */
     suspend fun listJwtTemplates(
         clientConfig: ClientConfig,
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<JWTTemplate> {
         return listJwtTemplatesWithRawResponse(clientConfig, paginated, limit, offset, options).data
     }
 
-    /** [listJwtTemplates], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listJwtTemplates], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun listJwtTemplatesWithRawResponse(
         clientConfig: ClientConfig,
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<JWTTemplate>> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 500.0))
@@ -60,34 +63,35 @@ object JwtTemplates {
                 "GET",
                 "/jwt_templates",
                 config = clientConfig,
-                query = mapOf(
-                    "paginated" to SdkClient.queryValue(paginated),
-                    "limit" to SdkClient.queryValue(limit),
-                    "offset" to SdkClient.queryValue(offset)
-                ),
+                query =
+                    mapOf(
+                        "paginated" to SdkClient.queryValue(paginated),
+                        "limit" to SdkClient.queryValue(limit),
+                        "offset" to SdkClient.queryValue(offset),
+                    ),
                 operationId = "listJwtTemplates",
-                options = options
+                options = options,
             )
         )
     }
 
     /**
-     * Lists JWT templates, with an option to return paginated or unpaginated results. Use `limit` and `offset` to
-     * control the number of templates returned and the starting position.
+     * Lists JWT templates, with an option to return paginated or unpaginated results. Use `limit`
+     * and `offset` to control the number of templates returned and the starting position.
      *
-     * @param paginated Whether to paginate the results. If true, the results will be
-     *   paginated. If false, the results will not be paginated.
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
+     * @param paginated Whether to paginate the results. If true, the results will be paginated. If
+     *   false, the results will not be paginated.
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
      */
     fun listJwtTemplatesPaginated(
         clientConfig: ClientConfig,
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<JWTTemplate> =
         sdkItems(listJwtTemplatesPages(clientConfig, paginated, limit, offset, options))
 
@@ -97,20 +101,22 @@ object JwtTemplates {
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<JWTTemplate>, JWTTemplate>> = sdkPages(offset) { position ->
-        val count = position ?: 0L
-        val found = listJwtTemplates(clientConfig, paginated, limit, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val isLast = limit != null && limit <= 500 && found.size < limit
-        val next: Long? = if (isLast) null else count + found.size
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<JWTTemplate>, JWTTemplate>> =
+        sdkPages(offset) { position ->
+            val count = position ?: 0L
+            val found = listJwtTemplates(clientConfig, paginated, limit, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val isLast = limit != null && limit <= 500 && found.size < limit
+            val next: Long? = if (isLast) null else count + found.size
+            Triple(found, found, next)
+        }
 
     /**
-     * Creates a JWT template with the supplied name and claims. Include `name` and `claims`; set `lifetime` and
-     * `allowed_clock_skew` within their permitted ranges, and provide a signing algorithm and key when
-     * `custom_signing_key` is true. The response returns the created template.
+     * Creates a JWT template with the supplied name and claims. Include `name` and `claims`; set
+     * `lifetime` and `allowed_clock_skew` within their permitted ranges, and provide a signing
+     * algorithm and key when `custom_signing_key` is true. The response returns the created
+     * template.
      *
      * Create a new JWT template
      *
@@ -118,12 +124,12 @@ object JwtTemplates {
      * @param claims JWT template claims in JSON format
      * @param lifetime JWT lifetime
      * @param allowedClockSkew JWT allowed clock skew
-     * @param customSigningKey Whether a custom signing key/algorithm is also
-     *   provided for this template
-     * @param signingAlgorithm The custom signing algorithm to use when minting JWTs.
-     *   Required if `custom_signing_key` is `true`.
-     * @param signingKey The custom signing private key to use when minting JWTs.
-     *   Required if `custom_signing_key` is `true`.
+     * @param customSigningKey Whether a custom signing key/algorithm is also provided for this
+     *   template
+     * @param signingAlgorithm The custom signing algorithm to use when minting JWTs. Required if
+     *   `custom_signing_key` is `true`.
+     * @param signingKey The custom signing private key to use when minting JWTs. Required if
+     *   `custom_signing_key` is `true`.
      */
     suspend fun createJwtTemplate(
         clientConfig: ClientConfig,
@@ -134,22 +140,26 @@ object JwtTemplates {
         customSigningKey: Boolean? = null,
         signingAlgorithm: String? = null,
         signingKey: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): JWTTemplate {
         return createJwtTemplateWithRawResponse(
-            clientConfig,
-            name,
-            claims,
-            lifetime,
-            allowedClockSkew,
-            customSigningKey,
-            signingAlgorithm,
-            signingKey,
-            options
-        ).data
+                clientConfig,
+                name,
+                claims,
+                lifetime,
+                allowedClockSkew,
+                customSigningKey,
+                signingAlgorithm,
+                signingKey,
+                options,
+            )
+            .data
     }
 
-    /** [createJwtTemplate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createJwtTemplate], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun createJwtTemplateWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
@@ -159,17 +169,21 @@ object JwtTemplates {
         customSigningKey: Boolean? = null,
         signingAlgorithm: String? = null,
         signingKey: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<JWTTemplate> {
         if (lifetime != null) {
-            Validation.validateRange("lifetime", lifetime, Validation.RangeOpts(min = 30.0, max = 315360000.0))
+            Validation.validateRange(
+                "lifetime",
+                lifetime,
+                Validation.RangeOpts(min = 30.0, max = 315360000.0),
+            )
         }
 
         if (allowedClockSkew != null) {
             Validation.validateRange(
                 "allowed_clock_skew",
                 allowedClockSkew,
-                Validation.RangeOpts(min = 0.0, max = 300.0)
+                Validation.RangeOpts(min = 0.0, max = 300.0),
             )
         }
 
@@ -178,28 +192,31 @@ object JwtTemplates {
                 "POST",
                 "/jwt_templates",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "claims" to claims,
-                    "lifetime" to SdkClient.omitIfNull(lifetime),
-                    "allowed_clock_skew" to
-                            SdkClient.omitIfNull(allowedClockSkew), "custom_signing_key" to
-                            SdkClient.omitIfNull(customSigningKey), "signing_algorithm" to
-                            SdkClient.omitIfNull(signingAlgorithm), "signing_key" to SdkClient.omitIfNull(signingKey)),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "claims" to claims,
+                        "lifetime" to SdkClient.omitIfNull(lifetime),
+                        "allowed_clock_skew" to SdkClient.omitIfNull(allowedClockSkew),
+                        "custom_signing_key" to SdkClient.omitIfNull(customSigningKey),
+                        "signing_algorithm" to SdkClient.omitIfNull(signingAlgorithm),
+                        "signing_key" to SdkClient.omitIfNull(signingKey),
+                    ),
                 operationId = "createJwtTemplate",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "402" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "402" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Retrieves the details of a JWT template by its identifier. Use `template_id` to select the template whose claims,
-     * lifetime, and signing configuration you need.
+     * Retrieves the details of a JWT template by its identifier. Use `template_id` to select the
+     * template whose claims, lifetime, and signing configuration you need.
      *
      * Retrieve the details of a given JWT template
      *
@@ -208,16 +225,19 @@ object JwtTemplates {
     suspend fun getJwtTemplate(
         clientConfig: ClientConfig,
         templateId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): JWTTemplate {
         return getJwtTemplateWithRawResponse(clientConfig, templateId, options).data
     }
 
-    /** [getJwtTemplate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getJwtTemplate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getJwtTemplateWithRawResponse(
         clientConfig: ClientConfig,
         templateId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<JWTTemplate> {
         return SdkClient.request<JWTTemplate>(
             SdkClient.RequestSpec(
@@ -226,15 +246,15 @@ object JwtTemplates {
                 config = clientConfig,
                 operationId = "getJwtTemplate",
                 options = options,
-                errors = mapOf("404" to ClerkErrors::class.java)
+                errors = mapOf("404" to ClerkErrors::class.java),
             )
         )
     }
 
     /**
      * Updates an existing JWT template's configuration. Include `name` and `claims`; `lifetime` and
-     * `allowed_clock_skew` must fall within their permitted ranges, and custom signing details are required when
-     * `custom_signing_key` is true. The response returns the updated template.
+     * `allowed_clock_skew` must fall within their permitted ranges, and custom signing details are
+     * required when `custom_signing_key` is true. The response returns the updated template.
      *
      * Updates an existing JWT template
      *
@@ -243,12 +263,12 @@ object JwtTemplates {
      * @param claims JWT template claims in JSON format
      * @param lifetime JWT lifetime
      * @param allowedClockSkew JWT allowed clock skew
-     * @param customSigningKey Whether a custom signing key/algorithm is also
-     *   provided for this template
-     * @param signingAlgorithm The custom signing algorithm to use when minting JWTs.
-     *   Required if `custom_signing_key` is `true`.
-     * @param signingKey The custom signing private key to use when minting JWTs.
-     *   Required if `custom_signing_key` is `true`.
+     * @param customSigningKey Whether a custom signing key/algorithm is also provided for this
+     *   template
+     * @param signingAlgorithm The custom signing algorithm to use when minting JWTs. Required if
+     *   `custom_signing_key` is `true`.
+     * @param signingKey The custom signing private key to use when minting JWTs. Required if
+     *   `custom_signing_key` is `true`.
      */
     suspend fun updateJwtTemplate(
         clientConfig: ClientConfig,
@@ -260,23 +280,27 @@ object JwtTemplates {
         customSigningKey: Boolean? = null,
         signingAlgorithm: String? = null,
         signingKey: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): JWTTemplate {
         return updateJwtTemplateWithRawResponse(
-            clientConfig,
-            templateId,
-            name,
-            claims,
-            lifetime,
-            allowedClockSkew,
-            customSigningKey,
-            signingAlgorithm,
-            signingKey,
-            options
-        ).data
+                clientConfig,
+                templateId,
+                name,
+                claims,
+                lifetime,
+                allowedClockSkew,
+                customSigningKey,
+                signingAlgorithm,
+                signingKey,
+                options,
+            )
+            .data
     }
 
-    /** [updateJwtTemplate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateJwtTemplate], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun updateJwtTemplateWithRawResponse(
         clientConfig: ClientConfig,
         templateId: String,
@@ -287,17 +311,21 @@ object JwtTemplates {
         customSigningKey: Boolean? = null,
         signingAlgorithm: String? = null,
         signingKey: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<JWTTemplate> {
         if (lifetime != null) {
-            Validation.validateRange("lifetime", lifetime, Validation.RangeOpts(min = 30.0, max = 315360000.0))
+            Validation.validateRange(
+                "lifetime",
+                lifetime,
+                Validation.RangeOpts(min = 30.0, max = 315360000.0),
+            )
         }
 
         if (allowedClockSkew != null) {
             Validation.validateRange(
                 "allowed_clock_skew",
                 allowedClockSkew,
-                Validation.RangeOpts(min = 0.0, max = 300.0)
+                Validation.RangeOpts(min = 0.0, max = 300.0),
             )
         }
 
@@ -306,44 +334,50 @@ object JwtTemplates {
                 "PATCH",
                 "/jwt_templates/${SdkClient.encodePathSegment(templateId, name = "template_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "claims" to claims,
-                    "lifetime" to SdkClient.omitIfNull(lifetime),
-                    "allowed_clock_skew" to
-                            SdkClient.omitIfNull(allowedClockSkew), "custom_signing_key" to
-                            SdkClient.omitIfNull(customSigningKey), "signing_algorithm" to
-                            SdkClient.omitIfNull(signingAlgorithm), "signing_key" to SdkClient.omitIfNull(signingKey)),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "claims" to claims,
+                        "lifetime" to SdkClient.omitIfNull(lifetime),
+                        "allowed_clock_skew" to SdkClient.omitIfNull(allowedClockSkew),
+                        "custom_signing_key" to SdkClient.omitIfNull(customSigningKey),
+                        "signing_algorithm" to SdkClient.omitIfNull(signingAlgorithm),
+                        "signing_key" to SdkClient.omitIfNull(signingKey),
+                    ),
                 operationId = "updateJwtTemplate",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "402" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "402" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Deletes a JWT template by its identifier. Use `template_id` to select the template to remove. The response
-     * indicates whether the template was deleted.
+     * Deletes a JWT template by its identifier. Use `template_id` to select the template to remove.
+     * The response indicates whether the template was deleted.
      *
      * @param templateId JWT Template ID
      */
     suspend fun deleteJwtTemplate(
         clientConfig: ClientConfig,
         templateId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedObject {
         return deleteJwtTemplateWithRawResponse(clientConfig, templateId, options).data
     }
 
-    /** [deleteJwtTemplate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteJwtTemplate], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun deleteJwtTemplateWithRawResponse(
         clientConfig: ClientConfig,
         templateId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedObject> {
         return SdkClient.request<DeletedObject>(
             SdkClient.RequestSpec(
@@ -352,9 +386,8 @@ object JwtTemplates {
                 config = clientConfig,
                 operationId = "deleteJwtTemplate",
                 options = options,
-                errors = mapOf("403" to ClerkErrors::class.java, "404" to ClerkErrors::class.java)
+                errors = mapOf("403" to ClerkErrors::class.java, "404" to ClerkErrors::class.java),
             )
         )
     }
-
 }

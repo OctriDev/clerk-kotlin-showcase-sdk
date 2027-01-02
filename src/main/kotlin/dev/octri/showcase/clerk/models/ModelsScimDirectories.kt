@@ -11,100 +11,70 @@ import dev.octri.showcase.clerk.SdkResource
 typealias SCIMDirectories = List<SCIMDirectory>
 
 data class SCIMDirectoryCustomAttributesItem(
-    /**
-     * Display name for the custom attribute
-     */
+    /** Display name for the custom attribute */
     val name: String? = null,
-    /**
-     * Key used to store the attribute in the user's public/private/unsafe metadata
-     */
+    /** Key used to store the attribute in the user's public/private/unsafe metadata */
     val key: String? = null,
-    /**
-     * Path to extract the attribute value from SSO claims (SAML assertions or OIDC claims)
-     */
+    /** Path to extract the attribute value from SSO claims (SAML assertions or OIDC claims) */
     @JsonProperty("sso_path") val ssoPath: String? = null,
-    /**
-     * GJSON path to extract the attribute value from SCIM user resources
-     */
+    /** GJSON path to extract the attribute value from SCIM user resources */
     @JsonProperty("scim_path") val scimPath: String? = null,
     /**
-     * GJSON path to extract the attribute value from directory sync user resources. Same value as `scim_path`.
+     * GJSON path to extract the attribute value from directory sync user resources. Same value as
+     * `scim_path`.
      */
     @JsonProperty("directory_path") val directoryPath: String? = null,
     /**
-     * When true, the attribute supports multiple values; values from the IdP are written to public_metadata as an
-     * array. Defaults to false.
+     * When true, the attribute supports multiple values; values from the IdP are written to
+     * public_metadata as an array. Defaults to false.
      */
-    @JsonProperty("multi_valued") val multiValued: Boolean? = null
+    @JsonProperty("multi_valued") val multiValued: Boolean? = null,
 ) : SdkResource()
 
-/**
- * A directory configuration for provisioning users via SCIM protocol.
- */
+/** A directory configuration for provisioning users via SCIM protocol. */
 data class SCIMDirectory(
-    /**
-     * String representing the object's type. Always "scim_directory".
-     */
+    /** String representing the object's type. Always "scim_directory". */
     @JsonProperty("object") val `object`: SCIMDirectoryObjectEnum,
-    /**
-     * Unique identifier for the directory.
-     */
+    /** Unique identifier for the directory. */
     val id: String,
-    /**
-     * A human-friendly name for the directory.
-     */
+    /** A human-friendly name for the directory. */
     val name: String,
-    /**
-     * The SCIM endpoint URL for this directory.
-     */
+    /** The SCIM endpoint URL for this directory. */
     @JsonProperty("endpoint_url") val endpointUrl: String,
-    /**
-     * The identity provider for this directory.
-     */
+    /** The identity provider for this directory. */
     val provider: String,
-    /**
-     * Whether the directory is enabled.
-     */
+    /** Whether the directory is enabled. */
     val enabled: Boolean,
-    /**
-     * Whether group-to-role mapping is enabled for this directory.
-     */
+    /** Whether group-to-role mapping is enabled for this directory. */
     @JsonProperty("group_role_mapping_enabled") val groupRoleMappingEnabled: Boolean,
-    /**
-     * Mapping of user attributes to the SCIM attribute paths they are extracted from.
-     */
+    /** Mapping of user attributes to the SCIM attribute paths they are extracted from. */
     @JsonProperty("attribute_mapping") val attributeMapping: Map<String, String>,
-    /**
-     * Unix timestamp when the directory was created.
-     */
+    /** Unix timestamp when the directory was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Unix timestamp when the directory was last updated.
-     */
+    /** Unix timestamp when the directory was last updated. */
     @JsonProperty("updated_at") val updatedAt: Long,
-    /**
-     * The ID of the associated enterprise connection.
-     */
+    /** The ID of the associated enterprise connection. */
     @JsonProperty("enterprise_connection_id") val enterpriseConnectionId: String? = null,
     /**
-     * Custom attributes to map from the IdP to the user's profile via SCIM provisioning. Requires the custom attributes
-     * feature to be enabled for the instance.
+     * Custom attributes to map from the IdP to the user's profile via SCIM provisioning. Requires
+     * the custom attributes feature to be enabled for the instance.
      */
-    @JsonProperty("custom_attributes") val customAttributes: List<SCIMDirectoryCustomAttributesItem>? = null,
+    @JsonProperty("custom_attributes")
+    val customAttributes: List<SCIMDirectoryCustomAttributesItem>? = null,
     /**
-     * The API key for authenticating SCIM requests. Only returned when the directory is created or the key is rotated.
+     * The API key for authenticating SCIM requests. Only returned when the directory is created or
+     * the key is rotated.
      */
-    @JsonProperty("api_key") val apiKey: String? = null
+    @JsonProperty("api_key") val apiKey: String? = null,
 ) : SdkResource()
 
-/**
- * String representing the object's type. Always "scim_directory".
- */
-class SCIMDirectoryObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SCIMDirectoryObjectEnum && value == other.value
+/** String representing the object's type. Always "scim_directory". */
+class SCIMDirectoryObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SCIMDirectoryObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -112,129 +82,107 @@ class SCIMDirectoryObjectEnum private constructor(
         @JvmField val SCIM_DIRECTORY = SCIMDirectoryObjectEnum("scim_directory")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SCIMDirectoryObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SCIMDirectoryObjectEnum(value)
     }
 }
 
 data class SCIMDirectoryList(
     val data: SCIMDirectories,
-    /**
-     * Total number of directories.
-     */
-    @JsonProperty("total_count") val totalCount: Long
+    /** Total number of directories. */
+    @JsonProperty("total_count") val totalCount: Long,
 ) : SdkResource()
 
 /**
- * A mapping from a SCIM group to an organization role. Members of the group are assigned the role; the
- * lowest-precedence match wins when a user belongs to multiple mapped groups.
+ * A mapping from a SCIM group to an organization role. Members of the group are assigned the role;
+ * the lowest-precedence match wins when a user belongs to multiple mapped groups.
  */
 data class SCIMGroupRoleMapping(
-    /**
-     * String representing the object's type. Always "scim_group_role_mapping".
-     */
+    /** String representing the object's type. Always "scim_group_role_mapping". */
     @JsonProperty("object") val `object`: SCIMGroupRoleMappingObjectEnum,
-    /**
-     * Unique identifier for the SCIM group role mapping.
-     */
+    /** Unique identifier for the SCIM group role mapping. */
     val id: String,
-    /**
-     * The ID of the directory this mapping belongs to.
-     */
+    /** The ID of the directory this mapping belongs to. */
     @JsonProperty("scim_directory_id") val scimDirectoryId: String,
-    /**
-     * The ID of the directory this mapping belongs to. Same value as `scim_directory_id`.
-     */
+    /** The ID of the directory this mapping belongs to. Same value as `scim_directory_id`. */
     @JsonProperty("directory_id") val directoryId: String,
-    /**
-     * The SCIM group ID from the identity provider.
-     */
+    /** The SCIM group ID from the identity provider. */
     @JsonProperty("scim_group_id") val scimGroupId: String,
-    /**
-     * The group ID from the identity provider. Same value as `scim_group_id`.
-     */
+    /** The group ID from the identity provider. Same value as `scim_group_id`. */
     @JsonProperty("directory_group_id") val directoryGroupId: String,
-    /**
-     * The display name of the SCIM group, as reported by the identity provider.
-     */
+    /** The display name of the SCIM group, as reported by the identity provider. */
     @JsonProperty("scim_group_display_name") val scimGroupDisplayName: String,
     /**
-     * The display name of the group, as reported by the identity provider. Same value as `scim_group_display_name`.
+     * The display name of the group, as reported by the identity provider. Same value as
+     * `scim_group_display_name`.
      */
     @JsonProperty("directory_group_display_name") val directoryGroupDisplayName: String,
     /**
-     * Mapping precedence, starting at 1. Lower values take priority when a user belongs to multiple mapped groups.
+     * Mapping precedence, starting at 1. Lower values take priority when a user belongs to multiple
+     * mapped groups.
      */
     val precedence: Long,
-    /**
-     * Unix timestamp (milliseconds) of when the mapping was created.
-     */
+    /** Unix timestamp (milliseconds) of when the mapping was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Unix timestamp (milliseconds) of when the mapping was last updated.
-     */
+    /** Unix timestamp (milliseconds) of when the mapping was last updated. */
     @JsonProperty("updated_at") val updatedAt: Long,
-    val role: Role? = null
+    val role: Role? = null,
 ) : SdkResource()
 
-/**
- * String representing the object's type. Always "scim_group_role_mapping".
- */
-class SCIMGroupRoleMappingObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SCIMGroupRoleMappingObjectEnum && value == other.value
+/** String representing the object's type. Always "scim_group_role_mapping". */
+class SCIMGroupRoleMappingObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SCIMGroupRoleMappingObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val SCIM_GROUP_ROLE_MAPPING = SCIMGroupRoleMappingObjectEnum("scim_group_role_mapping")
+        @JvmField
+        val SCIM_GROUP_ROLE_MAPPING = SCIMGroupRoleMappingObjectEnum("scim_group_role_mapping")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SCIMGroupRoleMappingObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SCIMGroupRoleMappingObjectEnum(value)
     }
 }
 
 data class SCIMGroupRoleMappingDeleted(
-    /**
-     * String representing the object's type.
-     */
+    /** String representing the object's type. */
     @JsonProperty("object") val `object`: SCIMGroupRoleMappingDeletedObjectEnum,
-    /**
-     * The ID of the deleted SCIM group role mapping.
-     */
+    /** The ID of the deleted SCIM group role mapping. */
     val id: String,
-    /**
-     * Whether the SCIM group role mapping was successfully deleted.
-     */
-    val deleted: Boolean
+    /** Whether the SCIM group role mapping was successfully deleted. */
+    val deleted: Boolean,
 ) : SdkResource()
 
-/**
- * String representing the object's type.
- */
-class SCIMGroupRoleMappingDeletedObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SCIMGroupRoleMappingDeletedObjectEnum && value == other.value
+/** String representing the object's type. */
+class SCIMGroupRoleMappingDeletedObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SCIMGroupRoleMappingDeletedObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val SCIM_GROUP_ROLE_MAPPING = SCIMGroupRoleMappingDeletedObjectEnum("scim_group_role_mapping")
+        @JvmField
+        val SCIM_GROUP_ROLE_MAPPING =
+            SCIMGroupRoleMappingDeletedObjectEnum("scim_group_role_mapping")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SCIMGroupRoleMappingDeletedObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SCIMGroupRoleMappingDeletedObjectEnum(value)
     }
 }
 
 data class SCIMGroupRoleMappingList(
     val data: SCIMGroupRoleMappings,
-    /**
-     * Total number of SCIM group role mappings in the directory.
-     */
-    @JsonProperty("total_count") val totalCount: Long
+    /** Total number of SCIM group role mappings in the directory. */
+    @JsonProperty("total_count") val totalCount: Long,
 ) : SdkResource()
 
 typealias SCIMGroupRoleMappings = List<SCIMGroupRoleMapping>

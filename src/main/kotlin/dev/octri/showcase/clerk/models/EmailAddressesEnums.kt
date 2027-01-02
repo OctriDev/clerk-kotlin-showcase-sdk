@@ -7,18 +7,19 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
 /**
- * Controls the status of the replacement email address. Defaults to `verified`. Set to `reserved` to create it reserved
- * (unverified but usable for sign-in and locked so no other user can claim it), or to `unverified` to create it neither
- * usable for sign-in nor locked. **Warning:** `unverified` can lock the user out of their account. An unverified email
- * address cannot be used to sign in, so if the user has no other verified or reserved identifier, they will be unable
- * to…
+ * Controls the status of the replacement email address. Defaults to `verified`. Set to `reserved`
+ * to create it reserved (unverified but usable for sign-in and locked so no other user can claim
+ * it), or to `unverified` to create it neither usable for sign-in nor locked. **Warning:**
+ * `unverified` can lock the user out of their account. An unverified email address cannot be used
+ * to sign in, so if the user has no other verified or reserved identifier, they will be unable to…
  */
-class ReplaceUserEmailAddressIdentificationStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ReplaceUserEmailAddressIdentificationStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ReplaceUserEmailAddressIdentificationStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -28,6 +29,7 @@ class ReplaceUserEmailAddressIdentificationStatusEnum private constructor(
         @JvmField val UNVERIFIED = ReplaceUserEmailAddressIdentificationStatusEnum("unverified")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ReplaceUserEmailAddressIdentificationStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ReplaceUserEmailAddressIdentificationStatusEnum(value)
     }
 }

@@ -16,21 +16,21 @@ import dev.octri.showcase.clerk.models.VerificationResponse
 object EmailAddresses {
 
     /**
-     * Creates a new email address for a user. Supply `user_id` and an RFC 5322-formatted `email_address`; optionally
-     * set `verified` or `primary` when creating it. If omitted, `primary` defaults to false unless this is the user's
-     * first email address.
+     * Creates a new email address for a user. Supply `user_id` and an RFC 5322-formatted
+     * `email_address`; optionally set `verified` or `primary` when creating it. If omitted,
+     * `primary` defaults to false unless this is the user's first email address.
      *
      * Create a new email address
      *
      * @param userId The ID representing the user
-     * @param emailAddress The new email address. Must adhere to the RFC 5322
-     *   specification for email address format.
+     * @param emailAddress The new email address. Must adhere to the RFC 5322 specification for
+     *   email address format.
      * @param verified When created, the email address will be marked as verified.
-     * @param primary Create this email address as the primary email address for the
-     *   user. Default: false, unless it is the first email address.
-     * @param notifyPrimaryEmailAddressChanged If set to `true` and the email address
-     *   is created as the user's new primary, the previous primary email address is
-     *   notified of the change. By default, no notification is sent.
+     * @param primary Create this email address as the primary email address for the user. Default:
+     *   false, unless it is the first email address.
+     * @param notifyPrimaryEmailAddressChanged If set to `true` and the email address is created as
+     *   the user's new primary, the previous primary email address is notified of the change. By
+     *   default, no notification is sent.
      */
     suspend fun createEmailAddress(
         clientConfig: ClientConfig,
@@ -39,20 +39,24 @@ object EmailAddresses {
         verified: Boolean? = null,
         primary: Boolean? = null,
         notifyPrimaryEmailAddressChanged: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmailAddress {
         return createEmailAddressWithRawResponse(
-            clientConfig,
-            userId,
-            emailAddress,
-            verified,
-            primary,
-            notifyPrimaryEmailAddressChanged,
-            options
-        ).data
+                clientConfig,
+                userId,
+                emailAddress,
+                verified,
+                primary,
+                notifyPrimaryEmailAddressChanged,
+                options,
+            )
+            .data
     }
 
-    /** [createEmailAddress], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createEmailAddress], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun createEmailAddressWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
@@ -60,37 +64,40 @@ object EmailAddresses {
         verified: Boolean? = null,
         primary: Boolean? = null,
         notifyPrimaryEmailAddressChanged: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EmailAddress> {
         return SdkClient.request<EmailAddress>(
             SdkClient.RequestSpec(
                 "POST",
                 "/email_addresses",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "user_id" to userId,
-                    "email_address" to emailAddress,
-                    "verified" to SdkClient.omitIfNull(verified),
-                    "primary" to SdkClient.omitIfNull(primary),
-                    "notify_primary_email_address_changed" to
-                            SdkClient.omitIfNull(notifyPrimaryEmailAddressChanged)),
+                body =
+                    SdkClient.bodyMap(
+                        "user_id" to userId,
+                        "email_address" to emailAddress,
+                        "verified" to SdkClient.omitIfNull(verified),
+                        "primary" to SdkClient.omitIfNull(primary),
+                        "notify_primary_email_address_changed" to
+                            SdkClient.omitIfNull(notifyPrimaryEmailAddressChanged),
+                    ),
                 operationId = "createEmailAddress",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "409" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "409" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Retrieves an email address and its verification and association details. Use `email_address_id` to identify the
-     * address to inspect.
+     * Retrieves an email address and its verification and association details. Use
+     * `email_address_id` to identify the address to inspect.
      *
      * Returns the details of an email address.
      *
@@ -99,16 +106,19 @@ object EmailAddresses {
     suspend fun getEmailAddress(
         clientConfig: ClientConfig,
         emailAddressId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmailAddress {
         return getEmailAddressWithRawResponse(clientConfig, emailAddressId, options).data
     }
 
-    /** [getEmailAddress], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getEmailAddress], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getEmailAddressWithRawResponse(
         clientConfig: ClientConfig,
         emailAddressId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EmailAddress> {
         return SdkClient.request<EmailAddress>(
             SdkClient.RequestSpec(
@@ -118,19 +128,20 @@ object EmailAddresses {
                 config = clientConfig,
                 operationId = "getEmailAddress",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Deletes an email address by its identifier. Use `email_address_id` to select the address to remove. The response
-     * confirms the deletion and identifies the deleted object.
+     * Deletes an email address by its identifier. Use `email_address_id` to select the address to
+     * remove. The response confirms the deletion and identifies the deleted object.
      *
      * Delete the email address with the given ID
      *
@@ -139,16 +150,19 @@ object EmailAddresses {
     suspend fun deleteEmailAddress(
         clientConfig: ClientConfig,
         emailAddressId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedObject {
         return deleteEmailAddressWithRawResponse(clientConfig, emailAddressId, options).data
     }
 
-    /** [deleteEmailAddress], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteEmailAddress], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun deleteEmailAddressWithRawResponse(
         clientConfig: ClientConfig,
         emailAddressId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedObject> {
         return SdkClient.request<DeletedObject>(
             SdkClient.RequestSpec(
@@ -158,31 +172,32 @@ object EmailAddresses {
                 config = clientConfig,
                 operationId = "deleteEmailAddress",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "409" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "409" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Updates an existing email address's verification or primary status, or its notification behavior. Supply any of
-     * `verified`, `primary`, or `notify_primary_email_address_changed` to change that setting. The notification option
-     * applies when the update makes this address the user's new primary address.
+     * Updates an existing email address's verification or primary status, or its notification
+     * behavior. Supply any of `verified`, `primary`, or `notify_primary_email_address_changed` to
+     * change that setting. The notification option applies when the update makes this address the
+     * user's new primary address.
      *
      * Updates an email address.
      *
      * @param emailAddressId The ID of the email address to update
      * @param verified The email address will be marked as verified.
-     * @param primary Set this email address as the primary email address for the
-     *   user.
-     * @param notifyPrimaryEmailAddressChanged If set to `true` and this update makes
-     *   the email address the user's new primary, the previous primary email address
-     *   is notified of the change. By default, no notification is sent.
+     * @param primary Set this email address as the primary email address for the user.
+     * @param notifyPrimaryEmailAddressChanged If set to `true` and this update makes the email
+     *   address the user's new primary, the previous primary email address is notified of the
+     *   change. By default, no notification is sent.
      */
     suspend fun updateEmailAddress(
         clientConfig: ClientConfig,
@@ -190,26 +205,30 @@ object EmailAddresses {
         verified: Boolean? = null,
         primary: Boolean? = null,
         notifyPrimaryEmailAddressChanged: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmailAddress {
         return updateEmailAddressWithRawResponse(
-            clientConfig,
-            emailAddressId,
-            verified,
-            primary,
-            notifyPrimaryEmailAddressChanged,
-            options
-        ).data
+                clientConfig,
+                emailAddressId,
+                verified,
+                primary,
+                notifyPrimaryEmailAddressChanged,
+                options,
+            )
+            .data
     }
 
-    /** [updateEmailAddress], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateEmailAddress], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun updateEmailAddressWithRawResponse(
         clientConfig: ClientConfig,
         emailAddressId: String,
         verified: Boolean? = null,
         primary: Boolean? = null,
         notifyPrimaryEmailAddressChanged: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EmailAddress> {
         return SdkClient.request<EmailAddress>(
             SdkClient.RequestSpec(
@@ -217,48 +236,51 @@ object EmailAddresses {
                 "/email_addresses" +
                     "/${SdkClient.encodePathSegment(emailAddressId, name = "email_address_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "verified" to SdkClient.omitIfNull(verified),
-                    "primary" to SdkClient.omitIfNull(primary),
-                    "notify_primary_email_address_changed" to
-                            SdkClient.omitIfNull(notifyPrimaryEmailAddressChanged)),
+                body =
+                    SdkClient.bodyMap(
+                        "verified" to SdkClient.omitIfNull(verified),
+                        "primary" to SdkClient.omitIfNull(primary),
+                        "notify_primary_email_address_changed" to
+                            SdkClient.omitIfNull(notifyPrimaryEmailAddressChanged),
+                    ),
                 operationId = "updateEmailAddress",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "409" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "409" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Sends a one-time code to the given email address so that a backend can verify the user controls it (for example,
-     * in a custom, backend-driven sign-in flow). The code is tracked on its own verification; confirm it with
-     * attempt_verification.
+     * Sends a one-time code to the given email address so that a backend can verify the user
+     * controls it (for example, in a custom, backend-driven sign-in flow). The code is tracked on
+     * its own verification; confirm it with attempt_verification.
      *
-     * @param emailAddressId The ID of the email address to send the verification
-     *   code to
+     * @param emailAddressId The ID of the email address to send the verification code to
      */
     suspend fun prepareEmailAddressVerification(
         clientConfig: ClientConfig,
         emailAddressId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VerificationResponse {
-        return prepareEmailAddressVerificationWithRawResponse(clientConfig, emailAddressId, options).data
+        return prepareEmailAddressVerificationWithRawResponse(clientConfig, emailAddressId, options)
+            .data
     }
 
     /**
-     * [prepareEmailAddressVerification], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [prepareEmailAddressVerification], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun prepareEmailAddressVerificationWithRawResponse(
         clientConfig: ClientConfig,
         emailAddressId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VerificationResponse> {
         return SdkClient.request<VerificationResponse>(
             SdkClient.RequestSpec(
@@ -269,28 +291,30 @@ object EmailAddresses {
                 config = clientConfig,
                 operationId = "prepareEmailAddressVerification",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "429" to ClerkErrors::class.java,
-                    "500" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "429" to ClerkErrors::class.java,
+                        "500" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Checks a one-time code against the verification identified by verification_id, and returns the verification with
-     * its updated status (`verified`, `unverified`, `expired`, or `failed`) and attempt count, so a backend driving its
-     * own frontend can react on every attempt — an incorrect or expired code is reported through the status, not as an
-     * error. Resubmitting a verification whose code was already accepted is rejected with a
+     * Checks a one-time code against the verification identified by verification_id, and returns
+     * the verification with its updated status (`verified`, `unverified`, `expired`, or `failed`)
+     * and attempt count, so a backend driving its own frontend can react on every attempt — an
+     * incorrect or expired code is reported through the status, not as an error. Resubmitting a
+     * verification whose code was already accepted is rejected with a
      * `verification_already_verified` error. If the code is…
      *
      * @param emailAddressId The ID of the email address whose code is being verified
-     * @param verificationId The ID of the verification to check, such as one
-     *   returned by prepare_verification
+     * @param verificationId The ID of the verification to check, such as one returned by
+     *   prepare_verification
      * @param code The verification code that was sent to the email address
      */
     suspend fun attemptEmailAddressVerification(
@@ -298,27 +322,28 @@ object EmailAddresses {
         emailAddressId: String,
         verificationId: String,
         code: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VerificationResponse {
         return attemptEmailAddressVerificationWithRawResponse(
-            clientConfig,
-            emailAddressId,
-            verificationId,
-            code,
-            options
-        ).data
+                clientConfig,
+                emailAddressId,
+                verificationId,
+                code,
+                options,
+            )
+            .data
     }
 
     /**
-     * [attemptEmailAddressVerification], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [attemptEmailAddressVerification], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun attemptEmailAddressVerificationWithRawResponse(
         clientConfig: ClientConfig,
         emailAddressId: String,
         verificationId: String,
         code: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VerificationResponse> {
         return SdkClient.request<VerificationResponse>(
             SdkClient.RequestSpec(
@@ -330,38 +355,39 @@ object EmailAddresses {
                 body = SdkClient.bodyMap("verification_id" to verificationId, "code" to code),
                 operationId = "attemptEmailAddressVerification",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "500" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "500" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Replaces all of the user's email addresses with a single primary email address. By default the new email address
-     * is created verified, with the admin verification strategy. When `identification_status` is `reserved` it is
-     * created reserved instead: unverified but usable for sign-in and locked so no other user can claim it. When it is
-     * `unverified` the address is neither usable for sign-in nor locked. Any existing email addresses are deleted. If
-     * an existing email address is…
+     * Replaces all of the user's email addresses with a single primary email address. By default
+     * the new email address is created verified, with the admin verification strategy. When
+     * `identification_status` is `reserved` it is created reserved instead: unverified but usable
+     * for sign-in and locked so no other user can claim it. When it is `unverified` the address is
+     * neither usable for sign-in nor locked. Any existing email addresses are deleted. If an
+     * existing email address is…
      *
      * @param userId The ID of the user whose email address to replace
-     * @param emailAddress The new email address. Must adhere to the RFC 5322
-     *   specification for email address format.
-     * @param identificationStatus Controls the status of the replacement email
-     *   address. Defaults to `verified`. Set to `reserved` to create it reserved
-     *   (unverified but usable for sign-in and locked so no other user can claim it),
-     *   or to `unverified` to create it neither usable for sign-in nor locked.
-     *   **Warning:** `unverified` can lock the user out of their account. An
-     *   unverified email address cannot be used to sign in, so if the user has no
-     *   other verified or reserved identifier, they will be unable to…
-     * @param notifyPrimaryEmailAddressChanged If set to `true`, the user's previous
-     *   primary email address is notified that the primary email address has changed.
-     *   No notification is sent when the replacement is the user's current primary
-     *   email address. By default, no notification is sent.
+     * @param emailAddress The new email address. Must adhere to the RFC 5322 specification for
+     *   email address format.
+     * @param identificationStatus Controls the status of the replacement email address. Defaults to
+     *   `verified`. Set to `reserved` to create it reserved (unverified but usable for sign-in and
+     *   locked so no other user can claim it), or to `unverified` to create it neither usable for
+     *   sign-in nor locked. **Warning:** `unverified` can lock the user out of their account. An
+     *   unverified email address cannot be used to sign in, so if the user has no other verified or
+     *   reserved identifier, they will be unable to…
+     * @param notifyPrimaryEmailAddressChanged If set to `true`, the user's previous primary email
+     *   address is notified that the primary email address has changed. No notification is sent
+     *   when the replacement is the user's current primary email address. By default, no
+     *   notification is sent.
      */
     suspend fun replaceUserEmailAddress(
         clientConfig: ClientConfig,
@@ -369,20 +395,22 @@ object EmailAddresses {
         emailAddress: String,
         identificationStatus: ReplaceUserEmailAddressIdentificationStatusEnum? = null,
         notifyPrimaryEmailAddressChanged: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmailAddress {
         return replaceUserEmailAddressWithRawResponse(
-            clientConfig,
-            userId,
-            emailAddress,
-            identificationStatus,
-            notifyPrimaryEmailAddressChanged,
-            options
-        ).data
+                clientConfig,
+                userId,
+                emailAddress,
+                identificationStatus,
+                notifyPrimaryEmailAddressChanged,
+                options,
+            )
+            .data
     }
 
     /**
-     * [replaceUserEmailAddress], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [replaceUserEmailAddress], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun replaceUserEmailAddressWithRawResponse(
         clientConfig: ClientConfig,
@@ -390,27 +418,31 @@ object EmailAddresses {
         emailAddress: String,
         identificationStatus: ReplaceUserEmailAddressIdentificationStatusEnum? = null,
         notifyPrimaryEmailAddressChanged: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EmailAddress> {
         return SdkClient.request<EmailAddress>(
             SdkClient.RequestSpec(
                 "PUT",
                 "/users/${SdkClient.encodePathSegment(userId, name = "user_id")}/email_address",
                 config = clientConfig,
-                body = SdkClient.bodyMap("email_address" to emailAddress, "identification_status" to
-                        SdkClient.omitIfNull(identificationStatus), "notify_primary_email_address_changed" to
-                        SdkClient.omitIfNull(notifyPrimaryEmailAddressChanged)),
+                body =
+                    SdkClient.bodyMap(
+                        "email_address" to emailAddress,
+                        "identification_status" to SdkClient.omitIfNull(identificationStatus),
+                        "notify_primary_email_address_changed" to
+                            SdkClient.omitIfNull(notifyPrimaryEmailAddressChanged),
+                    ),
                 operationId = "replaceUserEmailAddress",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
-
 }

@@ -8,8 +8,9 @@ import dev.octri.showcase.clerk.models.CreateAgentTaskPermissionsEnum
 
 class AgentTasksNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Create an agent task on behalf of a user. The response contains a URL that, when visited, creates a session for
-     * the user. The agent_id is stable per agent_name within an instance. The agent_task_id is unique per call.
+     * Create an agent task on behalf of a user. The response contains a URL that, when visited,
+     * creates a session for the user. The agent_id is stable per agent_name within an instance. The
+     * agent_task_id is unique per call.
      */
     suspend fun create(
         onBehalfOf: dev.octri.showcase.clerk.methods.AgentTasks.CreateAgentTaskOnBehalfOf,
@@ -18,7 +19,7 @@ class AgentTasksNamespace(private val clientConfig: ClientConfig) {
         taskDescription: String,
         redirectUrl: String,
         sessionMaxDurationInSeconds: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AgentTask {
         return dev.octri.showcase.clerk.methods.AgentTasks.createAgentTask(
             clientConfig,
@@ -28,27 +29,39 @@ class AgentTasksNamespace(private val clientConfig: ClientConfig) {
             taskDescription,
             redirectUrl,
             sessionMaxDurationInSeconds,
-            options
+            options,
         )
     }
 
     /**
-     * Revokes a pending agent task. Use `agent_task_id` to identify the task whose pending status you want to revoke.
+     * Revokes a pending agent task. Use `agent_task_id` to identify the task whose pending status
+     * you want to revoke.
      *
      * Revokes a pending agent task.
      */
     suspend fun revoke(agentTaskId: String, options: RequestOptions? = null): AgentTask {
-        return dev.octri.showcase.clerk.methods.AgentTasks.revokeAgentTask(clientConfig, agentTaskId, options)
+        return dev.octri.showcase.clerk.methods.AgentTasks.revokeAgentTask(
+            clientConfig,
+            agentTaskId,
+            options,
+        )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [AgentTasksNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [AgentTasksNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Create an agent task on behalf of a user. The response contains a URL that, when visited, creates a session
-         * for the user. The agent_id is stable per agent_name within an instance. The agent_task_id is unique per call.
+         * Create an agent task on behalf of a user. The response contains a URL that, when visited,
+         * creates a session for the user. The agent_id is stable per agent_name within an instance.
+         * The agent_task_id is unique per call.
          */
         suspend fun create(
             onBehalfOf: dev.octri.showcase.clerk.methods.AgentTasks.CreateAgentTaskOnBehalfOf,
@@ -57,7 +70,7 @@ class AgentTasksNamespace(private val clientConfig: ClientConfig) {
             taskDescription: String,
             redirectUrl: String,
             sessionMaxDurationInSeconds: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AgentTask> {
             return dev.octri.showcase.clerk.methods.AgentTasks.createAgentTaskWithRawResponse(
                 clientConfig,
@@ -67,23 +80,25 @@ class AgentTasksNamespace(private val clientConfig: ClientConfig) {
                 taskDescription,
                 redirectUrl,
                 sessionMaxDurationInSeconds,
-                options
+                options,
             )
         }
 
         /**
-         * Revokes a pending agent task. Use `agent_task_id` to identify the task whose pending status you want to
-         * revoke.
+         * Revokes a pending agent task. Use `agent_task_id` to identify the task whose pending
+         * status you want to revoke.
          *
          * Revokes a pending agent task.
          */
-        suspend fun revoke(agentTaskId: String, options: RequestOptions? = null): SdkResponse<AgentTask> {
+        suspend fun revoke(
+            agentTaskId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<AgentTask> {
             return dev.octri.showcase.clerk.methods.AgentTasks.revokeAgentTaskWithRawResponse(
                 clientConfig,
                 agentTaskId,
-                options
+                options,
             )
         }
-
     }
 }

@@ -22,14 +22,13 @@ import kotlinx.coroutines.flow.Flow
 object OrganizationDomainsMethods {
 
     /**
-     * Creates a new organization domain. By default the domain is verified, but can be optionally set to unverified.
+     * Creates a new organization domain. By default the domain is verified, but can be optionally
+     * set to unverified.
      *
-     * @param organizationId The ID of the organization where the new domain will be
-     *   created.
+     * @param organizationId The ID of the organization where the new domain will be created.
      * @param name The name of the new domain
      * @param enrollmentMode The enrollment_mode for the new domain. This can be
-     *   `automatic_invitation`, `automatic_suggestion`, `manual_invitation` or
-     *   `enterprise_sso`
+     *   `automatic_invitation`, `automatic_suggestion`, `manual_invitation` or `enterprise_sso`
      * @param verified The status of domain's verification. Defaults to true
      */
     suspend fun createOrganizationDomain(
@@ -38,20 +37,22 @@ object OrganizationDomainsMethods {
         name: String? = null,
         enrollmentMode: String? = null,
         verified: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationDomain {
         return createOrganizationDomainWithRawResponse(
-            clientConfig,
-            organizationId,
-            name,
-            enrollmentMode,
-            verified,
-            options
-        ).data
+                clientConfig,
+                organizationId,
+                name,
+                enrollmentMode,
+                verified,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createOrganizationDomain], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [createOrganizationDomain], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun createOrganizationDomainWithRawResponse(
         clientConfig: ClientConfig,
@@ -59,7 +60,7 @@ object OrganizationDomainsMethods {
         name: String? = null,
         enrollmentMode: String? = null,
         verified: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationDomain> {
         return SdkClient.request<OrganizationDomain>(
             SdkClient.RequestSpec(
@@ -68,41 +69,42 @@ object OrganizationDomainsMethods {
                     "/${SdkClient.encodePathSegment(organizationId, name = "organization_id")}" +
                     "/domains",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "enrollment_mode" to SdkClient.omitIfNull(enrollmentMode),
-                    "verified" to SdkClient.omitIfNull(verified)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "enrollment_mode" to SdkClient.omitIfNull(enrollmentMode),
+                        "verified" to SdkClient.omitIfNull(verified),
+                    ),
                 operationId = "createOrganizationDomain",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists domains associated with an organization. Filter the results by verification status or enrollment mode, and
-     * use `limit` and `offset` to control the result window. The response includes the matching domains and their total
-     * count.
+     * Lists domains associated with an organization. Filter the results by verification status or
+     * enrollment mode, and use `limit` and `offset` to control the result window. The response
+     * includes the matching domains and their total count.
      *
      * Get a list of all domains of an organization.
      *
      * @param organizationId The organization ID.
      * @param verified Filter domains by their verification status. `true` or `false`
      * @param enrollmentMode Filter domains by their enrollment mode. Accepts
-     *   `automatic_invitation`, `automatic_suggestion`, `manual_invitation` or
-     *   `enterprise_sso`. Prefix a value with `-` to exclude it instead (e.g.
-     *   `-enterprise_sso`). Include and exclude filters can be combined and compose as
-     *   AND.
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
+     *   `automatic_invitation`, `automatic_suggestion`, `manual_invitation` or `enterprise_sso`.
+     *   Prefix a value with `-` to exclude it instead (e.g. `-enterprise_sso`). Include and exclude
+     *   filters can be combined and compose as AND.
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
      */
     suspend fun listOrganizationDomains(
         clientConfig: ClientConfig,
@@ -111,21 +113,23 @@ object OrganizationDomainsMethods {
         enrollmentMode: String? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationDomains {
         return listOrganizationDomainsWithRawResponse(
-            clientConfig,
-            organizationId,
-            verified,
-            enrollmentMode,
-            limit,
-            offset,
-            options
-        ).data
+                clientConfig,
+                organizationId,
+                verified,
+                enrollmentMode,
+                limit,
+                offset,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listOrganizationDomains], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [listOrganizationDomains], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listOrganizationDomainsWithRawResponse(
         clientConfig: ClientConfig,
@@ -134,7 +138,7 @@ object OrganizationDomainsMethods {
         enrollmentMode: String? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationDomains> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 500.0))
@@ -151,37 +155,37 @@ object OrganizationDomainsMethods {
                     "/${SdkClient.encodePathSegment(organizationId, name = "organization_id")}" +
                     "/domains",
                 config = clientConfig,
-                query = mapOf(
-                    "verified" to SdkClient.queryValue(verified),
-                    "enrollment_mode" to SdkClient.queryValue(enrollmentMode),
-                    "limit" to SdkClient.queryValue(limit),
-                    "offset" to SdkClient.queryValue(offset)
-                ),
+                query =
+                    mapOf(
+                        "verified" to SdkClient.queryValue(verified),
+                        "enrollment_mode" to SdkClient.queryValue(enrollmentMode),
+                        "limit" to SdkClient.queryValue(limit),
+                        "offset" to SdkClient.queryValue(offset),
+                    ),
                 operationId = "listOrganizationDomains",
                 options = options,
-                errors = mapOf("401" to ClerkErrors::class.java, "422" to ClerkErrors::class.java)
+                errors = mapOf("401" to ClerkErrors::class.java, "422" to ClerkErrors::class.java),
             )
         )
     }
 
     /**
-     * Lists domains associated with an organization. Filter the results by verification status or enrollment mode, and
-     * use `limit` and `offset` to control the result window. The response includes the matching domains and their total
-     * count.
+     * Lists domains associated with an organization. Filter the results by verification status or
+     * enrollment mode, and use `limit` and `offset` to control the result window. The response
+     * includes the matching domains and their total count.
      *
      * Get a list of all domains of an organization.
      *
      * @param organizationId The organization ID.
      * @param verified Filter domains by their verification status. `true` or `false`
      * @param enrollmentMode Filter domains by their enrollment mode. Accepts
-     *   `automatic_invitation`, `automatic_suggestion`, `manual_invitation` or
-     *   `enterprise_sso`. Prefix a value with `-` to exclude it instead (e.g.
-     *   `-enterprise_sso`). Include and exclude filters can be combined and compose as
-     *   AND.
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
+     *   `automatic_invitation`, `automatic_suggestion`, `manual_invitation` or `enterprise_sso`.
+     *   Prefix a value with `-` to exclude it instead (e.g. `-enterprise_sso`). Include and exclude
+     *   filters can be combined and compose as AND.
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
      */
     fun listOrganizationDomainsPaginated(
         clientConfig: ClientConfig,
@@ -190,10 +194,18 @@ object OrganizationDomainsMethods {
         enrollmentMode: String? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrganizationDomain> =
         sdkItems(
-            listOrganizationDomainsPages(clientConfig, organizationId, verified, enrollmentMode, limit, offset, options)
+            listOrganizationDomainsPages(
+                clientConfig,
+                organizationId,
+                verified,
+                enrollmentMode,
+                limit,
+                offset,
+                options,
+            )
         )
 
     /** The pages of [listOrganizationDomainsPaginated], each with the answer it came in. */
@@ -204,23 +216,25 @@ object OrganizationDomainsMethods {
         enrollmentMode: String? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<OrganizationDomains, OrganizationDomain>> = sdkPages(offset) { position ->
-        val count = position ?: 0L
-        val answer = listOrganizationDomains(
-            clientConfig,
-            organizationId,
-            verified,
-            enrollmentMode,
-            limit,
-            count,
-            options
-        )
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + found.size).takeIf { it < answer.totalCount }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<OrganizationDomains, OrganizationDomain>> =
+        sdkPages(offset) { position ->
+            val count = position ?: 0L
+            val answer =
+                listOrganizationDomains(
+                    clientConfig,
+                    organizationId,
+                    verified,
+                    enrollmentMode,
+                    limit,
+                    count,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + found.size).takeIf { it < answer.totalCount }
+            Triple(answer, found, next)
+        }
 
     /**
      * Updates the properties of an existing organization domain.
@@ -228,8 +242,7 @@ object OrganizationDomainsMethods {
      * @param organizationId The ID of the organization to which the domain belongs
      * @param domainId The ID of the domain
      * @param enrollmentMode The enrollment_mode for the new domain. This can be
-     *   `automatic_invitation`, `automatic_suggestion`, `manual_invitation` or
-     *   `enterprise_sso`
+     *   `automatic_invitation`, `automatic_suggestion`, `manual_invitation` or `enterprise_sso`
      * @param verified The status of the domain's verification
      */
     suspend fun updateOrganizationDomain(
@@ -238,20 +251,22 @@ object OrganizationDomainsMethods {
         domainId: String,
         enrollmentMode: String? = null,
         verified: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationDomain {
         return updateOrganizationDomainWithRawResponse(
-            clientConfig,
-            organizationId,
-            domainId,
-            enrollmentMode,
-            verified,
-            options
-        ).data
+                clientConfig,
+                organizationId,
+                domainId,
+                enrollmentMode,
+                verified,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateOrganizationDomain], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [updateOrganizationDomain], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun updateOrganizationDomainWithRawResponse(
         clientConfig: ClientConfig,
@@ -259,7 +274,7 @@ object OrganizationDomainsMethods {
         domainId: String,
         enrollmentMode: String? = null,
         verified: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationDomain> {
         return SdkClient.request<OrganizationDomain>(
             SdkClient.RequestSpec(
@@ -268,25 +283,28 @@ object OrganizationDomainsMethods {
                     "/${SdkClient.encodePathSegment(organizationId, name = "organization_id")}" +
                     "/domains/${SdkClient.encodePathSegment(domainId, name = "domain_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "enrollment_mode" to SdkClient.omitIfNull(enrollmentMode),
-                    "verified" to SdkClient.omitIfNull(verified)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "enrollment_mode" to SdkClient.omitIfNull(enrollmentMode),
+                        "verified" to SdkClient.omitIfNull(verified),
+                    ),
                 operationId = "updateOrganizationDomain",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Deletes a domain from an organization. Use the `organization_id` and `domain_id` path parameters to identify the
-     * organization and domain to remove. A successful response indicates that the domain was deleted.
+     * Deletes a domain from an organization. Use the `organization_id` and `domain_id` path
+     * parameters to identify the organization and domain to remove. A successful response indicates
+     * that the domain was deleted.
      *
      * Removes the given domain from the organization.
      *
@@ -297,19 +315,26 @@ object OrganizationDomainsMethods {
         clientConfig: ClientConfig,
         organizationId: String,
         domainId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedObject {
-        return deleteOrganizationDomainWithRawResponse(clientConfig, organizationId, domainId, options).data
+        return deleteOrganizationDomainWithRawResponse(
+                clientConfig,
+                organizationId,
+                domainId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [deleteOrganizationDomain], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [deleteOrganizationDomain], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun deleteOrganizationDomainWithRawResponse(
         clientConfig: ClientConfig,
         organizationId: String,
         domainId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedObject> {
         return SdkClient.request<DeletedObject>(
             SdkClient.RequestSpec(
@@ -320,21 +345,23 @@ object OrganizationDomainsMethods {
                 config = clientConfig,
                 operationId = "deleteOrganizationDomain",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Flips the organization domain's ownership state to verified via the manual override path, bypassing the
-     * self-serve TXT DNS challenge. The domain row records strategy=`manual_override` and an
-     * `organization_domain.ownership_verified` audit event is emitted with the same strategy. Idempotent: re-calling on
-     * an already-verified domain returns the current ownership state without re-emitting the audit event.
+     * Flips the organization domain's ownership state to verified via the manual override path,
+     * bypassing the self-serve TXT DNS challenge. The domain row records strategy=`manual_override`
+     * and an `organization_domain.ownership_verified` audit event is emitted with the same
+     * strategy. Idempotent: re-calling on an already-verified domain returns the current ownership
+     * state without re-emitting the audit event.
      *
      * @param organizationId The ID of the organization to which the domain belongs
      * @param domainId The ID of the domain
@@ -343,20 +370,26 @@ object OrganizationDomainsMethods {
         clientConfig: ClientConfig,
         organizationId: String,
         domainId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationDomain {
-        return verifyOrganizationDomainOwnershipWithRawResponse(clientConfig, organizationId, domainId, options).data
+        return verifyOrganizationDomainOwnershipWithRawResponse(
+                clientConfig,
+                organizationId,
+                domainId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [verifyOrganizationDomainOwnership], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [verifyOrganizationDomainOwnership], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun verifyOrganizationDomainOwnershipWithRawResponse(
         clientConfig: ClientConfig,
         organizationId: String,
         domainId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationDomain> {
         return SdkClient.request<OrganizationDomain>(
             SdkClient.RequestSpec(
@@ -368,44 +401,44 @@ object OrganizationDomainsMethods {
                 config = clientConfig,
                 operationId = "verifyOrganizationDomainOwnership",
                 options = options,
-                errors = mapOf(
-                    "401" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Retrieves a list of all organization domains within the current instance. This endpoint can be used to list all
-     * domains across all organizations or filter domains by organization, verification status, enrollment mode, or
-     * search query. The response includes pagination information and details about each domain including its
-     * verification status, enrollment mode, and associated counts.
+     * Retrieves a list of all organization domains within the current instance. This endpoint can
+     * be used to list all domains across all organizations or filter domains by organization,
+     * verification status, enrollment mode, or search query. The response includes pagination
+     * information and details about each domain including its verification status, enrollment mode,
+     * and associated counts.
      *
      * @param organizationId The ID of the organization to filter domains by
      * @param verified Filter by verification status
-     * @param enrollmentMode Filter by enrollment mode. Prefix a value with `-` to
-     *   exclude it instead (e.g. `-enterprise_sso`). Include and exclude filters can
-     *   be combined and compose as AND.
-     * @param query Search domains by name or organization ID. If the query starts
-     *   with "org_", it will search by exact organization ID match. Otherwise, it
-     *   performs a case-insensitive partial match on the domain name. Note: An empty
-     *   string or whitespace-only value is not allowed and will result in a validation
-     *   error.
+     * @param enrollmentMode Filter by enrollment mode. Prefix a value with `-` to exclude it
+     *   instead (e.g. `-enterprise_sso`). Include and exclude filters can be combined and compose
+     *   as AND.
+     * @param query Search domains by name or organization ID. If the query starts with "org_", it
+     *   will search by exact organization ID match. Otherwise, it performs a case-insensitive
+     *   partial match on the domain name. Note: An empty string or whitespace-only value is not
+     *   allowed and will result in a validation error.
      * @param domains Filter by exact domain names. Accepts multiple values (e.g.
      *   domains=example.com&domains=test.org).
-     * @param orderBy Allows to return organization domains in a particular order. At
-     *   the moment, you can order the returned domains by their `name` or
-     *   `created_at`. In order to specify the direction, you can use the `+/-` symbols
-     *   prepended to the property to order by. For example, if you want domains to be
-     *   returned in descending order according to their `created_at` property, you can
-     *   use `-created_at`. If you don't use `+` or `-`, then `+` is implied. Defaults
-     *   to `-created_at`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
+     * @param orderBy Allows to return organization domains in a particular order. At the moment,
+     *   you can order the returned domains by their `name` or `created_at`. In order to specify the
+     *   direction, you can use the `+/-` symbols prepended to the property to order by. For
+     *   example, if you want domains to be returned in descending order according to their
+     *   `created_at` property, you can use `-created_at`. If you don't use `+` or `-`, then `+` is
+     *   implied. Defaults to `-created_at`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
      */
     suspend fun listAllOrganizationDomains(
         clientConfig: ClientConfig,
@@ -417,24 +450,26 @@ object OrganizationDomainsMethods {
         orderBy: String? = null,
         offset: Long? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationDomains {
         return listAllOrganizationDomainsWithRawResponse(
-            clientConfig,
-            organizationId,
-            verified,
-            enrollmentMode,
-            query,
-            domains,
-            orderBy,
-            offset,
-            limit,
-            options
-        ).data
+                clientConfig,
+                organizationId,
+                verified,
+                enrollmentMode,
+                query,
+                domains,
+                orderBy,
+                offset,
+                limit,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listAllOrganizationDomains], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [listAllOrganizationDomains], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listAllOrganizationDomainsWithRawResponse(
         clientConfig: ClientConfig,
@@ -446,7 +481,7 @@ object OrganizationDomainsMethods {
         orderBy: String? = null,
         offset: Long? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationDomains> {
         if (offset != null) {
             Validation.validateRange("offset", offset, Validation.RangeOpts(min = 0.0))
@@ -461,56 +496,57 @@ object OrganizationDomainsMethods {
                 "GET",
                 "/organization_domains",
                 config = clientConfig,
-                query = mapOf(
-                    "organization_id" to SdkClient.queryValue(organizationId),
-                    "verified" to SdkClient.queryValue(verified),
-                    "enrollment_mode" to
-                            SdkClient.queryValue(enrollmentMode, explode = false),
-                            "query" to SdkClient.queryValue(query),
-                            "domains" to SdkClient.queryValue(domains),
-                            "order_by" to SdkClient.queryValue(orderBy),
-                            "offset" to SdkClient.queryValue(offset),
-                            "limit" to SdkClient.queryValue(limit)),
+                query =
+                    mapOf(
+                        "organization_id" to SdkClient.queryValue(organizationId),
+                        "verified" to SdkClient.queryValue(verified),
+                        "enrollment_mode" to SdkClient.queryValue(enrollmentMode, explode = false),
+                        "query" to SdkClient.queryValue(query),
+                        "domains" to SdkClient.queryValue(domains),
+                        "order_by" to SdkClient.queryValue(orderBy),
+                        "offset" to SdkClient.queryValue(offset),
+                        "limit" to SdkClient.queryValue(limit),
+                    ),
                 operationId = "listAllOrganizationDomains",
                 options = options,
-                errors = mapOf(
-                    "401" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Retrieves a list of all organization domains within the current instance. This endpoint can be used to list all
-     * domains across all organizations or filter domains by organization, verification status, enrollment mode, or
-     * search query. The response includes pagination information and details about each domain including its
-     * verification status, enrollment mode, and associated counts.
+     * Retrieves a list of all organization domains within the current instance. This endpoint can
+     * be used to list all domains across all organizations or filter domains by organization,
+     * verification status, enrollment mode, or search query. The response includes pagination
+     * information and details about each domain including its verification status, enrollment mode,
+     * and associated counts.
      *
      * @param organizationId The ID of the organization to filter domains by
      * @param verified Filter by verification status
-     * @param enrollmentMode Filter by enrollment mode. Prefix a value with `-` to
-     *   exclude it instead (e.g. `-enterprise_sso`). Include and exclude filters can
-     *   be combined and compose as AND.
-     * @param query Search domains by name or organization ID. If the query starts
-     *   with "org_", it will search by exact organization ID match. Otherwise, it
-     *   performs a case-insensitive partial match on the domain name. Note: An empty
-     *   string or whitespace-only value is not allowed and will result in a validation
-     *   error.
+     * @param enrollmentMode Filter by enrollment mode. Prefix a value with `-` to exclude it
+     *   instead (e.g. `-enterprise_sso`). Include and exclude filters can be combined and compose
+     *   as AND.
+     * @param query Search domains by name or organization ID. If the query starts with "org_", it
+     *   will search by exact organization ID match. Otherwise, it performs a case-insensitive
+     *   partial match on the domain name. Note: An empty string or whitespace-only value is not
+     *   allowed and will result in a validation error.
      * @param domains Filter by exact domain names. Accepts multiple values (e.g.
      *   domains=example.com&domains=test.org).
-     * @param orderBy Allows to return organization domains in a particular order. At
-     *   the moment, you can order the returned domains by their `name` or
-     *   `created_at`. In order to specify the direction, you can use the `+/-` symbols
-     *   prepended to the property to order by. For example, if you want domains to be
-     *   returned in descending order according to their `created_at` property, you can
-     *   use `-created_at`. If you don't use `+` or `-`, then `+` is implied. Defaults
-     *   to `-created_at`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
+     * @param orderBy Allows to return organization domains in a particular order. At the moment,
+     *   you can order the returned domains by their `name` or `created_at`. In order to specify the
+     *   direction, you can use the `+/-` symbols prepended to the property to order by. For
+     *   example, if you want domains to be returned in descending order according to their
+     *   `created_at` property, you can use `-created_at`. If you don't use `+` or `-`, then `+` is
+     *   implied. Defaults to `-created_at`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
      */
     fun listAllOrganizationDomainsPaginated(
         clientConfig: ClientConfig,
@@ -522,7 +558,7 @@ object OrganizationDomainsMethods {
         orderBy: String? = null,
         offset: Long? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<OrganizationDomain> =
         sdkItems(
             listAllOrganizationDomainsPages(
@@ -535,7 +571,7 @@ object OrganizationDomainsMethods {
                 orderBy,
                 offset,
                 limit,
-                options
+                options,
             )
         )
 
@@ -550,25 +586,26 @@ object OrganizationDomainsMethods {
         orderBy: String? = null,
         offset: Long? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<OrganizationDomains, OrganizationDomain>> = sdkPages(offset) { position ->
-        val count = position ?: 0L
-        val answer = listAllOrganizationDomains(
-            clientConfig,
-            organizationId,
-            verified,
-            enrollmentMode,
-            query,
-            domains,
-            orderBy,
-            count,
-            limit,
-            options
-        )
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + found.size).takeIf { it < answer.totalCount }
-        Triple(answer, found, next)
-    }
-
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<OrganizationDomains, OrganizationDomain>> =
+        sdkPages(offset) { position ->
+            val count = position ?: 0L
+            val answer =
+                listAllOrganizationDomains(
+                    clientConfig,
+                    organizationId,
+                    verified,
+                    enrollmentMode,
+                    query,
+                    domains,
+                    orderBy,
+                    count,
+                    limit,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + found.size).takeIf { it < answer.totalCount }
+            Triple(answer, found, next)
+        }
 }

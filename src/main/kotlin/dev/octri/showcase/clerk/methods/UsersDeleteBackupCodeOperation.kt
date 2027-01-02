@@ -11,8 +11,8 @@ import dev.octri.showcase.clerk.models.ClerkErrors
 
 internal object UsersDeleteBackupCodeOperation {
     /**
-     * Deletes all backup codes for a user, disabling them for future use. Supply `user_id` to identify the user whose
-     * backup codes you want to disable.
+     * Deletes all backup codes for a user, disabling them for future use. Supply `user_id` to
+     * identify the user whose backup codes you want to disable.
      *
      * Disable all of a user's backup codes.
      *
@@ -21,16 +21,19 @@ internal object UsersDeleteBackupCodeOperation {
     suspend fun deleteBackupCode(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Users.DeleteBackupCodeResponse {
         return deleteBackupCodeWithRawResponse(clientConfig, userId, options).data
     }
 
-    /** [deleteBackupCode], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteBackupCode], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun deleteBackupCodeWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Users.DeleteBackupCodeResponse> {
         return SdkClient.request<Users.DeleteBackupCodeResponse>(
             SdkClient.RequestSpec(
@@ -39,7 +42,7 @@ internal object UsersDeleteBackupCodeOperation {
                 config = clientConfig,
                 operationId = "deleteBackupCode",
                 options = options,
-                errors = mapOf("404" to ClerkErrors::class.java, "500" to ClerkErrors::class.java)
+                errors = mapOf("404" to ClerkErrors::class.java, "500" to ClerkErrors::class.java),
             )
         )
     }

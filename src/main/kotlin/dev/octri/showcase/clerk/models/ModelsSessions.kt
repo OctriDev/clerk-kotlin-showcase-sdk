@@ -14,21 +14,16 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.clerk.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class Cookies(
-    /**
-     * String representing the object's type. Objects of the same type share the same value.
-     */
+    /** String representing the object's type. Objects of the same type share the same value. */
     @JsonProperty("object") val `object`: CookiesObjectEnum,
-    /**
-     * Array of cookie directives.
-     */
-    val cookies: List<String>
+    /** Array of cookie directives. */
+    val cookies: List<String>,
 ) : SdkResource(), SessionRefresh
 
-/**
- * String representing the object's type. Objects of the same type share the same value.
- */
+/** String representing the object's type. Objects of the same type share the same value. */
 enum class CookiesObjectEnum(@JsonValue val value: String) {
     COOKIES("cookies");
 
@@ -37,54 +32,42 @@ enum class CookiesObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * A reverification scoped to a session. Returned so a resource server can validate a reverification id received from
- * its client.
+ * A reverification scoped to a session. Returned so a resource server can validate a reverification
+ * id received from its client.
  */
 data class Reverification(
-    /**
-     * String representing the object's type. Objects of the same type share the same value.
-     */
+    /** String representing the object's type. Objects of the same type share the same value. */
     @JsonProperty("object") val `object`: ReverificationObjectEnum,
     val id: String,
     @JsonProperty("session_id") val sessionId: String,
     @JsonProperty("user_id") val userId: String,
-    /**
-     * The level used for the reverification
-     */
+    /** The level used for the reverification */
     val level: ReverificationLevelEnum,
     val status: ReverificationStatusEnum,
-    /**
-     * Unix timestamp (ms) of the first factor verification, or null if not verified.
-     */
+    /** Unix timestamp (ms) of the first factor verification, or null if not verified. */
     @get:JsonInclude @JsonProperty("first_factor_verified_at") val firstFactorVerifiedAt: Long?,
-    /**
-     * Unix timestamp (ms) of the second factor verification, or null if not verified.
-     */
+    /** Unix timestamp (ms) of the second factor verification, or null if not verified. */
     @get:JsonInclude @JsonProperty("second_factor_verified_at") val secondFactorVerifiedAt: Long?,
-    /**
-     * Unix timestamp of creation.
-     */
+    /** Unix timestamp of creation. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Unix timestamp of last update.
-     */
-    @JsonProperty("updated_at") val updatedAt: Long
+    /** Unix timestamp of last update. */
+    @JsonProperty("updated_at") val updatedAt: Long,
 ) : SdkResource()
 
-/**
- * String representing the object's type. Objects of the same type share the same value.
- */
-class ReverificationObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ReverificationObjectEnum && value == other.value
+/** String representing the object's type. Objects of the same type share the same value. */
+class ReverificationObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ReverificationObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -92,18 +75,18 @@ class ReverificationObjectEnum private constructor(
         @JvmField val REVERIFICATION = ReverificationObjectEnum("reverification")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ReverificationObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ReverificationObjectEnum(value)
     }
 }
 
-/**
- * The level used for the reverification
- */
-class ReverificationLevelEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ReverificationLevelEnum && value == other.value
+/** The level used for the reverification */
+class ReverificationLevelEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ReverificationLevelEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -113,15 +96,17 @@ class ReverificationLevelEnum private constructor(
         @JvmField val MULTI_FACTOR = ReverificationLevelEnum("multi_factor")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ReverificationLevelEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ReverificationLevelEnum(value)
     }
 }
 
-class ReverificationStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ReverificationStatusEnum && value == other.value
+class ReverificationStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ReverificationStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -131,7 +116,8 @@ class ReverificationStatusEnum private constructor(
         @JvmField val COMPLETE = ReverificationStatusEnum("complete")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ReverificationStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ReverificationStatusEnum(value)
     }
 }
 
@@ -139,38 +125,35 @@ class ReverificationStatusEnum private constructor(
     use = JsonTypeInfo.Id.NAME,
     property = "object",
     visible = true,
-    defaultImpl = SessionRefresh.Unknown::class
+    defaultImpl = SessionRefresh.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = Token::class, name = "token"),
-    JsonSubTypes.Type(value = Cookies::class, name = "cookies")
+    JsonSubTypes.Type(value = Cookies::class, name = "cookies"),
 )
 sealed interface SessionRefresh {
     /** A [SessionRefresh] whose `object` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : SessionRefresh {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : SessionRefresh {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("object").asText()
+        val tag: String
+            get() = raw.path("object").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class Token(
-    /**
-     * String representing the object's type. Objects of the same type share the same value.
-     */
+    /** String representing the object's type. Objects of the same type share the same value. */
     @JsonProperty("object") val `object`: TokenObjectEnum,
-    /**
-     * String representing the encoded JSON Web Token (JWT) value.
-     */
-    val jwt: String
+    /** String representing the encoded JSON Web Token (JWT) value. */
+    val jwt: String,
 ) : SdkResource(), SessionRefresh
 
-/**
- * String representing the object's type. Objects of the same type share the same value.
- */
+/** String representing the object's type. Objects of the same type share the same value. */
 enum class TokenObjectEnum(@JsonValue val value: String) {
     TOKEN("token");
 
@@ -179,7 +162,8 @@ enum class TokenObjectEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

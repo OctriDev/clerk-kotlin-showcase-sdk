@@ -9,7 +9,7 @@ import dev.octri.showcase.clerk.SdkResource
 data class CreateM2MTokenBadRequestErrorErrorsItem(
     val message: String,
     @JsonProperty("long_message") val longMessage: String,
-    val code: String
+    val code: String,
 ) : SdkResource()
 
 data class CreateM2MTokenBadRequestError(
@@ -19,37 +19,34 @@ data class CreateM2MTokenBadRequestError(
 data class CreateM2MTokenConflictErrorErrorsItem(
     val message: String,
     @JsonProperty("long_message") val longMessage: String,
-    val code: String
+    val code: String,
 ) : SdkResource()
 
-data class CreateM2MTokenConflictError(
-    val errors: List<CreateM2MTokenConflictErrorErrorsItem>
-) : SdkResource(), dev.octri.showcase.clerk.ErrorBody
+data class CreateM2MTokenConflictError(val errors: List<CreateM2MTokenConflictErrorErrorsItem>) :
+    SdkResource(), dev.octri.showcase.clerk.ErrorBody
 
 data class GetM2MTokensBadRequestErrorErrorsItem(
     val message: String,
     @JsonProperty("long_message") val longMessage: String,
-    val code: String
+    val code: String,
 ) : SdkResource()
 
-data class GetM2MTokensBadRequestError(
-    val errors: List<GetM2MTokensBadRequestErrorErrorsItem>
-) : SdkResource(), dev.octri.showcase.clerk.ErrorBody
+data class GetM2MTokensBadRequestError(val errors: List<GetM2MTokensBadRequestErrorErrorsItem>) :
+    SdkResource(), dev.octri.showcase.clerk.ErrorBody
 
 data class GetM2MTokensNotFoundErrorErrorsItem(
     val message: String,
     @JsonProperty("long_message") val longMessage: String,
-    val code: String
+    val code: String,
 ) : SdkResource()
 
-data class GetM2MTokensNotFoundError(
-    val errors: List<GetM2MTokensNotFoundErrorErrorsItem>
-) : SdkResource(), dev.octri.showcase.clerk.ErrorBody
+data class GetM2MTokensNotFoundError(val errors: List<GetM2MTokensNotFoundErrorErrorsItem>) :
+    SdkResource(), dev.octri.showcase.clerk.ErrorBody
 
 data class GetM2MTokensPermissionDeniedErrorErrorsItem(
     val message: String,
     @JsonProperty("long_message") val longMessage: String,
-    val code: String
+    val code: String,
 ) : SdkResource()
 
 data class GetM2MTokensPermissionDeniedError(
@@ -59,7 +56,7 @@ data class GetM2MTokensPermissionDeniedError(
 data class RevokeM2MTokenBadRequestErrorErrorsItem(
     val message: String,
     @JsonProperty("long_message") val longMessage: String,
-    val code: String
+    val code: String,
 ) : SdkResource()
 
 data class RevokeM2MTokenBadRequestError(
@@ -69,17 +66,16 @@ data class RevokeM2MTokenBadRequestError(
 data class RevokeM2MTokenNotFoundErrorErrorsItem(
     val message: String,
     @JsonProperty("long_message") val longMessage: String,
-    val code: String
+    val code: String,
 ) : SdkResource()
 
-data class RevokeM2MTokenNotFoundError(
-    val errors: List<RevokeM2MTokenNotFoundErrorErrorsItem>
-) : SdkResource(), dev.octri.showcase.clerk.ErrorBody
+data class RevokeM2MTokenNotFoundError(val errors: List<RevokeM2MTokenNotFoundErrorErrorsItem>) :
+    SdkResource(), dev.octri.showcase.clerk.ErrorBody
 
 data class VerifyM2MTokenBadRequestErrorErrorsItem(
     val message: String,
     @JsonProperty("long_message") val longMessage: String,
-    val code: String
+    val code: String,
 ) : SdkResource()
 
 data class VerifyM2MTokenBadRequestError(
@@ -89,9 +85,8 @@ data class VerifyM2MTokenBadRequestError(
 data class VerifyM2MTokenNotFoundErrorErrorsItem(
     val message: String,
     @JsonProperty("long_message") val longMessage: String,
-    val code: String
+    val code: String,
 ) : SdkResource()
 
-data class VerifyM2MTokenNotFoundError(
-    val errors: List<VerifyM2MTokenNotFoundErrorErrorsItem>
-) : SdkResource(), dev.octri.showcase.clerk.ErrorBody
+data class VerifyM2MTokenNotFoundError(val errors: List<VerifyM2MTokenNotFoundErrorErrorsItem>) :
+    SdkResource(), dev.octri.showcase.clerk.ErrorBody

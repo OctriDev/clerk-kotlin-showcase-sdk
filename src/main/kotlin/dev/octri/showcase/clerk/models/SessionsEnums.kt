@@ -6,14 +6,13 @@ package dev.octri.showcase.clerk.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * The format of the response.
- */
-class RefreshSessionFormatEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is RefreshSessionFormatEnum && value == other.value
+/** The format of the response. */
+class RefreshSessionFormatEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is RefreshSessionFormatEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -22,15 +21,17 @@ class RefreshSessionFormatEnum private constructor(
         @JvmField val COOKIE = RefreshSessionFormatEnum("cookie")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RefreshSessionFormatEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RefreshSessionFormatEnum(value)
     }
 }
 
-class CreateSessionTokenResponseObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateSessionTokenResponseObjectEnum && value == other.value
+class CreateSessionTokenResponseObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateSessionTokenResponseObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -38,16 +39,18 @@ class CreateSessionTokenResponseObjectEnum private constructor(
         @JvmField val TOKEN = CreateSessionTokenResponseObjectEnum("token")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateSessionTokenResponseObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateSessionTokenResponseObjectEnum(value)
     }
 }
 
-class CreateSessionTokenFromTemplateResponseObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateSessionTokenFromTemplateResponseObjectEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateSessionTokenFromTemplateResponseObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -55,6 +58,7 @@ class CreateSessionTokenFromTemplateResponseObjectEnum private constructor(
         @JvmField val TOKEN = CreateSessionTokenFromTemplateResponseObjectEnum("token")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateSessionTokenFromTemplateResponseObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateSessionTokenFromTemplateResponseObjectEnum(value)
     }
 }

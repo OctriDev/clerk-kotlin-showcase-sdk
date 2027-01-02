@@ -13,15 +13,16 @@ import kotlinx.coroutines.flow.Flow
 
 class RoleSetsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Returns a list of role sets for the instance. Results can be paginated using the optional `limit` and `offset`
-     * query parameters. The role sets are ordered by descending creation date by default.
+     * Returns a list of role sets for the instance. Results can be paginated using the optional
+     * `limit` and `offset` query parameters. The role sets are ordered by descending creation date
+     * by default.
      */
     suspend fun list(
         query: String? = null,
         orderBy: String? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RoleSets {
         return dev.octri.showcase.clerk.methods.RoleSetsMethods.listRoleSets(
             clientConfig,
@@ -29,20 +30,21 @@ class RoleSetsNamespace(private val clientConfig: ClientConfig) {
             orderBy,
             limit,
             offset,
-            options
+            options,
         )
     }
 
     /**
-     * Returns a list of role sets for the instance. Results can be paginated using the optional `limit` and `offset`
-     * query parameters. The role sets are ordered by descending creation date by default.
+     * Returns a list of role sets for the instance. Results can be paginated using the optional
+     * `limit` and `offset` query parameters. The role sets are ordered by descending creation date
+     * by default.
      */
     fun listPaginated(
         query: String? = null,
         orderBy: String? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<RoleSet> {
         return dev.octri.showcase.clerk.methods.RoleSetsMethods.listRoleSetsPaginated(
             clientConfig,
@@ -50,20 +52,21 @@ class RoleSetsNamespace(private val clientConfig: ClientConfig) {
             orderBy,
             limit,
             offset,
-            options
+            options,
         )
     }
 
     /**
-     * Returns a list of role sets for the instance. Results can be paginated using the optional `limit` and `offset`
-     * query parameters. The role sets are ordered by descending creation date by default.
+     * Returns a list of role sets for the instance. Results can be paginated using the optional
+     * `limit` and `offset` query parameters. The role sets are ordered by descending creation date
+     * by default.
      */
     fun listPages(
         query: String? = null,
         orderBy: String? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<RoleSets, RoleSet>> {
         return dev.octri.showcase.clerk.methods.RoleSetsMethods.listRoleSetsPages(
             clientConfig,
@@ -71,14 +74,15 @@ class RoleSetsNamespace(private val clientConfig: ClientConfig) {
             orderBy,
             limit,
             offset,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a new role set with the given name and roles. The key must be unique for the instance and start with the
-     * 'role_set:' prefix, followed by lowercase alphanumeric characters and underscores only. You must provide at least
-     * one role and specify a default role key and creator role key.
+     * Creates a new role set with the given name and roles. The key must be unique for the instance
+     * and start with the 'role_set:' prefix, followed by lowercase alphanumeric characters and
+     * underscores only. You must provide at least one role and specify a default role key and
+     * creator role key.
      */
     suspend fun create(
         name: String,
@@ -88,7 +92,7 @@ class RoleSetsNamespace(private val clientConfig: ClientConfig) {
         key: String? = null,
         description: String? = null,
         type: CreateRoleSetTypeEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RoleSet {
         return dev.octri.showcase.clerk.methods.RoleSetsMethods.createRoleSet(
             clientConfig,
@@ -99,24 +103,29 @@ class RoleSetsNamespace(private val clientConfig: ClientConfig) {
             key,
             description,
             type,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a role set by its key or ID, including its roles and organization-member defaults. Use
-     * `role_set_key_or_id` to identify the role set; the response also includes its type and creation and update
-     * timestamps.
+     * Retrieves a role set by its key or ID, including its roles and organization-member defaults.
+     * Use `role_set_key_or_id` to identify the role set; the response also includes its type and
+     * creation and update timestamps.
      *
      * Retrieves an existing role set by its key or ID.
      */
     suspend fun get(roleSetKeyOrId: String, options: RequestOptions? = null): RoleSet {
-        return dev.octri.showcase.clerk.methods.RoleSetsMethods.getRoleSet(clientConfig, roleSetKeyOrId, options)
+        return dev.octri.showcase.clerk.methods.RoleSetsMethods.getRoleSet(
+            clientConfig,
+            roleSetKeyOrId,
+            options,
+        )
     }
 
     /**
-     * Updates an existing role set. You can update the name, key, description, type, default role, or creator role. All
-     * parameters are optional - you can update only the fields you want to change.
+     * Updates an existing role set. You can update the name, key, description, type, default role,
+     * or creator role. All parameters are optional - you can update only the fields you want to
+     * change.
      */
     suspend fun update(
         roleSetKeyOrId: String,
@@ -126,7 +135,7 @@ class RoleSetsNamespace(private val clientConfig: ClientConfig) {
         type: UpdateRoleSetTypeEnum? = null,
         defaultRoleKey: String? = null,
         creatorRoleKey: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RoleSet {
         return dev.octri.showcase.clerk.methods.RoleSetsMethods.updateRoleSet(
             clientConfig,
@@ -137,40 +146,40 @@ class RoleSetsNamespace(private val clientConfig: ClientConfig) {
             type,
             defaultRoleKey,
             creatorRoleKey,
-            options
+            options,
         )
     }
 
     /**
-     * Replaces a role set with another role set. This is functionally equivalent to deleting the role set but allows
-     * for atomic replacement with migration support. Organizations using this role set will be migrated to the
-     * destination role set.
+     * Replaces a role set with another role set. This is functionally equivalent to deleting the
+     * role set but allows for atomic replacement with migration support. Organizations using this
+     * role set will be migrated to the destination role set.
      */
     suspend fun replace(
         roleSetKeyOrId: String,
         destRoleSetKey: String,
         reassignmentMappings: ReassignmentMappings? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedObject {
         return dev.octri.showcase.clerk.methods.RoleSetsMethods.replaceRoleSet(
             clientConfig,
             roleSetKeyOrId,
             destRoleSetKey,
             reassignmentMappings,
-            options
+            options,
         )
     }
 
     /**
-     * Adds one or more roles to an existing role set. You can optionally update the default role or creator role when
-     * adding new roles.
+     * Adds one or more roles to an existing role set. You can optionally update the default role or
+     * creator role when adding new roles.
      */
     suspend fun addRolesTo(
         roleSetKeyOrId: String,
         roleKeys: List<String>,
         defaultRoleKey: String? = null,
         creatorRoleKey: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RoleSet {
         return dev.octri.showcase.clerk.methods.RoleSetsMethods.addRolesToRoleSet(
             clientConfig,
@@ -178,44 +187,51 @@ class RoleSetsNamespace(private val clientConfig: ClientConfig) {
             roleKeys,
             defaultRoleKey,
             creatorRoleKey,
-            options
+            options,
         )
     }
 
     /**
-     * Replaces a role in a role set with another role. This atomically removes the source role and reassigns any
-     * members to the destination role.
+     * Replaces a role in a role set with another role. This atomically removes the source role and
+     * reassigns any members to the destination role.
      */
     suspend fun replaceRoleIn(
         roleSetKeyOrId: String,
         roleKey: String,
         toRoleKey: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RoleSet {
         return dev.octri.showcase.clerk.methods.RoleSetsMethods.replaceRoleInRoleSet(
             clientConfig,
             roleSetKeyOrId,
             roleKey,
             toRoleKey,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [RoleSetsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [RoleSetsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Returns a list of role sets for the instance. Results can be paginated using the optional `limit` and
-         * `offset` query parameters. The role sets are ordered by descending creation date by default.
+         * Returns a list of role sets for the instance. Results can be paginated using the optional
+         * `limit` and `offset` query parameters. The role sets are ordered by descending creation
+         * date by default.
          */
         suspend fun list(
             query: String? = null,
             orderBy: String? = null,
             limit: Long? = null,
             offset: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<RoleSets> {
             return dev.octri.showcase.clerk.methods.RoleSetsMethods.listRoleSetsWithRawResponse(
                 clientConfig,
@@ -223,14 +239,15 @@ class RoleSetsNamespace(private val clientConfig: ClientConfig) {
                 orderBy,
                 limit,
                 offset,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a new role set with the given name and roles. The key must be unique for the instance and start with
-         * the 'role_set:' prefix, followed by lowercase alphanumeric characters and underscores only. You must provide
-         * at least one role and specify a default role key and creator role key.
+         * Creates a new role set with the given name and roles. The key must be unique for the
+         * instance and start with the 'role_set:' prefix, followed by lowercase alphanumeric
+         * characters and underscores only. You must provide at least one role and specify a default
+         * role key and creator role key.
          */
         suspend fun create(
             name: String,
@@ -240,7 +257,7 @@ class RoleSetsNamespace(private val clientConfig: ClientConfig) {
             key: String? = null,
             description: String? = null,
             type: CreateRoleSetTypeEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<RoleSet> {
             return dev.octri.showcase.clerk.methods.RoleSetsMethods.createRoleSetWithRawResponse(
                 clientConfig,
@@ -251,28 +268,32 @@ class RoleSetsNamespace(private val clientConfig: ClientConfig) {
                 key,
                 description,
                 type,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a role set by its key or ID, including its roles and organization-member defaults. Use
-         * `role_set_key_or_id` to identify the role set; the response also includes its type and creation and update
-         * timestamps.
+         * Retrieves a role set by its key or ID, including its roles and organization-member
+         * defaults. Use `role_set_key_or_id` to identify the role set; the response also includes
+         * its type and creation and update timestamps.
          *
          * Retrieves an existing role set by its key or ID.
          */
-        suspend fun get(roleSetKeyOrId: String, options: RequestOptions? = null): SdkResponse<RoleSet> {
+        suspend fun get(
+            roleSetKeyOrId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<RoleSet> {
             return dev.octri.showcase.clerk.methods.RoleSetsMethods.getRoleSetWithRawResponse(
                 clientConfig,
                 roleSetKeyOrId,
-                options
+                options,
             )
         }
 
         /**
-         * Updates an existing role set. You can update the name, key, description, type, default role, or creator role.
-         * All parameters are optional - you can update only the fields you want to change.
+         * Updates an existing role set. You can update the name, key, description, type, default
+         * role, or creator role. All parameters are optional - you can update only the fields you
+         * want to change.
          */
         suspend fun update(
             roleSetKeyOrId: String,
@@ -282,7 +303,7 @@ class RoleSetsNamespace(private val clientConfig: ClientConfig) {
             type: UpdateRoleSetTypeEnum? = null,
             defaultRoleKey: String? = null,
             creatorRoleKey: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<RoleSet> {
             return dev.octri.showcase.clerk.methods.RoleSetsMethods.updateRoleSetWithRawResponse(
                 clientConfig,
@@ -293,69 +314,70 @@ class RoleSetsNamespace(private val clientConfig: ClientConfig) {
                 type,
                 defaultRoleKey,
                 creatorRoleKey,
-                options
+                options,
             )
         }
 
         /**
-         * Replaces a role set with another role set. This is functionally equivalent to deleting the role set but
-         * allows for atomic replacement with migration support. Organizations using this role set will be migrated to
-         * the destination role set.
+         * Replaces a role set with another role set. This is functionally equivalent to deleting
+         * the role set but allows for atomic replacement with migration support. Organizations
+         * using this role set will be migrated to the destination role set.
          */
         suspend fun replace(
             roleSetKeyOrId: String,
             destRoleSetKey: String,
             reassignmentMappings: ReassignmentMappings? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DeletedObject> {
             return dev.octri.showcase.clerk.methods.RoleSetsMethods.replaceRoleSetWithRawResponse(
                 clientConfig,
                 roleSetKeyOrId,
                 destRoleSetKey,
                 reassignmentMappings,
-                options
+                options,
             )
         }
 
         /**
-         * Adds one or more roles to an existing role set. You can optionally update the default role or creator role
-         * when adding new roles.
+         * Adds one or more roles to an existing role set. You can optionally update the default
+         * role or creator role when adding new roles.
          */
         suspend fun addRolesTo(
             roleSetKeyOrId: String,
             roleKeys: List<String>,
             defaultRoleKey: String? = null,
             creatorRoleKey: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<RoleSet> {
-            return dev.octri.showcase.clerk.methods.RoleSetsMethods.addRolesToRoleSetWithRawResponse(
-                clientConfig,
-                roleSetKeyOrId,
-                roleKeys,
-                defaultRoleKey,
-                creatorRoleKey,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.RoleSetsMethods
+                .addRolesToRoleSetWithRawResponse(
+                    clientConfig,
+                    roleSetKeyOrId,
+                    roleKeys,
+                    defaultRoleKey,
+                    creatorRoleKey,
+                    options,
+                )
         }
 
         /**
-         * Replaces a role in a role set with another role. This atomically removes the source role and reassigns any
-         * members to the destination role.
+         * Replaces a role in a role set with another role. This atomically removes the source role
+         * and reassigns any members to the destination role.
          */
         suspend fun replaceRoleIn(
             roleSetKeyOrId: String,
             roleKey: String,
             toRoleKey: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<RoleSet> {
-            return dev.octri.showcase.clerk.methods.RoleSetsMethods.replaceRoleInRoleSetWithRawResponse(
-                clientConfig,
-                roleSetKeyOrId,
-                roleKey,
-                toRoleKey,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.RoleSetsMethods
+                .replaceRoleInRoleSetWithRawResponse(
+                    clientConfig,
+                    roleSetKeyOrId,
+                    roleKey,
+                    toRoleKey,
+                    options,
+                )
         }
-
     }
 }

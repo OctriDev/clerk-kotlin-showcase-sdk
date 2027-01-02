@@ -11,8 +11,9 @@ import dev.octri.showcase.clerk.models.ClerkErrors
 
 internal object UsersVerifyTOTPOperation {
     /**
-     * Verify that the provided TOTP or backup code is valid for the user. Verifying a backup code will result it in
-     * being consumed (i.e. it will become invalid). Useful for custom auth flows and re-verification.
+     * Verify that the provided TOTP or backup code is valid for the user. Verifying a backup code
+     * will result it in being consumed (i.e. it will become invalid). Useful for custom auth flows
+     * and re-verification.
      *
      * @param userId The ID of the user for whom to verify the TOTP
      * @param code The TOTP or backup code to verify
@@ -21,17 +22,20 @@ internal object UsersVerifyTOTPOperation {
         clientConfig: ClientConfig,
         userId: String,
         code: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Users.VerifyTOTPResponse {
         return verifyTotpWithRawResponse(clientConfig, userId, code, options).data
     }
 
-    /** [verifyTotp], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [verifyTotp], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun verifyTotpWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
         code: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Users.VerifyTOTPResponse> {
         return SdkClient.request<Users.VerifyTOTPResponse>(
             SdkClient.RequestSpec(
@@ -41,7 +45,7 @@ internal object UsersVerifyTOTPOperation {
                 body = SdkClient.bodyMap("code" to code),
                 operationId = "verifyTotp",
                 options = options,
-                errors = mapOf("500" to ClerkErrors::class.java)
+                errors = mapOf("500" to ClerkErrors::class.java),
             )
         )
     }

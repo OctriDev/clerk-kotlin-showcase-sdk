@@ -13,27 +13,22 @@ data class ProxyCheck(
     @JsonProperty("object") val `object`: ProxyCheckObjectEnum,
     val id: String,
     @JsonProperty("domain_id") val domainId: String,
-    /**
-     * Unix timestamp of last run.
-     */
+    /** Unix timestamp of last run. */
     @get:JsonInclude @JsonProperty("last_run_at") val lastRunAt: Long?,
     @JsonProperty("proxy_url") val proxyUrl: String,
     val successful: Boolean,
-    /**
-     * Unix timestamp of creation.
-     */
+    /** Unix timestamp of creation. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Unix timestamp of last update.
-     */
-    @JsonProperty("updated_at") val updatedAt: Long
+    /** Unix timestamp of last update. */
+    @JsonProperty("updated_at") val updatedAt: Long,
 ) : SdkResource()
 
-class ProxyCheckObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ProxyCheckObjectEnum && value == other.value
+class ProxyCheckObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ProxyCheckObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -41,6 +36,7 @@ class ProxyCheckObjectEnum private constructor(
         @JvmField val PROXY_CHECK = ProxyCheckObjectEnum("proxy_check")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ProxyCheckObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ProxyCheckObjectEnum(value)
     }
 }

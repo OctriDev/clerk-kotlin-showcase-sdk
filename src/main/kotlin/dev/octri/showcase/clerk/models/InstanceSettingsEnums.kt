@@ -7,24 +7,30 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
 /**
- * When password is required at the instance level, sets the preferred sign-in strategy surfaced to Clerk components.
- * Has no effect when password is not required. Defaults to `password`. Set to an empty string to clear the override.
+ * When password is required at the instance level, sets the preferred sign-in strategy surfaced to
+ * Clerk components. Has no effect when password is not required. Defaults to `password`. Set to an
+ * empty string to clear the override.
  */
-class UpdateInstancePreferredSignInStrategyWhenPasswordRequiredEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateInstancePreferredSignInStrategyWhenPasswordRequiredEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is UpdateInstancePreferredSignInStrategyWhenPasswordRequiredEnum && value == other.value
+        other is UpdateInstancePreferredSignInStrategyWhenPasswordRequiredEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val PASSWORD = UpdateInstancePreferredSignInStrategyWhenPasswordRequiredEnum("password")
+        @JvmField
+        val PASSWORD = UpdateInstancePreferredSignInStrategyWhenPasswordRequiredEnum("password")
         @JvmField val OTP = UpdateInstancePreferredSignInStrategyWhenPasswordRequiredEnum("otp")
         @JvmField val UNKNOWN = UpdateInstancePreferredSignInStrategyWhenPasswordRequiredEnum("")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateInstancePreferredSignInStrategyWhenPasswordRequiredEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            UpdateInstancePreferredSignInStrategyWhenPasswordRequiredEnum(value)
     }
 }

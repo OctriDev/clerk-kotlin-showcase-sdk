@@ -27,14 +27,13 @@ object EmailSmsTemplates {
      * Returns a list of all templates. The templates are returned sorted by position.
      *
      * @param templateType The type of templates to list (email or SMS)
-     * @param paginated Whether to paginate the results. If true, the results will be
-     *   paginated. If false, the results will not be paginated.
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param paginated Whether to paginate the results. If true, the results will be paginated. If
+     *   false, the results will not be paginated.
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -44,12 +43,23 @@ object EmailSmsTemplates {
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<Template> {
-        return getTemplateListWithRawResponse(clientConfig, templateType, paginated, limit, offset, options).data
+        return getTemplateListWithRawResponse(
+                clientConfig,
+                templateType,
+                paginated,
+                limit,
+                offset,
+                options,
+            )
+            .data
     }
 
-    /** [getTemplateList], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getTemplateList], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun getTemplateListWithRawResponse(
         clientConfig: ClientConfig,
@@ -57,7 +67,7 @@ object EmailSmsTemplates {
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<Template>> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 500.0))
@@ -72,18 +82,20 @@ object EmailSmsTemplates {
                 "GET",
                 "/templates/${SdkClient.encodePathSegment(templateType, name = "template_type")}",
                 config = clientConfig,
-                query = mapOf(
-                    "paginated" to SdkClient.queryValue(paginated),
-                    "limit" to SdkClient.queryValue(limit),
-                    "offset" to SdkClient.queryValue(offset)
-                ),
+                query =
+                    mapOf(
+                        "paginated" to SdkClient.queryValue(paginated),
+                        "limit" to SdkClient.queryValue(limit),
+                        "offset" to SdkClient.queryValue(offset),
+                    ),
                 operationId = "getTemplateList",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
@@ -92,14 +104,13 @@ object EmailSmsTemplates {
      * Returns a list of all templates. The templates are returned sorted by position.
      *
      * @param templateType The type of templates to list (email or SMS)
-     * @param paginated Whether to paginate the results. If true, the results will be
-     *   paginated. If false, the results will not be paginated.
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param paginated Whether to paginate the results. If true, the results will be paginated. If
+     *   false, the results will not be paginated.
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -109,9 +120,11 @@ object EmailSmsTemplates {
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Template> =
-        sdkItems(getTemplateListPages(clientConfig, templateType, paginated, limit, offset, options))
+        sdkItems(
+            getTemplateListPages(clientConfig, templateType, paginated, limit, offset, options)
+        )
 
     /** The pages of [getTemplateListPaginated], each with the answer it came in. */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
@@ -122,26 +135,27 @@ object EmailSmsTemplates {
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<Template>, Template>> = sdkPages(offset) { position ->
-        val count = position ?: 0L
-        val found = getTemplateList(clientConfig, templateType, paginated, limit, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val isLast = limit != null && limit <= 500 && found.size < limit
-        val next: Long? = if (isLast) null else count + found.size
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<Template>, Template>> =
+        sdkPages(offset) { position ->
+            val count = position ?: 0L
+            val found =
+                getTemplateList(clientConfig, templateType, paginated, limit, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val isLast = limit != null && limit <= 500 && found.size < limit
+            val next: Long? = if (isLast) null else count + found.size
+            Triple(found, found, next)
+        }
 
     /**
-     * Retrieves the details of an email or SMS template by its slug. Use `template_type` to select the template
-     * category and `slug` to identify the template. This operation is deprecated.
+     * Retrieves the details of an email or SMS template by its slug. Use `template_type` to select
+     * the template category and `slug` to identify the template. This operation is deprecated.
      *
      * Returns the details of a template
      *
      * @param templateType The type of templates to retrieve (email or SMS)
      * @param slug The slug (i.e. machine-friendly name) of the template to retrieve
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -149,18 +163,21 @@ object EmailSmsTemplates {
         clientConfig: ClientConfig,
         templateType: GetTemplateTemplateType,
         slug: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Template {
         return getTemplateWithRawResponse(clientConfig, templateType, slug, options).data
     }
 
-    /** [getTemplate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getTemplate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun getTemplateWithRawResponse(
         clientConfig: ClientConfig,
         templateType: GetTemplateTemplateType,
         slug: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Template> {
         return SdkClient.request<Template>(
             SdkClient.RequestSpec(
@@ -170,11 +187,12 @@ object EmailSmsTemplates {
                 config = clientConfig,
                 operationId = "getTemplate",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
@@ -188,16 +206,15 @@ object EmailSmsTemplates {
      * @param subject The email subject. Applicable only to email templates.
      * @param markup The editor markup used to generate the body of the template
      * @param body The template body before variable interpolation
-     * @param deliveredByClerk Whether Clerk should deliver emails or SMS messages
-     *   based on the current template
-     * @param fromEmailName The local part of the From email address that will be
-     *   used for emails. For example, in the address 'hello@example.com', the local
-     *   part is 'hello'. Applicable only to email templates.
-     * @param replyToEmailName The local part of the Reply To email address that will
-     *   be used for emails. For example, in the address 'hello@example.com', the local
-     *   part is 'hello'. Applicable only to email templates.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param deliveredByClerk Whether Clerk should deliver emails or SMS messages based on the
+     *   current template
+     * @param fromEmailName The local part of the From email address that will be used for emails.
+     *   For example, in the address 'hello@example.com', the local part is 'hello'. Applicable only
+     *   to email templates.
+     * @param replyToEmailName The local part of the Reply To email address that will be used for
+     *   emails. For example, in the address 'hello@example.com', the local part is 'hello'.
+     *   Applicable only to email templates.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -212,24 +229,28 @@ object EmailSmsTemplates {
         deliveredByClerk: Boolean? = null,
         fromEmailName: String? = null,
         replyToEmailName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Template {
         return upsertTemplateWithRawResponse(
-            clientConfig,
-            templateType,
-            slug,
-            name,
-            subject,
-            markup,
-            body,
-            deliveredByClerk,
-            fromEmailName,
-            replyToEmailName,
-            options
-        ).data
+                clientConfig,
+                templateType,
+                slug,
+                name,
+                subject,
+                markup,
+                body,
+                deliveredByClerk,
+                fromEmailName,
+                replyToEmailName,
+                options,
+            )
+            .data
     }
 
-    /** [upsertTemplate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [upsertTemplate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun upsertTemplateWithRawResponse(
         clientConfig: ClientConfig,
@@ -242,7 +263,7 @@ object EmailSmsTemplates {
         deliveredByClerk: Boolean? = null,
         fromEmailName: String? = null,
         replyToEmailName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Template> {
         return SdkClient.request<Template>(
             SdkClient.RequestSpec(
@@ -250,42 +271,42 @@ object EmailSmsTemplates {
                 "/templates/${SdkClient.encodePathSegment(templateType, name = "template_type")}" +
                     "/${SdkClient.encodePathSegment(slug, name = "slug")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "subject" to SdkClient.omitIfNull(subject),
-                    "markup" to SdkClient.omitIfNull(markup),
-                    "body" to SdkClient.omitIfNull(body),
-                    "delivered_by_clerk" to
-                            SdkClient.omitIfNull(deliveredByClerk),
-                            "from_email_name" to SdkClient.omitIfNull(fromEmailName),
-                            "reply_to_email_name" to
-                            SdkClient.omitIfNull(replyToEmailName)),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "subject" to SdkClient.omitIfNull(subject),
+                        "markup" to SdkClient.omitIfNull(markup),
+                        "body" to SdkClient.omitIfNull(body),
+                        "delivered_by_clerk" to SdkClient.omitIfNull(deliveredByClerk),
+                        "from_email_name" to SdkClient.omitIfNull(fromEmailName),
+                        "reply_to_email_name" to SdkClient.omitIfNull(replyToEmailName),
+                    ),
                 operationId = "upsertTemplate",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "402" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java,
-                    "423" to ClerkErrors::class.java,
-                    "429" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "402" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                        "423" to ClerkErrors::class.java,
+                        "429" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Reverts an email or SMS template to its corresponding system default. Use `template_type` and `slug` to identify
-     * the template to restore.
+     * Reverts an email or SMS template to its corresponding system default. Use `template_type` and
+     * `slug` to identify the template to restore.
      *
      * Reverts an updated template to its default state
      *
      * @param templateType The type of template to revert
      * @param slug The slug of the template to revert
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -293,18 +314,21 @@ object EmailSmsTemplates {
         clientConfig: ClientConfig,
         templateType: RevertTemplateTemplateType,
         slug: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Template {
         return revertTemplateWithRawResponse(clientConfig, templateType, slug, options).data
     }
 
-    /** [revertTemplate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [revertTemplate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun revertTemplateWithRawResponse(
         clientConfig: ClientConfig,
         templateType: RevertTemplateTemplateType,
         slug: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Template> {
         return SdkClient.request<Template>(
             SdkClient.RequestSpec(
@@ -314,19 +338,21 @@ object EmailSmsTemplates {
                 config = clientConfig,
                 operationId = "revertTemplate",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "402" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "402" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Returns a preview of a template using the specified template type, slug, and optional body values. Use the body
-     * fields to preview changes; `subject`, `from_email_name`, and `reply_to_email_name` apply only to email templates.
+     * Returns a preview of a template using the specified template type, slug, and optional body
+     * values. Use the body fields to preview changes; `subject`, `from_email_name`, and
+     * `reply_to_email_name` apply only to email templates.
      *
      * Returns a preview of a template for a given template_type, slug and body
      *
@@ -334,14 +360,13 @@ object EmailSmsTemplates {
      * @param slug The slug of the template to preview
      * @param subject The email subject. Applicable only to email templates.
      * @param body The template body before variable interpolation
-     * @param fromEmailName The local part of the From email address that will be
-     *   used for emails. For example, in the address 'hello@example.com', the local
-     *   part is 'hello'. Applicable only to email templates.
-     * @param replyToEmailName The local part of the Reply To email address that will
-     *   be used for emails. For example, in the address 'hello@example.com', the local
-     *   part is 'hello'. Applicable only to email templates.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param fromEmailName The local part of the From email address that will be used for emails.
+     *   For example, in the address 'hello@example.com', the local part is 'hello'. Applicable only
+     *   to email templates.
+     * @param replyToEmailName The local part of the Reply To email address that will be used for
+     *   emails. For example, in the address 'hello@example.com', the local part is 'hello'.
+     *   Applicable only to email templates.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -353,21 +378,25 @@ object EmailSmsTemplates {
         body: String? = null,
         fromEmailName: String? = null,
         replyToEmailName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Map<String, Any> {
         return previewTemplateWithRawResponse(
-            clientConfig,
-            templateType,
-            slug,
-            subject,
-            body,
-            fromEmailName,
-            replyToEmailName,
-            options
-        ).data
+                clientConfig,
+                templateType,
+                slug,
+                subject,
+                body,
+                fromEmailName,
+                replyToEmailName,
+                options,
+            )
+            .data
     }
 
-    /** [previewTemplate], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [previewTemplate], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun previewTemplateWithRawResponse(
         clientConfig: ClientConfig,
@@ -377,7 +406,7 @@ object EmailSmsTemplates {
         body: String? = null,
         fromEmailName: String? = null,
         replyToEmailName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Map<String, Any>> {
         return SdkClient.request<Map<String, Any>>(
             SdkClient.RequestSpec(
@@ -385,35 +414,36 @@ object EmailSmsTemplates {
                 "/templates/${SdkClient.encodePathSegment(templateType, name = "template_type")}" +
                     "/${SdkClient.encodePathSegment(slug, name = "slug")}/preview",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "subject" to SdkClient.omitIfNull(subject),
-                    "body" to SdkClient.omitIfNull(body),
-                    "from_email_name" to SdkClient.omitIfNull(fromEmailName),
-                    "reply_to_email_name" to
-                            SdkClient.omitIfNull(replyToEmailName)),
+                body =
+                    SdkClient.bodyMap(
+                        "subject" to SdkClient.omitIfNull(subject),
+                        "body" to SdkClient.omitIfNull(body),
+                        "from_email_name" to SdkClient.omitIfNull(fromEmailName),
+                        "reply_to_email_name" to SdkClient.omitIfNull(replyToEmailName),
+                    ),
                 operationId = "previewTemplate",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Toggles the delivery by Clerk for a template of a given type and slug. If disabled, Clerk will not deliver the
-     * resulting email or SMS. The app developer will need to listen to the `email.created` or `sms.created` webhooks in
-     * order to handle delivery themselves.
+     * Toggles the delivery by Clerk for a template of a given type and slug. If disabled, Clerk
+     * will not deliver the resulting email or SMS. The app developer will need to listen to the
+     * `email.created` or `sms.created` webhooks in order to handle delivery themselves.
      *
      * @param templateType The type of template to toggle delivery for
      * @param slug The slug of the template for which to toggle delivery
-     * @param deliveredByClerk Whether Clerk should deliver emails or SMS messages
-     *   based on the current template
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param deliveredByClerk Whether Clerk should deliver emails or SMS messages based on the
+     *   current template
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -422,19 +452,29 @@ object EmailSmsTemplates {
         templateType: ToggleTemplateDeliveryTemplateType,
         slug: String,
         deliveredByClerk: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Template {
-        return toggleTemplateDeliveryWithRawResponse(clientConfig, templateType, slug, deliveredByClerk, options).data
+        return toggleTemplateDeliveryWithRawResponse(
+                clientConfig,
+                templateType,
+                slug,
+                deliveredByClerk,
+                options,
+            )
+            .data
     }
 
-    /** [toggleTemplateDelivery], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [toggleTemplateDelivery], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     suspend fun toggleTemplateDeliveryWithRawResponse(
         clientConfig: ClientConfig,
         templateType: ToggleTemplateDeliveryTemplateType,
         slug: String,
         deliveredByClerk: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Template> {
         return SdkClient.request<Template>(
             SdkClient.RequestSpec(
@@ -442,19 +482,21 @@ object EmailSmsTemplates {
                 "/templates/${SdkClient.encodePathSegment(templateType, name = "template_type")}" +
                     "/${SdkClient.encodePathSegment(slug, name = "slug")}/toggle_delivery",
                 config = clientConfig,
-                body = SdkClient.bodyMap("delivered_by_clerk" to
-                        SdkClient.omitIfNull(deliveredByClerk)),
+                body =
+                    SdkClient.bodyMap(
+                        "delivered_by_clerk" to SdkClient.omitIfNull(deliveredByClerk)
+                    ),
                 operationId = "toggleTemplateDelivery",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "423" to ClerkErrors::class.java,
-                    "429" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "423" to ClerkErrors::class.java,
+                        "429" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
-
 }

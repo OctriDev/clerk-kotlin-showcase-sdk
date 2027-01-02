@@ -12,20 +12,27 @@ import dev.octri.showcase.clerk.models.User
 
 internal object UsersLockUserOperation {
     /**
-     * Marks the given user as locked, which means they are not allowed to sign in again until the lock expires. Lock
-     * duration can be configured in the instance's restrictions settings.
+     * Marks the given user as locked, which means they are not allowed to sign in again until the
+     * lock expires. Lock duration can be configured in the instance's restrictions settings.
      *
      * @param userId The ID of the user to lock
      */
-    suspend fun lockUser(clientConfig: ClientConfig, userId: String, options: RequestOptions? = null): User {
+    suspend fun lockUser(
+        clientConfig: ClientConfig,
+        userId: String,
+        options: RequestOptions? = null,
+    ): User {
         return lockUserWithRawResponse(clientConfig, userId, options).data
     }
 
-    /** [lockUser], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [lockUser], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun lockUserWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<User> {
         return SdkClient.request<User>(
             SdkClient.RequestSpec(
@@ -34,7 +41,7 @@ internal object UsersLockUserOperation {
                 config = clientConfig,
                 operationId = "lockUser",
                 options = options,
-                errors = mapOf("403" to ClerkErrors::class.java)
+                errors = mapOf("403" to ClerkErrors::class.java),
             )
         )
     }

@@ -22,19 +22,17 @@ object OrganizationPermissions {
     /**
      * Retrieves all organization permissions for the given instance.
      *
-     * @param query Returns organization permissions with ID, name, or key that match
-     *   the given query. Uses exact match for permission ID and partial match for name
-     *   and key.
-     * @param orderBy Allows to return organization permissions in a particular
-     *   order. At the moment, you can order the returned permissions by their
-     *   `created_at`, `name`, or `key`. In order to specify the direction, you can use
-     *   the `+/-` symbols prepended in the property to order by. For example, if you
-     *   want permissions to be returned in descending order according to their
-     *   `created_at` property, you can use `-created_at`.
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
+     * @param query Returns organization permissions with ID, name, or key that match the given
+     *   query. Uses exact match for permission ID and partial match for name and key.
+     * @param orderBy Allows to return organization permissions in a particular order. At the
+     *   moment, you can order the returned permissions by their `created_at`, `name`, or `key`. In
+     *   order to specify the direction, you can use the `+/-` symbols prepended in the property to
+     *   order by. For example, if you want permissions to be returned in descending order according
+     *   to their `created_at` property, you can use `-created_at`.
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
      */
     suspend fun listOrganizationPermissions(
         clientConfig: ClientConfig,
@@ -42,14 +40,22 @@ object OrganizationPermissions {
         orderBy: String? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Permissions {
-        return listOrganizationPermissionsWithRawResponse(clientConfig, query, orderBy, limit, offset, options).data
+        return listOrganizationPermissionsWithRawResponse(
+                clientConfig,
+                query,
+                orderBy,
+                limit,
+                offset,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listOrganizationPermissions], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [listOrganizationPermissions], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listOrganizationPermissionsWithRawResponse(
         clientConfig: ClientConfig,
@@ -57,7 +63,7 @@ object OrganizationPermissions {
         orderBy: String? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Permissions> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 500.0))
@@ -72,15 +78,16 @@ object OrganizationPermissions {
                 "GET",
                 "/organization_permissions",
                 config = clientConfig,
-                query = mapOf(
-                    "query" to SdkClient.queryValue(query),
-                    "order_by" to SdkClient.queryValue(orderBy),
-                    "limit" to SdkClient.queryValue(limit),
-                    "offset" to SdkClient.queryValue(offset)
-                ),
+                query =
+                    mapOf(
+                        "query" to SdkClient.queryValue(query),
+                        "order_by" to SdkClient.queryValue(orderBy),
+                        "limit" to SdkClient.queryValue(limit),
+                        "offset" to SdkClient.queryValue(offset),
+                    ),
                 operationId = "listOrganizationPermissions",
                 options = options,
-                errors = mapOf("401" to ClerkErrors::class.java, "422" to ClerkErrors::class.java)
+                errors = mapOf("401" to ClerkErrors::class.java, "422" to ClerkErrors::class.java),
             )
         )
     }
@@ -88,19 +95,17 @@ object OrganizationPermissions {
     /**
      * Retrieves all organization permissions for the given instance.
      *
-     * @param query Returns organization permissions with ID, name, or key that match
-     *   the given query. Uses exact match for permission ID and partial match for name
-     *   and key.
-     * @param orderBy Allows to return organization permissions in a particular
-     *   order. At the moment, you can order the returned permissions by their
-     *   `created_at`, `name`, or `key`. In order to specify the direction, you can use
-     *   the `+/-` symbols prepended in the property to order by. For example, if you
-     *   want permissions to be returned in descending order according to their
-     *   `created_at` property, you can use `-created_at`.
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
+     * @param query Returns organization permissions with ID, name, or key that match the given
+     *   query. Uses exact match for permission ID and partial match for name and key.
+     * @param orderBy Allows to return organization permissions in a particular order. At the
+     *   moment, you can order the returned permissions by their `created_at`, `name`, or `key`. In
+     *   order to specify the direction, you can use the `+/-` symbols prepended in the property to
+     *   order by. For example, if you want permissions to be returned in descending order according
+     *   to their `created_at` property, you can use `-created_at`.
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
      */
     fun listOrganizationPermissionsPaginated(
         clientConfig: ClientConfig,
@@ -108,9 +113,11 @@ object OrganizationPermissions {
         orderBy: String? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Permission> =
-        sdkItems(listOrganizationPermissionsPages(clientConfig, query, orderBy, limit, offset, options))
+        sdkItems(
+            listOrganizationPermissionsPages(clientConfig, query, orderBy, limit, offset, options)
+        )
 
     /** The pages of [listOrganizationPermissionsPaginated], each with the answer it came in. */
     fun listOrganizationPermissionsPages(
@@ -119,25 +126,26 @@ object OrganizationPermissions {
         orderBy: String? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<Permissions, Permission>> = sdkPages(offset) { position ->
-        val count = position ?: 0L
-        val answer = listOrganizationPermissions(clientConfig, query, orderBy, limit, count, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + found.size).takeIf { it < answer.totalCount }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<Permissions, Permission>> =
+        sdkPages(offset) { position ->
+            val count = position ?: 0L
+            val answer =
+                listOrganizationPermissions(clientConfig, query, orderBy, limit, count, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + found.size).takeIf { it < answer.totalCount }
+            Triple(answer, found, next)
+        }
 
     /**
      * Creates a new organization permission for the given instance.
      *
      * @param name The name of the permission.
-     * @param key The key of the permission. Must have the format
-     *   "org:feature:action" where feature and action are segments consisting of
-     *   lowercase letters, digits, or underscores, for example "org:billing:manage" or
-     *   "org:team:read". Cannot begin with "org:sys_" as that prefix is reserved for
-     *   system permissions.
+     * @param key The key of the permission. Must have the format "org:feature:action" where feature
+     *   and action are segments consisting of lowercase letters, digits, or underscores, for
+     *   example "org:billing:manage" or "org:team:read". Cannot begin with "org:sys_" as that
+     *   prefix is reserved for system permissions.
      * @param description A description of the permission.
      */
     suspend fun createOrganizationPermission(
@@ -145,41 +153,50 @@ object OrganizationPermissions {
         name: String,
         key: String,
         description: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Permission {
-        return createOrganizationPermissionWithRawResponse(clientConfig, name, key, description, options).data
+        return createOrganizationPermissionWithRawResponse(
+                clientConfig,
+                name,
+                key,
+                description,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createOrganizationPermission], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [createOrganizationPermission], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun createOrganizationPermissionWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
         key: String,
         description: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Permission> {
         return SdkClient.request<Permission>(
             SdkClient.RequestSpec(
                 "POST",
                 "/organization_permissions",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "key" to key,
-                    "description" to SdkClient.omitIfNull(description)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "key" to key,
+                        "description" to SdkClient.omitIfNull(description),
+                    ),
                 operationId = "createOrganizationPermission",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "402" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "402" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
@@ -192,18 +209,19 @@ object OrganizationPermissions {
     suspend fun getOrganizationPermission(
         clientConfig: ClientConfig,
         permissionId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Permission {
         return getOrganizationPermissionWithRawResponse(clientConfig, permissionId, options).data
     }
 
     /**
-     * [getOrganizationPermission], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [getOrganizationPermission], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun getOrganizationPermissionWithRawResponse(
         clientConfig: ClientConfig,
         permissionId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Permission> {
         return SdkClient.request<Permission>(
             SdkClient.RequestSpec(
@@ -213,20 +231,20 @@ object OrganizationPermissions {
                 config = clientConfig,
                 operationId = "getOrganizationPermission",
                 options = options,
-                errors = mapOf("401" to ClerkErrors::class.java, "404" to ClerkErrors::class.java)
+                errors = mapOf("401" to ClerkErrors::class.java, "404" to ClerkErrors::class.java),
             )
         )
     }
 
     /**
-     * Updates the properties of an existing organization permission. System permissions cannot be updated.
+     * Updates the properties of an existing organization permission. System permissions cannot be
+     * updated.
      *
      * @param permissionId The ID of the permission to update
      * @param name The name of the permission.
-     * @param key The key of the permission. Must have the format
-     *   "org:feature:action" where feature and action are segments consisting of
-     *   lowercase letters, digits, or underscores. Cannot begin with "org:sys_" as
-     *   that prefix is reserved for system permissions.
+     * @param key The key of the permission. Must have the format "org:feature:action" where feature
+     *   and action are segments consisting of lowercase letters, digits, or underscores. Cannot
+     *   begin with "org:sys_" as that prefix is reserved for system permissions.
      * @param description A description of the permission.
      */
     suspend fun updateOrganizationPermission(
@@ -235,21 +253,22 @@ object OrganizationPermissions {
         name: String? = null,
         key: String? = null,
         description: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Permission {
         return updateOrganizationPermissionWithRawResponse(
-            clientConfig,
-            permissionId,
-            name,
-            key,
-            description,
-            options
-        ).data
+                clientConfig,
+                permissionId,
+                name,
+                key,
+                description,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateOrganizationPermission], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [updateOrganizationPermission], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun updateOrganizationPermissionWithRawResponse(
         clientConfig: ClientConfig,
@@ -257,7 +276,7 @@ object OrganizationPermissions {
         name: String? = null,
         key: String? = null,
         description: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Permission> {
         return SdkClient.request<Permission>(
             SdkClient.RequestSpec(
@@ -265,20 +284,22 @@ object OrganizationPermissions {
                 "/organization_permissions" +
                     "/${SdkClient.encodePathSegment(permissionId, name = "permission_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "key" to SdkClient.omitIfNull(key),
-                    "description" to SdkClient.omitIfNull(description)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "key" to SdkClient.omitIfNull(key),
+                        "description" to SdkClient.omitIfNull(description),
+                    ),
                 operationId = "updateOrganizationPermission",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "401" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "401" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
@@ -291,19 +312,19 @@ object OrganizationPermissions {
     suspend fun deleteOrganizationPermission(
         clientConfig: ClientConfig,
         permissionId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedObject {
         return deleteOrganizationPermissionWithRawResponse(clientConfig, permissionId, options).data
     }
 
     /**
-     * [deleteOrganizationPermission], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [deleteOrganizationPermission], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun deleteOrganizationPermissionWithRawResponse(
         clientConfig: ClientConfig,
         permissionId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedObject> {
         return SdkClient.request<DeletedObject>(
             SdkClient.RequestSpec(
@@ -313,13 +334,13 @@ object OrganizationPermissions {
                 config = clientConfig,
                 operationId = "deleteOrganizationPermission",
                 options = options,
-                errors = mapOf(
-                    "401" to ClerkErrors::class.java,
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ClerkErrors::class.java,
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
-
 }

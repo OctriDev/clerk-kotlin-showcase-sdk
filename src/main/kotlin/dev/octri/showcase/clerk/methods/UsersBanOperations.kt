@@ -13,20 +13,27 @@ import dev.octri.showcase.clerk.models.User
 
 internal object UsersBanUserOperation {
     /**
-     * Marks the given user as banned, which means that all their sessions are revoked and they are not allowed to sign
-     * in again.
+     * Marks the given user as banned, which means that all their sessions are revoked and they are
+     * not allowed to sign in again.
      *
      * @param userId The ID of the user to ban
      */
-    suspend fun banUser(clientConfig: ClientConfig, userId: String, options: RequestOptions? = null): User {
+    suspend fun banUser(
+        clientConfig: ClientConfig,
+        userId: String,
+        options: RequestOptions? = null,
+    ): User {
         return banUserWithRawResponse(clientConfig, userId, options).data
     }
 
-    /** [banUser], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [banUser], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun banUserWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<User> {
         return SdkClient.request<User>(
             SdkClient.RequestSpec(
@@ -35,7 +42,7 @@ internal object UsersBanUserOperation {
                 config = clientConfig,
                 operationId = "banUser",
                 options = options,
-                errors = mapOf("402" to ClerkErrors::class.java)
+                errors = mapOf("402" to ClerkErrors::class.java),
             )
         )
     }
@@ -43,24 +50,27 @@ internal object UsersBanUserOperation {
 
 internal object UsersBanUsersBulkOperation {
     /**
-     * Marks multiple users as banned, which means that all their sessions are revoked and they are not allowed to sign
-     * in again.
+     * Marks multiple users as banned, which means that all their sessions are revoked and they are
+     * not allowed to sign in again.
      *
      * @param userIds Array of user IDs to ban
      */
     suspend fun banUsersBulk(
         clientConfig: ClientConfig,
         userIds: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<User> {
         return banUsersBulkWithRawResponse(clientConfig, userIds, options).data
     }
 
-    /** [banUsersBulk], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [banUsersBulk], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun banUsersBulkWithRawResponse(
         clientConfig: ClientConfig,
         userIds: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<User>> {
         Validation.validateItems("user_ids", userIds, Validation.LengthOpts(min = 1, max = 50))
 
@@ -72,7 +82,7 @@ internal object UsersBanUsersBulkOperation {
                 body = SdkClient.bodyMap("user_ids" to userIds),
                 operationId = "banUsersBulk",
                 options = options,
-                errors = mapOf("400" to ClerkErrors::class.java, "402" to ClerkErrors::class.java)
+                errors = mapOf("400" to ClerkErrors::class.java, "402" to ClerkErrors::class.java),
             )
         )
     }

@@ -14,51 +14,42 @@ import dev.octri.showcase.clerk.sdkNulls
 import kotlin.reflect.KProperty1
 
 data class CreateBillingPriceRequest(
-    /**
-     * The ID of the plan this price belongs to.
-     */
+    /** The ID of the plan this price belongs to. */
     @JsonProperty("plan_id") val planId: String,
     /**
-     * The monthly amount in cents. Use `0` for a complimentary price. Positive amounts must be at least $1 (100 cents).
-     */
-    @get:JsonInclude val amount: Long?,
-    /**
-     * The currency code (e.g., "USD"). Defaults to USD.
-     */
-    val currency: String? = null,
-    /**
-     * The monthly amount in cents when billed annually. Use `0` for a complimentary price. Positive amounts must be at
+     * The monthly amount in cents. Use `0` for a complimentary price. Positive amounts must be at
      * least $1 (100 cents).
      */
+    @get:JsonInclude val amount: Long?,
+    /** The currency code (e.g., "USD"). Defaults to USD. */
+    val currency: String? = null,
+    /**
+     * The monthly amount in cents when billed annually. Use `0` for a complimentary price. Positive
+     * amounts must be at least $1 (100 cents).
+     */
     @JsonProperty("annual_monthly_amount") val annualMonthlyAmount: Long? = null,
-    /**
-     * An optional description for this custom price.
-     */
+    /** An optional description for this custom price. */
     val description: String? = null,
-    /**
-     * Which billing periods this price supports. Inferred from amounts if omitted.
-     */
+    /** Which billing periods this price supports. Inferred from amounts if omitted. */
     @JsonProperty("supported_billing_periods")
     val supportedBillingPeriods: CreateBillingPriceRequestSupportedBillingPeriodsEnum? = null,
     /**
-     * The fields to send as null, such as `CreateBillingPriceRequest::annualMonthlyAmount`. Any other null is left out.
+     * The fields to send as null, such as `CreateBillingPriceRequest::annualMonthlyAmount`. Any
+     * other null is left out.
      */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<CreateBillingPriceRequest, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<CreateBillingPriceRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Which billing periods this price supports. Inferred from amounts if omitted.
- */
-class CreateBillingPriceRequestSupportedBillingPeriodsEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Which billing periods this price supports. Inferred from amounts if omitted. */
+class CreateBillingPriceRequestSupportedBillingPeriodsEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateBillingPriceRequestSupportedBillingPeriodsEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -68,6 +59,7 @@ class CreateBillingPriceRequestSupportedBillingPeriodsEnum private constructor(
         @JvmField val BOTH = CreateBillingPriceRequestSupportedBillingPeriodsEnum("both")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateBillingPriceRequestSupportedBillingPeriodsEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateBillingPriceRequestSupportedBillingPeriodsEnum(value)
     }
 }

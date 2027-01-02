@@ -21,45 +21,40 @@ data class OAuthApplication(
     @JsonProperty("consent_screen_enabled") val consentScreenEnabled: Boolean,
     @JsonProperty("pkce_required") val pkceRequired: Boolean,
     /**
-     * The active application audience URI, whose registry identity is permanently reserved to this application.
+     * The active application audience URI, whose registry identity is permanently reserved to this
+     * application.
      */
     @get:JsonInclude @JsonProperty("audience_uri") val audienceUri: String?,
-    /**
-     * Whether this confidential application accepts token exchanges from its active audience.
-     */
+    /** Whether this confidential application accepts token exchanges from its active audience. */
     @JsonProperty("token_exchange_enabled") val tokenExchangeEnabled: Boolean,
-    @JsonProperty("device_authorization_grant_enabled") val deviceAuthorizationGrantEnabled: Boolean,
+    @JsonProperty("device_authorization_grant_enabled")
+    val deviceAuthorizationGrantEnabled: Boolean,
     val public: Boolean,
     /**
-     * The complete scope ceiling for the OAuth application, as a space-delimited list of built-in and assigned custom
-     * scope keys.
+     * The complete scope ceiling for the OAuth application, as a space-delimited list of built-in
+     * and assigned custom scope keys.
      */
     val scopes: String,
     @JsonProperty("redirect_uris") val redirectUris: List<String>,
-    /**
-     * Deprecated: Use redirect_uris instead.
-     */
+    /** Deprecated: Use redirect_uris instead. */
     @JsonProperty("callback_url") val callbackUrl: String,
     @JsonProperty("authorize_url") val authorizeUrl: String,
     @JsonProperty("token_fetch_url") val tokenFetchUrl: String,
     @JsonProperty("user_info_url") val userInfoUrl: String,
     @JsonProperty("discovery_url") val discoveryUrl: String,
     @JsonProperty("token_introspection_url") val tokenIntrospectionUrl: String,
-    /**
-     * Unix timestamp of creation.
-     */
+    /** Unix timestamp of creation. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Unix timestamp of last update.
-     */
-    @JsonProperty("updated_at") val updatedAt: Long
+    /** Unix timestamp of last update. */
+    @JsonProperty("updated_at") val updatedAt: Long,
 ) : SdkResource()
 
-class OAuthApplicationObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is OAuthApplicationObjectEnum && value == other.value
+class OAuthApplicationObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is OAuthApplicationObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -67,16 +62,15 @@ class OAuthApplicationObjectEnum private constructor(
         @JvmField val OAUTH_APPLICATION = OAuthApplicationObjectEnum("oauth_application")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OAuthApplicationObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = OAuthApplicationObjectEnum(value)
     }
 }
 
 data class OAuthApplications(
     val data: List<OAuthApplication>,
-    /**
-     * Total number of OAuth applications
-     */
-    @JsonProperty("total_count") val totalCount: Long
+    /** Total number of OAuth applications */
+    @JsonProperty("total_count") val totalCount: Long,
 ) : SdkResource()
 
 data class OAuthApplicationWithSecret(
@@ -91,40 +85,32 @@ data class OAuthApplicationWithSecret(
     @JsonProperty("consent_screen_enabled") val consentScreenEnabled: Boolean,
     @JsonProperty("pkce_required") val pkceRequired: Boolean,
     /**
-     * The active application audience URI, whose registry identity is permanently reserved to this application.
+     * The active application audience URI, whose registry identity is permanently reserved to this
+     * application.
      */
     @get:JsonInclude @JsonProperty("audience_uri") val audienceUri: String?,
-    /**
-     * Whether this confidential application accepts token exchanges from its active audience.
-     */
+    /** Whether this confidential application accepts token exchanges from its active audience. */
     @JsonProperty("token_exchange_enabled") val tokenExchangeEnabled: Boolean,
-    @JsonProperty("device_authorization_grant_enabled") val deviceAuthorizationGrantEnabled: Boolean,
+    @JsonProperty("device_authorization_grant_enabled")
+    val deviceAuthorizationGrantEnabled: Boolean,
     val public: Boolean,
     /**
-     * The complete scope ceiling for the OAuth application, as a space-delimited list of built-in and assigned custom
-     * scope keys.
+     * The complete scope ceiling for the OAuth application, as a space-delimited list of built-in
+     * and assigned custom scope keys.
      */
     val scopes: String,
     @JsonProperty("redirect_uris") val redirectUris: List<String>,
-    /**
-     * Deprecated: Use redirect_uris instead.
-     */
+    /** Deprecated: Use redirect_uris instead. */
     @JsonProperty("callback_url") val callbackUrl: String,
     @JsonProperty("authorize_url") val authorizeUrl: String,
     @JsonProperty("token_fetch_url") val tokenFetchUrl: String,
     @JsonProperty("user_info_url") val userInfoUrl: String,
     @JsonProperty("discovery_url") val discoveryUrl: String,
     @JsonProperty("token_introspection_url") val tokenIntrospectionUrl: String,
-    /**
-     * Unix timestamp of creation.
-     */
+    /** Unix timestamp of creation. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Unix timestamp of last update.
-     */
+    /** Unix timestamp of last update. */
     @JsonProperty("updated_at") val updatedAt: Long,
-    /**
-     * Empty if public client.
-     */
-    @JsonProperty("client_secret") val clientSecret: String? = null
+    /** Empty if public client. */
+    @JsonProperty("client_secret") val clientSecret: String? = null,
 ) : SdkResource()

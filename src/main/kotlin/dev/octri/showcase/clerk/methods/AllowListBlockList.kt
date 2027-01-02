@@ -23,32 +23,40 @@ object AllowListBlockList {
     /**
      * Get a list of all identifiers allowed to sign up to an instance
      *
-     * @param paginated Whether to paginate the results. If true, the results will be
-     *   paginated. If false, the results will not be paginated.
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
+     * @param paginated Whether to paginate the results. If true, the results will be paginated. If
+     *   false, the results will not be paginated.
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
      */
     suspend fun listAllowlistIdentifiers(
         clientConfig: ClientConfig,
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<AllowlistIdentifier> {
-        return listAllowlistIdentifiersWithRawResponse(clientConfig, paginated, limit, offset, options).data
+        return listAllowlistIdentifiersWithRawResponse(
+                clientConfig,
+                paginated,
+                limit,
+                offset,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listAllowlistIdentifiers], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [listAllowlistIdentifiers], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listAllowlistIdentifiersWithRawResponse(
         clientConfig: ClientConfig,
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<AllowlistIdentifier>> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 500.0))
@@ -63,14 +71,15 @@ object AllowListBlockList {
                 "GET",
                 "/allowlist_identifiers",
                 config = clientConfig,
-                query = mapOf(
-                    "paginated" to SdkClient.queryValue(paginated),
-                    "limit" to SdkClient.queryValue(limit),
-                    "offset" to SdkClient.queryValue(offset)
-                ),
+                query =
+                    mapOf(
+                        "paginated" to SdkClient.queryValue(paginated),
+                        "limit" to SdkClient.queryValue(limit),
+                        "offset" to SdkClient.queryValue(offset),
+                    ),
                 operationId = "listAllowlistIdentifiers",
                 options = options,
-                errors = mapOf("401" to ClerkErrors::class.java, "402" to ClerkErrors::class.java)
+                errors = mapOf("401" to ClerkErrors::class.java, "402" to ClerkErrors::class.java),
             )
         )
     }
@@ -78,19 +87,19 @@ object AllowListBlockList {
     /**
      * Get a list of all identifiers allowed to sign up to an instance
      *
-     * @param paginated Whether to paginate the results. If true, the results will be
-     *   paginated. If false, the results will not be paginated.
-     * @param limit Applies a limit to the number of results returned. Can be used
-     *   for paginating the results together with `offset`.
-     * @param offset Skip the first `offset` results when paginating. Needs to be an
-     *   integer greater or equal to zero. To be used in conjunction with `limit`.
+     * @param paginated Whether to paginate the results. If true, the results will be paginated. If
+     *   false, the results will not be paginated.
+     * @param limit Applies a limit to the number of results returned. Can be used for paginating
+     *   the results together with `offset`.
+     * @param offset Skip the first `offset` results when paginating. Needs to be an integer greater
+     *   or equal to zero. To be used in conjunction with `limit`.
      */
     fun listAllowlistIdentifiersPaginated(
         clientConfig: ClientConfig,
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<AllowlistIdentifier> =
         sdkItems(listAllowlistIdentifiersPages(clientConfig, paginated, limit, offset, options))
 
@@ -100,63 +109,71 @@ object AllowListBlockList {
         paginated: Boolean? = null,
         limit: Long? = null,
         offset: Long? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<List<AllowlistIdentifier>, AllowlistIdentifier>> = sdkPages(offset) { position ->
-        val count = position ?: 0L
-        val found = listAllowlistIdentifiers(clientConfig, paginated, limit, count, options)
-        if (found.isEmpty()) return@sdkPages null
-        val isLast = limit != null && limit <= 500 && found.size < limit
-        val next: Long? = if (isLast) null else count + found.size
-        Triple(found, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<List<AllowlistIdentifier>, AllowlistIdentifier>> =
+        sdkPages(offset) { position ->
+            val count = position ?: 0L
+            val found = listAllowlistIdentifiers(clientConfig, paginated, limit, count, options)
+            if (found.isEmpty()) return@sdkPages null
+            val isLast = limit != null && limit <= 500 && found.size < limit
+            val next: Long? = if (isLast) null else count + found.size
+            Triple(found, found, next)
+        }
 
     /**
      * Create an identifier allowed to sign up to an instance
      *
-     * @param identifier The identifier to be added in the allow-list. This can be an
-     *   email address, a phone number, or a web3 wallet.
-     * @param notify This flag denotes whether the given identifier will receive an
-     *   invitation to join the application. Note that this only works for email
-     *   address and phone number identifiers.
+     * @param identifier The identifier to be added in the allow-list. This can be an email address,
+     *   a phone number, or a web3 wallet.
+     * @param notify This flag denotes whether the given identifier will receive an invitation to
+     *   join the application. Note that this only works for email address and phone number
+     *   identifiers.
      */
     suspend fun createAllowlistIdentifier(
         clientConfig: ClientConfig,
         identifier: String,
         notify: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AllowlistIdentifier {
-        return createAllowlistIdentifierWithRawResponse(clientConfig, identifier, notify, options).data
+        return createAllowlistIdentifierWithRawResponse(clientConfig, identifier, notify, options)
+            .data
     }
 
     /**
-     * [createAllowlistIdentifier], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [createAllowlistIdentifier], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun createAllowlistIdentifierWithRawResponse(
         clientConfig: ClientConfig,
         identifier: String,
         notify: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AllowlistIdentifier> {
         return SdkClient.request<AllowlistIdentifier>(
             SdkClient.RequestSpec(
                 "POST",
                 "/allowlist_identifiers",
                 config = clientConfig,
-                body = SdkClient.bodyMap("identifier" to identifier, "notify" to SdkClient.omitIfNull(notify)),
+                body =
+                    SdkClient.bodyMap(
+                        "identifier" to identifier,
+                        "notify" to SdkClient.omitIfNull(notify),
+                    ),
                 operationId = "createAllowlistIdentifier",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "402" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "402" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Deletes an identifier from the instance allow-list. Use the `identifier_id` path parameter to select the entry to
-     * remove. The response confirms whether the object was deleted.
+     * Deletes an identifier from the instance allow-list. Use the `identifier_id` path parameter to
+     * select the entry to remove. The response confirms whether the object was deleted.
      *
      * Delete an identifier from the instance allow-list
      *
@@ -165,18 +182,19 @@ object AllowListBlockList {
     suspend fun deleteAllowlistIdentifier(
         clientConfig: ClientConfig,
         identifierId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedObject {
         return deleteAllowlistIdentifierWithRawResponse(clientConfig, identifierId, options).data
     }
 
     /**
-     * [deleteAllowlistIdentifier], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [deleteAllowlistIdentifier], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun deleteAllowlistIdentifierWithRawResponse(
         clientConfig: ClientConfig,
         identifierId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedObject> {
         return SdkClient.request<DeletedObject>(
             SdkClient.RequestSpec(
@@ -186,27 +204,26 @@ object AllowListBlockList {
                 config = clientConfig,
                 operationId = "deleteAllowlistIdentifier",
                 options = options,
-                errors = mapOf("402" to ClerkErrors::class.java, "404" to ClerkErrors::class.java)
+                errors = mapOf("402" to ClerkErrors::class.java, "404" to ClerkErrors::class.java),
             )
         )
     }
 
-    /**
-     * Get a list of all identifiers which are not allowed to access an instance
-     */
+    /** Get a list of all identifiers which are not allowed to access an instance */
     suspend fun listBlocklistIdentifiers(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BlocklistIdentifiers {
         return listBlocklistIdentifiersWithRawResponse(clientConfig, options).data
     }
 
     /**
-     * [listBlocklistIdentifiers], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [listBlocklistIdentifiers], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listBlocklistIdentifiersWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BlocklistIdentifiers> {
         return SdkClient.request<BlocklistIdentifiers>(
             SdkClient.RequestSpec(
@@ -215,7 +232,7 @@ object AllowListBlockList {
                 config = clientConfig,
                 operationId = "listBlocklistIdentifiers",
                 options = options,
-                errors = mapOf("401" to ClerkErrors::class.java, "402" to ClerkErrors::class.java)
+                errors = mapOf("401" to ClerkErrors::class.java, "402" to ClerkErrors::class.java),
             )
         )
     }
@@ -223,24 +240,25 @@ object AllowListBlockList {
     /**
      * Create an identifier that is blocked from accessing an instance
      *
-     * @param identifier The identifier to be added in the block-list. This can be an
-     *   email address, a phone number, or a web3 wallet.
+     * @param identifier The identifier to be added in the block-list. This can be an email address,
+     *   a phone number, or a web3 wallet.
      */
     suspend fun createBlocklistIdentifier(
         clientConfig: ClientConfig,
         identifier: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BlocklistIdentifier {
         return createBlocklistIdentifierWithRawResponse(clientConfig, identifier, options).data
     }
 
     /**
-     * [createBlocklistIdentifier], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [createBlocklistIdentifier], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun createBlocklistIdentifierWithRawResponse(
         clientConfig: ClientConfig,
         identifier: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BlocklistIdentifier> {
         return SdkClient.request<BlocklistIdentifier>(
             SdkClient.RequestSpec(
@@ -250,18 +268,19 @@ object AllowListBlockList {
                 body = SdkClient.bodyMap("identifier" to identifier),
                 operationId = "createBlocklistIdentifier",
                 options = options,
-                errors = mapOf(
-                    "400" to ClerkErrors::class.java,
-                    "402" to ClerkErrors::class.java,
-                    "422" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ClerkErrors::class.java,
+                        "402" to ClerkErrors::class.java,
+                        "422" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Deletes an identifier from the instance block-list. Supply `identifier_id` to select the block-list identifier; a
-     * successful response indicates whether the object was deleted.
+     * Deletes an identifier from the instance block-list. Supply `identifier_id` to select the
+     * block-list identifier; a successful response indicates whether the object was deleted.
      *
      * Delete an identifier from the instance block-list
      *
@@ -270,18 +289,19 @@ object AllowListBlockList {
     suspend fun deleteBlocklistIdentifier(
         clientConfig: ClientConfig,
         identifierId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedObject {
         return deleteBlocklistIdentifierWithRawResponse(clientConfig, identifierId, options).data
     }
 
     /**
-     * [deleteBlocklistIdentifier], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [deleteBlocklistIdentifier], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun deleteBlocklistIdentifierWithRawResponse(
         clientConfig: ClientConfig,
         identifierId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedObject> {
         return SdkClient.request<DeletedObject>(
             SdkClient.RequestSpec(
@@ -291,9 +311,8 @@ object AllowListBlockList {
                 config = clientConfig,
                 operationId = "deleteBlocklistIdentifier",
                 options = options,
-                errors = mapOf("402" to ClerkErrors::class.java, "404" to ClerkErrors::class.java)
+                errors = mapOf("402" to ClerkErrors::class.java, "404" to ClerkErrors::class.java),
             )
         )
     }
-
 }

@@ -20,19 +20,19 @@ internal object UsersListUserBiometricCredentialsOperation {
     suspend fun listUserBiometricCredentials(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BiometricCredentialList {
         return listUserBiometricCredentialsWithRawResponse(clientConfig, userId, options).data
     }
 
     /**
-     * [listUserBiometricCredentials], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [listUserBiometricCredentials], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listUserBiometricCredentialsWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BiometricCredentialList> {
         return SdkClient.request<BiometricCredentialList>(
             SdkClient.RequestSpec(
@@ -42,11 +42,12 @@ internal object UsersListUserBiometricCredentialsOperation {
                 config = clientConfig,
                 operationId = "listUserBiometricCredentials",
                 options = options,
-                errors = mapOf(
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "500" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "500" to ClerkErrors::class.java,
+                    ),
             )
         )
     }
@@ -63,20 +64,26 @@ internal object UsersRevokeUserBiometricCredentialOperation {
         clientConfig: ClientConfig,
         userId: String,
         biometricCredentialId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BiometricCredential {
-        return revokeUserBiometricCredentialWithRawResponse(clientConfig, userId, biometricCredentialId, options).data
+        return revokeUserBiometricCredentialWithRawResponse(
+                clientConfig,
+                userId,
+                biometricCredentialId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [revokeUserBiometricCredential], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [revokeUserBiometricCredential], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun revokeUserBiometricCredentialWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
         biometricCredentialId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BiometricCredential> {
         return SdkClient.request<BiometricCredential>(
             SdkClient.RequestSpec(
@@ -87,11 +94,12 @@ internal object UsersRevokeUserBiometricCredentialOperation {
                 config = clientConfig,
                 operationId = "revokeUserBiometricCredential",
                 options = options,
-                errors = mapOf(
-                    "403" to ClerkErrors::class.java,
-                    "404" to ClerkErrors::class.java,
-                    "500" to ClerkErrors::class.java
-                )
+                errors =
+                    mapOf(
+                        "403" to ClerkErrors::class.java,
+                        "404" to ClerkErrors::class.java,
+                        "500" to ClerkErrors::class.java,
+                    ),
             )
         )
     }

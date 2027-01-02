@@ -13,20 +13,24 @@ import dev.octri.showcase.clerk.models.UpdateInstancePreferredSignInStrategyWhen
 
 class InstanceSettingsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Retrieves the current instance configuration, including its environment, allowed origins, and subdomain access
-     * settings. Use the returned `allowed_subdomains` and `subdomain_allowlist_enabled` values to understand which
-     * subdomains may originate requests.
+     * Retrieves the current instance configuration, including its environment, allowed origins, and
+     * subdomain access settings. Use the returned `allowed_subdomains` and
+     * `subdomain_allowlist_enabled` values to understand which subdomains may originate requests.
      *
      * Fetches the current instance
      */
     suspend fun getInstance(options: RequestOptions? = null): Instance {
-        return dev.octri.showcase.clerk.methods.InstanceSettingsMethods.getInstance(clientConfig, options)
+        return dev.octri.showcase.clerk.methods.InstanceSettingsMethods.getInstance(
+            clientConfig,
+            options,
+        )
     }
 
     /**
-     * Updates configurable settings for an instance, including browser origins, password breach checks, and sign-in
-     * preferences. Supply only the settings you want to change; `preferred_sign_in_strategy_when_password_required`
-     * accepts `password`, `otp`, or an empty string.
+     * Updates configurable settings for an instance, including browser origins, password breach
+     * checks, and sign-in preferences. Supply only the settings you want to change;
+     * `preferred_sign_in_strategy_when_password_required` accepts `password`, `otp`, or an empty
+     * string.
      *
      * Updates the settings of an instance
      */
@@ -41,9 +45,10 @@ class InstanceSettingsNamespace(private val clientConfig: ClientConfig) {
         subdomainAllowlistEnabled: Boolean? = null,
         cookielessDev: Boolean? = null,
         urlBasedSessionSyncing: Boolean? = null,
-        preferredSignInStrategyWhenPasswordRequired: UpdateInstancePreferredSignInStrategyWhenPasswordRequiredEnum? =
+        preferredSignInStrategyWhenPasswordRequired:
+            UpdateInstancePreferredSignInStrategyWhenPasswordRequiredEnum? =
             null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.clerk.methods.InstanceSettingsMethods.updateInstance(
             clientConfig,
@@ -58,14 +63,14 @@ class InstanceSettingsNamespace(private val clientConfig: ClientConfig) {
             cookielessDev,
             urlBasedSessionSyncing,
             preferredSignInStrategyWhenPasswordRequired,
-            options
+            options,
         )
     }
 
     /**
-     * Updates the restriction settings that control allowlisting, blocklisting, and email address checks for an
-     * instance. Supply the boolean settings you want to change; the response contains the resulting restriction
-     * configuration.
+     * Updates the restriction settings that control allowlisting, blocklisting, and email address
+     * checks for an instance. Supply the boolean settings you want to change; the response contains
+     * the resulting restriction configuration.
      *
      * Updates the restriction settings of an instance
      */
@@ -75,7 +80,7 @@ class InstanceSettingsNamespace(private val clientConfig: ClientConfig) {
         allowlistBlocklistDisabledOnSignIn: Boolean? = null,
         blockEmailSubaddresses: Boolean? = null,
         blockDisposableEmailDomains: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): InstanceRestrictions {
         return dev.octri.showcase.clerk.methods.InstanceSettingsMethods.updateInstanceRestrictions(
             clientConfig,
@@ -84,28 +89,35 @@ class InstanceSettingsNamespace(private val clientConfig: ClientConfig) {
             allowlistBlocklistDisabledOnSignIn,
             blockEmailSubaddresses,
             blockDisposableEmailDomains,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves the Protect settings for the instance, including rule enforcement and prerequisite check status. Use
-     * `rules_enabled` to distinguish active enforcement from shadow evaluation, where rules are scored and recorded
-     * without blocking traffic.
+     * Retrieves the Protect settings for the instance, including rule enforcement and prerequisite
+     * check status. Use `rules_enabled` to distinguish active enforcement from shadow evaluation,
+     * where rules are scored and recorded without blocking traffic.
      */
     suspend fun getInstanceProtect(options: RequestOptions? = null): InstanceProtect {
-        return dev.octri.showcase.clerk.methods.InstanceSettingsMethods.getInstanceProtect(clientConfig, options)
+        return dev.octri.showcase.clerk.methods.InstanceSettingsMethods.getInstanceProtect(
+            clientConfig,
+            options,
+        )
     }
 
     /**
-     * Updates whether Protect rules are enforced for the instance. Set `rules_enabled` to true to enforce rules or
-     * false to return to shadow evaluation, which continues scoring and recording rules without blocking traffic.
+     * Updates whether Protect rules are enforced for the instance. Set `rules_enabled` to true to
+     * enforce rules or false to return to shadow evaluation, which continues scoring and recording
+     * rules without blocking traffic.
      */
-    suspend fun updateInstanceProtect(rulesEnabled: Boolean? = null, options: RequestOptions? = null): InstanceProtect {
+    suspend fun updateInstanceProtect(
+        rulesEnabled: Boolean? = null,
+        options: RequestOptions? = null,
+    ): InstanceProtect {
         return dev.octri.showcase.clerk.methods.InstanceSettingsMethods.updateInstanceProtect(
             clientConfig,
             rulesEnabled,
-            options
+            options,
         )
     }
 
@@ -113,39 +125,43 @@ class InstanceSettingsNamespace(private val clientConfig: ClientConfig) {
      * Retrieves the per-instance SMS communication settings, including the SMS country blocklist.
      */
     suspend fun getInstanceCommunication(options: RequestOptions? = null): InstanceCommunication {
-        return dev.octri.showcase.clerk.methods.InstanceSettingsMethods.getInstanceCommunication(clientConfig, options)
+        return dev.octri.showcase.clerk.methods.InstanceSettingsMethods.getInstanceCommunication(
+            clientConfig,
+            options,
+        )
     }
 
     /**
-     * Replaces the SMS country blocklist for this instance. Pass the full set of ISO 3166-1 alpha-2 country codes that
-     * should be blocked; codes that aren't recognized as SMS-tier countries are silently dropped from the persisted
-     * list. Omitting `blocked_country_codes` is a no-op.
+     * Replaces the SMS country blocklist for this instance. Pass the full set of ISO 3166-1 alpha-2
+     * country codes that should be blocked; codes that aren't recognized as SMS-tier countries are
+     * silently dropped from the persisted list. Omitting `blocked_country_codes` is a no-op.
      */
     suspend fun updateInstanceCommunication(
         blockedCountryCodes: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): InstanceCommunication {
         return dev.octri.showcase.clerk.methods.InstanceSettingsMethods.updateInstanceCommunication(
             clientConfig,
             blockedCountryCodes,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves the settings for OAuth applications for the instance (dynamic client registration, JWT access tokens,
-     * etc.).
+     * Retrieves the settings for OAuth applications for the instance (dynamic client registration,
+     * JWT access tokens, etc.).
      */
-    suspend fun getInstanceOAuthApplicationSettings(options: RequestOptions? = null): OAuthApplicationSettings {
-        return dev.octri.showcase.clerk.methods.InstanceSettingsMethods.getInstanceOAuthApplicationSettings(
-            clientConfig,
-            options
-        )
+    suspend fun getInstanceOAuthApplicationSettings(
+        options: RequestOptions? = null
+    ): OAuthApplicationSettings {
+        return dev.octri.showcase.clerk.methods.InstanceSettingsMethods
+            .getInstanceOAuthApplicationSettings(
+                clientConfig,
+                options,
+            )
     }
 
-    /**
-     * Updates the OAuth application settings for the instance.
-     */
+    /** Updates the OAuth application settings for the instance. */
     suspend fun updateInstanceOAuthApplicationSettings(
         dynamicOauthClientRegistration: Boolean? = null,
         dynamicClientAllowedScopes: List<String>? = null,
@@ -157,38 +173,41 @@ class InstanceSettingsNamespace(private val clientConfig: ClientConfig) {
         clientIdMetadataDocumentsAdvertised: Boolean? = null,
         clientIdMetadataDocumentsOnlyAllowPreRegisteredClients: Boolean? = null,
         clientIdMetadataDocumentsBlockImplicitlyAllowedClients: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OAuthApplicationSettings {
-        return dev.octri.showcase.clerk.methods.InstanceSettingsMethods.updateInstanceOAuthApplicationSettings(
-            clientConfig,
-            dynamicOauthClientRegistration,
-            dynamicClientAllowedScopes,
-            defaultScopes,
-            oauthJwtAccessTokens,
-            audClaimEnabled,
-            audClaimRefreshBackfillEnabled,
-            pkceRequired,
-            clientIdMetadataDocumentsAdvertised,
-            clientIdMetadataDocumentsOnlyAllowPreRegisteredClients,
-            clientIdMetadataDocumentsBlockImplicitlyAllowedClients,
-            options
-        )
+        return dev.octri.showcase.clerk.methods.InstanceSettingsMethods
+            .updateInstanceOAuthApplicationSettings(
+                clientConfig,
+                dynamicOauthClientRegistration,
+                dynamicClientAllowedScopes,
+                defaultScopes,
+                oauthJwtAccessTokens,
+                audClaimEnabled,
+                audClaimRefreshBackfillEnabled,
+                pkceRequired,
+                clientIdMetadataDocumentsAdvertised,
+                clientIdMetadataDocumentsOnlyAllowPreRegisteredClients,
+                clientIdMetadataDocumentsBlockImplicitlyAllowedClients,
+                options,
+            )
+    }
+
+    /** Retrieves the organization settings of the instance */
+    suspend fun getInstanceOrganizationSettings(
+        options: RequestOptions? = null
+    ): OrganizationSettings {
+        return dev.octri.showcase.clerk.methods.InstanceSettingsMethods
+            .getInstanceOrganizationSettings(
+                clientConfig,
+                options,
+            )
     }
 
     /**
-     * Retrieves the organization settings of the instance
-     */
-    suspend fun getInstanceOrganizationSettings(options: RequestOptions? = null): OrganizationSettings {
-        return dev.octri.showcase.clerk.methods.InstanceSettingsMethods.getInstanceOrganizationSettings(
-            clientConfig,
-            options
-        )
-    }
-
-    /**
-     * Updates the organization settings for the instance. Use the available fields to configure organization creation,
-     * membership limits, deletion, and domain enrollment; `domains_enrollment_modes` supports automatic invitations and
-     * suggestions. The response returns the updated organization settings.
+     * Updates the organization settings for the instance. Use the available fields to configure
+     * organization creation, membership limits, deletion, and domain enrollment;
+     * `domains_enrollment_modes` supports automatic invitations and suggestions. The response
+     * returns the updated organization settings.
      *
      * Updates the organization settings of the instance
      */
@@ -201,45 +220,55 @@ class InstanceSettingsNamespace(private val clientConfig: ClientConfig) {
         domainsEnrollmentModes: List<String>? = null,
         creatorRoleId: String? = null,
         domainsDefaultRoleId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationSettings {
-        return dev.octri.showcase.clerk.methods.InstanceSettingsMethods.updateInstanceOrganizationSettings(
-            clientConfig,
-            enabled,
-            maxAllowedMemberships,
-            adminDeleteEnabled,
-            domainsEnabled,
-            slugDisabled,
-            domainsEnrollmentModes,
-            creatorRoleId,
-            domainsDefaultRoleId,
-            options
-        )
+        return dev.octri.showcase.clerk.methods.InstanceSettingsMethods
+            .updateInstanceOrganizationSettings(
+                clientConfig,
+                enabled,
+                maxAllowedMemberships,
+                adminDeleteEnabled,
+                domainsEnabled,
+                slugDisabled,
+                domainsEnrollmentModes,
+                creatorRoleId,
+                domainsDefaultRoleId,
+                options,
+            )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [InstanceSettingsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [InstanceSettingsNamespace], returning the [SdkResponse] envelope around
+     * each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Retrieves the current instance configuration, including its environment, allowed origins, and subdomain
-         * access settings. Use the returned `allowed_subdomains` and `subdomain_allowlist_enabled` values to understand
-         * which subdomains may originate requests.
+         * Retrieves the current instance configuration, including its environment, allowed origins,
+         * and subdomain access settings. Use the returned `allowed_subdomains` and
+         * `subdomain_allowlist_enabled` values to understand which subdomains may originate
+         * requests.
          *
          * Fetches the current instance
          */
         suspend fun getInstance(options: RequestOptions? = null): SdkResponse<Instance> {
-            return dev.octri.showcase.clerk.methods.InstanceSettingsMethods.getInstanceWithRawResponse(
-                clientConfig,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.InstanceSettingsMethods
+                .getInstanceWithRawResponse(
+                    clientConfig,
+                    options,
+                )
         }
 
         /**
-         * Updates configurable settings for an instance, including browser origins, password breach checks, and sign-in
-         * preferences. Supply only the settings you want to change; `preferred_sign_in_strategy_when_password_required`
-         * accepts `password`, `otp`, or an empty string.
+         * Updates configurable settings for an instance, including browser origins, password breach
+         * checks, and sign-in preferences. Supply only the settings you want to change;
+         * `preferred_sign_in_strategy_when_password_required` accepts `password`, `otp`, or an
+         * empty string.
          *
          * Updates the settings of an instance
          */
@@ -254,31 +283,33 @@ class InstanceSettingsNamespace(private val clientConfig: ClientConfig) {
             subdomainAllowlistEnabled: Boolean? = null,
             cookielessDev: Boolean? = null,
             urlBasedSessionSyncing: Boolean? = null,
-            preferredSignInStrategyWhenPasswordRequired: UpdateInstancePreferredSignInStrategyWhenPasswordRequiredEnum? =
+            preferredSignInStrategyWhenPasswordRequired:
+                UpdateInstancePreferredSignInStrategyWhenPasswordRequiredEnum? =
                 null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.clerk.methods.InstanceSettingsMethods.updateInstanceWithRawResponse(
-                clientConfig,
-                testMode,
-                hibp,
-                supportEmail,
-                clerkJsVersion,
-                developmentOrigin,
-                allowedOrigins,
-                allowedSubdomains,
-                subdomainAllowlistEnabled,
-                cookielessDev,
-                urlBasedSessionSyncing,
-                preferredSignInStrategyWhenPasswordRequired,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.InstanceSettingsMethods
+                .updateInstanceWithRawResponse(
+                    clientConfig,
+                    testMode,
+                    hibp,
+                    supportEmail,
+                    clerkJsVersion,
+                    developmentOrigin,
+                    allowedOrigins,
+                    allowedSubdomains,
+                    subdomainAllowlistEnabled,
+                    cookielessDev,
+                    urlBasedSessionSyncing,
+                    preferredSignInStrategyWhenPasswordRequired,
+                    options,
+                )
         }
 
         /**
-         * Updates the restriction settings that control allowlisting, blocklisting, and email address checks for an
-         * instance. Supply the boolean settings you want to change; the response contains the resulting restriction
-         * configuration.
+         * Updates the restriction settings that control allowlisting, blocklisting, and email
+         * address checks for an instance. Supply the boolean settings you want to change; the
+         * response contains the resulting restriction configuration.
          *
          * Updates the restriction settings of an instance
          */
@@ -288,86 +319,99 @@ class InstanceSettingsNamespace(private val clientConfig: ClientConfig) {
             allowlistBlocklistDisabledOnSignIn: Boolean? = null,
             blockEmailSubaddresses: Boolean? = null,
             blockDisposableEmailDomains: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<InstanceRestrictions> {
-            return dev.octri.showcase.clerk.methods.InstanceSettingsMethods.updateInstanceRestrictionsWithRawResponse(
-                clientConfig,
-                allowlist,
-                blocklist,
-                allowlistBlocklistDisabledOnSignIn,
-                blockEmailSubaddresses,
-                blockDisposableEmailDomains,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.InstanceSettingsMethods
+                .updateInstanceRestrictionsWithRawResponse(
+                    clientConfig,
+                    allowlist,
+                    blocklist,
+                    allowlistBlocklistDisabledOnSignIn,
+                    blockEmailSubaddresses,
+                    blockDisposableEmailDomains,
+                    options,
+                )
         }
 
         /**
-         * Retrieves the Protect settings for the instance, including rule enforcement and prerequisite check status.
-         * Use `rules_enabled` to distinguish active enforcement from shadow evaluation, where rules are scored and
-         * recorded without blocking traffic.
+         * Retrieves the Protect settings for the instance, including rule enforcement and
+         * prerequisite check status. Use `rules_enabled` to distinguish active enforcement from
+         * shadow evaluation, where rules are scored and recorded without blocking traffic.
          */
-        suspend fun getInstanceProtect(options: RequestOptions? = null): SdkResponse<InstanceProtect> {
-            return dev.octri.showcase.clerk.methods.InstanceSettingsMethods.getInstanceProtectWithRawResponse(
-                clientConfig,
-                options
-            )
+        suspend fun getInstanceProtect(
+            options: RequestOptions? = null
+        ): SdkResponse<InstanceProtect> {
+            return dev.octri.showcase.clerk.methods.InstanceSettingsMethods
+                .getInstanceProtectWithRawResponse(
+                    clientConfig,
+                    options,
+                )
         }
 
         /**
-         * Updates whether Protect rules are enforced for the instance. Set `rules_enabled` to true to enforce rules or
-         * false to return to shadow evaluation, which continues scoring and recording rules without blocking traffic.
+         * Updates whether Protect rules are enforced for the instance. Set `rules_enabled` to true
+         * to enforce rules or false to return to shadow evaluation, which continues scoring and
+         * recording rules without blocking traffic.
          */
         suspend fun updateInstanceProtect(
             rulesEnabled: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<InstanceProtect> {
-            return dev.octri.showcase.clerk.methods.InstanceSettingsMethods.updateInstanceProtectWithRawResponse(
-                clientConfig,
-                rulesEnabled,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.InstanceSettingsMethods
+                .updateInstanceProtectWithRawResponse(
+                    clientConfig,
+                    rulesEnabled,
+                    options,
+                )
         }
 
         /**
-         * Retrieves the per-instance SMS communication settings, including the SMS country blocklist.
+         * Retrieves the per-instance SMS communication settings, including the SMS country
+         * blocklist.
          */
-        suspend fun getInstanceCommunication(options: RequestOptions? = null): SdkResponse<InstanceCommunication> {
-            return dev.octri.showcase.clerk.methods.InstanceSettingsMethods.getInstanceCommunicationWithRawResponse(
-                clientConfig,
-                options
-            )
+        suspend fun getInstanceCommunication(
+            options: RequestOptions? = null
+        ): SdkResponse<InstanceCommunication> {
+            return dev.octri.showcase.clerk.methods.InstanceSettingsMethods
+                .getInstanceCommunicationWithRawResponse(
+                    clientConfig,
+                    options,
+                )
         }
 
         /**
-         * Replaces the SMS country blocklist for this instance. Pass the full set of ISO 3166-1 alpha-2 country codes
-         * that should be blocked; codes that aren't recognized as SMS-tier countries are silently dropped from the
-         * persisted list. Omitting `blocked_country_codes` is a no-op.
+         * Replaces the SMS country blocklist for this instance. Pass the full set of ISO 3166-1
+         * alpha-2 country codes that should be blocked; codes that aren't recognized as SMS-tier
+         * countries are silently dropped from the persisted list. Omitting `blocked_country_codes`
+         * is a no-op.
          */
         suspend fun updateInstanceCommunication(
             blockedCountryCodes: List<String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<InstanceCommunication> {
-            return dev.octri.showcase.clerk.methods.InstanceSettingsMethods.updateInstanceCommunicationWithRawResponse(
-                clientConfig,
-                blockedCountryCodes,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.InstanceSettingsMethods
+                .updateInstanceCommunicationWithRawResponse(
+                    clientConfig,
+                    blockedCountryCodes,
+                    options,
+                )
         }
 
         /**
-         * Retrieves the settings for OAuth applications for the instance (dynamic client registration, JWT access
-         * tokens, etc.).
+         * Retrieves the settings for OAuth applications for the instance (dynamic client
+         * registration, JWT access tokens, etc.).
          */
-        suspend fun getInstanceOAuthApplicationSettings(options: RequestOptions? = null): SdkResponse<OAuthApplicationSettings> {
-            return dev.octri.showcase.clerk.methods.InstanceSettingsMethods.getInstanceOAuthApplicationSettingsWithRawResponse(
-                clientConfig,
-                options
-            )
+        suspend fun getInstanceOAuthApplicationSettings(
+            options: RequestOptions? = null
+        ): SdkResponse<OAuthApplicationSettings> {
+            return dev.octri.showcase.clerk.methods.InstanceSettingsMethods
+                .getInstanceOAuthApplicationSettingsWithRawResponse(
+                    clientConfig,
+                    options,
+                )
         }
 
-        /**
-         * Updates the OAuth application settings for the instance.
-         */
+        /** Updates the OAuth application settings for the instance. */
         suspend fun updateInstanceOAuthApplicationSettings(
             dynamicOauthClientRegistration: Boolean? = null,
             dynamicClientAllowedScopes: List<String>? = null,
@@ -379,38 +423,41 @@ class InstanceSettingsNamespace(private val clientConfig: ClientConfig) {
             clientIdMetadataDocumentsAdvertised: Boolean? = null,
             clientIdMetadataDocumentsOnlyAllowPreRegisteredClients: Boolean? = null,
             clientIdMetadataDocumentsBlockImplicitlyAllowedClients: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OAuthApplicationSettings> {
-            return dev.octri.showcase.clerk.methods.InstanceSettingsMethods.updateInstanceOAuthApplicationSettingsWithRawResponse(
-                clientConfig,
-                dynamicOauthClientRegistration,
-                dynamicClientAllowedScopes,
-                defaultScopes,
-                oauthJwtAccessTokens,
-                audClaimEnabled,
-                audClaimRefreshBackfillEnabled,
-                pkceRequired,
-                clientIdMetadataDocumentsAdvertised,
-                clientIdMetadataDocumentsOnlyAllowPreRegisteredClients,
-                clientIdMetadataDocumentsBlockImplicitlyAllowedClients,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.InstanceSettingsMethods
+                .updateInstanceOAuthApplicationSettingsWithRawResponse(
+                    clientConfig,
+                    dynamicOauthClientRegistration,
+                    dynamicClientAllowedScopes,
+                    defaultScopes,
+                    oauthJwtAccessTokens,
+                    audClaimEnabled,
+                    audClaimRefreshBackfillEnabled,
+                    pkceRequired,
+                    clientIdMetadataDocumentsAdvertised,
+                    clientIdMetadataDocumentsOnlyAllowPreRegisteredClients,
+                    clientIdMetadataDocumentsBlockImplicitlyAllowedClients,
+                    options,
+                )
+        }
+
+        /** Retrieves the organization settings of the instance */
+        suspend fun getInstanceOrganizationSettings(
+            options: RequestOptions? = null
+        ): SdkResponse<OrganizationSettings> {
+            return dev.octri.showcase.clerk.methods.InstanceSettingsMethods
+                .getInstanceOrganizationSettingsWithRawResponse(
+                    clientConfig,
+                    options,
+                )
         }
 
         /**
-         * Retrieves the organization settings of the instance
-         */
-        suspend fun getInstanceOrganizationSettings(options: RequestOptions? = null): SdkResponse<OrganizationSettings> {
-            return dev.octri.showcase.clerk.methods.InstanceSettingsMethods.getInstanceOrganizationSettingsWithRawResponse(
-                clientConfig,
-                options
-            )
-        }
-
-        /**
-         * Updates the organization settings for the instance. Use the available fields to configure organization
-         * creation, membership limits, deletion, and domain enrollment; `domains_enrollment_modes` supports automatic
-         * invitations and suggestions. The response returns the updated organization settings.
+         * Updates the organization settings for the instance. Use the available fields to configure
+         * organization creation, membership limits, deletion, and domain enrollment;
+         * `domains_enrollment_modes` supports automatic invitations and suggestions. The response
+         * returns the updated organization settings.
          *
          * Updates the organization settings of the instance
          */
@@ -423,21 +470,21 @@ class InstanceSettingsNamespace(private val clientConfig: ClientConfig) {
             domainsEnrollmentModes: List<String>? = null,
             creatorRoleId: String? = null,
             domainsDefaultRoleId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OrganizationSettings> {
-            return dev.octri.showcase.clerk.methods.InstanceSettingsMethods.updateInstanceOrganizationSettingsWithRawResponse(
-                clientConfig,
-                enabled,
-                maxAllowedMemberships,
-                adminDeleteEnabled,
-                domainsEnabled,
-                slugDisabled,
-                domainsEnrollmentModes,
-                creatorRoleId,
-                domainsDefaultRoleId,
-                options
-            )
+            return dev.octri.showcase.clerk.methods.InstanceSettingsMethods
+                .updateInstanceOrganizationSettingsWithRawResponse(
+                    clientConfig,
+                    enabled,
+                    maxAllowedMemberships,
+                    adminDeleteEnabled,
+                    domainsEnabled,
+                    slugDisabled,
+                    domainsEnrollmentModes,
+                    creatorRoleId,
+                    domainsDefaultRoleId,
+                    options,
+                )
         }
-
     }
 }

@@ -11,117 +11,107 @@ import dev.octri.showcase.clerk.SdkResource
 data class CommercePriceTransitionDetails(
     @JsonProperty("previous_plan") val previousPlan: CommercePlan2,
     @JsonProperty("previous_price") val previousPrice: BillingPriceResponse,
-    /**
-     * Unix timestamp (milliseconds) when the new price takes effect.
-     */
+    /** Unix timestamp (milliseconds) when the new price takes effect. */
     @JsonProperty("effective_at") val effectiveAt: Long,
-    /**
-     * When the new price takes effect.
-     */
-    @JsonProperty("effective_mode") val effectiveMode: CommercePriceTransitionDetailsEffectiveModeEnum,
-    /**
-     * Whether an immediate charge was made.
-     */
+    /** When the new price takes effect. */
+    @JsonProperty("effective_mode")
+    val effectiveMode: CommercePriceTransitionDetailsEffectiveModeEnum,
+    /** Whether an immediate charge was made. */
     @JsonProperty("charged_immediately") val chargedImmediately: Boolean,
-    /**
-     * The status of the previous subscription item after transition.
-     */
+    /** The status of the previous subscription item after transition. */
     @JsonProperty("previous_subscription_item_status")
-    val previousSubscriptionItemStatus: CommercePriceTransitionDetailsPreviousSubscriptionItemStatusEnum,
-    /**
-     * The ID of the previous subscription item.
-     */
+    val previousSubscriptionItemStatus:
+        CommercePriceTransitionDetailsPreviousSubscriptionItemStatusEnum,
+    /** The ID of the previous subscription item. */
     @JsonProperty("previous_subscription_item_id") val previousSubscriptionItemId: String,
-    /**
-     * Unix timestamp (milliseconds) for the next billing date.
-     */
+    /** Unix timestamp (milliseconds) for the next billing date. */
     @JsonProperty("next_billing_date") val nextBillingDate: Long? = null,
-    /**
-     * Amount charged immediately, if any.
-     */
-    @JsonProperty("immediate_charge") val immediateCharge: CommerceMoneyResponse? = null
+    /** Amount charged immediately, if any. */
+    @JsonProperty("immediate_charge") val immediateCharge: CommerceMoneyResponse? = null,
 ) : SdkResource()
 
-/**
- * When the new price takes effect.
- */
-class CommercePriceTransitionDetailsEffectiveModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** When the new price takes effect. */
+class CommercePriceTransitionDetailsEffectiveModeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CommercePriceTransitionDetailsEffectiveModeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val IMMEDIATE = CommercePriceTransitionDetailsEffectiveModeEnum("immediate")
-        @JvmField val END_OF_PERIOD = CommercePriceTransitionDetailsEffectiveModeEnum("end_of_period")
+        @JvmField
+        val END_OF_PERIOD = CommercePriceTransitionDetailsEffectiveModeEnum("end_of_period")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CommercePriceTransitionDetailsEffectiveModeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CommercePriceTransitionDetailsEffectiveModeEnum(value)
     }
 }
 
-/**
- * The status of the previous subscription item after transition.
- */
-class CommercePriceTransitionDetailsPreviousSubscriptionItemStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The status of the previous subscription item after transition. */
+class CommercePriceTransitionDetailsPreviousSubscriptionItemStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is CommercePriceTransitionDetailsPreviousSubscriptionItemStatusEnum && value == other.value
+        other is CommercePriceTransitionDetailsPreviousSubscriptionItemStatusEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val CANCELED = CommercePriceTransitionDetailsPreviousSubscriptionItemStatusEnum("canceled")
-        @JvmField val ENDED = CommercePriceTransitionDetailsPreviousSubscriptionItemStatusEnum("ended")
-        @JvmField val ABANDONED = CommercePriceTransitionDetailsPreviousSubscriptionItemStatusEnum("abandoned")
+        @JvmField
+        val CANCELED = CommercePriceTransitionDetailsPreviousSubscriptionItemStatusEnum("canceled")
+        @JvmField
+        val ENDED = CommercePriceTransitionDetailsPreviousSubscriptionItemStatusEnum("ended")
+        @JvmField
+        val ABANDONED =
+            CommercePriceTransitionDetailsPreviousSubscriptionItemStatusEnum("abandoned")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = CommercePriceTransitionDetailsPreviousSubscriptionItemStatusEnum(value)
+        fun fromValue(value: String) =
+            CommercePriceTransitionDetailsPreviousSubscriptionItemStatusEnum(value)
     }
 }
 
 data class CommercePriceTransitionResponse(
-    /**
-     * String representing the object's type. Objects of the same type share the same value.
-     */
+    /** String representing the object's type. Objects of the same type share the same value. */
     @JsonProperty("object") val `object`: CommercePriceTransitionResponseObjectEnum,
     @JsonProperty("subscription_item") val subscriptionItem: CommerceSubscriptionItem2,
-    val transition: CommercePriceTransitionDetails
+    val transition: CommercePriceTransitionDetails,
 ) : SdkResource()
 
-/**
- * String representing the object's type. Objects of the same type share the same value.
- */
-class CommercePriceTransitionResponseObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** String representing the object's type. Objects of the same type share the same value. */
+class CommercePriceTransitionResponseObjectEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CommercePriceTransitionResponseObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val COMMERCE_PRICE_TRANSITION = CommercePriceTransitionResponseObjectEnum("commerce_price_transition")
+        @JvmField
+        val COMMERCE_PRICE_TRANSITION =
+            CommercePriceTransitionResponseObjectEnum("commerce_price_transition")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CommercePriceTransitionResponseObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CommercePriceTransitionResponseObjectEnum(value)
     }
 }
 
 data class PriceTransitionRequest(
-    /**
-     * The current price ID of the subscription item.
-     */
+    /** The current price ID of the subscription item. */
     @JsonProperty("from_price_id") val fromPriceId: String,
-    /**
-     * The target price ID to transition to.
-     */
-    @JsonProperty("to_price_id") val toPriceId: String
+    /** The target price ID to transition to. */
+    @JsonProperty("to_price_id") val toPriceId: String,
 ) : SdkResource()

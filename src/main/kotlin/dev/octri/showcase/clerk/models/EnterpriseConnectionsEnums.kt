@@ -6,14 +6,13 @@ package dev.octri.showcase.clerk.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * The identity provider (e.g. saml_custom, oidc_custom, oidc_github_enterprise, oidc_gitlab)
- */
-class CreateEnterpriseConnectionProviderEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateEnterpriseConnectionProviderEnum && value == other.value
+/** The identity provider (e.g. saml_custom, oidc_custom, oidc_github_enterprise, oidc_gitlab) */
+class CreateEnterpriseConnectionProviderEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateEnterpriseConnectionProviderEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -23,54 +22,61 @@ class CreateEnterpriseConnectionProviderEnum private constructor(
         @JvmField val SAML_GOOGLE = CreateEnterpriseConnectionProviderEnum("saml_google")
         @JvmField val SAML_MICROSOFT = CreateEnterpriseConnectionProviderEnum("saml_microsoft")
         @JvmField val OIDC_CUSTOM = CreateEnterpriseConnectionProviderEnum("oidc_custom")
-        @JvmField val OIDC_GITHUB_ENTERPRISE = CreateEnterpriseConnectionProviderEnum("oidc_github_enterprise")
+        @JvmField
+        val OIDC_GITHUB_ENTERPRISE =
+            CreateEnterpriseConnectionProviderEnum("oidc_github_enterprise")
         @JvmField val OIDC_GITLAB = CreateEnterpriseConnectionProviderEnum("oidc_gitlab")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateEnterpriseConnectionProviderEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateEnterpriseConnectionProviderEnum(value)
     }
 }
 
-/**
- * Controls the login_hint sent to the IdP on SSO sign-in
- */
-class CreateEnterpriseConnectionSamlLoginHintModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Controls the login_hint sent to the IdP on SSO sign-in */
+class CreateEnterpriseConnectionSamlLoginHintModeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateEnterpriseConnectionSamlLoginHintModeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val EMAIL_ADDRESS = CreateEnterpriseConnectionSamlLoginHintModeEnum("email_address")
-        @JvmField val CUSTOM_ATTRIBUTE = CreateEnterpriseConnectionSamlLoginHintModeEnum("custom_attribute")
+        @JvmField
+        val EMAIL_ADDRESS = CreateEnterpriseConnectionSamlLoginHintModeEnum("email_address")
+        @JvmField
+        val CUSTOM_ATTRIBUTE = CreateEnterpriseConnectionSamlLoginHintModeEnum("custom_attribute")
         @JvmField val OFF = CreateEnterpriseConnectionSamlLoginHintModeEnum("off")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateEnterpriseConnectionSamlLoginHintModeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateEnterpriseConnectionSamlLoginHintModeEnum(value)
     }
 }
 
-/**
- * Controls the login_hint sent to the IdP on SSO sign-in
- */
-class UpdateEnterpriseConnectionSamlLoginHintModeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Controls the login_hint sent to the IdP on SSO sign-in */
+class UpdateEnterpriseConnectionSamlLoginHintModeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateEnterpriseConnectionSamlLoginHintModeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val EMAIL_ADDRESS = UpdateEnterpriseConnectionSamlLoginHintModeEnum("email_address")
-        @JvmField val CUSTOM_ATTRIBUTE = UpdateEnterpriseConnectionSamlLoginHintModeEnum("custom_attribute")
+        @JvmField
+        val EMAIL_ADDRESS = UpdateEnterpriseConnectionSamlLoginHintModeEnum("email_address")
+        @JvmField
+        val CUSTOM_ATTRIBUTE = UpdateEnterpriseConnectionSamlLoginHintModeEnum("custom_attribute")
         @JvmField val OFF = UpdateEnterpriseConnectionSamlLoginHintModeEnum("off")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateEnterpriseConnectionSamlLoginHintModeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateEnterpriseConnectionSamlLoginHintModeEnum(value)
     }
 }
